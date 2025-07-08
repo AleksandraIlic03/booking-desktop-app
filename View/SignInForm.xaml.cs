@@ -13,6 +13,7 @@ namespace BookingApp.View
     {
 
         private readonly UserRepository _repository;
+        private readonly GuideRepository _guide_repository;
 
         private string _username;
         public string Username
@@ -40,6 +41,7 @@ namespace BookingApp.View
             InitializeComponent();
             DataContext = this;
             _repository = new UserRepository();
+            _guide_repository = new GuideRepository();
         }
 
         private void SignIn(object sender, RoutedEventArgs e)
@@ -49,9 +51,19 @@ namespace BookingApp.View
             {
                 if(user.Password == txtPassword.Password)
                 {
-                    CommentsOverview commentsOverview = new CommentsOverview(user);
-                    commentsOverview.Show();
-                    Close();
+                    Guide guide = _guide_repository.GetByUser(user);
+                    if (guide != null)
+                    {
+                        GuideHome guideHome = new GuideHome(guide);
+                        guideHome.Show();
+                        Close();
+                    }
+                    else
+                    {
+                        CommentsOverview commentsOverview = new CommentsOverview(user);
+                        commentsOverview.Show();
+                        Close();
+                    }
                 } 
                 else
                 {
