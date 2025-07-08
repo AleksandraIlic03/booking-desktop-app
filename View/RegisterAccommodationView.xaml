@@ -51,6 +51,58 @@
                 </Setter.Value>
             </Setter>
         </Style>
+
+        <!-- Stil za minimalistička bela dugmad (X, strelica, donji meni) -->
+        <Style x:Key="MinimalButtonStyle" TargetType="Button">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Foreground" Value="White"/>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Foreground" Value="White"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="NoHoverSelectButtonStyle" TargetType="Button">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="#B39DDB"/>
+            <Setter Property="BorderBrush" Value="{x:Null}"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="Margin" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                        CornerRadius="20" 
+                        BorderBrush="{TemplateBinding BorderBrush}" 
+                        BorderThickness="0" 
+                        Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <!-- Nema triggera za IsMouseOver, IsPressed ili Focus, tj. ne menja boju ili fokus -->
+        </Style>
+
+
     </UserControl.Resources>
 
     <Grid Background="#FFFAFA">
@@ -72,6 +124,7 @@
                 </Grid.ColumnDefinitions>
 
                 <Button Click="BackButton_Click"
+                    Style="{StaticResource MinimalButtonStyle}"
                     Background="Transparent"
                     BorderBrush="Transparent"
                     Cursor="Hand"
@@ -84,7 +137,7 @@
                     <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE72B;" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                 </Button>
 
-                <TextBlock x:Name="DateTextBlock"
+                <TextBlock x:Name="DateTextBlock" 
                            Foreground="White" FontWeight="Bold" FontSize="16"
                            VerticalAlignment="Center" HorizontalAlignment="Center"
                            Grid.Column="1"/>
@@ -128,13 +181,23 @@
             <TextBox x:Name="MinDaysBox" Style="{StaticResource InputFieldStyle}" Text="Min broj dana za rezervaciju" Foreground="Gray" GotFocus="TextBox_GotFocus" LostFocus="TextBox_LostFocus"/>
             <TextBox x:Name="CancelDeadlineBox" Style="{StaticResource InputFieldStyle}" Text="Broj dana do otkazivanja (default 1)" Foreground="Gray" GotFocus="TextBox_GotFocus" LostFocus="TextBox_LostFocus"/>
 
-            <StackPanel Orientation="Horizontal" Margin="0,5">
+            <StackPanel Orientation="Horizontal" Margin="0,5" >
                 <TextBox x:Name="ImagesBox" Style="{StaticResource InputFieldStyle}" Width="300" Text="Putanje do slika, odvojene zarezom" Foreground="Gray" GotFocus="TextBox_GotFocus" LostFocus="TextBox_LostFocus"/>
-                <Button Content="Izaberi slike" Margin="5,0,0,0" Click="SelectImages_Click" />
+                <Border CornerRadius="20" Background="#B39DDB" Margin="1,0,0,0" Width="90">
+                    <Button Content="Izaberi slike"
+            Click="SelectImages_Click" 
+            Background="Transparent"
+            Foreground="White"
+            FontWeight="Bold"
+            BorderBrush="{x:Null}"
+            Height="40"
+          Style="{StaticResource NoHoverSelectButtonStyle}"
+            Cursor="Hand"/>
+                </Border>
             </StackPanel>
 
             <Border CornerRadius="20" Background="#B39DDB" Margin="0,20,0,0">
-                <Button   Content="✅ Potvrdi" Click="Submit_Click"
+                <Button   Content="✅ Potvrdi" Click="Submit_Click"  Style="{StaticResource ActionButtonStyle}"
                         Background="Transparent" Foreground="White" FontWeight="Bold"
                         BorderBrush="{x:Null}" Height="40" Cursor="Hand"/>
             </Border>
