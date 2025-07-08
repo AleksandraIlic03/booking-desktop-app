@@ -1,0 +1,14 @@
+﻿<Window x:Class="BookingApp.View.MobileHostWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Mobilna aplikacija vlasnika"
+        Height="750" Width="430"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        WindowStyle="None"
+        Background="White">
+
+    <Grid>
+        <ContentControl x:Name="MainContent"/>
+    </Grid>
+</Window>

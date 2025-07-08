@@ -1,0 +1,153 @@
+﻿<UserControl x:Class="BookingApp.View.RegisterAccommodationView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignHeight="750" d:DesignWidth="430">
+
+    <UserControl.Resources>
+        <DropShadowEffect x:Key="DropShadowEffect" BlurRadius="12" ShadowDepth="3" Opacity="0.3" Color="#444"/>
+
+        <Style x:Key="ActionButtonStyle" TargetType="Button">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="Margin" Value="10,0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Foreground" Value="#F6D4E8"/>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Foreground" Value="#FF6200EE"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Stil za TextBox -->
+        <Style x:Key="InputFieldStyle" TargetType="TextBox">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border Background="White" 
+                                BorderBrush="Gray" 
+                                BorderThickness="1" 
+                                CornerRadius="8"
+                                Padding="5">
+                            <ScrollViewer x:Name="PART_ContentHost"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Background="#FFFAFA">
+
+        <!-- Header sa gradientom -->
+        <Border Height="60" VerticalAlignment="Top">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                    <GradientStop Color="#B39DDB" Offset="0"/>
+                    <GradientStop Color="#F6D4E8" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.Background>
+            <Grid Margin="15,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <Button Click="BackButton_Click"
+                    Background="Transparent"
+                    BorderBrush="Transparent"
+                    Cursor="Hand"
+                    Margin="10,0,0,0"
+                    VerticalAlignment="Center"
+                    FontWeight="Bold"
+                    FontSize="20"
+                    Foreground="White"
+                    ToolTip="Nazad">
+                    <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE72B;" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Button>
+
+                <TextBlock x:Name="DateTextBlock"
+                           Foreground="White" FontWeight="Bold" FontSize="16"
+                           VerticalAlignment="Center" HorizontalAlignment="Center"
+                           Grid.Column="1"/>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,10,0">
+                    <TextBlock x:Name="UserNameTextBlock"
+                               Foreground="White" FontWeight="Bold" FontSize="16"
+                               VerticalAlignment="Center" Margin="0,0,10,0" TextTrimming="CharacterEllipsis" MaxWidth="120"/>
+                    <Border Width="36" Height="36" Background="White" CornerRadius="18"
+                            VerticalAlignment="Center" HorizontalAlignment="Center"
+                            Effect="{StaticResource DropShadowEffect}">
+                        <TextBlock Text="&#xE77B;" FontFamily="Segoe MDL2 Assets" FontSize="20"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                </StackPanel>
+
+                <Button Grid.Column="3"
+                        Content="✕"
+                        ToolTip="Izlaz iz aplikacije"
+                        Click="ExitButton_Click"
+                        Style="{StaticResource ActionButtonStyle}"
+                        Margin="0,0,10,0"/>
+            </Grid>
+        </Border>
+
+        <!-- Glavni deo forme -->
+        <StackPanel Margin="20,80,20,80">
+            <TextBlock Text="Registruj novi smeštaj" FontSize="20" FontWeight="Bold" Margin="0,0,0,20"/>
+
+            <TextBox x:Name="NameBox" Style="{StaticResource InputFieldStyle}" Text="Naziv smeštaja" Foreground="Gray" GotFocus="TextBox_GotFocus" LostFocus="TextBox_LostFocus"/>
+            <TextBox x:Name="CityBox" Style="{StaticResource InputFieldStyle}" Text="Grad" Foreground="Gray" GotFocus="TextBox_GotFocus" LostFocus="TextBox_LostFocus"/>
+            <TextBox x:Name="CountryBox" Style="{StaticResource InputFieldStyle}" Text="Država" Foreground="Gray" GotFocus="TextBox_GotFocus" LostFocus="TextBox_LostFocus"/>
+
+            <ComboBox x:Name="TypeBox" Margin="0,5" MinHeight="30">
+                <ComboBoxItem Content="Apartman"/>
+                <ComboBoxItem Content="Kuća"/>
+                <ComboBoxItem Content="Koliba"/>
+            </ComboBox>
+
+            <TextBox x:Name="MaxGuestsBox" Style="{StaticResource InputFieldStyle}" Text="Max broj gostiju" Foreground="Gray" GotFocus="TextBox_GotFocus" LostFocus="TextBox_LostFocus"/>
+            <TextBox x:Name="MinDaysBox" Style="{StaticResource InputFieldStyle}" Text="Min broj dana za rezervaciju" Foreground="Gray" GotFocus="TextBox_GotFocus" LostFocus="TextBox_LostFocus"/>
+            <TextBox x:Name="CancelDeadlineBox" Style="{StaticResource InputFieldStyle}" Text="Broj dana do otkazivanja (default 1)" Foreground="Gray" GotFocus="TextBox_GotFocus" LostFocus="TextBox_LostFocus"/>
+
+            <StackPanel Orientation="Horizontal" Margin="0,5">
+                <TextBox x:Name="ImagesBox" Style="{StaticResource InputFieldStyle}" Width="300" Text="Putanje do slika, odvojene zarezom" Foreground="Gray" GotFocus="TextBox_GotFocus" LostFocus="TextBox_LostFocus"/>
+                <Button Content="Izaberi slike" Margin="5,0,0,0" Click="SelectImages_Click" />
+            </StackPanel>
+
+            <Border CornerRadius="20" Background="#B39DDB" Margin="0,20,0,0">
+                <Button   Content="✅ Potvrdi" Click="Submit_Click"
+                        Background="Transparent" Foreground="White" FontWeight="Bold"
+                        BorderBrush="{x:Null}" Height="40" Cursor="Hand"/>
+            </Border>
+        </StackPanel>
+
+        <!-- Donji Action Bar -->
+        <Border Background="#B39DDB" Height="60" VerticalAlignment="Bottom" Effect="{StaticResource DropShadowEffect}">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Button Content="🔔 Obaveštenja" Style="{StaticResource ActionButtonStyle}"/>
+                <Button Content="🏠 Početna" Click="Button_Click" Style="{StaticResource ActionButtonStyle}"/>
+                <Button x:Name="AccommodationButton" Content="🏨 Smestaj" Click="AccommodationButton_Click" Style="{StaticResource ActionButtonStyle}"/>
+            </StackPanel>
+        </Border>
+
+    </Grid>
+</UserControl>
