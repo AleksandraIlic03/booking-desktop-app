@@ -45,24 +45,49 @@ namespace BookingApp.View
         private void SignIn(object sender, RoutedEventArgs e)
         {
             User user = _repository.GetByUsername(Username);
-            if (user != null)
+
+            if (user != null && user.Password == txtPassword.Password)
             {
-                if(user.Password == txtPassword.Password)
+                string role = user.Role.ToLower();
+
+                switch (role)
                 {
-                    CommentsOverview commentsOverview = new CommentsOverview(user);
-                    commentsOverview.Show();
-                    Close();
-                } 
-                else
-                {
-                    MessageBox.Show("Wrong password!");
+                    case "vlasnik":
+
+                        var mobileWindow = new MobileHostWindow(user);
+                        mobileWindow.Show();
+                        this.Close();
+                        break;
+
+                    case "gost":
+                        //   var webWindow = new WebHostWindow(user);
+                        //   webWindow.Show();
+                        this.Close();
+                        break;
+
+                    case "turista":
+                        //    var touristWindow = new TouristWindow(user);
+                        //    touristWindow.Show();
+                        this.Close();
+                        break;
+
+                    case "vodic":
+                        //  var guideWindow = new GuideWindow(user);
+                        //  guideWindow.Show();
+                        this.Close();
+                        break;
+
+                    default:
+                        MessageBox.Show("Nepoznata uloga korisnika!");
+                        break;
                 }
             }
             else
             {
-                MessageBox.Show("Wrong username!");
+                MessageBox.Show("Pogrešno korisničko ime ili lozinka.");
             }
-            
         }
+
+
     }
 }
