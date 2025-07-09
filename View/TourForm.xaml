@@ -1,0 +1,96 @@
+﻿<Window x:Class="BookingApp.View.TourForm"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:BookingApp.View"
+        mc:Ignorable="d"
+        Title="Create New Tour" Height="670" Width="500" WindowStartupLocation="CenterScreen">
+	<ScrollViewer VerticalScrollBarVisibility="Auto">
+		<StackPanel Margin="20">
+            <StackPanel Orientation="Horizontal">
+                <!--Name-->
+                <StackPanel>
+                    <TextBlock Text="Tour name:" Height="20" FontSize="14"/>
+                    <TextBox x:Name="NameBox" Text="{Binding Path=TourName, UpdateSourceTrigger=PropertyChanged}"
+                             Height="20" Width="180" FontSize="14"/>
+                </StackPanel>
+                <!--Duration-->
+                <StackPanel Margin="50 0 0 0">
+                    <TextBlock Text="Duration (h:m):" Height="20" FontSize="14"/>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBox x:Name="HourBox" Width="40" Text="{Binding Path=DurationHours, UpdateSourceTrigger=PropertyChanged}" 
+                                 Height="20" FontSize="14"/>
+                        <TextBlock Text=":" VerticalAlignment="Center"/>
+                        <TextBox x:Name="MinuteBox" Width="40" Text="{Binding Path=DurationMinutes, UpdateSourceTrigger=PropertyChanged}" 
+                                 Height="20" FontSize="14"/>
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="0 10 0 0">
+                <!--City-->
+                <StackPanel>
+                    <TextBlock Text="City:" Height="20" FontSize="14"/>
+                    <TextBox x:Name="CityBox" Text="{Binding Path=City, UpdateSourceTrigger=PropertyChanged}"
+							 Height="20" Width="180" FontSize="14"/>
+                </StackPanel>
+                <!--Country-->
+                <StackPanel Margin="50 0 0 0">
+                    <TextBlock Text="Country:" Height="20" FontSize="14"/>
+                    <TextBox x:Name="CountryBox" Text="{Binding Path=Country, UpdateSourceTrigger=PropertyChanged}"
+							 Height="20" Width="180" FontSize="14"/>
+                </StackPanel>
+            </StackPanel>
+            <!--Description-->
+            <TextBlock Text="Description:" Margin="0 10 0 0" Height="20" FontSize="14"/>
+            <TextBox x:Name="DescriptionBox" Text="{Binding Path=Description, UpdateSourceTrigger=PropertyChanged}" Height="60" FontSize="14"/>
+
+            <StackPanel Orientation="Horizontal" Margin="0, 10, 0, 0">
+                <!--Language-->
+                <StackPanel>
+                    <TextBlock Text="Language:" Height="20" FontSize="14"/>
+                    <ComboBox x:Name="LanguageBox" ItemsSource="{Binding Languages}" SelectedItem="{Binding Path=SelectedLanguage, UpdateSourceTrigger=PropertyChanged}"
+				              DisplayMemberPath="EnglishName" Height="20" Width="180"/>
+                </StackPanel>
+                <!--Capacity-->
+                <StackPanel Margin="50 0 0 0">
+                    <TextBlock Text="Capacity:" Height="20" FontSize="14"/>
+                    <TextBox x:Name="CapacityBox" Text="{Binding Path=Capacity, UpdateSourceTrigger=PropertyChanged}"
+				             Height="20" Width="180" FontSize="14"/>
+                </StackPanel>
+            </StackPanel>
+            <!--Key Points-->
+            <TextBlock Text="Key points:" Margin="0 10 0 0" Height="20" FontSize="14"/>
+			<StackPanel Orientation="Horizontal">
+                <TextBox x:Name="NewKPBox" Text="{Binding Path=NewKeyPoint, UpdateSourceTrigger=PropertyChanged}"
+                         Height="20" Width="180" FontSize="14"/>
+                <Button x:Name="btnAddKP" Content="Add" Width="50" Margin="5 0 0 0" Click="AddKeyPoint" Height="20" FontSize="12"/>
+			</StackPanel>
+            <ListBox x:Name="KeyPointBox" ItemsSource="{Binding Path=KeyPoints, UpdateSourceTrigger=PropertyChanged}" Height="60" FontSize="14"/>
+            <!--Start times-->
+			<TextBlock Text="Start times:" Margin="0 10 0 0" Height="20" FontSize="14"/>
+			<StackPanel Orientation="Horizontal">
+                <DatePicker x:Name="DateBox" SelectedDate="{Binding Path=NewDate, UpdateSourceTrigger=PropertyChanged}"/>
+                <TextBox x:Name="DateHourBox" Width="40" Text="{Binding Path=NewHour, UpdateSourceTrigger=PropertyChanged}"/>
+				<TextBlock Text=":"/>
+                <TextBox x:Name="DateMinuteBox" Width="40" Text="{Binding Path=NewMinute, UpdateSourceTrigger=PropertyChanged}" />
+                <Button x:Name="btnAddDate" Content="Add" Click="AddStartTime" Margin="5,0,0,0" Width="60"/>
+			</StackPanel>
+            <ListBox x:Name="StartTimeBox" ItemsSource="{Binding Path=StartTimes, UpdateSourceTrigger=PropertyChanged}" Height="60"/>
+            <!--Images-->
+            <TextBlock Text="Image paths:" Margin="0 10 0 0" Height="20" FontSize="14"/>
+            <StackPanel Orientation="Horizontal">
+                <TextBox x:Name="NewImageBox" Text="{Binding Path=NewImagePath, UpdateSourceTrigger=PropertyChanged}"
+             Height="20" Width="180" FontSize="14"/>
+                <Button x:Name="btnAddImagePath" Content="Add" Width="50" Margin="5 0 0 0" Click="AddImagePath" Height="20" FontSize="12"/>
+            </StackPanel>
+            <ListBox x:Name="ImagePathBox" ItemsSource="{Binding Path=ImagePaths, UpdateSourceTrigger=PropertyChanged}" Height="60" FontSize="14"/>
+
+            <StackPanel Orientation="Horizontal" Margin="0,20,0,0" HorizontalAlignment="Right">
+                <Button x:Name="btnSave" Content="Save" Width="80" Click="Save"/>
+				<Button Content="Cancel" Width="80" Margin="10,0,0,0" Click="Cancel"/>
+			</StackPanel>
+		</StackPanel>
+	</ScrollViewer>
+</Window>

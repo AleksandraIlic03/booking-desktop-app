@@ -1,0 +1,101 @@
+﻿<Window x:Class="BookingApp.View.GuideHome"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Guide Home" Height="800" Width="1400"
+        WindowStartupLocation="CenterScreen">
+    <Grid>
+        <TabControl TabStripPlacement="Left" SelectionChanged="MainTabs_SelectionChanged">
+            <TabItem Header="Tours" Width="150" Height="40" FontSize="16">
+                <Grid Background="white">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="1180"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="60"/>
+                        <RowDefinition Height="40"/>
+                        <RowDefinition Height="20"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="20"/>
+                    </Grid.RowDefinitions>
+
+                    <ToolBar Grid.Row="1" Grid.Column="1">
+                        <Button Click="ShowCreateTourForm" Width="100" HorizontalAlignment="Left" Height="40">
+                            <StackPanel Orientation="Horizontal">
+                                <Image Source="../Resources/Images/add.png" Width="20" Height="20"/>
+                                <TextBlock Text="Create" FontSize="14" VerticalAlignment="Center" Margin="5 0 0 0" />
+                            </StackPanel>
+                        </Button>
+                        <Separator/>
+                        <Button Click="ShowViewTourForm" Width="100" HorizontalAlignment="Left" Height="40">
+                            <StackPanel Orientation="Horizontal">
+                                <Image Source="../Resources/Images/view.png" Width="20" Height="25"/>
+                                <TextBlock Text="View" FontSize="14" VerticalAlignment="Center" Margin="5 0 0 0" />
+                            </StackPanel>
+                        </Button>
+                    </ToolBar>
+
+                    <StackPanel Grid.Row="3" Grid.Column="1">
+                        <DataGrid x:Name="dgTours" ItemsSource="{Binding Tours}"
+                                    SelectedItem="{Binding Path=SelectedTour}"
+                                    IsReadOnly="True" SelectionMode="Single" 
+                                    AutoGenerateColumns="False" HeadersVisibility="Column" FontSize="16">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="170"/>
+                                <DataGridTextColumn Header="Location" Binding="{Binding Location}" Width="*"/>
+                                <DataGridTextColumn Header="First appointment" Binding="{Binding StartTimes[0], StringFormat={}{0:g}}" Width="*"/>
+                                <DataGridTextColumn Header="Number of appointments" Binding="{Binding StartTimes.Count}" Width="200"/>
+                                <DataGridTextColumn Header="Tour Duration" Binding="{Binding Duration}" Width="150"/>
+                                <DataGridTextColumn Header="Language" Binding="{Binding Language.DisplayName}" Width="200"/>
+                                <DataGridTextColumn Header="Capacity" Binding="{Binding Capacity}" Width="100"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+            <TabItem Header="Today's tours" Width="150" Height="40" FontSize="16">
+                <Grid Background="white">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="1180"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="60"/>
+                        <RowDefinition Height="40"/>
+                        <RowDefinition Height="20"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="20"/>
+                    </Grid.RowDefinitions>
+
+                    <ToolBar Grid.Row="1" Grid.Column="1">
+                        <Button Click="ShowViewTourForm" Width="100" HorizontalAlignment="Left" Height="40">
+                            <StackPanel Orientation="Horizontal">
+                                <Image Source="../Resources/Images/view.png" Width="20" Height="25"/>
+                                <TextBlock Text="View" FontSize="14" VerticalAlignment="Center" Margin="5 0 0 0" />
+                            </StackPanel>
+                        </Button>
+                    </ToolBar>
+
+                    <StackPanel Grid.Row="3" Grid.Column="1">
+                        <DataGrid x:Name="dgTodayTours" ItemsSource="{Binding TodayTours}"
+                                  SelectedItem="{Binding Path=SelectedTour}"
+                                  IsReadOnly="True" SelectionMode="Single" 
+                                  AutoGenerateColumns="False" HeadersVisibility="Column" FontSize="16">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="170"/>
+                                <DataGridTextColumn Header="Location" Binding="{Binding Location}" Width="*"/>
+                                <DataGridTextColumn Header="First appointment" Binding="{Binding StartTimes[0], StringFormat={}{0:g}}" Width="*"/>
+                                <DataGridTextColumn Header="Number of appointments" Binding="{Binding StartTimes.Count}" Width="200"/>
+                                <DataGridTextColumn Header="Tour Duration" Binding="{Binding Duration}" Width="150"/>
+                                <DataGridTextColumn Header="Language" Binding="{Binding Language.DisplayName}" Width="200"/>
+                                <DataGridTextColumn Header="Capacity" Binding="{Binding Capacity}" Width="100"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>

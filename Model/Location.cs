@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -16,9 +16,9 @@ namespace BookingApp.Model
 
         public Location() { }
 
-        public Location(string city,string country)
+        public Location(string city, string country)
         {
-            City = city;    
+            City = city;
             Country = country;
         }
 
@@ -47,6 +47,10 @@ namespace BookingApp.Model
         public override int GetHashCode()
         {
             return HashCode.Combine(City, Country);
+        }
+        public override string ToString()
+        {
+            return $"{City}, {Country}";
         }
     }
 }
