@@ -60,8 +60,8 @@ namespace BookingApp.View
                         break;
 
                     case "gost":
-                        var webWindow = new WebHostWindow(user);
-                        webWindow.Show();
+                        //   var webWindow = new WebHostWindow(user);
+                        //   webWindow.Show();
                         this.Close();
                         break;
 
