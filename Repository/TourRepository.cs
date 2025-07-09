@@ -47,10 +47,10 @@ namespace BookingApp.Repository
             return _tours.Max(c => c.Id) + 1;
         }
 
-        public List<Tour> GetByGuide(Guide guide)
+        public List<Tour> GetByUser(User user)
         {
             _tours = _serializer.FromCSV(FilePath);
-            return _tours.FindAll(c => c.GuideId == guide.Id);
+            return _tours.FindAll(c => c.GuideId == user.Id);
         }
     }
 }

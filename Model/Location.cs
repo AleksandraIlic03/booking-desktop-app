@@ -1,24 +1,52 @@
-﻿using BookingApp.Serializer;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.Serialization;
 using System.Text;
 using System.Threading.Tasks;
+using BookingApp.Serializer;
 
 namespace BookingApp.Model
 {
-    public class Location
+    public class Location : ISerializable
     {
-        public string City { get; set; } = "";
-        public string Country { get; set; } = "";
 
-        public string ToCSV() => $"{City}^{Country}";
+        public int Id { get; set; }
+        public string City { get; set; }
+        public string Country { get; set; }
 
-        public static Location FromCSV(string s)
+        public Location() { }
+
+        public Location(string city, string country)
         {
-            var parts = s.Split('^');
-            return new Location { City = parts[0], Country = parts[1] };
+            City = city;
+            Country = country;
+        }
+
+        public string[] ToCSV()
+        {
+            string[] csvValues = {
+                Id.ToString(),
+                City,
+                Country
+            };
+            return csvValues;
+        }
+
+        public void FromCSV(string[] values)
+        {
+            Id = Convert.ToInt32(values[0]);
+            City = values[1];
+            Country = values[2];
+        }
+        public override bool Equals(object obj)
+        {
+            return obj is Location other &&
+                   City == other.City &&
+                   Country == other.Country;
+        }
+        public override int GetHashCode()
+        {
+            return HashCode.Combine(City, Country);
         }
         public override string ToString()
         {

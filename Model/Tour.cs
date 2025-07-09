@@ -1,11 +1,12 @@
-﻿using System;
-using BookingApp.Serializer;
+﻿using BookingApp.Serializer;
+using System;
 using System.Collections.Generic;
+using System.ComponentModel;
+using System.Globalization;
 using System.Linq;
+using System.Reflection.Emit;
 using System.Text;
 using System.Threading.Tasks;
-using System.Reflection.Emit;
-using System.Globalization;
 
 namespace BookingApp.Model
 {
@@ -24,7 +25,7 @@ namespace BookingApp.Model
         public int GuideId { get; set; }
         
         public Tour() { }
-        public Tour(string name, Location location, string description, CultureInfo language, int capacity, List<KeyPoint> keyPoints, List<DateTime> startTimes, TimeSpan duration,List<string> imagePaths, int guideId)
+        public Tour(string name, Location location, string description, CultureInfo language, int capacity, List<KeyPoint> keyPoints, List<DateTime> startTimes, TimeSpan duration, List<string> imagePaths, int guideId)
         {
             Name = name;
             Location = location;
@@ -44,7 +45,7 @@ namespace BookingApp.Model
                 {
                     Id.ToString(),
                     Name,
-                    Location.ToCSV(),
+                    $"{Location.City}^{Location.Country}",
                     Description,
                     Language.Name,
                     Capacity.ToString(),
@@ -61,7 +62,8 @@ namespace BookingApp.Model
         {
             Id = Convert.ToInt32(values[0]);
             Name = values[1];
-            Location = Location.FromCSV(values[2]);
+            var parts = values[2].Split('^');
+            Location = new Location(parts[0], parts[1]);
             Description = values[3];
             Language = CultureInfo.GetCultureInfo(values[4]);
             Capacity = Convert.ToInt32(values[5]);

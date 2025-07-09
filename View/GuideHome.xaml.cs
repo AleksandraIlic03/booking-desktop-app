@@ -13,17 +13,17 @@ namespace BookingApp.View
         public static ObservableCollection<Tour> Tours { get; set; } = new();
         public static ObservableCollection<Tour> TodayTours { get; set; } = new();
         public Tour SelectedTour { get; set; }
-        public Guide LoggedInGuide { get; set; }
+        public User LoggedInUser { get; set; }
 
         private readonly TourRepository _repository;
 
-        public GuideHome(Guide guide)
+        public GuideHome(User user)
         {
             InitializeComponent();
             DataContext = this;
-            LoggedInGuide = guide;
+            LoggedInUser = user;
             _repository = new TourRepository();
-            Tours = new ObservableCollection<Tour>(_repository.GetByGuide(guide));
+            Tours = new ObservableCollection<Tour>(_repository.GetByUser(user));
             foreach (var t in Tours)
             {
                 if (t.StartTimes.Any(dt => dt.Date == DateTime.Today))
@@ -35,7 +35,7 @@ namespace BookingApp.View
 
         private void ShowCreateTourForm(object sender, RoutedEventArgs e)
         {
-            TourForm createTourForm = new TourForm(LoggedInGuide.Id);
+            TourForm createTourForm = new TourForm(LoggedInUser.Id);
             createTourForm.Show();
         }
 

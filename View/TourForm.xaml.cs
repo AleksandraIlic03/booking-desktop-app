@@ -290,6 +290,8 @@ namespace BookingApp.View
                 TimeSpan duration = new(int.Parse(DurationHours), int.Parse(DurationMinutes), 0);
                 Location location = new Location { City = City, Country = Country };
 
+                ImageRepository imageRepository = new ImageRepository();
+
                 Tour newTour = new Tour(TourName, location, Description, SelectedLanguage, capacity, new(KeyPoints), new(StartTimes), duration, new(ImagePaths), GuideId);
 
                 Tour saved_tour = _repository.Save(newTour);
