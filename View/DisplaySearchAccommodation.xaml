@@ -55,7 +55,7 @@
                            VerticalAlignment="Center"
                            MouseDown="Home_Click"
                            FontWeight="Bold"
-                            />
+                           TextDecorations="Underline" />
 
                 <TextBlock Text="Reservations"
                            Foreground="White"
@@ -64,7 +64,7 @@
                            Cursor="Hand"
                            VerticalAlignment="Center"
                            FontWeight="Bold"
-                           />
+                           TextDecorations="Underline" />
 
                 <TextBlock Text="Forums"
                            Foreground="White"
@@ -73,7 +73,7 @@
                            Cursor="Hand"
                            VerticalAlignment="Center"
                            FontWeight="Bold"
-                            />
+                           TextDecorations="Underline" />
 
                 <TextBlock Text="Reviews"
                            Foreground="White"
@@ -82,7 +82,7 @@
                            Cursor="Hand"
                            VerticalAlignment="Center"
                            FontWeight="Bold"
-                            />
+                           TextDecorations="Underline" />
 
                 <TextBlock Text="X"
                            Foreground="White"
