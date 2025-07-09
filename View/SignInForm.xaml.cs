@@ -72,8 +72,8 @@ namespace BookingApp.View
                         break;
 
                     case "vodic":
-                        //  var guideWindow = new GuideWindow(user);
-                        //  guideWindow.Show();
+                        var guideHome = new GuideHome(user);
+                        guideHome.Show();
                         this.Close();
                         break;
 
