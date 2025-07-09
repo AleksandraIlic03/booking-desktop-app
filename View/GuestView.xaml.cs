@@ -22,25 +22,6 @@ namespace BookingApp.View
             (Window.GetWindow(this) as WebHostWindow).NavigateTo(accommodationView);
         }
 
-        private void Home_Click(object sender, RoutedEventArgs e)
-        {
-
-        }
-
-        private void Reservations_Click(object sender, RoutedEventArgs e)
-        {
-
-        }
-
-        private void Forums_Click(object sender, RoutedEventArgs e)
-        {
-
-        }
-        private void Reviews_Click(object sender, RoutedEventArgs e)
-        {
-
-        }
-
         private void Close_Click(object sender, MouseButtonEventArgs e)
         {
             Window.GetWindow(this)?.Close();
