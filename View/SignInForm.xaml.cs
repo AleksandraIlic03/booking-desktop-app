@@ -66,8 +66,8 @@ namespace BookingApp.View
                         break;
 
                     case "turista":
-                        //    var touristWindow = new TouristWindow(user);
-                        //    touristWindow.Show();
+                        var touristWindow = new TourSearch(user);
+                        touristWindow.Show();
                         this.Close();
                         break;
 
