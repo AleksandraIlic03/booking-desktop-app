@@ -8,7 +8,10 @@
              d:DesignHeight="750" d:DesignWidth="430">
 
     <UserControl.Resources>
+        
         <DropShadowEffect x:Key="DropShadowEffect" BlurRadius="12" ShadowDepth="3" Opacity="0.3" Color="#444"/>
+
+        <!-- Stil za mala dugmad sa tekstom (Action buttons u donjem baru) -->
         <Style x:Key="ActionButtonStyle" TargetType="Button">
             <Setter Property="Foreground" Value="White"/>
             <Setter Property="Background" Value="Transparent"/>
@@ -34,15 +37,51 @@
                 </Trigger>
             </Style.Triggers>
         </Style>
+
+        <!-- Stil za velika dugmad u karticama sa zaobljenim uglovima -->
+        <Style x:Key="CardButtonStyle" TargetType="Button">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Width" Value="160"/>
+            <Setter Property="Height" Value="100"/>
+            <Setter Property="Padding" Value="20"/>
+            <Setter Property="Margin" Value="10"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Effect" Value="{StaticResource DropShadowEffect}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="20"
+                                SnapsToDevicePixels="True">
+                            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                <ContentPresenter ContentSource="Content" HorizontalAlignment="Center" Margin="0,0,0,5" />
+                                <TextBlock x:Name="CountTextBlock" FontSize="28" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <!-- Ako je Content tip TextBlock, ne diraj ga ovde -->
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="CountTextBlock" Property="Foreground" Value="#FF6200EE"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
     </UserControl.Resources>
 
     <Grid Background="#FFFAFA">
+
         <!-- Gornji header sa zaobljenim uglovima i gradientom -->
         <Border Height="60" VerticalAlignment="Top" >
             <Border.Background>
                 <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                    <GradientStop Color="#B39DDB      " Offset="0"/>
-                    <GradientStop Color="#F6D4E8     " Offset="1"/>
+                    <GradientStop Color="#B39DDB" Offset="0"/>
+                    <GradientStop Color="#F6D4E8" Offset="1"/>
                 </LinearGradientBrush>
             </Border.Background>
             <Grid Margin="15,0">
@@ -53,21 +92,20 @@
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
 
-              
+                <TextBlock Text="BookingApp" FontWeight="Bold" Foreground="White" FontSize="18" Margin="0,18,0,5"/>
 
                 <!-- Datum u sredini -->
                 <TextBlock x:Name="DateTextBlock"
                            Foreground="White" FontWeight="Bold" FontSize="16"
-                           VerticalAlignment="Center" HorizontalAlignment="Center" Margin="80,0,0,0"
+                           VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,0,0,0"
                            Grid.Column="1"/>
 
                 <!-- Korisnik ikonica i ime -->
-                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,15,0">
-                   
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,15,0"
+            MouseLeftButtonUp="UserPanel_MouseLeftButtonUp" Cursor="Hand">
                     <TextBlock x:Name="UserNameTextBlock"
                Foreground="White" FontWeight="Bold" FontSize="16"
                VerticalAlignment="Center" Margin="0,0,10,0" TextTrimming="CharacterEllipsis" MaxWidth="120"/>
-
 
                     <Border Width="36" Height="36" Background="White" CornerRadius="18" VerticalAlignment="Center" HorizontalAlignment="Center"
             Effect="{StaticResource DropShadowEffect}">
@@ -90,49 +128,199 @@
 
         <!-- Glavni sadržaj -->
         <StackPanel Margin="25,80,25,80">
+
             <!-- Tekst dobrodošlice -->
-            <TextBlock x:Name="WelcomeTextBlock" Text="Dobrodošli!" FontSize="24" FontWeight="Bold" Foreground="#333333" Margin="0,0,0,10"/>
-            <TextBlock Text="Pregled vaših obaveštenja" FontSize="16" Foreground="Gray" Margin="0,0,0,20"/>
+            <TextBlock x:Name="WelcomeTextBlock" HorizontalAlignment="Center" Text="Dobrodošli!" FontSize="24" FontWeight="Bold" Foreground="#333333" Margin="0,0,0,10"/>
+
+          
 
             <!-- Kartice sa obaveštenjima -->
-            <UniformGrid Columns="2" Rows="2" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,0,0,20" >
-                <Border Background="#FFE57373" CornerRadius="20" Padding="20" Margin="10" Effect="{StaticResource DropShadowEffect}">
-                    <StackPanel>
-                        <TextBlock Text="Neocenjeni gosti" FontWeight="Bold" Foreground="White" FontSize="14" Margin="0,0,0,5"/>
-                        <TextBlock Text="3" FontSize="28" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
-                    </StackPanel>
-                </Border>
+            <UniformGrid Columns="2" Rows="2" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,0,0,20">
 
-                <Border Background="#FFFFB74D" CornerRadius="20" Padding="20" Margin="10" Effect="{StaticResource DropShadowEffect}">
-                    <StackPanel>
-                        <TextBlock Text="Zahtevi za pomeranje" FontWeight="Bold" Foreground="White" FontSize="14" Margin="0,0,0,5"/>
+                <!-- Dugme Neocenjeni gosti -->
+                <Button Background="#FFE57373" Click="NeocenjeniGosti_Click" Style="{StaticResource CardButtonStyle}">
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="Neocenjeni gosti" FontWeight="Bold" Foreground="White" FontSize="14" HorizontalAlignment="Center" Margin="0,40,0,5"/>
+                        <TextBlock x:Name="NeocenjeniGostiCountTextBlock" Text="0" FontSize="28" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+
+                <!-- Dugme Zahtevi za pomeranje -->
+                <Button Background="#FFFFB74D" Click="ZahteviPomeranje_Click" Style="{StaticResource CardButtonStyle}">
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="Zahtevi za pomeranje" FontWeight="Bold" Foreground="White" FontSize="14" HorizontalAlignment="Center" Margin="0,40,0,5"/>
                         <TextBlock Text="1" FontSize="28" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
                     </StackPanel>
-                </Border>
+                </Button>
 
-                <Border Background="#FF64B5F6" CornerRadius="20" Padding="20" Margin="10" Effect="{StaticResource DropShadowEffect}">
-                    <StackPanel>
-                        <TextBlock Text="Predlozi sistema" FontWeight="Bold" Foreground="White" FontSize="14" Margin="0,0,0,5"/>
+                <!-- Dugme Predlozi sistema -->
+                <Button Background="#FF64B5F6" Click="PredloziSistema_Click" Style="{StaticResource CardButtonStyle}">
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="Predlozi sistema" FontWeight="Bold" Foreground="White" FontSize="14" HorizontalAlignment="Center" Margin="0,40,0,5"/>
                         <TextBlock Text="2" FontSize="28" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
                     </StackPanel>
-                </Border>
+                </Button>
 
-                <Border Background="#FF81C784" CornerRadius="20" Padding="20" Margin="10" Effect="{StaticResource DropShadowEffect}">
-                    <StackPanel>
-                        <TextBlock Text="Novi forumi" FontWeight="Bold" Foreground="White" FontSize="14" Margin="0,0,0,5"/>
+                <!-- Dugme Novi forumi -->
+                <Button Background="#FF81C784" Click="NoviForumi_Click" Style="{StaticResource CardButtonStyle}">
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="Novi forumi" FontWeight="Bold" Foreground="White" FontSize="14" HorizontalAlignment="Center" Margin="0,40,0,5"/>
                         <TextBlock Text="1" FontSize="28" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
                     </StackPanel>
-                </Border>
+                </Button>
+
             </UniformGrid>
+
+            <StackPanel Margin="0,20,0,40" HorizontalAlignment="Center" Width="320" >
+
+                <Button Content="📝 Ocenjivanje gostiju i recenzije"
+            FontSize="16" FontWeight="SemiBold"
+            Background="#B39DDB" Foreground="White"
+            Padding="10,5" Margin="0,0,0,10"
+            HorizontalAlignment="Stretch" Height="42"
+            Click="RateGuestsButton_Click"
+            Cursor="Hand"
+            Effect="{StaticResource DropShadowEffect}">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="{TemplateBinding Background}" 
+                        CornerRadius="21"
+                        SnapsToDevicePixels="True">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+
+                <Button Content="📅 Zahtevi za pomeranje i rezervacije"
+            FontSize="16" FontWeight="SemiBold"
+            Background="#B39DDB" Foreground="White"
+            Padding="10,5" Margin="0,0,0,10"
+            HorizontalAlignment="Stretch" Height="42"
+            Click="RequestsButton_Click"
+            Cursor="Hand"
+            Effect="{StaticResource DropShadowEffect}">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="{TemplateBinding Background}" 
+                        CornerRadius="21"
+                        SnapsToDevicePixels="True">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+
+                <Button Content="💡 Predlozi"
+            FontSize="16" FontWeight="SemiBold"
+            Background="#B39DDB" Foreground="White"
+            Padding="10,5" Margin="0,0,0,10"
+            HorizontalAlignment="Stretch" Height="42"
+            Click="SuggestionsButton_Click"
+            Cursor="Hand"
+            Effect="{StaticResource DropShadowEffect}">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="{TemplateBinding Background}" 
+                        CornerRadius="21"
+                        SnapsToDevicePixels="True">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+
+                <Button Content="➕ Dodaj smeštaj"
+            FontSize="16" FontWeight="SemiBold"
+            Background="#B39DDB" Foreground="White"
+            Padding="10,5" Margin="0,0,0,0"
+            HorizontalAlignment="Stretch" Height="42"
+            Click="ForumsButton_Click"
+            Cursor="Hand"
+            Effect="{StaticResource DropShadowEffect}">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="{TemplateBinding Background}" 
+                        CornerRadius="21"
+                        SnapsToDevicePixels="True">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+
+            </StackPanel>
+
         </StackPanel>
 
+        <!-- Sidebar meni -->
+        <Border x:Name="SidebarMenu"
+            Background="White"
+            Width="280"
+            VerticalAlignment="Stretch"
+            HorizontalAlignment="Right"
+            Visibility="Collapsed"
+            Effect="{StaticResource DropShadowEffect}"
+            >
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Header sidebar-a sa korisničkim imenom i dugmetom za zatvaranje -->
+                <StackPanel Orientation="Horizontal" Margin="10" Grid.Row="0" VerticalAlignment="Center">
+
+                    <Button Grid.Column="1"
+                    Content="✕" Width="30" Height="30"
+                    Click="CloseSidebar_Click"
+                    Background="Transparent" BorderBrush="Transparent"
+                    Foreground="Gray" FontWeight="Bold"
+                    Cursor="Hand" HorizontalAlignment="Right"/>
+                </StackPanel>
+
+                <!-- Meni -->
+                <StackPanel Grid.Row="1" Margin="10,0,10,10" VerticalAlignment="Top">
+
+                    <TextBlock Text="⚙️ Podešavanja" FontSize="18" FontWeight="Bold" Margin="0,0,0,15"/>
+
+                    
+
+                </StackPanel>
+            </Grid>
+        </Border>
+
+
         <!-- Donji Action bar sa zaobljenim uglovima -->
-        <Border Background="#B39DDB " Height="60" VerticalAlignment="Bottom" Effect="{StaticResource DropShadowEffect}">
+        <Border Background="#B39DDB" Height="60" VerticalAlignment="Bottom" Effect="{StaticResource DropShadowEffect}">
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
-                <Button Content="🔔 Obaveštenja" Style="{StaticResource ActionButtonStyle}"/>
-                <Button x:Name="HomeButton" Content="🏠 Početna" Click="HomeButton_Click" Style="{StaticResource ActionButtonStyle}"/>
+                <Button Content="🖊️ Forumi" Style="{StaticResource ActionButtonStyle}" Margin="0,0,30,0"/>
+                <Button x:Name="HomeButton" Content="🏠 Početna" Click="HomeButton_Click" Style="{StaticResource ActionButtonStyle}" Margin="0,0,30,0"/>
                 <Button x:Name="AccommodationButton" Content="🏨 Smestaj" Click="AccommodationButton_Click" Style="{StaticResource ActionButtonStyle}"/>
             </StackPanel>
         </Border>
+
+        <!-- Toast notifikacija -->
+        <Border x:Name="ToastNotification" Background="White" CornerRadius="10"
+                HorizontalAlignment="Center" VerticalAlignment="Top"
+                Margin="10,10,10,0" Padding="10" Visibility="Collapsed"
+                MaxWidth="1000" Effect="{StaticResource DropShadowEffect}"
+                MouseEnter="ToastNotification_MouseEnter"
+                MouseLeave="ToastNotification_MouseLeave">
+            <StackPanel Orientation="Vertical">
+                <TextBlock x:Name="ToastMessageText" TextWrapping="Wrap"
+                           FontSize="13" Foreground="Black" />
+                <Button Content="✍️ Ocenite goste pre isteka roka!"
+                        Click="ToastButton_Click"
+                        Margin="0,-10,0,0"
+                        FontSize="12" Padding="5"
+                        HorizontalAlignment="Right"
+                        Background="#B39DDB" Foreground="White"
+                        BorderThickness="0" Cursor="Hand"/>
+            </StackPanel>
+        </Border>
+
     </Grid>
+
 </UserControl>

@@ -2,8 +2,10 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
+using System.Windows.Media.Imaging;
 using BookingApp.Repository;
 using BookingApp.Serializer;
+using System.IO;
 
 namespace BookingApp.Model
 {
@@ -31,6 +33,7 @@ namespace BookingApp.Model
             {
                 _currentImageIndex = value;
                 OnPropertyChanged(nameof(CurrentImage));
+                OnPropertyChanged(nameof(CurrentBitmapImage));
             }
         }
 
@@ -95,5 +98,30 @@ namespace BookingApp.Model
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
+
+        public BitmapImage CurrentBitmapImage
+        {
+            get
+            {
+                if (CurrentImage == null || string.IsNullOrWhiteSpace(CurrentImage.Path))
+                    return null;
+
+                string relativePath = CurrentImage.Path.Replace("/", "\\");
+                string baseDir = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\..\.."));
+                string absolutePath = Path.Combine(baseDir, relativePath);
+
+                if (!File.Exists(absolutePath))
+                    return null;
+
+                BitmapImage bitmap = new BitmapImage();
+                bitmap.BeginInit();
+                bitmap.UriSource = new Uri(absolutePath, UriKind.Absolute);
+                bitmap.CacheOption = BitmapCacheOption.OnLoad;
+                bitmap.EndInit();
+                return bitmap;
+            }
+        }
+
+
     }
 }

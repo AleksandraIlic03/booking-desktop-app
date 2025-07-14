@@ -25,14 +25,14 @@ namespace BookingApp.View
             InitializeComponent();
 
             _user = user;
-
-            MainContent.Content = new OwnerView(_user);
+            MainContent.Content = new WizardView(_user, this);
         }
 
         public void NavigateTo(UserControl nextPage)
         {
             MainContent.Content = nextPage;
         }
+
 
     }
 }
