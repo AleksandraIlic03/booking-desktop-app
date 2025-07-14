@@ -85,6 +85,14 @@ namespace BookingApp.Repository
             return _accommodations.Max(a => a.Id) + 1;
         }
 
+        public string GetAccommodationNameById(string id)
+        {
+            if (!int.TryParse(id, out int parsedId))
+                return "Nepoznato";
+
+            var accommodation = _accommodations.FirstOrDefault(a => a.Id == parsedId);
+            return accommodation != null ? accommodation.Name : "Nepoznato";
+        }
 
     }
 }

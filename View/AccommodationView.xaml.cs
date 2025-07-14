@@ -81,7 +81,7 @@ namespace BookingApp.View
         private void BackButton_Click(object sender, RoutedEventArgs e)
         {
             StopImageRotationTimer();
-            _hostWindow.MainContent.Content = new OwnerView(_user);
+            _hostWindow.MainContent.Content = new OwnerView(_user,_hostWindow);
         }
 
         private void ExitButton_Click(object sender, RoutedEventArgs e)
@@ -93,7 +93,7 @@ namespace BookingApp.View
         private void Button_Click(object sender, RoutedEventArgs e)
         {
             StopImageRotationTimer();
-            _hostWindow.MainContent.Content = new OwnerView(_user);
+            _hostWindow.MainContent.Content = new OwnerView(_user, _hostWindow);
         }
 
         private void AccommodationButton_Click(object sender, RoutedEventArgs e)
@@ -105,7 +105,8 @@ namespace BookingApp.View
         private void AddAccommodationButton_Click(object sender, RoutedEventArgs e)
         {
             StopImageRotationTimer();
-            var registerView = new RegisterAccommodationView(_user, _hostWindow);
+            var registerView = new RegisterAccommodationView(_user, _hostWindow, typeof(AccommodationView));
+
             _hostWindow.NavigateTo(registerView);
         }
 
