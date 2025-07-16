@@ -3,60 +3,63 @@ using BookingApp.Repository;
 using Microsoft.Win32;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
 using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 using ModelImage = BookingApp.Model.Image;
 
 namespace BookingApp.View
 {
-    /// <summary>
-    /// Interaction logic for RegisterAccommodationView.xaml
-    /// </summary>
     public partial class RegisterAccommodationView : UserControl
     {
-
         private MobileHostWindow _hostWindow;
         private User _user;
 
-        public RegisterAccommodationView(User user, MobileHostWindow hostWindow)
+        private Type _previousView;
+
+        public RegisterAccommodationView(User user, MobileHostWindow hostWindow, Type previousView)
         {
             InitializeComponent();
             _user = user;
             _hostWindow = hostWindow;
+            _previousView = previousView;
+
         }
 
+      
+
+  
+
+
+      
+
         private void BackButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (_previousView == typeof(AccommodationView))
+            {
+                _hostWindow.MainContent.Content = new AccommodationView(_user, _hostWindow);
+            }
+            else if (_previousView == typeof(OwnerView))
+            {
+                _hostWindow.MainContent.Content = new OwnerView(_user, _hostWindow);
+            }
+        }
+
+        private void AccommodationButton_Click(object sender, RoutedEventArgs e)
         {
             _hostWindow.MainContent.Content = new AccommodationView(_user, _hostWindow);
         }
 
-
-        private void AccommodationButton_Click(object sender, RoutedEventArgs e)
-        {
-            _hostWindow.MainContent.Content=new AccommodationView(_user,_hostWindow);
-        }
-
-
         private void Button_Click(object sender, RoutedEventArgs e)
         {
-            _hostWindow.MainContent.Content = new OwnerView(_user);
+            _hostWindow.MainContent.Content = new OwnerView(_user, _hostWindow);
         }
-
 
         private void TextBox_GotFocus(object sender, RoutedEventArgs e)
         {
-            TextBox box = sender as TextBox;
-            if (box.Foreground == Brushes.Gray)
+            if (sender is TextBox box && box.Foreground == Brushes.Gray)
             {
                 box.Text = "";
                 box.Foreground = Brushes.Black;
@@ -108,37 +111,6 @@ namespace BookingApp.View
             }
         }
 
-
-
-
-
-        private string CopyImageToProjectFolder(string originalFilePath)
-        {
-            string imagesFolder = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Resources", "Images");
-            if (!System.IO.Directory.Exists(imagesFolder))
-            {
-                System.IO.Directory.CreateDirectory(imagesFolder);
-            }
-
-            string fileName = System.IO.Path.GetFileName(originalFilePath);
-            string destPath = System.IO.Path.Combine(imagesFolder, fileName);
-
-            int count = 1;
-            string fileNameOnly = System.IO.Path.GetFileNameWithoutExtension(fileName);
-            string extension = System.IO.Path.GetExtension(fileName);
-            while (System.IO.File.Exists(destPath))
-            {
-                string tempFileName = $"{fileNameOnly}({count++}){extension}";
-                destPath = System.IO.Path.Combine(imagesFolder, tempFileName);
-            }
-
-            System.IO.File.Copy(originalFilePath, destPath);
-
-           
-            return "Images/" + System.IO.Path.GetFileName(destPath);
-        }
-
-
         private void SelectImages_Click(object sender, RoutedEventArgs e)
         {
             OpenFileDialog dlg = new OpenFileDialog
@@ -151,19 +123,41 @@ namespace BookingApp.View
 
             if (result == true)
             {
-               
-                string paths = string.Join(", ", dlg.FileNames);
-                ImagesBox.Text = paths;
+                string projectDirectory = AppDomain.CurrentDomain.BaseDirectory;
+                string relativeFolder = @"Resources\Images\";
+                string destinationFolder = System.IO.Path.Combine(projectDirectory, relativeFolder);
+
+                if (!Directory.Exists(destinationFolder))
+                    Directory.CreateDirectory(destinationFolder);
+
+                string[] relativePaths = new string[dlg.FileNames.Length];
+
+                for (int i = 0; i < dlg.FileNames.Length; i++)
+                {
+                    string originalPath = dlg.FileNames[i];
+                    string fileName = System.IO.Path.GetFileName(originalPath);
+                    string destinationPath = System.IO.Path.Combine(destinationFolder, fileName);
+
+                    try
+                    {
+                        if (!File.Exists(destinationPath))
+                            File.Copy(originalPath, destinationPath);
+
+                        relativePaths[i] = System.IO.Path.Combine(relativeFolder, fileName).Replace("\\", "/");
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show($"Greška pri kopiranju slike: {ex.Message}");
+                    }
+                }
+
+                ImagesBox.Text = string.Join(", ", relativePaths);
                 ImagesBox.Foreground = Brushes.Black;
             }
         }
 
-
-
         private void Submit_Click(object sender, RoutedEventArgs e)
         {
-
-           
             bool IsFilled(TextBox box) =>
                 !string.IsNullOrWhiteSpace(box.Text) && box.Foreground != Brushes.Gray;
 
@@ -172,19 +166,16 @@ namespace BookingApp.View
                   IsFilled(CountryBox) &&
                   IsFilled(MaxGuestsBox) && int.TryParse(MaxGuestsBox.Text, out int maxGuests) && maxGuests > 0 &&
                   IsFilled(MinDaysBox) && int.TryParse(MinDaysBox.Text, out int minDays) && minDays > 0 &&
-                  TypeBox.SelectedItem != null))
+                  (ApartmentRadio.IsChecked == true || HouseRadio.IsChecked == true || CabinRadio.IsChecked == true)))
             {
                 MessageBox.Show("Unesi sve podatke!", "Greška", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
-
             LocationRepository locationRepository = new LocationRepository();
             AccommodationTypeRepository typeRepository = new AccommodationTypeRepository();
             AccommodationRepository accommodationRepository = new AccommodationRepository();
-            ImageRepository imageRepository = new ImageRepository();
 
-            // Validacija i pronalaženje lokacije
             Location location = locationRepository.GetByCityAndCountry(CityBox.Text, CountryBox.Text);
             if (location == null)
             {
@@ -196,8 +187,11 @@ namespace BookingApp.View
                 location = locationRepository.Save(location);
             }
 
-            // Validacija i pronalaženje tipa smeštaja
-            string selectedTypeName = (TypeBox.SelectedItem as ComboBoxItem)?.Content.ToString();
+            string selectedTypeName = null;
+            if (ApartmentRadio.IsChecked == true) selectedTypeName = "Apartman";
+            else if (HouseRadio.IsChecked == true) selectedTypeName = "Kuća";
+            else if (CabinRadio.IsChecked == true) selectedTypeName = "Koliba";
+
             AccommodationType type = typeRepository.GetAll().FirstOrDefault(t => t.Name == selectedTypeName);
             if (type == null)
             {
@@ -208,11 +202,10 @@ namespace BookingApp.View
                 type = typeRepository.Save(type);
             }
 
-            // Validacija za CancelDeadlineBox
-            int cancelDeadlineDays = 1; // podrazumevana vrednost
+            int cancelDeadlineDays = 1;
 
             if (!string.IsNullOrWhiteSpace(CancelDeadlineBox.Text) &&
-                CancelDeadlineBox.Foreground != Brushes.Gray) // izbegava placeholder tekst
+                CancelDeadlineBox.Foreground != Brushes.Gray)
             {
                 bool parseOk = int.TryParse(CancelDeadlineBox.Text, out int parsedValue);
                 if (parseOk && parsedValue >= 1)
@@ -225,30 +218,33 @@ namespace BookingApp.View
                 }
             }
 
-            // Kreiranje i čuvanje smeštaja
             Accommodation accommodation = new Accommodation
             {
                 Name = NameBox.Text,
                 Location = location,
                 Type = type,
-                MaxGuests = int.Parse(MaxGuestsBox.Text),
-                MinReservationDays = int.Parse(MinDaysBox.Text),
+                MaxGuests = maxGuests,
+                MinReservationDays = minDays,
                 CancellationDeadLineDays = cancelDeadlineDays,
                 OwnerId = _user.Id
             };
 
             accommodation = accommodationRepository.Save(accommodation);
 
-            // Čuvanje slika
-            string[] imagePaths = ImagesBox.Text.Split(',');
-
-            foreach (string path in imagePaths)
+            if (!string.IsNullOrWhiteSpace(ImagesBox.Text) && ImagesBox.Foreground != Brushes.Gray)
             {
-                string trimmedPath = path.Trim();
-                if (!string.IsNullOrEmpty(trimmedPath))
+                string[] imagePaths = ImagesBox.Text.Split(',');
+
+                ImageRepository imageRepository = new ImageRepository();
+
+                foreach (string path in imagePaths)
                 {
-                    ModelImage image = new ModelImage(trimmedPath, accommodation.Id);
-                    imageRepository.Save(image);
+                    string trimmedPath = path.Trim();
+                    if (!string.IsNullOrEmpty(trimmedPath))
+                    {
+                        ModelImage image = new ModelImage(trimmedPath, accommodation.Id);
+                        imageRepository.Save(image);
+                    }
                 }
             }
 
@@ -261,11 +257,5 @@ namespace BookingApp.View
         {
             Window.GetWindow(this)?.Close();
         }
-
-
-       
-
-
-
     }
 }
