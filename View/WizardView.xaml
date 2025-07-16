@@ -1,0 +1,262 @@
+﻿<UserControl x:Class="BookingApp.View.WizardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             d:DesignHeight="750" d:DesignWidth="430"
+             Background="White">
+
+    <UserControl.Resources>
+        <Style x:Key="RoundedButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#FF5A9BD5"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="15" 
+                                BorderThickness="{TemplateBinding BorderThickness}" 
+                                BorderBrush="{TemplateBinding BorderBrush}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
+            <Setter Property="RenderTransform">
+                <Setter.Value>
+                    <ScaleTransform ScaleX="1" ScaleY="1"/>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Effect" Value="{x:Null}"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#1E90FF"/>
+                    <Setter Property="RenderTransform">
+                        <Setter.Value>
+                            <ScaleTransform ScaleX="1.05" ScaleY="1.05"/>
+                        </Setter.Value>
+                    </Setter>
+                    <Setter Property="Effect">
+                        <Setter.Value>
+                            <DropShadowEffect Color="Black" BlurRadius="10" ShadowDepth="2" Opacity="0.4"/>
+                        </Setter.Value>
+                    </Setter>
+                    <Setter Property="Foreground" Value="White"/>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Background" Value="#0B61D0"/>
+                    <Setter Property="RenderTransform">
+                        <Setter.Value>
+                            <ScaleTransform ScaleX="0.95" ScaleY="0.95"/>
+                        </Setter.Value>
+                    </Setter>
+                    <Setter Property="Effect">
+                        <Setter.Value>
+                            <DropShadowEffect Color="Black" BlurRadius="5" ShadowDepth="1" Opacity="0.3"/>
+                        </Setter.Value>
+                    </Setter>
+                    <Setter Property="Foreground" Value="White"/>
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Background" Value="#CCCCCC"/>
+                    <Setter Property="Foreground" Value="#888888"/>
+                    <Setter Property="Cursor" Value="Arrow"/>
+                    <Setter Property="Effect" Value="{x:Null}"/>
+                    <Setter Property="RenderTransform">
+                        <Setter.Value>
+                            <ScaleTransform ScaleX="1" ScaleY="1"/>
+                        </Setter.Value>
+                    </Setter>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <!-- Background gradient -->
+        <Grid.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                <GradientStop Color="#FF5A9BD5" Offset="0.0"/>
+                <GradientStop Color="White" Offset="1.0"/>
+            </LinearGradientBrush>
+        </Grid.Background>
+
+        <!-- Progress indicators -->
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20,0,0">
+            <Ellipse Width="15" Height="15" Fill="{Binding Step1Color}" Margin="5"/>
+            <Ellipse Width="15" Height="15" Fill="{Binding Step2Color}" Margin="5"/>
+            <Ellipse Width="15" Height="15" Fill="{Binding Step3Color}" Margin="5"/>
+            <Ellipse Width="15" Height="15" Fill="{Binding Step4Color}" Margin="5"/>
+            <Ellipse Width="15" Height="15" Fill="{Binding Step5Color}" Margin="5"/>
+            <Ellipse Width="15" Height="15" Fill="{Binding Step6Color}" Margin="5"/>
+            <Ellipse Width="15" Height="15" Fill="{Binding Step7Color}" Margin="5"/>
+            <Ellipse Width="15" Height="15" Fill="{Binding Step8Color}" Margin="5"/>
+        </StackPanel>
+
+        <Grid Margin="20,60,20,100">
+            <!-- Step 1: Uvod -->
+            <Grid x:Name="Step1" Visibility="Visible" Opacity="1">
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" >
+                    <TextBlock Text="👋 Zdravo!" FontSize="28" FontWeight="Bold" Foreground="#333" TextAlignment="Center" Margin="0,0,0,10"/>
+                    <TextBlock Text="Dobrodošla u BookingApp — tvoj vodič za jednostavno upravljanje smeštajem!" 
+                               FontSize="16" TextWrapping="Wrap" Foreground="#444" TextAlignment="Center" Margin="0,0,0,20"/>
+                    <Button Content="Nastavi" Width="150" Height="45" Click="Next_Click" Style="{StaticResource RoundedButtonStyle}"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- Step 2: Registracija smeštaja -->
+            <Grid x:Name="Step2" Visibility="Collapsed" Opacity="0">
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" >
+                    <TextBlock Text="🏠 Registracija smeštaja" FontSize="26" FontWeight="Bold" Foreground="#333" TextAlignment="Center" Margin="0,0,0,10"/>
+                    <TextBlock Text="Jednostavno unesi naziv, lokaciju, tip, kapacitet i slike svog smeštaja." 
+                               FontSize="16" TextWrapping="Wrap" Foreground="#444" TextAlignment="Center" Margin="0,0,0,20"/>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" >
+                        <Button Content="Nazad" Width="100" Height="40" Margin="5" Click="Back_Click" Style="{StaticResource RoundedButtonStyle}" />
+                        <Button Content="Dalje" Width="100" Height="40" Margin="5" Click="Next_Click" Style="{StaticResource RoundedButtonStyle}" />
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+
+            <!-- Step 3: Ocenjivanje gostiju -->
+            <Grid x:Name="Step3" Visibility="Collapsed" Opacity="0">
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" >
+                    <TextBlock Text="⭐ Ocenjivanje gostiju" FontSize="26" FontWeight="Bold" Foreground="#333" TextAlignment="Center" Margin="0,0,0,10"/>
+                    <TextBlock Text="Nakon posete, oceni goste po čistoći, poštovanju pravila i ostavi komentar. Rok za ocenu je 5 dana." 
+                               FontSize="16" TextWrapping="Wrap" Foreground="#444" TextAlignment="Center" Margin="0,0,0,20"/>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" >
+                        <Button Content="Nazad" Width="100" Height="40" Margin="5" Click="Back_Click" Style="{StaticResource RoundedButtonStyle}" />
+                        <Button Content="Dalje" Width="100" Height="40" Margin="5" Click="Next_Click" Style="{StaticResource RoundedButtonStyle}" />
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+
+            <!-- Step 4: Prikaz recenzija -->
+            <Grid x:Name="Step4" Visibility="Collapsed" Opacity="0">
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" >
+                    <TextBlock Text="📝 Prikaz recenzija" FontSize="26" FontWeight="Bold" Foreground="#333" TextAlignment="Center" Margin="0,0,0,10"/>
+                    <TextBlock Text="Vidi ocene koje su ti dali gosti tek nakon što i ti oceniš njih." 
+                               FontSize="16" TextWrapping="Wrap" Foreground="#444" TextAlignment="Center" Margin="0,0,0,20"/>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" >
+                        <Button Content="Nazad" Width="100" Height="40" Margin="5" Click="Back_Click" Style="{StaticResource RoundedButtonStyle}" />
+                        <Button Content="Dalje" Width="100" Height="40" Margin="5" Click="Next_Click" Style="{StaticResource RoundedButtonStyle}" />
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+
+            <!-- Step 5: Upravljanje zahtevima za pomeranje -->
+            <Grid x:Name="Step5" Visibility="Collapsed" Opacity="0">
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" >
+                    <TextBlock FontSize="26" FontWeight="Bold" Foreground="#333" TextAlignment="Center" Margin="0,0,0,10" TextWrapping="Wrap">
+    <Run Text="🔄 " BaselineAlignment="Center"/>
+    <Run Text="Upravljanje zahtevima za pomeranje"/>
+                    </TextBlock>
+                    <TextBlock Text="Pregledaj, odobri ili odbij zahteve za promenu datuma rezervacije, sa mogućnošću dodavanja obrazloženja." 
+                               FontSize="16" TextWrapping="Wrap" Foreground="#444" TextAlignment="Center" Margin="0,0,0,20"/>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" >
+                        <Button Content="Nazad" Width="100" Height="40" Margin="5" Click="Back_Click" Style="{StaticResource RoundedButtonStyle}" />
+                        <Button Content="Dalje" Width="100" Height="40" Margin="5" Click="Next_Click" Style="{StaticResource RoundedButtonStyle}" />
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+
+            <!-- Step 6: Statistika o smeštaju -->
+            <Grid x:Name="Step6" Visibility="Collapsed" Opacity="0">
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" >
+                    <TextBlock Text="📊 Statistika o smeštaju" FontSize="26" FontWeight="Bold" Foreground="#333" TextAlignment="Center" Margin="0,0,0,10"/>
+                    <TextBlock Text="Prikaži statistike po godinama i mesecima: broj rezervacija, otkazivanja i pomeranja." 
+                               FontSize="16" TextWrapping="Wrap" Foreground="#444" TextAlignment="Center" Margin="0,0,0,20"/>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" >
+                        <Button Content="Nazad" Width="100" Height="40" Margin="5" Click="Back_Click" Style="{StaticResource RoundedButtonStyle}" />
+                        <Button Content="Dalje" Width="100" Height="40" Margin="5" Click="Next_Click" Style="{StaticResource RoundedButtonStyle}" />
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+
+            <!-- Step 7: Predlog za registraciju ili uklanjanje smeštaja -->
+            <Grid x:Name="Step7" Visibility="Collapsed" Opacity="0">
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" >
+                    <TextBlock Text="💡 Predlozi za smeštaj" FontSize="26" FontWeight="Bold" Foreground="#333" TextAlignment="Center" Margin="0,0,0,10"/>
+                    <TextBlock Text="Na osnovu statistika, sistem predlaže gde da otvoriš novi smeštaj ili ukloniš nepopularne." 
+                               FontSize="16" TextWrapping="Wrap" Foreground="#444" TextAlignment="Center" Margin="0,0,0,20"/>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" >
+                        <Button Content="Nazad" Width="100" Height="40" Margin="5" Click="Back_Click" Style="{StaticResource RoundedButtonStyle}" />
+                        <Button Content="Dalje" Width="100" Height="40" Margin="5" Click="Next_Click" Style="{StaticResource RoundedButtonStyle}" />
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+
+            <!-- Step 8: Forum i prijava komentara -->
+            <Grid x:Name="Step8" Visibility="Collapsed" Opacity="0">
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" >
+                    <TextBlock Text="💬 Forum i komentari" FontSize="26" FontWeight="Bold" Foreground="#333" TextAlignment="Center" Margin="0,0,0,10"/>
+                    <TextBlock Text="Dobijaj obaveštenja o forumima za svoje smeštaje, komentariši i prijavi nevalidne komentare." 
+                               FontSize="16" TextWrapping="Wrap" Foreground="#444" TextAlignment="Center" Margin="0,0,0,20"/>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" >
+                        <Button Content="Nazad" Width="100" Height="40" Margin="5" Click="Back_Click" Style="{StaticResource RoundedButtonStyle}" />
+                        <Button Content="Završi" Width="100" Height="40" Margin="5" Click="Finish_Click" Style="{StaticResource RoundedButtonStyle}" />
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+        </Grid>
+
+        <!-- Skip button -->
+        <Button Content="Preskoči uvod" Width="160" Height="40"
+                HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,30"
+                Background="Transparent" Foreground="#555" BorderBrush="Transparent"
+                Cursor="Hand" Click="Skip_Click" Opacity="0.9"
+                FontWeight="SemiBold" FontSize="16" Padding="10,5">
+            <Button.Style>
+                <Style TargetType="Button" BasedOn="{StaticResource RoundedButtonStyle}">
+                    <Setter Property="Background" Value="Transparent"/>
+                    <Setter Property="Foreground" Value="#555"/>
+                    <Setter Property="BorderBrush" Value="Transparent"/>
+                    <Setter Property="Opacity" Value="0.9"/>
+                    <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
+                    <Setter Property="RenderTransform">
+                        <Setter.Value>
+                            <ScaleTransform ScaleX="1" ScaleY="1"/>
+                        </Setter.Value>
+                    </Setter>
+                    <Style.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Foreground" Value="#1E90FF"/>
+                            <Setter Property="Opacity" Value="1"/>
+                            <Setter Property="RenderTransform">
+                                <Setter.Value>
+                                    <ScaleTransform ScaleX="1.05" ScaleY="1.05"/>
+                                </Setter.Value>
+                            </Setter>
+                            <Setter Property="Effect">
+                                <Setter.Value>
+                                    <DropShadowEffect Color="Black" BlurRadius="10" ShadowDepth="2" Opacity="0.4"/>
+                                </Setter.Value>
+                            </Setter>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter Property="Foreground" Value="#0B61D0"/>
+                            <Setter Property="RenderTransform">
+                                <Setter.Value>
+                                    <ScaleTransform ScaleX="0.95" ScaleY="0.95"/>
+                                </Setter.Value>
+                            </Setter>
+                            <Setter Property="Effect">
+                                <Setter.Value>
+                                    <DropShadowEffect Color="Black" BlurRadius="5" ShadowDepth="1" Opacity="0.3"/>
+                                </Setter.Value>
+                            </Setter>
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </Button.Style>
+        </Button>
+    </Grid>
+</UserControl>
