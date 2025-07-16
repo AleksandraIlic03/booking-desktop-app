@@ -45,5 +45,10 @@ namespace BookingApp.Repository
             }
             return _reservations.Max(c => c.Id) + 1;
         }
+
+        public List<TourReservation> GetByTourId(int tourId)
+        {
+            return _reservations.Where(r => r.TourId == tourId).ToList();
+        }
     }
 }

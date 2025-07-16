@@ -1,4 +1,5 @@
-﻿using BookingApp.Serializer;
+﻿using BookingApp.Repository;
+using BookingApp.Serializer;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -23,6 +24,18 @@ namespace BookingApp.Model
         public TimeSpan Duration { get; set; }
         public List<string> ImagePaths { get; set; }
         public int GuideId { get; set; }
+        public DateTime NextActiveStartTime
+        {
+            get
+            {
+                var now = DateTime.Now;
+                var _executionRepository = new TourExecutionRepository();
+                return StartTimes
+                    .Where(dt => !_executionRepository.GetFinished(this.Id, dt))
+                    .OrderBy(dt => dt)
+                    .FirstOrDefault();
+            }
+        }
         
         public Tour() { }
         public Tour(string name, Location location, string description, CultureInfo language, int capacity, List<KeyPoint> keyPoints, List<DateTime> startTimes, TimeSpan duration, List<string> imagePaths, int guideId)
@@ -73,5 +86,6 @@ namespace BookingApp.Model
             ImagePaths = values[9].Split(";").ToList();
             GuideId = Convert.ToInt32(values[10]);
         }
+
     }
 }

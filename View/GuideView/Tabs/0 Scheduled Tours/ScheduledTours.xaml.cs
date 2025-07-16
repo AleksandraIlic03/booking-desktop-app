@@ -1,36 +1,37 @@
 ﻿using BookingApp.Model;
 using BookingApp.Repository;
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Shapes;
 
 namespace BookingApp.View
 {
-    public partial class GuideHome : Window
+    public partial class ScheduledTours : Page
     {
         public static ObservableCollection<Tour> Tours { get; set; } = new();
-        public static ObservableCollection<Tour> TodayTours { get; set; } = new();
         public Tour SelectedTour { get; set; }
         public User LoggedInUser { get; set; }
 
         private readonly TourRepository _repository;
 
-        public GuideHome(User user)
+        public ScheduledTours(User user)
         {
             InitializeComponent();
             DataContext = this;
             LoggedInUser = user;
             _repository = new TourRepository();
             Tours = new ObservableCollection<Tour>(_repository.GetByUser(user));
-            foreach (var t in Tours)
-            {
-                if (t.StartTimes.Any(dt => dt.Date == DateTime.Today))
-                {
-                    TodayTours.Add(t);
-                }
-            }
         }
 
         private void ShowCreateTourForm(object sender, RoutedEventArgs e)
@@ -45,17 +46,6 @@ namespace BookingApp.View
             {
                 TourForm viewTourForm = new TourForm(SelectedTour);
                 viewTourForm.Show();
-            }
-        }
-
-        private void MainTabs_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-            if (e.Source is TabControl)
-            {
-                SelectedTour = null;
-
-                dgTours.SelectedItem = null;
-                dgTodayTours.SelectedItem = null;
             }
         }
     }
