@@ -10,22 +10,39 @@ namespace BookingApp.View
 {
     public partial class DisplaySearchAccommodation : UserControl
     {
-        private readonly User _guest;
+        private readonly User _user;
         private readonly WebHostWindow _hostWindow;
 
-        private AccommodationRepository accommodationRepository = new AccommodationRepository();
-        private ImageRepository imageRepository = new ImageRepository();
+        private readonly AccommodationRepository accommodationRepository = new AccommodationRepository();
+        private readonly ImageRepository imageRepository = new ImageRepository();
 
         private ObservableCollection<Accommodation> _accommodations;
         private ObservableCollection<Accommodation> _filteredAccommodations;
 
-        public DisplaySearchAccommodation(User guest, WebHostWindow hostWindow)
+        private SearchParameters _lastSearchParameters;
+
+        public DisplaySearchAccommodation(User user, WebHostWindow hostWindow)
         {
             InitializeComponent();
-            _guest = guest;
+            _user = user;
             _hostWindow = hostWindow;
 
             LoadAccommodations();
+        }
+
+        public DisplaySearchAccommodation(User user, WebHostWindow hostWindow, SearchParameters parameters)
+        {
+            InitializeComponent();
+            _user = user;
+            _hostWindow = hostWindow;
+            UsernameTextBlock.Text = $"{_user.Username}";
+
+            LoadAccommodations();
+
+            _lastSearchParameters = parameters;
+
+            FillFromPreviousSearch(parameters);
+            RunPreviousSearch(parameters);
         }
 
         private void LoadAccommodations()
@@ -59,6 +76,16 @@ namespace BookingApp.View
             int.TryParse(GuestsTextBox.Text, out int guests);
             int.TryParse(DaysTextBox.Text, out int days);
 
+            _lastSearchParameters = new SearchParameters
+            {
+                Name = name,
+                City = city,
+                Country = country,
+                Type = type,
+                Guests = guests,
+                Days = days
+            };
+
             var filtered = _accommodations.Where(a =>
                 (string.IsNullOrEmpty(name) || a.Name.ToLower().Contains(name)) &&
                 (string.IsNullOrEmpty(city) || a.Location.City.ToLower().Contains(city)) &&
@@ -73,20 +100,76 @@ namespace BookingApp.View
                 _filteredAccommodations.Add(acc);
 
             AccommodationItemsControl.ItemsSource = _filteredAccommodations;
+
+
+        }
+
+        private void RunPreviousSearch(SearchParameters parameters)
+        {
+            var filtered = _accommodations.Where(a =>
+                (string.IsNullOrEmpty(parameters.Name) || a.Name.ToLower().Contains(parameters.Name)) &&
+                (string.IsNullOrEmpty(parameters.City) || a.Location.City.ToLower().Contains(parameters.City)) &&
+                (string.IsNullOrEmpty(parameters.Country) || a.Location.Country.ToLower().Contains(parameters.Country)) &&
+                (string.IsNullOrEmpty(parameters.Type) || (a.Type != null && a.Type.Name.ToLower() == parameters.Type)) &&
+                (parameters.Guests == 0 || parameters.Guests <= a.MaxGuests) &&
+                (parameters.Days == 0 || parameters.Days >= a.MinReservationDays)
+            ).ToList();
+
+            _filteredAccommodations.Clear();
+            foreach (var acc in filtered)
+                _filteredAccommodations.Add(acc);
+
+            AccommodationItemsControl.ItemsSource = _filteredAccommodations;
+        }
+
+        private void FillFromPreviousSearch(SearchParameters parameters)
+        {
+            NameTextBox.Text = parameters.Name;
+            CityTextBox.Text = parameters.City;
+            CountryTextBox.Text = parameters.Country;
+            GuestsTextBox.Text = parameters.Guests.ToString();
+            DaysTextBox.Text = parameters.Days.ToString();
+
+            if (!string.IsNullOrEmpty(parameters.Type))
+            {
+                foreach (ComboBoxItem item in TypeComboBox.Items)
+                {
+                    if (item.Content.ToString().ToLower() == parameters.Type)
+                    {
+                        TypeComboBox.SelectedItem = item;
+                        break;
+                    }
+                }
+            }
         }
 
 
-        private void Close_Click(object sender, MouseButtonEventArgs e)
+        private void SeeAvailability_Click(object sender, RoutedEventArgs e)
+        {
+            Button button = sender as Button;
+            if (button?.DataContext is Accommodation selectedAccommodation)
+            {
+                var hostWindow = Window.GetWindow(this) as WebHostWindow;
+                if (hostWindow != null)
+                {
+                    var displaySearch = new BookAccommodationView(selectedAccommodation, _user, hostWindow, _lastSearchParameters);
+                    hostWindow.NavigateTo(displaySearch);
+                }
+            }
+        }
+
+
+        private void Close_Click(object sender, RoutedEventArgs e)
         {
             Window.GetWindow(this)?.Close();
         }
 
         private void Home_Click(object sender, MouseButtonEventArgs e)
         {
-            _hostWindow.MainContent.Content = new GuestView(_guest);
+            _hostWindow.MainContent.Content = new GuestView(_user);
         }
 
-        private void ClearSearch_Click(object sender, RoutedEventArgs e)
+        private void Refresh_Click(object sender, RoutedEventArgs e)
         {
             NameTextBox.Text = "";
             CityTextBox.Text = "";
@@ -95,10 +178,9 @@ namespace BookingApp.View
             GuestsTextBox.Text = "";
             DaysTextBox.Text = "";
 
-            AccommodationItemsControl.ItemsSource = _accommodations;
+            LoadAccommodations();
 
         }
-
 
     }
 }
