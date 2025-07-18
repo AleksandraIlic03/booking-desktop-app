@@ -77,7 +77,15 @@
                 <TextBox x:Name="DateMinuteBox" Width="40" Text="{Binding Path=NewMinute, UpdateSourceTrigger=PropertyChanged}" />
                 <Button x:Name="btnAddDate" Content="Add" Click="AddStartTime" Margin="5,0,0,0" Width="60"/>
 			</StackPanel>
-            <ListBox x:Name="StartTimeBox" ItemsSource="{Binding Path=StartTimes, UpdateSourceTrigger=PropertyChanged}" Height="60"/>
+            
+            <ListBox x:Name="StartTimeBox" ItemsSource="{Binding Path=StartTimes, UpdateSourceTrigger=PropertyChanged}" Height="60" FontSize="14">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding StringFormat=dd.MM.yyyy. HH:mm}"/>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+
             <!--Images-->
             <TextBlock Text="Image paths:" Margin="0 10 0 0" Height="20" FontSize="14"/>
             <StackPanel Orientation="Horizontal">

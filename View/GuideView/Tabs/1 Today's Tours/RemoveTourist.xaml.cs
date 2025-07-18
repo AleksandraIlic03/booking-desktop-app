@@ -1,0 +1,65 @@
+﻿using BookingApp.Model;
+using BookingApp.Repository;
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Shapes;
+
+namespace BookingApp.View
+{
+    public partial class RemoveTourist : Window
+    {
+        public ObservableCollection<TouristInfo> TouristsInKeyPoint { get; set; }
+        private readonly TourExecution Execution;
+        private readonly KeyPoint lastChecked;
+        private readonly TourExecutionRepository _executionRepository;
+
+        public TouristInfo SelectedTourist { get; set; }
+        public RemoveTourist(TourExecution execution, KeyPoint keyPoint)
+        {
+            InitializeComponent();
+            DataContext = this;
+            lastChecked = keyPoint;
+            Execution = execution;
+            _executionRepository = new TourExecutionRepository();
+
+            TouristsInKeyPoint = new ObservableCollection<TouristInfo>(
+                Execution.TouristAttendances
+                    .Where(ta => ta.JoinedAt.Order == lastChecked.Order)
+                    .Select(ta => ta.Tourist)
+                    .ToList()
+            );
+        }
+
+        private void RemoveButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (SelectedTourist == null)
+            {
+                MessageBox.Show("Please select a tourist to remove.");
+                return;
+            }
+
+            var attendanceToRemove = Execution.TouristAttendances
+                .FirstOrDefault(ta => ta.Tourist.Id == SelectedTourist.Id && ta.JoinedAt.Order == lastChecked.Order);
+
+            if (attendanceToRemove != null)
+            {
+                Execution.TouristAttendances.Remove(attendanceToRemove);
+                TouristsInKeyPoint.Remove(SelectedTourist);
+                _executionRepository.Save(Execution);
+            }
+            this.DialogResult = true;
+            Close();
+        }
+    }
+}

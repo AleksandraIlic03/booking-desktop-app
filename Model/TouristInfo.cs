@@ -10,6 +10,7 @@ namespace BookingApp.Model
 {
     public class TouristInfo
     {
+        public int Id { get; set; }
         public string FirstName { get; set; }
         public string LastName { get; set; }
         public string PhoneNumber { get; set; }
@@ -24,12 +25,12 @@ namespace BookingApp.Model
             Age = age;
         }
 
-        public string ToCSV() => $"{FirstName}^{LastName}^{PhoneNumber}^{Age}";
+        public string ToCSV() => $"{Id}^{FirstName}^{LastName}^{PhoneNumber}^{Age}";
 
         public static TouristInfo FromCSV(string s)
         {
             var parts = s.Split('^');
-            return new TouristInfo(parts[0], parts[1], parts[2], parts[3]);
+            return new TouristInfo(parts[1], parts[2], parts[3], parts[4]) { Id = Convert.ToInt32(parts[0]) };
         }
 
         public override string ToString()

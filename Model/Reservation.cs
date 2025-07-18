@@ -1,0 +1,45 @@
+﻿using BookingApp.Serializer;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace BookingApp.Model
+{
+    public class Reservation : ISerializable
+    {
+        public int Id { get; set; }
+        public int GuestId { get; set; }
+        public int AccommodationId { get; set; }
+        public DateTime StartDate { get; set; }
+        public int NumberOfNights { get; set; }
+        public int NumberOfGuests { get; set; }
+
+        public string[] ToCSV()
+        {
+            return new string[]
+            {
+                Id.ToString(),
+                GuestId.ToString(),
+                AccommodationId.ToString(),
+                StartDate.ToString("yyyy-MM-dd"),
+                NumberOfNights.ToString(),
+                NumberOfGuests.ToString()
+            };
+        }
+
+        public void FromCSV(string[] values)
+        {
+            Id = int.Parse(values[0]);
+            GuestId = int.Parse(values[1]);
+            AccommodationId = int.Parse(values[2]);
+            StartDate = DateTime.Parse(values[3]);
+            NumberOfNights = int.Parse(values[4]);
+            NumberOfGuests = int.Parse(values[5]);
+        }
+
+        public DateTime EndDate => StartDate.AddDays(NumberOfNights);
+
+        public List<DateTime> ReservedDates =>
+            Enumerable.Range(0, NumberOfNights).Select(i => StartDate.AddDays(i)).ToList();
+    }
+}

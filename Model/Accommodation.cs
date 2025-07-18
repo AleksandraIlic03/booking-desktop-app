@@ -24,6 +24,18 @@ namespace BookingApp.Model
 
         public List<Image> Images { get; set; } = new List<Image>();
 
+        private bool _isFavorite;
+
+        public bool IsFavorite
+        {
+            get => _isFavorite;
+            set
+            {
+                _isFavorite = value;
+                OnPropertyChanged(nameof(IsFavorite));
+            }
+        }
+
         private int _currentImageIndex;
 
         public int CurrentImageIndex
@@ -68,7 +80,8 @@ namespace BookingApp.Model
             MaxGuests.ToString(),
             MinReservationDays.ToString(),
             CancellationDeadLineDays.ToString(),
-            OwnerId.ToString()
+            OwnerId.ToString(),
+            IsFavorite.ToString()
             };
         }
 
@@ -90,6 +103,11 @@ namespace BookingApp.Model
             OwnerId = Convert.ToInt32(values[8]);
 
             Images = new List<Image>();
+
+            if (values.Length > 9) // ako je oznaceno da je favorit
+                IsFavorite = bool.Parse(values[9]);
+            else
+                IsFavorite = false;
         }
 
         public event PropertyChangedEventHandler PropertyChanged;
