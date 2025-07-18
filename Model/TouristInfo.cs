@@ -16,7 +16,7 @@ namespace BookingApp.Model
         public string Age { get; set; }
 
 
-        TouristInfo(string firstName, string lastName, string phoneNumber, string age)
+        public TouristInfo(string firstName, string lastName, string phoneNumber, string age)
         {
             FirstName = firstName;
             LastName = lastName;
@@ -30,6 +30,11 @@ namespace BookingApp.Model
         {
             var parts = s.Split('^');
             return new TouristInfo(parts[0], parts[1], parts[2], parts[3]);
+        }
+
+        public override string ToString()
+        {
+            return $"{FirstName} {LastName}, Phone: {PhoneNumber}, Age: {Age}";
         }
     }
 }

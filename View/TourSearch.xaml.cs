@@ -171,5 +171,25 @@ namespace BookingApp.View
             TourDisplay.ItemsSource = Tours;
         }
 
+        private void Reserve_Click(object sender, RoutedEventArgs e)
+        {
+            if (SelectedTour == null)
+            {
+                MessageBox.Show("No tour selected.");
+                return;
+            }
+
+            if (TourDisplay.SelectedItem is Tour selectedTour)
+            {
+                SelectedTour = selectedTour;
+                var reservationWindow = new TourReservation(LoggedInUser, SelectedTour);
+                reservationWindow.ShowDialog();
+            }
+            else
+            {
+                MessageBox.Show("Please select a tour to reserve.");
+            }
+        }
+
     }
 }
