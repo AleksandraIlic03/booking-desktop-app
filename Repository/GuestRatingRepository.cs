@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace BookingApp.Repository
 {
-    internal class GuestRatingRepository
+    public class GuestRatingRepository
     {
         private const string FilePath = "../../../Resources/Data/guestRatings.csv";
 

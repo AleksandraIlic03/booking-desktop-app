@@ -177,10 +177,11 @@
                                     <TextBlock Text="{Binding RatingDeadlineInfo}" FontSize="10" Foreground="Gray" Margin="0,0,0,6"/>
 
 
-                                    <!-- Ocene -->
+                                    <!-- Čistoća -->
                                     <StackPanel Orientation="Horizontal" Margin="0,0,0,2">
                                         <TextBlock Text="Čistoća:" Width="90" FontSize="11"/>
-                                        <ComboBox x:Name="CleanlinessComboBox" Width="40" FontSize="11" SelectedValue="{Binding Cleanliness, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+                                        <ComboBox x:Name="CleanlinessComboBox" Width="40" FontSize="11" 
+              SelectedIndex="{Binding CleanlinessIndex, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
                                             <ComboBoxItem Content="1"/>
                                             <ComboBoxItem Content="2"/>
                                             <ComboBoxItem Content="3"/>
@@ -189,9 +190,11 @@
                                         </ComboBox>
                                     </StackPanel>
 
+                                    <!-- Pravila -->
                                     <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
                                         <TextBlock Text="Pravila:" Width="90" FontSize="11"/>
-                                        <ComboBox x:Name="RulesRespectComboBox" Width="40" FontSize="11" SelectedValue="{Binding RuleRespect, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+                                        <ComboBox x:Name="RulesRespectComboBox" Width="40" FontSize="11" 
+              SelectedIndex="{Binding RuleRespectIndex, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
                                             <ComboBoxItem Content="1"/>
                                             <ComboBoxItem Content="2"/>
                                             <ComboBoxItem Content="3"/>
@@ -202,16 +205,16 @@
 
                                     <!-- Komentar -->
                                     <TextBox x:Name="CommentBox"
-                                             Height="30"
-                                             TextWrapping="Wrap"
-                                             AcceptsReturn="True"
-                                             VerticalScrollBarVisibility="Auto"
-                                             Foreground="Gray"
-                                             Text="Komentar"
-                                             GotFocus="CommentBox_GotFocus"
-                                             LostFocus="CommentBox_LostFocus"
-                                             Style="{StaticResource InputFieldStyle}"
-                                             />
+         Height="30"
+         TextWrapping="Wrap"
+         AcceptsReturn="True"
+         VerticalScrollBarVisibility="Auto"
+         Foreground="{Binding CommentForeground}"
+         Text="{Binding Comment, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+         GotFocus="CommentBox_GotFocus"
+         LostFocus="CommentBox_LostFocus"
+         Style="{StaticResource InputFieldStyle}"
+         />
                                 </StackPanel>
                             </Grid>
                         </Border>

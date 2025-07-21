@@ -2,6 +2,7 @@
 using BookingApp.Repository;
 using System;
 using System.Collections.ObjectModel;
+using System.Diagnostics;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
@@ -9,123 +10,114 @@ using System.Windows.Media;
 
 namespace BookingApp.View
 {
-    /// <summary>
-    /// Interaction logic for GuestRatingView.xaml
-    /// </summary>
     public partial class GuestRatingView : UserControl
     {
         private User _user;
         private MobileHostWindow _hostWindow;
-        private GuestStayRepository _guestStayRepo;
+        private ReservationRepository _reservationRepo;
         private GuestRatingRepository _guestRatingRepo;
-
-        private ObservableCollection<GuestStay> _pendingGuestStays;
-        private GuestStay _selectedGuestStay;
+        private AccommodationRepository _accommodationRepo = new AccommodationRepository();
         private UserRepository _userRepo = new UserRepository();
+
+        private ObservableCollection<ReservationDTO> _pendingReservations;
 
         public GuestRatingView(User user, MobileHostWindow hostWindow)
         {
             InitializeComponent();
+
             _user = user;
             _hostWindow = hostWindow;
 
-
-            _guestStayRepo = new GuestStayRepository();
+            _reservationRepo = new ReservationRepository();
             _guestRatingRepo = new GuestRatingRepository();
 
-
-            LoadPendingGuestStays();
+            LoadPendingReservations();
         }
 
-        private void LoadPendingGuestStays()
+        private void LoadPendingReservations()
         {
-            var pendingStays = _guestStayRepo.GetPendingReviewsByOwner(_user.Id);
+            var pendingReservations = _reservationRepo.GetPendingReviewsByOwner(_user.Id);
 
-            var expiredStays = pendingStays.Where(s => s.RemainingDays <= 0).ToList();
-            foreach (var expired in expiredStays)
+            Debug.WriteLine($"Broj rezervacija za ocenjivanje: {pendingReservations.Count}");
+
+            // Briši istekle rezervacije
+            var expiredReservations = pendingReservations.Where(r => r.RemainingDays <= 0).ToList();
+            foreach (var expired in expiredReservations)
             {
-                _guestStayRepo.Delete(expired); 
+                _reservationRepo.Delete(expired);
             }
 
-            pendingStays = _guestStayRepo.GetPendingReviewsByOwner(_user.Id);
+            pendingReservations = _reservationRepo.GetPendingReviewsByOwner(_user.Id);
 
-            var filteredStays = pendingStays
-                .Where(s => s.RemainingDays > 0)
-                .OrderBy(s => s.RemainingDays)
+            var filteredReservations = pendingReservations
+                .Where(r => r.RemainingDays > 0 && !r.IsReviewedByOwner)
+                .OrderBy(r => r.RemainingDays)
                 .ToList();
 
-            var accommodationRepo = new AccommodationRepository();
+            _pendingReservations = new ObservableCollection<ReservationDTO>(
+                filteredReservations.Select(r =>
+                {
+                    var guest = _userRepo.GetById(r.GuestId);
+                    return new ReservationDTO
+                    {
+                        Id = r.Id,
+                        GuestName = guest?.Username ?? "Nepoznat gost",
+                        AccommodationName = _accommodationRepo.GetAccommodationNameById(r.AccommodationId.ToString()),
+                        StartDate = r.StartDate,
+                        EndDate = r.EndDate,
+                        IsReviewedByOwner = r.IsReviewedByOwner,
+                        RatingDeadlineInfo = r.RatingDeadlineInfo,
+                        Cleanliness = 0,
+                        RuleRespect = 0,
+                        Comment = ""
+                    };
+                })
+            );
 
-            foreach (var stay in filteredStays)
-            {
-                var guest = _userRepo.GetById(stay.GuestId);
-                stay.GuestName = guest?.Username ?? "Nepoznat gost";
-
-                stay.AccommodationName = accommodationRepo.GetAccommodationNameById(stay.AccommodationId.ToString());
-            }
-
-            _pendingGuestStays = new ObservableCollection<GuestStay>(filteredStays);
-            GuestsToRateItemsControl.ItemsSource = _pendingGuestStays;
+            GuestsToRateItemsControl.ItemsSource = _pendingReservations;
         }
 
-
-       
+        private bool ValidateRating(int cleanliness, int ruleRespect)
+        {
+            return cleanliness >= 1 && cleanliness <= 5 && ruleRespect >= 1 && ruleRespect <= 5;
+        }
 
         private void SaveRatingButton_Click(object sender, RoutedEventArgs e)
         {
-            var button = sender as Button;
-            if (button == null) return;
+            if (sender is not Button button) return;
 
-            var guestStay = button.DataContext as GuestStay;
-            if (guestStay == null)
+            var reservationDTO = button.DataContext as ReservationDTO;
+            if (reservationDTO == null)
             {
-                MessageBox.Show("Greška: nije moguće pronaći podatke o boravku gosta.");
+                MessageBox.Show("Greška: nije moguće pronaći podatke o rezervaciji.");
                 return;
             }
 
-            var container = GuestsToRateItemsControl.ItemContainerGenerator.ContainerFromItem(guestStay) as FrameworkElement;
-            if (container == null)
+            if (!ValidateRating(reservationDTO.Cleanliness, reservationDTO.RuleRespect))
             {
-                MessageBox.Show("Greška: nije moguće pronaći UI element.");
+                MessageBox.Show("Molimo izaberite ocene za čistoću i poštovanje pravila (1-5).");
                 return;
             }
 
-            var cleanlinessCombo = FindVisualChildByName<ComboBox>(container, "CleanlinessComboBox");
-            var rulesRespectCombo = FindVisualChildByName<ComboBox>(container, "RulesRespectComboBox");
-            var commentBox = FindVisualChildByName<TextBox>(container, "CommentBox");
-
-            if (cleanlinessCombo == null || rulesRespectCombo == null || commentBox == null)
-            {
-                MessageBox.Show("Greška: Nisu pronađeni svi elementi za unos ocene.");
-                return;
-            }
-
-            int cleanliness = cleanlinessCombo.SelectedIndex + 1;
-            int rulesRespect = rulesRespectCombo.SelectedIndex + 1;
-            string comment = commentBox.Text.Trim();
-
-            if (cleanliness < 1 || cleanliness > 5 || rulesRespect < 1 || rulesRespect > 5)
-            {
-                MessageBox.Show("Ocene moraju biti između 1 i 5.");
-                return;
-            }
+            string comment = reservationDTO.Comment?.Trim() ?? "";
+            if (comment == "Komentar") comment = "";
 
             var existingRating = _guestRatingRepo.GetAll()
-                .FirstOrDefault(r => r.StayId == guestStay.Id && r.RaterID == _user.Id);
+                .FirstOrDefault(r => r.StayId == reservationDTO.Id && r.RaterID == _user.Id);
 
             if (existingRating == null)
             {
                 var rating = new GuestRating
                 {
                     RaterID = _user.Id,
-                    GuestID = guestStay.GuestId,
-                    AccommodationId = guestStay.AccommodationId,
-                    Cleanliness = cleanliness,
-                    RuleRespect = rulesRespect,
+                    GuestID = _userRepo.GetByUsername(reservationDTO.GuestName)?.Id ?? 0,
+                    AccommodationId = _accommodationRepo.GetIdByName(reservationDTO.AccommodationName),
+                    Cleanliness = reservationDTO.Cleanliness,
+                    RuleRespect = reservationDTO.RuleRespect,
                     Comment = comment,
                     RatingDate = DateTime.Now,
-                    DeadlineDate = guestStay.EndDate.AddDays(5),
-                    StayId = guestStay.Id
+                    DeadlineDate = reservationDTO.EndDate.AddDays(5),
+                    StayId = reservationDTO.Id
                 };
 
                 var savedRating = _guestRatingRepo.Save(rating);
@@ -137,49 +129,31 @@ namespace BookingApp.View
             }
             else
             {
-                existingRating.Cleanliness = cleanliness;
-                existingRating.RuleRespect = rulesRespect;
+                existingRating.Cleanliness = reservationDTO.Cleanliness;
+                existingRating.RuleRespect = reservationDTO.RuleRespect;
                 existingRating.Comment = comment;
                 existingRating.RatingDate = DateTime.Now;
-                existingRating.DeadlineDate = guestStay.EndDate.AddDays(5);
+                existingRating.DeadlineDate = reservationDTO.EndDate.AddDays(5);
 
                 _guestRatingRepo.Update(existingRating);
             }
 
-            guestStay.IsReviewedByOwner = true;
-            _guestStayRepo.Update(guestStay);
+            var reservation = _reservationRepo.GetById(reservationDTO.Id);
+            if (reservation != null)
+            {
+                reservation.IsReviewedByOwner = true;
+                _reservationRepo.Update(reservation);
+            }
 
             MessageBox.Show("Gost je uspešno ocenjen.");
 
-            LoadPendingGuestStays();
+            _pendingReservations.Remove(reservationDTO);
         }
-
-       
-        private T FindVisualChildByName<T>(DependencyObject parent, string name) where T : FrameworkElement
-        {
-            for (int i = 0; i < VisualTreeHelper.GetChildrenCount(parent); i++)
-            {
-                var child = VisualTreeHelper.GetChild(parent, i);
-                if (child is T fe && fe.Name == name)
-                    return fe;
-
-                var result = FindVisualChildByName<T>(child, name);
-                if (result != null)
-                    return result;
-            }
-            return null;
-        }
-
-
-
 
         private void BackButton_Click(object sender, RoutedEventArgs e)
         {
-            // Primer: navigacija nazad ili neka akcija
-            var window = Window.GetWindow(this) as MobileHostWindow;
-            if (window != null)
+            if (Window.GetWindow(this) is MobileHostWindow window)
             {
-                // Recimo vrati se na OwnerView
                 window.NavigateTo(new OwnerView(_user, _hostWindow));
             }
         }
@@ -187,13 +161,11 @@ namespace BookingApp.View
         private void ExitButton_Click(object sender, RoutedEventArgs e)
         {
             Window.GetWindow(this)?.Close();
-
         }
 
         private void Button_Click(object sender, RoutedEventArgs e)
         {
-            var window = Window.GetWindow(this) as MobileHostWindow;
-            if (window != null)
+            if (Window.GetWindow(this) is MobileHostWindow window)
             {
                 window.NavigateTo(new OwnerView(_user, _hostWindow));
             }
@@ -201,8 +173,7 @@ namespace BookingApp.View
 
         private void AccommodationButton_Click(object sender, RoutedEventArgs e)
         {
-            var window = Window.GetWindow(this) as MobileHostWindow;
-            if (window != null)
+            if (Window.GetWindow(this) is MobileHostWindow window)
             {
                 window.NavigateTo(new AccommodationView(_user, window));
             }
@@ -210,8 +181,7 @@ namespace BookingApp.View
 
         private void CommentBox_GotFocus(object sender, RoutedEventArgs e)
         {
-            TextBox box = sender as TextBox;
-            if (box != null && box.Foreground == Brushes.Gray)
+            if (sender is TextBox box && box.Foreground == Brushes.Gray)
             {
                 box.Text = "";
                 box.Foreground = Brushes.Black;
@@ -220,8 +190,7 @@ namespace BookingApp.View
 
         private void CommentBox_LostFocus(object sender, RoutedEventArgs e)
         {
-            TextBox box = sender as TextBox;
-            if (box != null && string.IsNullOrWhiteSpace(box.Text))
+            if (sender is TextBox box && string.IsNullOrWhiteSpace(box.Text))
             {
                 box.Text = "Komentar";
                 box.Foreground = Brushes.Gray;
