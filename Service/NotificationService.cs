@@ -35,7 +35,7 @@ namespace BookingApp.Service
             }
             catch (TaskCanceledException)
             {
-                // Ignoriši
+                
             }
         }
 

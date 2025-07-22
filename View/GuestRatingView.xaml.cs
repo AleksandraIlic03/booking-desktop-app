@@ -196,5 +196,36 @@ namespace BookingApp.View
                 box.Foreground = Brushes.Gray;
             }
         }
+
+        private void RatingsTabButton_Click(object sender, RoutedEventArgs e)
+        {
+            RatingsContent.Visibility = Visibility.Visible;
+            ReviewsContent.Visibility = Visibility.Collapsed;
+
+            RatingsTabButton.Background = (Brush)new BrushConverter().ConvertFromString("#B39DDB");
+            RatingsTabButton.Foreground = Brushes.White;
+            RatingsTabButton.FontWeight = FontWeights.Bold;
+
+            ReviewsTabButton.Background = Brushes.Transparent;
+            ReviewsTabButton.Foreground = Brushes.Black;
+            ReviewsTabButton.FontWeight = FontWeights.Normal;
+        }
+
+        private void ReviewsTabButton_Click(object sender, RoutedEventArgs e)
+        {
+            RatingsContent.Visibility = Visibility.Collapsed;
+            ReviewsContent.Visibility = Visibility.Visible;
+
+            ReviewsTabButton.Background = (Brush)new BrushConverter().ConvertFromString("#B39DDB");
+            ReviewsTabButton.Foreground = Brushes.White;
+            ReviewsTabButton.FontWeight = FontWeights.Bold;
+
+            RatingsTabButton.Background = Brushes.Transparent;
+            RatingsTabButton.Foreground = Brushes.Black;
+            RatingsTabButton.FontWeight = FontWeights.Normal;
+        }
+
+      
+
     }
 }
