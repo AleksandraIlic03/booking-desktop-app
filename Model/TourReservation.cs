@@ -32,7 +32,7 @@ namespace BookingApp.Model
                 Id.ToString(),
                 TourId.ToString(),
                 string.Join(";", Tourists.Select(t => t.ToCSV())),
-                ReservationDate.ToString("g"), 
+                ReservationDate.ToString("yyyy-MM-ddTHH:mm"), 
                 TouristCount.ToString()
             };
 
@@ -45,7 +45,7 @@ namespace BookingApp.Model
             Tourists = values[2].Split(';')
                 .Select(t => TouristInfo.FromCSV(t))
                 .ToList();
-            ReservationDate = DateTime.Parse(values[3]);
+            ReservationDate = DateTime.ParseExact(values[3], "yyyy-MM-ddTHH:mm", System.Globalization.CultureInfo.InvariantCulture);
             TouristCount = Convert.ToInt32(values[4]);
         }
     }
