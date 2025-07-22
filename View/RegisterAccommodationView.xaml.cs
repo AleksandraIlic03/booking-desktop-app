@@ -192,15 +192,7 @@ namespace BookingApp.View
             else if (HouseRadio.IsChecked == true) selectedTypeName = "Kuća";
             else if (CabinRadio.IsChecked == true) selectedTypeName = "Koliba";
 
-            AccommodationType type = typeRepository.GetAll().FirstOrDefault(t => t.Name == selectedTypeName);
-            if (type == null)
-            {
-                type = new AccommodationType
-                {
-                    Name = selectedTypeName
-                };
-                type = typeRepository.Save(type);
-            }
+            AccommodationType type = typeRepository.GetOrCreateByName(selectedTypeName);
 
             int cancelDeadlineDays = 1;
 

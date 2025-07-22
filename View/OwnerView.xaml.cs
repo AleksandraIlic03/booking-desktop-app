@@ -1,5 +1,6 @@
 ﻿using BookingApp.Model;
 using BookingApp.Repository;
+using BookingApp.Service;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -25,6 +26,7 @@ namespace BookingApp.View
         private GuestRatingRepository _guestRatingRepository;
 
         private static bool _hasShownRatingReminder = false;
+        private NotificationService _notificationService;
 
         public OwnerView(User user, MobileHostWindow hostWindow)
         {
@@ -39,7 +41,22 @@ namespace BookingApp.View
             _guestRatingRepository = new GuestRatingRepository();
             UpdateNeocenjeniGostiCount();
 
-            
+            _notificationService = new NotificationService();
+            _notificationService.OnShowToast += message =>
+            {
+                Dispatcher.Invoke(() =>
+                {
+                    ToastMessageText.Text = message;
+                    ToastNotification.Visibility = Visibility.Visible;
+                });
+            };
+            _notificationService.OnHideToast += () =>
+            {
+                Dispatcher.Invoke(() =>
+                {
+                    ToastNotification.Visibility = Visibility.Collapsed;
+                });
+            };
 
             if (!_hasShownRatingReminder)
             {
@@ -48,31 +65,28 @@ namespace BookingApp.View
             }
         }
 
-       
+
 
         private void UpdateNeocenjeniGostiCount()
         {
-            var guestStayRepo = new GuestStayRepository();
-            var guestRatingRepo = new GuestRatingRepository();
+            var reservationRepo = new ReservationRepository();
 
             var now = DateTime.Now;
-            var allStays = guestStayRepo.GetGuestStaysForOwner(_user.Id);
-
-            var ungraded = allStays
-                .Where(s => !guestRatingRepo.HasRating(s.Id)) // nema ocene
-                .Where(s => (now - s.EndDate).TotalDays <= 5 && (now - s.EndDate).TotalDays >= 0) // još uvek nije isteklo
+            var pendingReservations = reservationRepo.GetPendingReviewsByOwner(_user.Id)
+                .Where(r => (now - r.EndDate).TotalDays <= 5 && (now - r.EndDate).TotalDays >= 0)
                 .ToList();
 
-            NeocenjeniGostiCountTextBlock.Text = ungraded.Count.ToString();
+            NeocenjeniGostiCountTextBlock.Text = pendingReservations.Count.ToString();
         }
+
 
         private async Task ShowRatingReminderToast()
         {
-            var guestStayRepo = new GuestStayRepository();
+            var reservationRepo = new ReservationRepository();
             var guestRatingRepo = new GuestRatingRepository();
 
             var now = DateTime.Now;
-            var allStays = guestStayRepo.GetGuestStaysForOwner(_user.Id);
+            var allStays = reservationRepo.GetGuestStaysForOwner(_user.Id);
 
             var ungraded = allStays
                 .Where(s => !guestRatingRepo.HasRating(s.Id))
@@ -90,64 +104,24 @@ namespace BookingApp.View
             StringBuilder sb = new StringBuilder();
             sb.AppendLine($"🔔 Broj neocenjenih gostiju: {ungraded.Count}");
 
-            foreach (var kvp in groupByDaysLeft.Where(g => g.Key == 1 || g.Key == 2))
+            foreach (var kvp in groupByDaysLeft.Where(kvp => kvp.Key == 1 || kvp.Key == 2))
             {
                 string dayText = kvp.Key == 1 ? "⚠️ Ističe za 1 dan" : $"📅 Ističe za {kvp.Key} dana";
                 sb.AppendLine($"{dayText}: {kvp.Value} {(kvp.Value == 1 ? "gost" : "gosta")}");
             }
 
-            ToastMessageText.Text = sb.ToString();
-            ToastNotification.Visibility = Visibility.Visible;
-
-            _hideToastCts?.Cancel();
-            _hideToastCts = new CancellationTokenSource();
-
-            try
-            {
-                await Task.Delay(7000, _hideToastCts.Token);
-
-                while (_isMouseOverToast)
-                {
-                    await Task.Delay(500);
-                }
-
-                ToastNotification.Visibility = Visibility.Collapsed;
-            }
-            catch (TaskCanceledException)
-            {
-                // Ignoriši
-            }
+            await _notificationService.ShowToastAsync(sb.ToString());
         }
+
 
         private void ToastNotification_MouseEnter(object sender, MouseEventArgs e)
         {
-            _isMouseOverToast = true;
-            _hideToastCts?.Cancel();
+            _notificationService.SetMouseOver(true);
         }
 
         private void ToastNotification_MouseLeave(object sender, MouseEventArgs e)
         {
-            _isMouseOverToast = false;
-
-            _hideToastCts?.Cancel();
-            _hideToastCts = new CancellationTokenSource();
-
-            _ = Task.Run(async () =>
-            {
-                try
-                {
-                    await Task.Delay(2000, _hideToastCts.Token);
-                    Dispatcher.Invoke(() =>
-                    {
-                        if (!_isMouseOverToast)
-                            ToastNotification.Visibility = Visibility.Collapsed;
-                    });
-                }
-                catch (TaskCanceledException)
-                {
-                    // Otkaži, ne radi ništa
-                }
-            });
+            _notificationService.SetMouseOver(false);
         }
 
         private void ToastButton_Click(object sender, RoutedEventArgs e)
@@ -172,7 +146,7 @@ namespace BookingApp.View
 
         private void HomeButton_Click(object sender, RoutedEventArgs e)
         {
-            // Početna - možeš dodati navigaciju ili ostaviti prazno
+          
         }
 
         private void RateGuestsButton_Click(object sender, RoutedEventArgs e)
@@ -186,12 +160,10 @@ namespace BookingApp.View
 
         private void RequestsButton_Click(object sender, RoutedEventArgs e)
         {
-            // Implementiraj ako treba
         }
 
         private void SuggestionsButton_Click(object sender, RoutedEventArgs e)
         {
-            // Implementiraj ako treba
         }
 
         private void ForumsButton_Click(object sender, RoutedEventArgs e)
@@ -208,17 +180,14 @@ namespace BookingApp.View
 
         private void ZahteviPomeranje_Click(object sender, RoutedEventArgs e)
         {
-            // Implementiraj ako treba
         }
 
         private void PredloziSistema_Click(object sender, RoutedEventArgs e)
         {
-            // Implementiraj ako treba
         }
 
         private void NoviForumi_Click(object sender, RoutedEventArgs e)
         {
-            // Implementiraj ako treba
         }
 
         private void UserPanel_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)

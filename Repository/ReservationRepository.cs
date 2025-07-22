@@ -1,5 +1,6 @@
 ﻿using BookingApp.Model;
 using BookingApp.Serializer;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -57,5 +58,46 @@ namespace BookingApp.Repository
                 Save();
             }
         }
+
+        public List<Reservation> GetPendingReviewsByOwner(int ownerId)
+        {
+            var allStays = GetAll();
+            var accommodationRepo = new AccommodationRepository();
+            var allAccommodations = accommodationRepo.GetAll();
+
+            // Filtriraj boravke gde je vlasnik smeštaja ownerId, boravak nije ocenjen, i završen je
+            var result = allStays.Where(stay =>
+            {
+                var accommodation = allAccommodations.FirstOrDefault(a => a.Id == stay.AccommodationId);
+                if (accommodation == null) return false;
+
+                return accommodation.OwnerId == ownerId
+                    && stay.IsReviewedByOwner == false
+                    && stay.EndDate < DateTime.Now;
+            }).ToList();
+
+            return result;
+        }
+
+        public List<Reservation> GetGuestStaysForOwner(int ownerId)
+        {
+            var accommodationRepo = new AccommodationRepository();
+            var allStays = GetAll();
+
+            var ownerAccommodationIds = accommodationRepo
+                .GetByOwnerId(ownerId)
+                .Select(a => a.Id)
+                .ToHashSet();
+
+            return allStays
+                .Where(stay => ownerAccommodationIds.Contains(stay.AccommodationId))
+                .ToList();
+        }
+
+        public Reservation GetById(int id)
+        {
+            return _reservations.FirstOrDefault(r => r.Id == id);
+        }
+
     }
 }
