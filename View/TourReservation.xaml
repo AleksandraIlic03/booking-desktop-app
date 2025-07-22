@@ -81,18 +81,28 @@
             </StackPanel>
             <Button Content="Add Tourist" Margin="10,0" Padding="10,5"
                     Click="AddTourist_Click"/>
+            <Button Content="Remove Tourist" Margin="10,0" Padding="5,5"
+                    Click="RemoveTourist_Click"/>
         </StackPanel>
 
         <!-- Tourist List + Reserve -->
         <StackPanel Grid.Row="5">
-            <TextBlock Text="Tourists:" FontWeight="Bold"/>
-            <ItemsControl ItemsSource="{Binding Tourists}">
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate>
-                        <TextBlock Text="{Binding}" />
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
+            <TextBlock Text="Tourists:" FontWeight="Bold" />
+
+            <DataGrid ItemsSource="{Binding Tourists}"
+                AutoGenerateColumns="False"
+                CanUserAddRows="False"
+                IsReadOnly="True"
+                SelectionMode="Single"
+                SelectedItem="{Binding SelectedTourist, Mode=TwoWay}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="First name" Binding="{Binding FirstName}" Width="*"/>
+                    <DataGridTextColumn Header="Last name" Binding="{Binding LastName}" Width="*"/>
+                    <DataGridTextColumn Header="Phone" Binding="{Binding PhoneNumber}" Width="*"/>
+                    <DataGridTextColumn Header="Age" Binding="{Binding Age}" Width="100"/>
+                </DataGrid.Columns>
+            </DataGrid>
+
         </StackPanel>
         <Grid Grid.Row="6">
             <Grid.ColumnDefinitions>
@@ -100,8 +110,7 @@
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
             <ComboBox   ItemsSource="{Binding AvailableDates}" 
-                        SelectedItem="{Binding SelectedDate, Mode=TwoWay}" 
-                        Width="130" Grid.Column="0" />
+                        SelectedItem="{Binding SelectedDate, Mode=TwoWay}" Grid.Column="0" Margin="105,10,73,0" />
             <Button Content="Reserve" HorizontalAlignment="Center" Padding="15,5" Margin="0,10,0,0"
             Click="ReserveTour_Click" Grid.Column="1"/>
         </Grid>

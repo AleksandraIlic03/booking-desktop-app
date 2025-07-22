@@ -146,8 +146,8 @@ namespace BookingApp.View
             var durationMinutesValue = string.IsNullOrEmpty(DurationMinutes) ? 0 : Int32.Parse(DurationMinutes);
 
             var filtered = allTours.Where(a =>
-                (string.IsNullOrEmpty(City) || a.Location.City.ToLower().Contains(City)) &&
-                (string.IsNullOrEmpty(Country) || a.Location.Country.ToLower().Contains(Country)) &&
+                (string.IsNullOrEmpty(City) || a.Location.City.ToLower().Contains(City.ToLower())) &&
+                (string.IsNullOrEmpty(Country) || a.Location.Country.ToLower().Contains(Country.ToLower())) &&
                 (capacityValue == 0 || capacityValue <= a.Capacity) &&
                 ((durationHoursValue == 0 || durationHoursValue <= a.Duration.Hours) &&
                 (durationMinutesValue == 0 || durationMinutesValue <= a.Duration.Minutes)) &&
@@ -156,6 +156,17 @@ namespace BookingApp.View
 
             foreach (var acc in filtered)
                 FilteredTours.Add(acc);
+
+            TourDisplay.ItemsSource = FilteredTours;
+        }
+
+        public void SearchAltTours(string country, Tour excludedTour)
+        {
+            var allTours = _repository.GetAll();
+            var filtered = allTours.Where(a => a.Location.Country.Contains(country));
+            filtered = filtered.Where(a => a.Id != excludedTour.Id);
+            foreach (var acc in filtered)
+                FilteredTours.Add(acc); 
 
             TourDisplay.ItemsSource = FilteredTours;
         }
@@ -183,6 +194,7 @@ namespace BookingApp.View
             {
                 SelectedTour = selectedTour;
                 var reservationWindow = new TourReservation(LoggedInUser, SelectedTour);
+                reservationWindow.Owner = this;
                 reservationWindow.ShowDialog();
             }
             else

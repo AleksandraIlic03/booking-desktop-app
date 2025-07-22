@@ -29,6 +29,8 @@ namespace BookingApp.View
         public User CurrentUser { get; set; }
         public Tour SelectedTour { get; set; }
 
+        public TouristInfo SelectedTourist { get; set; }
+
         //public TouristInfo NewTourist { get; set; }
 
         public ObservableCollection<TouristInfo> Tourists { get; set; } = new();
@@ -147,13 +149,10 @@ namespace BookingApp.View
                 MessageBox.Show("Please add at least one tourist.");
                 return;
             }
-            if (Tourists.Count > SelectedTour.Capacity)
-            {
-                MessageBox.Show($"Cannot reserve for more than {SelectedTour.Capacity} tourists.");
-                //TODO: Show another tour
+            if (!CheckIfAvailable())
                 return;
-            }
-            var reservation = new Model.TourReservation(SelectedTour.Id, Tourists.ToList(), DateTime.Now, Tourists.Count);
+
+            var reservation = new Model.TourReservation(SelectedTour.Id, Tourists.ToList(), SelectedDate, Tourists.Count);
             _repository.Save(reservation);
             MessageBox.Show("Tour reserved successfully!");
             Close();
@@ -168,5 +167,50 @@ namespace BookingApp.View
         {
             ReserveTour();
         }
+
+        private void RemoveTourist_Click(object sender, RoutedEventArgs e)
+        {
+            Tourists.Remove(SelectedTourist);
+        }
+
+        private bool CheckIfAvailable()
+        {
+            if (Tourists.Count > SelectedTour.Capacity)
+            {
+                MessageBox.Show($"Cannot reserve for more than {SelectedTour.Capacity} tourists.");
+                //TODO: Show another tour
+                return false;
+            }
+
+            var allReservations = _repository.GetAll();
+            int touristCount = 0;
+
+            foreach ( var reservation in allReservations )
+            {
+                if (reservation.TourId == SelectedTour.Id && reservation.ReservationDate.Date == SelectedDate.Date)
+                {
+                    touristCount += reservation.TouristCount;
+                }
+            }
+
+            if(touristCount == SelectedTour.Capacity)
+            {
+                Close();
+                MessageBox.Show("The selected date is fully booked. Here are other tours in the area.");
+                var parentWindow = this.Owner as TourSearch;
+                parentWindow?.SearchAltTours(SelectedTour.Location.Country, SelectedTour);
+
+                return false;
+            }
+
+            if ( touristCount + Tourists.Count > SelectedTour.Capacity )
+            {
+                MessageBox.Show($"There isn't enough space for your party in the selected date. Spots left: {SelectedTour.Capacity - touristCount}");
+                return false;
+            }
+
+            return true;
+        }
+
     }
 }
