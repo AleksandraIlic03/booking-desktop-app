@@ -15,9 +15,7 @@ namespace BookingApp.Service
             _reservationRepository = new ReservationRepository();
         }
 
-        /// <summary>
-        /// Vraća sve rezervacije za dati smeštaj.
-        /// </summary>
+       
         public List<Reservation> GetReservationsForAccommodation(int accommodationId)
         {
             return _reservationRepository.GetAll()
@@ -25,9 +23,7 @@ namespace BookingApp.Service
                 .ToList();
         }
 
-        /// <summary>
-        /// Proverava da li je smeštaj slobodan za željeni period.
-        /// </summary>
+       
         public bool IsAvailable(Accommodation accommodation, DateTime startDate, int numberOfNights)
         {
             var existingReservations = GetReservationsForAccommodation(accommodation.Id);
@@ -40,15 +36,13 @@ namespace BookingApp.Service
             {
                 var reservedDates = reservation.ReservedDates;
                 if (reservedDates.Any(d => requestedDates.Contains(d)))
-                    return false; // Preklapanje datuma
+                    return false; 
             }
 
             return true;
         }
 
-        /// <summary>
-        /// Vraća sve datume unutar zadatog opsega kada je smeštaj slobodan za određeni broj dana.
-        /// </summary>
+      
         public List<DateTime> FindAvailableStartDates(Accommodation accommodation, DateTime searchStart, DateTime searchEnd, int stayLength)
         {
             var availableDates = new List<DateTime>();

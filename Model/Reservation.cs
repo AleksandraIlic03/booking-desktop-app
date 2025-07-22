@@ -13,19 +13,66 @@ namespace BookingApp.Model
         public DateTime StartDate { get; set; }
         public int NumberOfNights { get; set; }
         public int NumberOfGuests { get; set; }
+        public bool IsReviewedByOwner { get; set; }
+
+
+      
+
+        // Po potrebi možeš dodati i svojstvo za prikaz roka za ocenu
+        public string RatingDeadlineInfo
+        {
+            get
+            {
+                if (IsReviewedByOwner)
+                    return "Gost je već ocenjen.";
+
+                var daysLeft = (EndDate.Date.AddDays(5) - DateTime.Now.Date).Days;
+
+                if (daysLeft < 0)
+                    return "Rok za ocenjivanje je istekao.";
+                else if (daysLeft == 0)
+                    return "Danas je poslednji dan za ocenjivanje!";
+                else
+                    return $"Preostalo dana za ocenjivanje: {daysLeft}";
+            }
+        }
+
+
+
+
+        private DateTime _endDate;
+        public DateTime EndDate
+        {
+            get => StartDate.AddDays(NumberOfNights);
+            set => _endDate = value;
+        }
+
+
+
+
+        public int RemainingDays
+        {
+            get
+            {
+                var daysLeft = (EndDate.Date.AddDays(5) - DateTime.Now.Date).Days;
+                return daysLeft < 0 ? 0 : daysLeft;
+            }
+        }
 
         public string[] ToCSV()
         {
             return new string[]
             {
-                Id.ToString(),
-                GuestId.ToString(),
-                AccommodationId.ToString(),
-                StartDate.ToString("yyyy-MM-dd"),
-                NumberOfNights.ToString(),
-                NumberOfGuests.ToString()
+            Id.ToString(),
+            GuestId.ToString(),
+            AccommodationId.ToString(),
+            StartDate.ToString("yyyy-MM-dd"),
+            NumberOfNights.ToString(),
+            NumberOfGuests.ToString(),
+            IsReviewedByOwner.ToString() // EndDate maknut
             };
         }
+
 
         public void FromCSV(string[] values)
         {
@@ -35,9 +82,9 @@ namespace BookingApp.Model
             StartDate = DateTime.Parse(values[3]);
             NumberOfNights = int.Parse(values[4]);
             NumberOfGuests = int.Parse(values[5]);
+            IsReviewedByOwner = bool.Parse(values[6]);
+            // EndDate se automatski računa, ne čita se iz CSV
         }
-
-        public DateTime EndDate => StartDate.AddDays(NumberOfNights);
 
         public List<DateTime> ReservedDates =>
             Enumerable.Range(0, NumberOfNights).Select(i => StartDate.AddDays(i)).ToList();

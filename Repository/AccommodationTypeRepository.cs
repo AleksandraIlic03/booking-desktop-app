@@ -80,6 +80,16 @@ namespace BookingApp.Repository
             }
         }
 
+        public AccommodationType GetOrCreateByName(string name)
+        {
+            var type = GetAll().FirstOrDefault(t => t.Name == name);
+            if (type == null)
+            {
+                type = new AccommodationType { Name = name };
+                type = Save(type);
+            }
+            return type;
+        }
 
     }
 }
