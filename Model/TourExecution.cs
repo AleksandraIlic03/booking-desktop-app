@@ -4,13 +4,14 @@ using System.Linq;
 using BookingApp.Serializer;
 using System.Text;
 using System.Threading.Tasks;
+using BookingApp.Repository;
 
 namespace BookingApp.Model
 {
     public class TourExecution : ISerializable
     {
         public int Id { get; set; }
-        public int TourId { get; set; }
+        public Tour Tour { get; set; }
         public DateTime StartTime { get; set; }
         public List<KeyPoint> VisitedKeyPoints { get; set; } = new();
         public List<TouristAttendance> TouristAttendances { get; set; } = new();
@@ -18,11 +19,13 @@ namespace BookingApp.Model
         public bool IsActive { get; set; }
         public bool IsFinished { get; set; }
 
+        private TourRepository _tourRepository = new TourRepository();
+
         public TourExecution() { }
 
-        public TourExecution(int tourId, DateTime startTime)
+        public TourExecution(Tour tour, DateTime startTime)
         {
-            TourId = tourId;
+            Tour = tour;
             StartTime = startTime;
             IsActive = true;
             IsFinished = false;
@@ -33,7 +36,7 @@ namespace BookingApp.Model
             string[] csvValues =
             {
                 Id.ToString(),
-                TourId.ToString(),
+                Tour.Id.ToString(),
                 StartTime.ToString("g"),
                 string.Join(";", VisitedKeyPoints.Select(kp => kp.ToCSV())),
                 string.Join(";", TouristAttendances.Select(ta => ta.ToCSV())),
@@ -47,7 +50,7 @@ namespace BookingApp.Model
         public void FromCSV(string[] values)
         {
             Id = Convert.ToInt32(values[0]);
-            TourId = Convert.ToInt32(values[1]);
+            Tour = _tourRepository.GetById(Convert.ToInt32(values[1]));
             StartTime = DateTime.Parse(values[2]);
 
             VisitedKeyPoints = string.IsNullOrWhiteSpace(values[3])

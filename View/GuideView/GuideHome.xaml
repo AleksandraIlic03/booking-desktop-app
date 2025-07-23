@@ -60,18 +60,22 @@
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="55"/>
                                 <RowDefinition Height="55"/>
+                                <RowDefinition Height="55"/>
                                 <RowDefinition Height="*"/>
                             </Grid.RowDefinitions>
 
                             <Rectangle Name="B0" Grid.Row="0" Fill="{x:Null}"/>
                             <Rectangle Name="B1" Grid.Row="1" Fill="{x:Null}"/>
                             <Rectangle Name="B2" Grid.Row="2" Fill="{x:Null}"/>
+                            <Rectangle Name="B3" Grid.Row="3" Fill="{x:Null}"/>
 
                             <Button Content="Scheduled Tours" Grid.Row="0" Click="ButtonScheduledTours" Style="{StaticResource SideMenuButton}" Template="{StaticResource BlankButton}"/>
 
                             <Button Content="Today's Tours" Grid.Row="1" Click="ButtonTodayTours" Style="{StaticResource SideMenuButton}" Template="{StaticResource BlankButton}"/>
+                            
+                            <Button Content="Finished Tours" Grid.Row="2" Click="ButtonFinishedTours" Style="{StaticResource SideMenuButton}" Template="{StaticResource BlankButton}"/>
 
-                            <Button Grid.Row="2" Click="ButtonLogOut" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0 10 10 10" Style="{StaticResource SideMenuButton}" Template="{StaticResource RoundButton}">
+                            <Button Grid.Row="3" Click="ButtonLogOut" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0 10 10 10" Style="{StaticResource SideMenuButton}" Template="{StaticResource RoundButton}">
                                 <StackPanel Orientation="Horizontal">
                                     <Image Source="/Resources/Images/exit.png" Width="18" Margin="8 0 0 0"/>
                                     <Label Content="LOG OUT" FontSize="14" Style="{StaticResource DefaultLabel}"/>
@@ -97,7 +101,6 @@
 
                     <Grid Grid.Row="1" Background="#393E46">
 
-                        <!--SELLECTED TAB CONTENT-->
                         <Frame x:Name="SellectedTab" NavigationUIVisibility="Hidden"/>
 
                     </Grid>

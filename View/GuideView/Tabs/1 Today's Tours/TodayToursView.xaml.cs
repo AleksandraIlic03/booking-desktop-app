@@ -17,10 +17,10 @@ using System.Windows.Shapes;
 
 namespace BookingApp.View
 {
-    public partial class TodayTours : Page
+    public partial class TodayToursView : Page
     {
         public static ObservableCollection<Tour> Tours { get; set; } = new();
-        public static ObservableCollection<Tour> ToursToday { get; set; } = new();
+        public static ObservableCollection<Tour> TodayTours { get; set; } = new();
         public Tour SelectedTour { get; set; }
         public User LoggedInUser { get; set; }
 
@@ -29,7 +29,7 @@ namespace BookingApp.View
         private readonly TourRepository _repository;
         private readonly TourExecutionRepository _executionRepository;
         private readonly TourReservationRepository _reservationRepository;
-        public TodayTours(User user, GuideHome parent)
+        public TodayToursView(User user, GuideHome parent)
         {
             InitializeComponent();
             DataContext = this;
@@ -40,8 +40,8 @@ namespace BookingApp.View
             _reservationRepository = new TourReservationRepository();
 
             Tours = new ObservableCollection<Tour>(_repository.GetByUser(user));
-            ToursToday = new ObservableCollection<Tour>(
-                Tours.Where(t => t.StartTimes.Any(dt => dt.Date == DateTime.Today && !_executionRepository.GetFinished(t.Id, dt)))
+            TodayTours = new ObservableCollection<Tour>(
+                Tours.Where(t => t.StartTimes.Any(dt => dt.Date == DateTime.Today && !_executionRepository.IsFinished(t.Id, dt)))
             );
         }
 
@@ -68,14 +68,14 @@ namespace BookingApp.View
 
             var startTime = FindStartTime(SelectedTour);
 
-            var tourExecution = new TourExecution(SelectedTour.Id, startTime)
+            var tourExecution = new TourExecution(SelectedTour, startTime)
             {
                 Tourists = tourists
             };
 
             _executionRepository.Save(tourExecution);
             _parentWindow.CurrentActiveExecution = tourExecution;
-            _parentWindow.SellectedTab.Content = new ActiveTour(LoggedInUser, tourExecution, SelectedTour, _parentWindow);
+            _parentWindow.SellectedTab.Content = new ActiveTourView(LoggedInUser, tourExecution, SelectedTour, _parentWindow);
         }
 
         private bool IsTourSelected()
@@ -110,7 +110,7 @@ namespace BookingApp.View
 
         private DateTime FindStartTime(Tour tour)
         {
-            return tour.StartTimes.FirstOrDefault(dt => dt.Date == DateTime.Today && !_executionRepository.GetFinished(tour.Id, dt));
+            return tour.StartTimes.FirstOrDefault(dt => dt.Date == DateTime.Today && !_executionRepository.IsFinished(tour.Id, dt));
         }
     }
 }

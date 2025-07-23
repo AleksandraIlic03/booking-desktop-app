@@ -33,7 +33,7 @@ namespace BookingApp.Repository
             _tour_executions = _serializer.FromCSV(FilePath);
 
             var existing = _tour_executions.FirstOrDefault(e =>
-                e.TourId == tourExecution.TourId &&
+                e.Tour.Id == tourExecution.Tour.Id &&
                 e.StartTime == tourExecution.StartTime);
 
             if (existing != null)
@@ -62,11 +62,16 @@ namespace BookingApp.Repository
             return _tour_executions.Max(c => c.Id) + 1;
         }
 
-        public bool GetFinished(int tourId, DateTime startTime)
+        public bool IsFinished(int tourId, DateTime startTime)
         {
-            return GetAll().Any(e => e.TourId == tourId &&
+            return GetAll().Any(e => e.Tour.Id == tourId &&
                                         e.StartTime == startTime &&
                                         e.IsFinished);
+        }
+
+        public List<TourExecution> GetFinished()
+        {
+            return GetAll().Where(e => e.IsFinished).ToList();
         }
     }
 }
