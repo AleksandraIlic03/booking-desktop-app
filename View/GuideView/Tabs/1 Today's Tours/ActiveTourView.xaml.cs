@@ -17,7 +17,7 @@ using System.Windows.Shapes;
 
 namespace BookingApp.View
 {
-    public partial class ActiveTour : Page
+    public partial class ActiveTourView : Page
     {
         public ObservableCollection<KeyPointCheckbox> KeyPointCheckboxes { get; set; }
         public ObservableCollection<TouristInfo> Tourists { get; set; } = new();
@@ -30,7 +30,7 @@ namespace BookingApp.View
         private readonly TourExecutionRepository _executionRepository;
 
         private GuideHome _parentWindow;
-        public ActiveTour(User user, TourExecution execution, Tour selectedTour, GuideHome parent)
+        public ActiveTourView(User user, TourExecution execution, Tour selectedTour, GuideHome parent)
         {
             InitializeComponent();
             DataContext = this;
@@ -116,7 +116,7 @@ namespace BookingApp.View
         private void ShowRemoveTourist(object sender, RoutedEventArgs e)
         {
             var lastChecked = KeyPointCheckboxes.LastOrDefault(kp => kp.IsChecked);
-            var removeWindow = new RemoveTourist(Execution, lastChecked.KeyPoint);
+            var removeWindow = new RemoveTouristView(Execution, lastChecked.KeyPoint);
             removeWindow.ShowDialog();
             var assignedTouristIds = Execution.TouristAttendances.Select(ta => ta.Tourist.Id).ToHashSet();
             Tourists.Clear();
@@ -178,7 +178,7 @@ namespace BookingApp.View
             Execution.IsActive = false;
             _executionRepository.Save(Execution);
 
-            _parentWindow.SellectedTab.Content = new TodayTours(LoggedInUser, _parentWindow);
+            _parentWindow.SellectedTab.Content = new TodayToursView(LoggedInUser, _parentWindow);
         }
     }
 }

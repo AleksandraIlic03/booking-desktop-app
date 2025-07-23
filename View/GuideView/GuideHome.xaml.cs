@@ -51,12 +51,18 @@ namespace BookingApp.View
             ChangeTab(1);
         }
 
+        private void ButtonFinishedTours(object sender, RoutedEventArgs e)
+        {
+            ChangeTab(2);
+        }
+
         public void ChangeTab(int tabNum)
         {
             switch (tabNum)
             {
                 case 0: LoadScheduledToursTab(); break;
                 case 1: LoadTodayToursTab(); break;
+                case 2: LoadFinishedToursTab(); break;
             }
         }
         private void ButtonLogOut(object sender, RoutedEventArgs e)
@@ -100,7 +106,7 @@ namespace BookingApp.View
 
         private void LoadScheduledToursTab()
         {
-            SellectedTab.Content = new ScheduledTours(LoggedInUser);
+            SellectedTab.Content = new ScheduledToursView(LoggedInUser);
             ResetActiveButtons();
             B0.Fill = SelectedTabBrush();
         }
@@ -114,14 +120,21 @@ namespace BookingApp.View
 
             if (execution != null)
             {
-                var tour = _tourRepository.GetById(execution.TourId);
+                var tour = _tourRepository.GetById(execution.Tour.Id);
                 CurrentActiveExecution = execution;
-                SellectedTab.Content = new ActiveTour(LoggedInUser, execution, tour, this);
+                SellectedTab.Content = new ActiveTourView(LoggedInUser, execution, tour, this);
             }
             else
             {
-                SellectedTab.Content = new TodayTours(LoggedInUser, this);
+                SellectedTab.Content = new TodayToursView(LoggedInUser, this);
             }
+        }
+
+        private void LoadFinishedToursTab()
+        {
+            SellectedTab.Content = new FinishedToursView(LoggedInUser, this);
+            ResetActiveButtons();
+            B2.Fill = SelectedTabBrush();
         }
 
         private SolidColorBrush SelectedTabBrush()
@@ -131,7 +144,7 @@ namespace BookingApp.View
 
         private TourExecution GetCurrentActiveExecution()
         {
-            return _executionRepository.GetAll().FirstOrDefault(ex => ex.IsActive && _tourRepository.GetById(ex.TourId).GuideId == LoggedInUser.Id);
+            return _executionRepository.GetAll().FirstOrDefault(ex => ex.IsActive && _tourRepository.GetById(ex.Tour.Id).GuideId == LoggedInUser.Id);
         }
 
     }

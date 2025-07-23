@@ -31,7 +31,7 @@ namespace BookingApp.Model
                 var now = DateTime.Now;
                 var _executionRepository = new TourExecutionRepository();
                 return StartTimes
-                    .Where(dt => !_executionRepository.GetFinished(this.Id, dt))
+                    .Where(dt => !_executionRepository.IsFinished(this.Id, dt))
                     .OrderBy(dt => dt)
                     .FirstOrDefault();
             }

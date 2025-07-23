@@ -17,7 +17,7 @@ using System.Windows.Shapes;
 
 namespace BookingApp.View
 {
-    public partial class RemoveTourist : Window
+    public partial class RemoveTouristView : Window
     {
         public ObservableCollection<TouristInfo> TouristsInKeyPoint { get; set; }
         private readonly TourExecution Execution;
@@ -25,7 +25,7 @@ namespace BookingApp.View
         private readonly TourExecutionRepository _executionRepository;
 
         public TouristInfo SelectedTourist { get; set; }
-        public RemoveTourist(TourExecution execution, KeyPoint keyPoint)
+        public RemoveTouristView(TourExecution execution, KeyPoint keyPoint)
         {
             InitializeComponent();
             DataContext = this;

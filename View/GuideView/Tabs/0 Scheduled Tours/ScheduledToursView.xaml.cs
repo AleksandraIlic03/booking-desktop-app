@@ -17,7 +17,7 @@ using System.Windows.Shapes;
 
 namespace BookingApp.View
 {
-    public partial class ScheduledTours : Page
+    public partial class ScheduledToursView : Page
     {
         public static ObservableCollection<Tour> Tours { get; set; } = new();
         public Tour SelectedTour { get; set; }
@@ -25,7 +25,7 @@ namespace BookingApp.View
 
         private readonly TourRepository _repository;
 
-        public ScheduledTours(User user)
+        public ScheduledToursView(User user)
         {
             InitializeComponent();
             DataContext = this;
