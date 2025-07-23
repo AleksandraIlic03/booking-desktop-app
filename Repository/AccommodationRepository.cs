@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace BookingApp.Repository
 {
-    internal class AccommodationRepository
+    public class AccommodationRepository
     {
         private readonly AccommodationTypeRepository _typeRepository = new AccommodationTypeRepository();
         private readonly LocationRepository _locationRepository = new LocationRepository();
@@ -93,6 +93,16 @@ namespace BookingApp.Repository
             var accommodation = _accommodations.FirstOrDefault(a => a.Id == parsedId);
             return accommodation != null ? accommodation.Name : "Nepoznato";
         }
+
+
+        public int GetIdByName(string name)
+        {
+            _accommodations = _serializer.FromCSV(FilePath); // osveži listu
+            var accommodation = _accommodations.FirstOrDefault(a => a.Name == name);
+            return accommodation != null ? accommodation.Id : 0;
+        }
+
+
 
     }
 }
