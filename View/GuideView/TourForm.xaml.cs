@@ -295,10 +295,10 @@ namespace BookingApp.View
                 Tour newTour = new Tour(TourName, location, Description, SelectedLanguage, capacity, new(KeyPoints), new(StartTimes), duration, new(ImagePaths), GuideId);
 
                 Tour saved_tour = _repository.Save(newTour);
-                ScheduledTours.Tours.Add(saved_tour);
+                ScheduledToursView.Tours.Add(saved_tour);
                 if (saved_tour.StartTimes.Any(dt => dt.Date == DateTime.Today))
                 {
-                    TodayTours.ToursToday.Add(saved_tour);
+                    TodayToursView.TodayTours.Add(saved_tour);
                 }
                 Close();
             }
