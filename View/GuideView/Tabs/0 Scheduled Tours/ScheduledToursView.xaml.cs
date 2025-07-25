@@ -1,5 +1,6 @@
 ﻿using BookingApp.Model;
-using BookingApp.Repository;
+using BookingApp.Model.GuideModel;
+using BookingApp.Repository.GuideRepository;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;

@@ -1,0 +1,31 @@
+using System;
+namespace BookingApp.Model.TouristModel
+{
+    public class TourReservationDisplay
+    {
+        public string Name { get; set; }
+        public string Location { get; set; }
+        public TimeSpan Length { get; set; }
+        public DateTime Date { get; set; }
+
+        public string Time {  get; set; }
+        // Add other properties as needed
+
+        public TourReservationDisplay()
+        {
+            Name = string.Empty;
+            Location = string.Empty;
+            Length = TimeSpan.Zero;
+            Date = DateTime.MinValue;
+            Time = string.Empty;
+        }
+
+        /*public TourReservationDisplay(string name, string location, string length, DateTime date)
+        {
+            Name = name;
+            Location = location;
+            Length = length;
+            Date = date;
+        }*/
+    }
+}
