@@ -10,6 +10,7 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using BookingApp.ViewModel;
 
 namespace BookingApp.View
 {
@@ -24,6 +25,11 @@ namespace BookingApp.View
 
         private ObservableCollection<ReservationDTO> _pendingReservations;
 
+        private OwnerReviewRepository _ownerReviewRepo = new OwnerReviewRepository();
+        private ObservableCollection<OwnerReviewViewModel> _ownerReviews = new();
+        public ObservableCollection<OwnerReviewViewModel> OwnerReviews => _ownerReviews;
+
+
         public GuestRatingView(User user, MobileHostWindow hostWindow)
         {
             InitializeComponent();
@@ -35,7 +41,47 @@ namespace BookingApp.View
             _guestRatingRepo = new GuestRatingRepository();
 
             LoadPendingReservations();
+
+            LoadOwnerReviews();
+
+            this.DataContext = this;
         }
+
+
+        private void LoadOwnerReviews()
+        {
+            var reviews = _ownerReviewRepo.GetAll();
+
+            _ownerReviews.Clear();
+
+            foreach (var review in reviews)
+            {
+                Debug.WriteLine($"OwnerReview Id: {review.Id}, ReservationId: {review.ReservationId}, Comment: {review.Comment}");
+
+                // Uzmi rezervaciju
+                var reservation = _reservationRepo.GetById(review.ReservationId);
+                if (reservation == null)
+                    continue;
+
+                // Proveri da li je vlasnik ocenio gosta za istu rezervaciju
+                var guestRating = _guestRatingRepo.GetAll()
+                    .FirstOrDefault(gr => gr.StayId == review.ReservationId && gr.RaterID == _user.Id);
+
+                if (guestRating == null)
+                {
+                    // Vlasnik nije ocenio gosta za ovu rezervaciju, preskoči prikaz ove recenzije
+                    continue;
+                }
+
+                // Ako je vlasnik ocenio gosta, prikaži recenziju koju je gost ostavio o vlasniku
+                var vm = OwnerReviewViewModel.FromOwnerReview(review);
+                _ownerReviews.Add(vm);
+            }
+        }
+
+
+
+
 
         private void LoadPendingReservations()
         {
@@ -64,6 +110,7 @@ namespace BookingApp.View
                     return new ReservationDTO
                     {
                         Id = r.Id,
+                        GuestId = guest?.Id ?? 0,
                         GuestName = guest?.Username ?? "Nepoznat gost",
                         AccommodationName = _accommodationRepo.GetAccommodationNameById(r.AccommodationId.ToString()),
                         StartDate = r.StartDate,
@@ -74,6 +121,7 @@ namespace BookingApp.View
                         RuleRespect = 0,
                         Comment = ""
                     };
+
                 })
             );
 
@@ -113,7 +161,7 @@ namespace BookingApp.View
                 var rating = new GuestRating
                 {
                     RaterID = _user.Id,
-                    GuestID = _userRepo.GetByUsername(reservationDTO.GuestName)?.Id ?? 0,
+                    GuestID = reservationDTO.GuestId,
                     AccommodationId = _accommodationRepo.GetIdByName(reservationDTO.AccommodationName),
                     Cleanliness = reservationDTO.Cleanliness,
                     RuleRespect = reservationDTO.RuleRespect,
@@ -151,6 +199,19 @@ namespace BookingApp.View
             MessageBox.Show("Gost je uspešno ocenjen.");
 
             _pendingReservations.Remove(reservationDTO);
+
+            LoadOwnerReviews();
+
+            RatingsTabButton.Background = Brushes.Transparent;
+            RatingsTabButton.Foreground = Brushes.Black;
+            RatingsTabButton.FontWeight = FontWeights.Normal;
+
+            ReviewsTabButton.Background = (Brush)new BrushConverter().ConvertFromString("#B39DDB");
+            ReviewsTabButton.Foreground = Brushes.White;
+            ReviewsTabButton.FontWeight = FontWeights.Bold;
+
+            RatingsContent.Visibility = Visibility.Collapsed;
+            ReviewsContent.Visibility = Visibility.Visible;
         }
 
         private void BackButton_Click(object sender, RoutedEventArgs e)
