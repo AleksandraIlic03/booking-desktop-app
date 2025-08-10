@@ -15,10 +15,6 @@ namespace BookingApp.Model.GuestModel
         public int NumberOfGuests { get; set; }
         public bool IsReviewedByOwner { get; set; }
 
-
-      
-
-        // Po potrebi možeš dodati i svojstvo za prikaz roka za ocenu
         public string RatingDeadlineInfo
         {
             get
@@ -69,7 +65,7 @@ namespace BookingApp.Model.GuestModel
             StartDate.ToString("yyyy-MM-dd"),
             NumberOfNights.ToString(),
             NumberOfGuests.ToString(),
-            IsReviewedByOwner.ToString() // EndDate maknut
+            IsReviewedByOwner.ToString() // EndDate 
             };
         }
 
