@@ -13,9 +13,9 @@
     <Page.Resources>
         <Style BasedOn="{StaticResource DarkDataGrid}" TargetType="DataGrid">
 
-            <Setter Property="CellStyle" Value="{StaticResource DarkDataGridCell}" />
+            <Setter Property="CellStyle" Value="{StaticResource FirstRowCellStyle}" />
             <Setter Property="ColumnHeaderStyle" Value="{StaticResource DarkDataGridHeader}" />
-            <Setter Property="RowStyle" Value="{StaticResource DarkDataGridRow}" />
+            <Setter Property="RowStyle" Value="{StaticResource FirstRowRowStyle}" />
 
         </Style>
     </Page.Resources>
@@ -67,32 +67,46 @@
             Margin="30,20,30,30"
             HorizontalAlignment="Stretch"
             VerticalAlignment="Stretch"
+            AlternationCount="1000"
+            CanUserSortColumns="False"
             ItemsSource="{Binding FinishedExecutions}"
             SelectedItem="{Binding Path=SelectedExecution}">
             <DataGrid.Columns>
                 <DataGridTextColumn
                     Width="*"
                     Binding="{Binding Tour.Name}"
+                    CanUserSort="False"
+                    ElementStyle="{StaticResource DataGridTextBlockStyle}"
                     Header="Name" />
                 <DataGridTextColumn
                     Width="*"
                     Binding="{Binding Tour.Location}"
+                    CanUserSort="False"
+                    ElementStyle="{StaticResource DataGridTextBlockStyle}"
                     Header="Location" />
                 <DataGridTextColumn
                     Width="*"
                     Binding="{Binding StartTime, StringFormat={}{0:dd/MM/yyyy - HH:mm}}"
+                    CanUserSort="False"
+                    ElementStyle="{StaticResource DataGridTextBlockStyle}"
                     Header="Appointment" />
                 <DataGridTextColumn
                     Width="*"
                     Binding="{Binding Tour.Language.DisplayName}"
+                    CanUserSort="False"
+                    ElementStyle="{StaticResource DataGridTextBlockStyle}"
                     Header="Language" />
                 <DataGridTextColumn
                     Width="*"
-                    Binding="{Binding Tourists.Count}"
-                    Header="Tour Duration" />
+                    Binding="{Binding TouristAttendances.Count}"
+                    CanUserSort="False"
+                    ElementStyle="{StaticResource DataGridTextBlockStyle}"
+                    Header="Attendance" />
                 <DataGridTextColumn
                     Width="*"
                     Binding="{Binding Tour.Capacity}"
+                    CanUserSort="False"
+                    ElementStyle="{StaticResource DataGridTextBlockStyle}"
                     Header="Capacity" />
             </DataGrid.Columns>
         </DataGrid>

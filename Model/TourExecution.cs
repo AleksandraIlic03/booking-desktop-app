@@ -11,7 +11,7 @@ namespace BookingApp.Model
     public class TourExecution : ISerializable
     {
         public int Id { get; set; }
-        public Tour Tour { get; set; }
+        public int TourId { get; set; }
         public DateTime StartTime { get; set; }
         public List<KeyPoint> VisitedKeyPoints { get; set; } = new();
         public List<TouristAttendance> TouristAttendances { get; set; } = new();
@@ -19,13 +19,15 @@ namespace BookingApp.Model
         public bool IsActive { get; set; }
         public bool IsFinished { get; set; }
 
-        private TourRepository _tourRepository = new TourRepository();
+
+        public Tour Tour { get; set; }
 
         public TourExecution() { }
 
         public TourExecution(Tour tour, DateTime startTime)
         {
             Tour = tour;
+            TourId = Tour.Id;
             StartTime = startTime;
             IsActive = true;
             IsFinished = false;
@@ -36,7 +38,7 @@ namespace BookingApp.Model
             string[] csvValues =
             {
                 Id.ToString(),
-                Tour.Id.ToString(),
+                TourId.ToString(),
                 StartTime.ToString("g"),
                 string.Join(";", VisitedKeyPoints.Select(kp => kp.ToCSV())),
                 string.Join(";", TouristAttendances.Select(ta => ta.ToCSV())),
@@ -50,7 +52,7 @@ namespace BookingApp.Model
         public void FromCSV(string[] values)
         {
             Id = Convert.ToInt32(values[0]);
-            Tour = _tourRepository.GetById(Convert.ToInt32(values[1]));
+            TourId = Convert.ToInt32(values[1]);
             StartTime = DateTime.Parse(values[2]);
 
             VisitedKeyPoints = string.IsNullOrWhiteSpace(values[3])

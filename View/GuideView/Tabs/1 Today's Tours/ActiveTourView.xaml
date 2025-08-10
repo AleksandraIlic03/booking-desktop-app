@@ -98,18 +98,22 @@
                         <DataGridTextColumn
                             Width="90"
                             Binding="{Binding FirstName}"
+                            ElementStyle="{StaticResource DataGridTextBlockStyle}"
                             Header="Name" />
                         <DataGridTextColumn
                             Width="100"
                             Binding="{Binding LastName}"
+                            ElementStyle="{StaticResource DataGridTextBlockStyle}"
                             Header="Surname" />
                         <DataGridTextColumn
                             Width="120"
                             Binding="{Binding PhoneNumber}"
+                            ElementStyle="{StaticResource DataGridTextBlockStyle}"
                             Header="Phone" />
                         <DataGridTextColumn
                             Width="*"
                             Binding="{Binding Age}"
+                            ElementStyle="{StaticResource DataGridTextBlockStyle}"
                             Header="Age" />
                     </DataGrid.Columns>
                 </DataGrid>

@@ -17,20 +17,31 @@ namespace BookingApp.Repository
 
         private List<TourExecution> _tour_executions;
 
+        private readonly TourRepository _tourRepository = new TourRepository();
+
         public TourExecutionRepository()
         {
             _serializer = new Serializer<TourExecution>();
             _tour_executions = _serializer.FromCSV(FilePath);
+            foreach (var exec in _tour_executions)
+            {
+                exec.Tour = _tourRepository.GetById(exec.TourId);
+            }
         }
 
         public List<TourExecution> GetAll()
         {
-            return _serializer.FromCSV(FilePath);
+            _tour_executions = _serializer.FromCSV(FilePath);
+            foreach (var exec in _tour_executions)
+            {
+                exec.Tour = _tourRepository.GetById(exec.TourId);
+            }
+            return _tour_executions;
         }
 
         public TourExecution Save(TourExecution tourExecution)
         {
-            _tour_executions = _serializer.FromCSV(FilePath);
+            _tour_executions = GetAll();
 
             var existing = _tour_executions.FirstOrDefault(e =>
                 e.Tour.Id == tourExecution.Tour.Id &&
@@ -54,7 +65,7 @@ namespace BookingApp.Repository
 
         public int NextId()
         {
-            _tour_executions = _serializer.FromCSV(FilePath);
+            _tour_executions = GetAll();
             if (_tour_executions.Count < 1)
             {
                 return 1;

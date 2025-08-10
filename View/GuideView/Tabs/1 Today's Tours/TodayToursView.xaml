@@ -75,26 +75,32 @@
                 <DataGridTextColumn
                     Width="*"
                     Binding="{Binding Name}"
+                    ElementStyle="{StaticResource DataGridTextBlockStyle}"
                     Header="Name" />
                 <DataGridTextColumn
                     Width="*"
                     Binding="{Binding Location}"
+                    ElementStyle="{StaticResource DataGridTextBlockStyle}"
                     Header="Location" />
                 <DataGridTextColumn
                     Width="*"
                     Binding="{Binding NextActiveStartTime, StringFormat={}{0:dd/MM/yyyy - HH:mm}}"
+                    ElementStyle="{StaticResource DataGridTextBlockStyle}"
                     Header="First appointment" />
                 <DataGridTextColumn
                     Width="*"
                     Binding="{Binding Duration}"
+                    ElementStyle="{StaticResource DataGridTextBlockStyle}"
                     Header="Attendance" />
                 <DataGridTextColumn
                     Width="*"
                     Binding="{Binding Language.DisplayName}"
+                    ElementStyle="{StaticResource DataGridTextBlockStyle}"
                     Header="Language" />
                 <DataGridTextColumn
                     Width="*"
                     Binding="{Binding Capacity}"
+                    ElementStyle="{StaticResource DataGridTextBlockStyle}"
                     Header="Capacity" />
             </DataGrid.Columns>
         </DataGrid>

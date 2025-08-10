@@ -52,7 +52,7 @@ namespace BookingApp.View
             FinishedExecutions = new ObservableCollection<TourExecution>(
                 _executionRepository
                     .GetFinished()
-                    .Where(e => userTourIds.Contains(e.Tour.Id))
+                    .Where(e => userTourIds.Contains(e.Tour.Id)).OrderByDescending(e => e.TouristAttendances.Count)
             );
 
             FinishedTours = new ObservableCollection<Tour>(userTours.Where(t => FinishedExecutions.Any(e => e.Tour.Id == t.Id)));
