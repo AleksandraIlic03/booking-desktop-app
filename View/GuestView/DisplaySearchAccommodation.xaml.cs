@@ -110,12 +110,13 @@ namespace BookingApp.View
         {
             var filtered = _accommodations.Where(a =>
                 (string.IsNullOrEmpty(parameters.Name) || a.Name.ToLower().Contains(parameters.Name)) &&
-                (string.IsNullOrEmpty(parameters.City) || a.Location.City.ToLower().Contains(parameters.City)) &&
-                (string.IsNullOrEmpty(parameters.Country) || a.Location.Country.ToLower().Contains(parameters.Country)) &&
+                (string.IsNullOrEmpty(parameters.City) || (a.Location != null && a.Location.City != null && a.Location.City.ToLower().Contains(parameters.City))) &&
+                (string.IsNullOrEmpty(parameters.Country) || (a.Location != null && a.Location.Country != null && a.Location.Country.ToLower().Contains(parameters.Country))) &&
                 (string.IsNullOrEmpty(parameters.Type) || (a.Type != null && a.Type.Name.ToLower() == parameters.Type)) &&
                 (parameters.Guests == 0 || parameters.Guests <= a.MaxGuests) &&
                 (parameters.Days == 0 || parameters.Days >= a.MinReservationDays)
             ).ToList();
+
 
             _filteredAccommodations.Clear();
             foreach (var acc in filtered)

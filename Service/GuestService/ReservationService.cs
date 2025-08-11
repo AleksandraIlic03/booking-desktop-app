@@ -9,7 +9,7 @@ namespace BookingApp.Service.GuestService
 {
     public class ReservationService
     {
-        private readonly ReservationRepository _reservationRepository;
+        private readonly IReservationRepository _reservationRepository = new ReservationRepository();
 
         public ReservationService()
         {

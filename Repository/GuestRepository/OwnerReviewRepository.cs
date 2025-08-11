@@ -8,7 +8,7 @@ using System.Windows.Controls;
 
 namespace BookingApp.Repository.GuestRepository
 {
-    public class OwnerReviewRepository 
+    public class OwnerReviewRepository : IOwnerReviewRepository
     {
         private const string FilePath = "../../../Resources/Data/owner_reviews.csv";
         private readonly Serializer<OwnerReview> _serializer;

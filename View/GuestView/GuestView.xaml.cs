@@ -36,7 +36,7 @@ namespace BookingApp.View
             _user = user;
             UsernameTextBlock.Text = $"{_user.Username}";
 
-            SearchCommand = new RelayCommand(o => OpenSearchResults());
+            SearchCommand = new RelayCommand<object>(_ => OpenSearchResults());
 
             LoadFavoriteAccommodations();
         }
