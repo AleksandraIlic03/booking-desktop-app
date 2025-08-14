@@ -47,8 +47,7 @@ namespace BookingApp.View
 
         private void GuideLanguage_StarClicked(object sender, MouseButtonEventArgs e)
         {
-            var star = (sender as System.Windows.Controls.Image)?.DataContext as Star;
-            if (star != null)
+            if ((sender as System.Windows.Controls.Image)?.DataContext is Star star)
             {
                 LoadStars(GuideLanguageStars, star.Index + 1);
             }

@@ -38,7 +38,7 @@ namespace BookingApp.Model.GuideModel
             {
                 Id.ToString(),
                 Tour.Id.ToString(),
-                StartTime.ToString("dd.MM.yyyy HH:mm"),
+                StartTime.ToString("yyyy-MM-ddTHH:mm"),
                 string.Join(";", VisitedKeyPoints.Select(kp => kp.ToCSV())),
                 string.Join(";", TouristAttendances.Select(ta => ta.ToCSV())),
                 string.Join(";", Tourists.Select(t => t.ToCSV())),
@@ -52,7 +52,7 @@ namespace BookingApp.Model.GuideModel
         {
             Id = Convert.ToInt32(values[0]);
             Tour = _tourRepository.GetById(Convert.ToInt32(values[1]));
-            StartTime = DateTime.ParseExact(values[2],"dd.MM.yyyy HH:mm", System.Globalization.CultureInfo.InvariantCulture);
+            StartTime = DateTime.ParseExact(values[2], "yyyy-MM-ddTHH:mm", System.Globalization.CultureInfo.InvariantCulture);
 
             VisitedKeyPoints = string.IsNullOrWhiteSpace(values[3])
                 ? new List<KeyPoint>()

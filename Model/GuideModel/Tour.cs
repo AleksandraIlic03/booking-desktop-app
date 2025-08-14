@@ -64,7 +64,7 @@ namespace BookingApp.Model
                     Language.Name,
                     Capacity.ToString(),
                     string.Join(";", KeyPoints.Select(kp => kp.ToCSV())),
-                    string.Join(";", StartTimes.Select(st => st.ToString("dd/MM/yyyy HH:mm"))),
+                    string.Join(";", StartTimes.Select(st => st.ToString("dd.MM.yyyy HH:mm"))),
                     Duration.ToString(),
                     string.Join(";", ImagePaths.Select(kp => kp.ToString())),
                     GuideId.ToString()
@@ -82,7 +82,7 @@ namespace BookingApp.Model
             Language = CultureInfo.GetCultureInfo(values[4]);
             Capacity = Convert.ToInt32(values[5]);
             KeyPoints = values[6].Split(';').Select(KeyPoint.FromCSV).ToList();
-            StartTimes = values[7].Split(';').Select(s => DateTime.ParseExact(s, "dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture)).ToList();
+            StartTimes = values[7].Split(';').Select(s => DateTime.ParseExact(s, "dd.MM.yyyy HH:mm", CultureInfo.InvariantCulture)).ToList();
             Duration = TimeSpan.Parse(values[8]);
             ImagePaths = values[9].Split(";").ToList();
             GuideId = Convert.ToInt32(values[10]);

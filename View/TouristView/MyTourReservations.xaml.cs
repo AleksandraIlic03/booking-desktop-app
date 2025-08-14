@@ -18,6 +18,7 @@ using BookingApp.Model.TouristModel;
 using BookingApp.Repository;
 using BookingApp.Repository.GuideRepository;
 using BookingApp.Repository.TouristRepository;
+using BookingApp.View.TouristView;
 
 namespace BookingApp.View
 {
@@ -26,6 +27,7 @@ namespace BookingApp.View
     /// </summary>
     public partial class MyTourReservations : Window
     {
+        public User LoggedInUser { get; set; }
         public ObservableCollection<Model.TourReservation> Reservations { get; set; }
         public ObservableCollection<TourReservationDisplay> ReservationsDisplay { get; set; }
         public ObservableCollection<TourExecution> PastTours { get; set; }
@@ -41,9 +43,10 @@ namespace BookingApp.View
 
 
 
-        public MyTourReservations()
+        public MyTourReservations(User user)
         {
             InitializeComponent();
+            LoggedInUser = user;
             Title = "My Tour Reservations";
             DataContext = this;
             _reservationRepository = new TourReservationRepository();
@@ -69,6 +72,19 @@ namespace BookingApp.View
         {
             TourRatingForm ratingForm = new TourRatingForm(SelectedTourExecution);
             ratingForm.ShowDialog();
+        }
+
+        private void View_Click(object sender, RoutedEventArgs e)
+        {
+            TourInfoTracker tourInfoTracker = new TourInfoTracker();
+            tourInfoTracker.Show();
+        }
+
+        private void Home_Click(object sender, RoutedEventArgs e)
+        {
+            TouristHome touristHome = new TouristHome(LoggedInUser);
+            touristHome.Show();
+            Close();
         }
     }
 }

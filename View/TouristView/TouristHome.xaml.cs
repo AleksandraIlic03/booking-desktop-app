@@ -44,7 +44,7 @@ namespace BookingApp.View
 
         private void TourReservations_Click(object sender, RoutedEventArgs e)
         {
-            MyTourReservations myTourReservations = new MyTourReservations();
+            MyTourReservations myTourReservations = new MyTourReservations(LoggedInUser);
             myTourReservations.Show();
             Close();
         }
