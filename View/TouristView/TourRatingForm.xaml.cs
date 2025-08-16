@@ -14,72 +14,126 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using Microsoft.Win32;
+using System.ComponentModel;
+using System.Runtime.CompilerServices;
 
 namespace BookingApp.View
 {
     /// <summary>
     /// Interaction logic for TourRatingForm.xaml
     /// </summary>
-    public partial class TourRatingForm : Window
+    public partial class TourRatingForm : Window, INotifyPropertyChanged
     {
-        public ObservableCollection<Star> GuideKnowledgeStars { get; set; } = new();
-        public ObservableCollection<Star> GuideLanguageStars { get; set; } = new();
-        public ObservableCollection<Star> TourLikeabilityStars { get; set; } = new();
+        /*public ObservableCollection<StarItem> GuideKnowledgeStars { get; set; }
+        public ObservableCollection<StarItem> GuideLanguageStars { get; set; }
+        public ObservableCollection<StarItem> TourLikeabilityStars { get; set; }*/
 
-        public TourExecution TourExecution { get; set; }
-        public TourRatingForm(TourExecution tourExecution)
+        public TourExecution SelectedTourExecution { get; set; }
+
+        private const string FilledStarPath = "/Resources/Images/star.png";
+        private const string EmptyStarPath = "/Resources/Images/empty_star.png";
+
+        public event PropertyChangedEventHandler PropertyChanged;
+
+        public TourRatingForm(TourExecution selectedTourExecution)
         {
             InitializeComponent();
-            Title = "Rate Tour";
             DataContext = this;
-            TourExecution = tourExecution;
-            InitializeStars();
+
+            /*GuideKnowledgeStars = CreateStarCollection(0);
+            GuideLanguageStars = CreateStarCollection(0);
+            TourLikeabilityStars = CreateStarCollection(0);*/
+            SelectedTourExecution = selectedTourExecution;
         }
 
-        private void GuideKnowledge_StarClicked(object sender, MouseButtonEventArgs e)
+        /*private ObservableCollection<StarItem> CreateStarCollection(int rating)
         {
-            var star = (sender as System.Windows.Controls.Image)?.DataContext as Star;
-            if (star != null)
+            var stars = new ObservableCollection<StarItem>();
+            for (int i = 1; i <= 5; i++)
             {
-                LoadStars(GuideKnowledgeStars, star.Index + 1);
-            }
-        }
-
-        private void GuideLanguage_StarClicked(object sender, MouseButtonEventArgs e)
-        {
-            if ((sender as System.Windows.Controls.Image)?.DataContext is Star star)
-            {
-                LoadStars(GuideLanguageStars, star.Index + 1);
-            }
-        }
-
-        private void TourLikeability_StarClicked(object sender, MouseButtonEventArgs e)
-        {
-            var star = (sender as System.Windows.Controls.Image)?.DataContext as Star;
-            if (star != null)
-            {
-                LoadStars(TourLikeabilityStars, star.Index + 1);
-            }
-        }
-
-        private void LoadStars(ObservableCollection<Star> stars, int value)
-        {
-            stars.Clear();
-            for (int i = 0; i < 5; i++)
-            {
-                stars.Add(new Star
+                stars.Add(new StarItem
                 {
-                    Index = i,
-                    Icon = i < value ? "Resources/Images/star.png" : "Resources/Images/empty_star.png"
+                    Value = i,
+                    IsFilled = i <= rating,
+                    ImagePath = i <= rating ? FilledStarPath : EmptyStarPath
                 });
             }
+            return stars;
         }
 
-        private void InitializeStars()
+        private void UpdateStars(ObservableCollection<StarItem> stars, int selectedValue)
         {
-            LoadStars(GuideKnowledgeStars, 0);
-            LoadStars(GuideLanguageStars, 0);
-            LoadStars(TourLikeabilityStars, 0);
+            foreach (var star in stars)
+            {
+                star.IsFilled = star.Value <= selectedValue;
+                star.ImagePath = star.IsFilled ? FilledStarPath : EmptyStarPath;
+            }
+        }
+
+        private void Star_Click(object sender, MouseButtonEventArgs e)
+        {
+            if (sender is System.Windows.Controls.Image img && img.DataContext is StarItem star)
+            {
+                if (GuideKnowledgeStars.Contains(star))
+                {
+                    UpdateStars(GuideKnowledgeStars, star.Value);
+                    OnPropertyChanged(nameof(GuideKnowledgeStars));
+                }
+                else if (GuideLanguageStars.Contains(star))
+                {
+                    UpdateStars(GuideLanguageStars, star.Value);
+                    OnPropertyChanged(nameof(GuideLanguageStars));
+                }
+                else if (TourLikeabilityStars.Contains(star))
+                {
+                    UpdateStars(TourLikeabilityStars, star.Value);
+                    OnPropertyChanged(nameof(TourLikeabilityStars));
+                }
+            }
+        }
+
+        */
+        private void Browse_Click(object sender, RoutedEventArgs e)
+        {
+            OpenFileDialog dlg = new OpenFileDialog();
+            dlg.Filter = "Image Files|*.jpg;*.jpeg;*.png;*.bmp";
+            if (dlg.ShowDialog() == true)
+            {
+                PicturePathBox.Text = dlg.FileName;
+            }
+        }
+
+        private void Submit_Click(object sender, RoutedEventArgs e)
+        {
+            /*int guideKnowledge = GetRatingValue(GuideKnowledgeStars);
+            int guideLanguage = GetRatingValue(GuideLanguageStars);
+            int tourLikeability = GetRatingValue(TourLikeabilityStars);*/
+
+            string comments = CommentsBox.Text;
+            string picturePath = PicturePathBox.Text;
+
+            MessageBox.Show(
+                /*$"Guide Knowledge: {guideKnowledge}\n" +
+                $"Guide Language: {guideLanguage}\n" +
+                $"Tour Likeability: {tourLikeability}\n" +*/
+                $"Comments: {comments}\n" +
+                $"Picture: {picturePath}");
+
+            Close();
+        }
+
+        /*private int GetRatingValue(ObservableCollection<StarItem> stars)
+        {
+            int value = 0;
+            foreach (var s in stars)
+                if (s.IsFilled) value++;
+            return value;
+        }*/
+
+        private void OnPropertyChanged([CallerMemberName] string propertyName = null)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
     }
 }
