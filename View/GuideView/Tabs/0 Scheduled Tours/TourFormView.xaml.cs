@@ -1,6 +1,6 @@
 ﻿using BookingApp.Model;
 using BookingApp.Model.GuideModel;
-using BookingApp.Model.OwnerModel;
+using BookingApp.ViewModel;
 using BookingApp.Repository.GuideRepository;
 using BookingApp.Repository.OwnerRepository;
 using System;
@@ -15,7 +15,7 @@ using System.Windows.Media;
 
 namespace BookingApp.View
 {
-    public partial class TourForm : Window, INotifyPropertyChanged
+    public partial class TourFormView : Window, INotifyPropertyChanged
     {
         private readonly TourRepository _repository;
         public Tour SelectedTour { get; set; }
@@ -201,7 +201,7 @@ namespace BookingApp.View
         protected void OnPropertyChanged([CallerMemberName] string n = "") =>
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(n));
 
-        public TourForm(int guideId)
+        public TourFormView(int guideId)
         {
             InitializeComponent();
             Title = "Create new tour";
@@ -213,7 +213,7 @@ namespace BookingApp.View
             SelectedLanguage = CultureInfo.GetCultureInfo("en-US");
         }
 
-        public TourForm(Tour selectedTour)
+        public TourFormView(Tour selectedTour)
         {
             InitializeComponent();
             DataContext = this;
@@ -258,7 +258,7 @@ namespace BookingApp.View
         {
             if (!string.IsNullOrWhiteSpace(NewKeyPoint))
             {
-                KeyPoints.Add(new KeyPoint { Order = KeyPoints.Count+1, Name = NewKeyPoint });
+                KeyPoints.Add(new KeyPoint { Order = KeyPoints.Count + 1, Name = NewKeyPoint });
                 NewKeyPoint = "";
                 OnPropertyChanged(nameof(NewKeyPoint));
             }
@@ -349,7 +349,7 @@ namespace BookingApp.View
                 }
                 else MarkValid(KeyPointBox);
 
-                if (StartTimes.Count <1)
+                if (StartTimes.Count < 1)
                 {
                     MarkInvalid(StartTimeBox, "There must be at least one start time of the tour");
                     error++;
@@ -372,12 +372,12 @@ namespace BookingApp.View
 
                 if (error == 0)
                 {
-                    return true; 
+                    return true;
                 }
                 return false;
             }
         }
-        
+
         private void MarkInvalid(Control box, string toolTipMessage)
         {
             box.BorderBrush = Brushes.Red;

@@ -52,21 +52,19 @@
             <Button
                 Click="ShowCreateTourForm"
                 Content="Create"
-                Style="{StaticResource GreenButton}"
-                Template="{StaticResource BasicButton}" />
+                Style="{StaticResource StandardButton}" />
 
             <Button
                 Margin="35,0,0,0"
                 Click="ShowViewTourForm"
                 Content="View"
-                Style="{StaticResource GreenButton}"
-                Template="{StaticResource BasicButton}" />
+                Style="{StaticResource StandardButton}" />
 
             <Button
                 Margin="35,0,0,0"
+                Click="ShowCancelTourForm"
                 Content="Cancel"
-                Style="{StaticResource GreenButton}"
-                Template="{StaticResource BasicButton}" />
+                Style="{StaticResource StandardRedButton}" />
 
         </StackPanel>
 
@@ -81,26 +79,32 @@
                 <DataGridTextColumn
                     Width="*"
                     Binding="{Binding Name}"
+                    ElementStyle="{StaticResource DataGridTextBlockStyle}"
                     Header="Name" />
                 <DataGridTextColumn
                     Width="*"
                     Binding="{Binding Location}"
+                    ElementStyle="{StaticResource DataGridTextBlockStyle}"
                     Header="Location" />
                 <DataGridTextColumn
                     Width="*"
-                    Binding="{Binding StartTimes[0], StringFormat={}{0:dd/MM/yyyy - HH:mm}}"
+                    Binding="{Binding NextActiveStartTime, StringFormat={}{0:dd/MM/yyyy - HH:mm}}"
+                    ElementStyle="{StaticResource DataGridTextBlockStyle}"
                     Header="First appointment" />
                 <DataGridTextColumn
                     Width="*"
                     Binding="{Binding Duration}"
+                    ElementStyle="{StaticResource DataGridTextBlockStyle}"
                     Header="Tour Duration" />
                 <DataGridTextColumn
                     Width="*"
                     Binding="{Binding Language.DisplayName}"
+                    ElementStyle="{StaticResource DataGridTextBlockStyle}"
                     Header="Language" />
                 <DataGridTextColumn
                     Width="*"
                     Binding="{Binding Capacity}"
+                    ElementStyle="{StaticResource DataGridTextBlockStyle}"
                     Header="Capacity" />
             </DataGrid.Columns>
         </DataGrid>

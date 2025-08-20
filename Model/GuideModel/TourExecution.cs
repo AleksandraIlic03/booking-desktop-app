@@ -12,7 +12,7 @@ namespace BookingApp.Model.GuideModel
     public class TourExecution : ISerializable
     {
         public int Id { get; set; }
-        public Tour Tour { get; set; }
+        public int TourId { get; set; }
         public DateTime StartTime { get; set; }
         public List<KeyPoint> VisitedKeyPoints { get; set; } = new();
         public List<TouristAttendance> TouristAttendances { get; set; } = new();
@@ -20,13 +20,15 @@ namespace BookingApp.Model.GuideModel
         public bool IsActive { get; set; }
         public bool IsFinished { get; set; }
 
-        private TourRepository _tourRepository = new TourRepository();
+
+        public Tour Tour { get; set; }
 
         public TourExecution() { }
 
         public TourExecution(Tour tour, DateTime startTime)
         {
             Tour = tour;
+            TourId = Tour.Id;
             StartTime = startTime;
             IsActive = true;
             IsFinished = false;

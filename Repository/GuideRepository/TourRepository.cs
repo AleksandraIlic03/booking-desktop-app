@@ -1,5 +1,7 @@
 ﻿using BookingApp.Model;
 using BookingApp.Model.GuideModel;
+using BookingApp.Model.OwnerModel;
+using BookingApp.Repository.OwnerRepository;
 using BookingApp.Serializer;
 using System;
 using System.Collections.Generic;
@@ -36,6 +38,28 @@ namespace BookingApp.Repository.GuideRepository
             _tours.Add(tour);
             _serializer.ToCSV(FilePath, _tours);
             return tour;
+        }
+
+        public Tour Update(Tour tour)
+        {
+            _tours = _serializer.FromCSV(FilePath);
+            Tour current = _tours.Find(t => t.Id == tour.Id);
+            int index = _tours.IndexOf(current);
+            _tours.Remove(current);
+            _tours.Insert(index, tour);
+            _serializer.ToCSV(FilePath, _tours);
+            return tour;
+        }
+
+        public void Delete(Tour tour)
+        {
+            _tours = _serializer.FromCSV(FilePath);
+            Tour found = _tours.Find(a => a.Id == tour.Id);
+            if (found != null)
+            {
+                _tours.Remove(found);
+                _serializer.ToCSV(FilePath, _tours);
+            }
         }
 
         public int NextId()
