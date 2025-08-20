@@ -18,6 +18,7 @@ using BookingApp.Model.TouristModel;
 using BookingApp.Repository;
 using BookingApp.Repository.GuideRepository;
 using BookingApp.Repository.TouristRepository;
+using BookingApp.View.TouristView;
 
 namespace BookingApp.View
 {
@@ -26,29 +27,33 @@ namespace BookingApp.View
     /// </summary>
     public partial class MyTourReservations : Window
     {
+        public User LoggedInUser { get; set; }
         public ObservableCollection<Model.TourReservation> Reservations { get; set; }
         public ObservableCollection<TourReservationDisplay> ReservationsDisplay { get; set; }
-        public ObservableCollection<TourExecution> PastTours { get; set; }
+        public ObservableCollection<TourRatingDisplay> PastTours { get; set; }
 
         private readonly TourReservationRepository _reservationRepository;
         private readonly TourRepository _tourRepository;
         private readonly TourExecutionRepository _tourExecutionRepository;
-        public Model.TourReservation SelectedReservation { get; set; }
-        public TourExecution SelectedTourExecution { get; set; }
+        private readonly TourReviewRepository _tourReviewRepository;
+        //public Model.TourReservation SelectedReservation { get; set; }
+
+        public TourRatingDisplay SelectedTourRating { get; set; }
+        public TourReservationDisplay SelectedReservationDisplay { get; set; }
+        //public TourExecution SelectedTourExecution { get; set; }
 
         List<Tour> Tours { get; set; }
 
-
-
-
-        public MyTourReservations()
+        public MyTourReservations(User user)
         {
             InitializeComponent();
+            LoggedInUser = user;
             Title = "My Tour Reservations";
             DataContext = this;
             _reservationRepository = new TourReservationRepository();
             _tourRepository = new TourRepository();
             _tourExecutionRepository = new TourExecutionRepository();
+            _tourReviewRepository = new TourReviewRepository();
             Tours = _tourRepository.GetAll();
             Reservations = new ObservableCollection<Model.TourReservation>(_reservationRepository.GetAll());
             ReservationsDisplay = new ObservableCollection<TourReservationDisplay>(
@@ -60,15 +65,45 @@ namespace BookingApp.View
                     Date = r.ReservationDate.Date,
                     Time = r.ReservationDate.TimeOfDay.ToString(@"hh\:mm"),
                 }));
+            var pastTourExecutions = _tourExecutionRepository.GetAll()
+                .Where(te => te.IsFinished);
+            
+            PastTours = new ObservableCollection<TourRatingDisplay>(pastTourExecutions.Select(r => new TourRatingDisplay
+            {
+                ExecutionId = r.Id,
+                Name = r.Tour.Name,
+                Location = r.Tour.Location.ToString(),
+                StartTime = r.StartTime,
+                Rating = double.Round((_tourReviewRepository.GetByExecutionId(r.Id)[0].TourInterestingness +
+                         _tourReviewRepository.GetByExecutionId(r.Id)[0].GuideLanguage +
+                         _tourReviewRepository.GetByExecutionId(r.Id)[0].GuideKnowledge) / 3.0, 2)
+            }));
 
-            PastTours = new ObservableCollection<TourExecution>(_tourExecutionRepository.GetAll()
-                .Where(te => te.IsFinished));
         }
 
         private void Rating_Click(object sender, RoutedEventArgs e)
         {
-            TourRatingForm ratingForm = new TourRatingForm(SelectedTourExecution);
+            if (SelectedTourRating == null)
+            {
+                MessageBox.Show("Please select a tour to rate.");
+                return;
+            }
+            var temp = _tourExecutionRepository.GetById(SelectedTourRating.ExecutionId);
+            TourRatingForm ratingForm = new TourRatingForm(temp);
             ratingForm.ShowDialog();
+        }
+
+        private void View_Click(object sender, RoutedEventArgs e)
+        {
+            TourInfoTracker tourInfoTracker = new TourInfoTracker();
+            tourInfoTracker.Show();
+        }
+
+        private void Home_Click(object sender, RoutedEventArgs e)
+        {
+            TouristHome touristHome = new TouristHome(LoggedInUser);
+            touristHome.Show();
+            Close();
         }
     }
 }

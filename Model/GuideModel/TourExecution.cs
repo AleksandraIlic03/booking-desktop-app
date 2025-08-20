@@ -39,8 +39,8 @@ namespace BookingApp.Model.GuideModel
             string[] csvValues =
             {
                 Id.ToString(),
-                TourId.ToString(),
-                StartTime.ToString("g"),
+                Tour.Id.ToString(),
+                StartTime.ToString("yyyy-MM-ddTHH:mm"),
                 string.Join(";", VisitedKeyPoints.Select(kp => kp.ToCSV())),
                 string.Join(";", TouristAttendances.Select(ta => ta.ToCSV())),
                 string.Join(";", Tourists.Select(t => t.ToCSV())),
@@ -53,9 +53,8 @@ namespace BookingApp.Model.GuideModel
         public void FromCSV(string[] values)
         {
             Id = Convert.ToInt32(values[0]);
-
-            TourId = Convert.ToInt32(values[1]);
-            StartTime = DateTime.Parse(values[2]);
+            Tour = _tourRepository.GetById(Convert.ToInt32(values[1]));
+            StartTime = DateTime.ParseExact(values[2], "yyyy-MM-ddTHH:mm", System.Globalization.CultureInfo.InvariantCulture);
 
             VisitedKeyPoints = string.IsNullOrWhiteSpace(values[3])
                 ? new List<KeyPoint>()

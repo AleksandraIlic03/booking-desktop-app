@@ -1,4 +1,5 @@
-﻿using BookingApp.Model.GuideModel;
+﻿using BookingApp.Model;
+using BookingApp.Model.GuideModel;
 using BookingApp.Serializer;
 using System;
 using System.Collections.Generic;
@@ -83,6 +84,12 @@ namespace BookingApp.Repository.GuideRepository
         public List<TourExecution> GetFinished()
         {
             return GetAll().Where(e => e.IsFinished).ToList();
+        }
+
+        public TourExecution GetById(int id)
+        {
+            _tour_executions = _serializer.FromCSV(FilePath);
+            return _tour_executions.Find(c => c.Id == id);
         }
     }
 }

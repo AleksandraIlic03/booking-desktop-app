@@ -63,6 +63,7 @@ namespace BookingApp.Repository.TouristRepository
 
         public List<TourReview> GetByExecutionId(int executionId)
         {
+            _tour_reviews = _serializer.FromCSV(FilePath);
             return _tour_reviews.Where(r => r.ExecutionId == executionId).ToList();
         }
     }

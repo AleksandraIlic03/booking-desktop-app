@@ -19,7 +19,23 @@ namespace BookingApp.Model.TouristModel
         public int GuideLanguage {  get; set; }
         public int TourInterestingness {  get; set; }
         public string Comment { get; set; }
+        public string ImagePath { get; set; } = string.Empty; // Optional field for image path
         public bool IsValid { get; set; }
+
+        public TourReview(int executionId, TouristInfo tourist, KeyPoint joinedAt,
+            int guideKnowledge, int guideLanguage, int tourInteresstingness, string comment,string imagePath, bool isValid)
+        {
+            ExecutionId = executionId;
+            Tourist = tourist;
+            JoinedAt = joinedAt;
+            GuideKnowledge = guideKnowledge;
+            GuideLanguage = guideLanguage;
+            TourInterestingness = tourInteresstingness;
+            Comment = comment;
+            ImagePath = imagePath;
+            IsValid = isValid;
+        }
+        public TourReview() { }
 
         public string[] ToCSV()
         {
@@ -33,6 +49,7 @@ namespace BookingApp.Model.TouristModel
                 GuideLanguage.ToString(),
                 TourInterestingness.ToString(),
                 Comment,
+                ImagePath,
                 IsValid.ToString()
             };
 
@@ -49,7 +66,8 @@ namespace BookingApp.Model.TouristModel
             GuideLanguage = Convert.ToInt32(values[5]);
             TourInterestingness = Convert.ToInt32(values[6]);
             Comment = values[7];
-            IsValid = Convert.ToBoolean(values[8]);
+            ImagePath = values[8];
+            IsValid = Convert.ToBoolean(values[9]);
         }
 
     }
