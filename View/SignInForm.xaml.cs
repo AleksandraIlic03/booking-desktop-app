@@ -72,7 +72,7 @@ namespace BookingApp.View
                         break;
 
                     case "vodic":
-                        var guideHome = new GuideHome(user);
+                        var guideHome = new GuideHomeView(user);
                         guideHome.Show();
                         this.Close();
                         break;

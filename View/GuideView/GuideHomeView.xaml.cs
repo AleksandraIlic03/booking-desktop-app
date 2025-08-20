@@ -13,7 +13,7 @@ using System.Windows.Threading;
 
 namespace BookingApp.View
 {
-    public partial class GuideHome : Window
+    public partial class GuideHomeView : Window
     {
         public User LoggedInUser { get; set; }
 
@@ -22,7 +22,7 @@ namespace BookingApp.View
 
         public TourExecution CurrentActiveExecution { get; set; }
 
-        public GuideHome(User user)
+        public GuideHomeView(User user)
         {
             InitializeComponent();
             SetStatusBarClock();

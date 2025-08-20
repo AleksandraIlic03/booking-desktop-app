@@ -1,5 +1,5 @@
 ﻿using BookingApp.Model.GuideModel;
-using BookingApp.Repository;
+using BookingApp.Repository.GuideRepository;
 using BookingApp.Serializer;
 using System;
 using System.Collections.Generic;
@@ -10,7 +10,7 @@ using System.Reflection.Emit;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace BookingApp.Model
+namespace BookingApp.Model.GuideModel
 {
     public class Tour : ISerializable
     {
@@ -25,19 +25,8 @@ namespace BookingApp.Model
         public TimeSpan Duration { get; set; }
         public List<string> ImagePaths { get; set; }
         public int GuideId { get; set; }
-        public DateTime NextActiveStartTime
-        {
-            get
-            {
-                var now = DateTime.Now;
-                var _executionRepository = new TourExecutionRepository();
-                return StartTimes
-                    .Where(dt => !_executionRepository.IsFinished(Id, dt))
-                    .OrderBy(dt => dt)
-                    .FirstOrDefault();
-            }
-        }
-        
+        public DateTime? NextActiveStartTime { get; set; }
+
         public Tour() { }
         public Tour(string name, Location location, string description, CultureInfo language, int capacity, List<KeyPoint> keyPoints, List<DateTime> startTimes, TimeSpan duration, List<string> imagePaths, int guideId)
         {

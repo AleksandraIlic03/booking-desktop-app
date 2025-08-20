@@ -98,18 +98,22 @@
                         <DataGridTextColumn
                             Width="90"
                             Binding="{Binding FirstName}"
+                            ElementStyle="{StaticResource DataGridTextBlockStyle}"
                             Header="Name" />
                         <DataGridTextColumn
                             Width="100"
                             Binding="{Binding LastName}"
+                            ElementStyle="{StaticResource DataGridTextBlockStyle}"
                             Header="Surname" />
                         <DataGridTextColumn
                             Width="120"
                             Binding="{Binding PhoneNumber}"
+                            ElementStyle="{StaticResource DataGridTextBlockStyle}"
                             Header="Phone" />
                         <DataGridTextColumn
                             Width="*"
                             Binding="{Binding Age}"
+                            ElementStyle="{StaticResource DataGridTextBlockStyle}"
                             Header="Age" />
                     </DataGrid.Columns>
                 </DataGrid>
@@ -122,29 +126,25 @@
                     Margin="0,0,0,30"
                     Click="AddTouristToKP"
                     Content="Add"
-                    Style="{StaticResource GreenButton}"
-                    Template="{StaticResource BasicButton}" />
+                    Style="{StaticResource StandardButton}" />
 
                 <Button
                     Margin="0,0,0,30"
                     Click="AddAllToKP"
                     Content="Add All"
-                    Style="{StaticResource GreenButton}"
-                    Template="{StaticResource BasicButton}" />
+                    Style="{StaticResource StandardButton}" />
 
                 <Button
                     Margin="0,0,0,30"
                     Click="ShowRemoveTourist"
                     Content="Remove"
-                    Style="{StaticResource GreenButton}"
-                    Template="{StaticResource BasicButton}" />
+                    Style="{StaticResource StandardRedButton}" />
 
                 <Button
                     Margin="0,0,0,30"
                     Click="FinishTour"
                     Content="Finish"
-                    Style="{StaticResource GreenButton}"
-                    Template="{StaticResource BasicButton}" />
+                    Style="{StaticResource StandardRedButton}" />
 
             </StackPanel>
 

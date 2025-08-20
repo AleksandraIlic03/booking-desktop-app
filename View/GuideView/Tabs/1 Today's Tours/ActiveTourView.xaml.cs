@@ -32,8 +32,8 @@ namespace BookingApp.View
 
         private readonly TourExecutionRepository _executionRepository;
 
-        private GuideHome _parentWindow;
-        public ActiveTourView(User user, TourExecution execution, Tour selectedTour, GuideHome parent)
+        private GuideHomeView _parentWindow;
+        public ActiveTourView(User user, TourExecution execution, Tour selectedTour, GuideHomeView parent)
         {
             InitializeComponent();
             DataContext = this;

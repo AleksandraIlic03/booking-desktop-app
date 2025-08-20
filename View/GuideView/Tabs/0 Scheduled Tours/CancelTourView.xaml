@@ -1,0 +1,71 @@
+﻿<Window
+    x:Class="BookingApp.View.CancelTourView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:BookingApp.View"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="Cancel Tour Appointment"
+    Width="500"
+    Height="400"
+    Background="#393E46"
+    mc:Ignorable="d">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Label
+            Grid.Row="0"
+            Margin="0,0,0,20"
+            HorizontalAlignment="Center"
+            Content="Cancel Tour Appointment"
+            FontSize="22"
+            Style="{StaticResource BoldLabel}" />
+
+        <TextBlock
+            Grid.Row="1"
+            Margin="0,0,0,15"
+            FontFamily="Segoe UI"
+            Foreground="White"
+            Text="Select an appointment to cancel (only appointments 48+ hours away can be cancelled):"
+            TextWrapping="Wrap" />
+
+        <ListBox
+            Name="StartTimesListBox"
+            Grid.Row="2"
+            Margin="0,0,0,20"
+            Background="#2F3349"
+            BorderBrush="#4A90E2"
+            BorderThickness="1"
+            Foreground="White"
+            ItemsSource="{Binding CancellableStartTimes}"
+            SelectedItem="{Binding SelectedStartTime}">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Padding="10,5" Text="{Binding StringFormat={}{0:dd/MM/yyyy - HH:mm}}" />
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <StackPanel
+            Grid.Row="3"
+            HorizontalAlignment="Center"
+            Orientation="Horizontal">
+
+            <Button
+                Click="CancelSelected_Click"
+                Content="Cancel Selected"
+                IsEnabled="{Binding HasSelectedStartTime}"
+                Style="{StaticResource StandardRedButton}" />
+
+            <Button
+                Click="Close_Click"
+                Content="Close"
+                Style="{StaticResource StandardGrayButton}" />
+        </StackPanel>
+    </Grid>
+</Window>
