@@ -1,0 +1,48 @@
+﻿<Window x:Class="BookingApp.View.TouristHome"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:BookingApp.View"
+        mc:Ignorable="d"
+        Title="TouristHome" Height="450" Width="800">
+    <Grid Margin="20">
+        <!-- Top Bar -->
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Top">
+                <!--<Image Source="Icons/home.png" Width="30" Height="30" Margin="0,10,10,0"/>-->
+                <Button Content="HOME" Padding="10,5" VerticalAlignment="Top" />
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Grid.Column="1" VerticalAlignment="Top" HorizontalAlignment="Right">
+                <!--<Image Source="Icons/settings.png" Width="30" Height="30" Margin="0,10,5,0"/>-->
+                <TextBlock Text="Settings" VerticalAlignment="Center" Margin="0,10,20,0"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- Main Content -->
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,50,0,0">
+            <TextBlock Text="{Binding WelcomeText}" FontSize="30" FontWeight="Bold" Margin="0,0,0,30" HorizontalAlignment="Center"/>
+
+            <StackPanel Orientation="Horizontal" Margin="0,10">
+                <!--<Image Source="Icons/search.png" Width="30" Height="30" Margin="0,0,10,0"/>-->
+                <Button Content="Search Tours" Padding="20,10" Width="200" Click="SearchTours_Click"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="0,10">
+                <!--<Image Source="Icons/reservation.png" Width="30" Height="30" Margin="0,0,10,0"/>-->
+                <Button Content="My Reservations" Padding="20,10" Width="200" Click="TourReservations_Click"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="0,10">
+                <!--<Image Source="Icons/special.png" Width="30" Height="30" Margin="0,0,10,0"/>-->
+                <Button Content="Special requests" Padding="20,10" Width="200"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>

@@ -61,8 +61,7 @@
             Grid.Row="1"
             Click="RemoveButton_Click"
             Content="Remove"
-            Style="{StaticResource GreenButton}"
-            Template="{StaticResource BasicButton}" />
+            Style="{StaticResource StandardRedButton}" />
 
     </Grid>
 </Window>

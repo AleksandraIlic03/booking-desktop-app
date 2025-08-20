@@ -56,8 +56,7 @@
             <Button
                 Click="MarkButtonClick"
                 Content="Mark"
-                Style="{StaticResource GreenButton}"
-                Template="{StaticResource BasicButton}" />
+                Style="{StaticResource StandardButton}" />
 
         </StackPanel>
 

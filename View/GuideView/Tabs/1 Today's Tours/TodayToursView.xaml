@@ -52,15 +52,13 @@
             <Button
                 Click="ShowStartTourExecution"
                 Content="Start"
-                Style="{StaticResource GreenButton}"
-                Template="{StaticResource BasicButton}" />
+                Style="{StaticResource StandardButton}" />
 
             <Button
                 Margin="35,0,0,0"
                 Click="ShowViewTourForm"
                 Content="View"
-                Style="{StaticResource GreenButton}"
-                Template="{StaticResource BasicButton}" />
+                Style="{StaticResource StandardButton}" />
 
         </StackPanel>
 

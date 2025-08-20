@@ -1,5 +1,8 @@
 ﻿using BookingApp.Model;
+using BookingApp.Model.GuideModel;
+using BookingApp.Model.TouristModel;
 using BookingApp.Repository;
+using BookingApp.Repository.GuideRepository;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -29,8 +32,8 @@ namespace BookingApp.View
 
         private readonly TourExecutionRepository _executionRepository;
 
-        private GuideHome _parentWindow;
-        public ActiveTourView(User user, TourExecution execution, Tour selectedTour, GuideHome parent)
+        private GuideHomeView _parentWindow;
+        public ActiveTourView(User user, TourExecution execution, Tour selectedTour, GuideHomeView parent)
         {
             InitializeComponent();
             DataContext = this;

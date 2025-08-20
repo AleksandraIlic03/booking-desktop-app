@@ -1,0 +1,91 @@
+﻿<Window x:Class="BookingApp.View.TourRatingForm"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:BookingApp.View"
+        mc:Ignorable="d"
+        Title="TourRatingForm" Height="450" Width="400">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Title -->
+        <TextBlock Text="Rate the tour" FontSize="24" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,20" />
+
+        <!-- Ratings + Comment Section -->
+        <StackPanel Grid.Row="1" Margin="10" VerticalAlignment="Top">
+            <!-- Star Ratings -->
+            <StackPanel Orientation="Horizontal" Margin="0,5">
+                <TextBlock Text="Guide Knowledge" Width="140" VerticalAlignment="Center"/>
+                <ItemsControl ItemsSource="{Binding GuideKnowledgeStars}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Image Source="{Binding Icon}" Width="25" Margin="2"
+                                   Cursor="Hand"
+                                   MouseDown="GuideKnowledge_StarClicked"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="0,5">
+                <TextBlock Text="Guide Language" Width="140" VerticalAlignment="Center"/>
+                <ItemsControl ItemsSource="{Binding GuideLanguageStars}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Image Source="{Binding Icon}" Width="25" Margin="2"
+                                   Cursor="Hand"
+                                   MouseDown="GuideLanguage_StarClicked"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="0,5">
+                <TextBlock Text="Tour likeability" Width="140" VerticalAlignment="Center"/>
+                <ItemsControl ItemsSource="{Binding TourLikeabilityStars}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Image Source="{Binding Icon}" Width="25" Margin="2"
+                                   Cursor="Hand"
+                                   MouseDown="TourLikeability_StarClicked"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+
+            <!-- Comment Box -->
+            <TextBlock Text="Leave any additional comments:" Margin="0,15,0,5"/>
+            <TextBox Height="80" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"/>
+
+            <!-- Upload Picture -->
+            <TextBlock Text="Upload pictures from the tour:" Margin="0,15,0,5"/>
+            <StackPanel Orientation="Horizontal">
+                <TextBox Width="200" IsReadOnly="True" Margin="0,0,10,0" />
+                <Button Content="Browse..." Width="80" />
+            </StackPanel>
+        </StackPanel>
+
+        <!-- Submit Button -->
+        <Button Grid.Row="2" Content="Leave a rating" HorizontalAlignment="Center" Margin="0,10" Padding="10,5" />
+    </Grid>
+</Window>

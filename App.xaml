@@ -49,23 +49,133 @@
                 </Style.Triggers>
             </Style>
 
-            <Style x:Key="GreenButton" TargetType="Button">
+            <Style x:Key="StandardButton" TargetType="Button">
+                <Setter Property="FontFamily" Value="Segoe UI" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="Foreground" Value="#EEEEEE" />
                 <Setter Property="Background" Value="#00ADB5" />
-                <Setter Property="TextElement.FontFamily" Value="Candara" />
-                <Setter Property="TextBlock.Foreground" Value="Black" />
+                <Setter Property="BorderBrush" Value="Transparent" />
+                <Setter Property="Padding" Value="10,5" />
+                <Setter Property="Margin" Value="5" />
                 <Setter Property="Cursor" Value="Hand" />
-                <Setter Property="FontSize" Value="16" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Grid Width="130" Height="40">
+                                <Border Background="{TemplateBinding Background}" CornerRadius="8" />
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
                 <Style.Triggers>
                     <Trigger Property="IsMouseOver" Value="True">
-                        <Setter Property="Background" Value="#00838a" />
+                        <Setter Property="Background" Value="#00838A" />
+                    </Trigger>
+                    <Trigger Property="IsEnabled" Value="False">
+                        <Setter Property="Opacity" Value="0.6" />
                     </Trigger>
                 </Style.Triggers>
             </Style>
 
+            <Style x:Key="StandardRedButton" TargetType="Button">
+                <Setter Property="FontFamily" Value="Segoe UI" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="Foreground" Value="#EEEEEE" />
+                <Setter Property="Background" Value="#E74C3C" />
+                <Setter Property="BorderBrush" Value="Transparent" />
+                <Setter Property="Padding" Value="10,5" />
+                <Setter Property="Margin" Value="5" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Grid Width="130" Height="40">
+                                <Border Background="{TemplateBinding Background}" CornerRadius="8" />
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="Background" Value="#C0392B" />
+                    </Trigger>
+                    <Trigger Property="IsEnabled" Value="False">
+                        <Setter Property="Opacity" Value="0.6" />
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style x:Key="StandardGrayButton" TargetType="Button">
+                <Setter Property="FontFamily" Value="Segoe UI" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="Foreground" Value="#EEEEEE" />
+                <Setter Property="Background" Value="#7F8C8D" />
+                <Setter Property="BorderBrush" Value="Transparent" />
+                <Setter Property="Padding" Value="10,5" />
+                <Setter Property="Margin" Value="5" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Grid Width="130" Height="40">
+                                <Border Background="{TemplateBinding Background}" CornerRadius="8" />
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="Background" Value="#6C7A7B" />
+                    </Trigger>
+                    <Trigger Property="IsEnabled" Value="False">
+                        <Setter Property="Opacity" Value="0.6" />
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style x:Key="StandardDataGrid" TargetType="DataGrid">
+                <Setter Property="Background" Value="#2A3042" />
+                <Setter Property="Foreground" Value="#EEEEEE" />
+                <Setter Property="BorderBrush" Value="#191E29" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="RowBackground" Value="#2A3042" />
+                <Setter Property="AlternatingRowBackground" Value="#3A4052" />
+                <Setter Property="GridLinesVisibility" Value="None" />
+                <Setter Property="HeadersVisibility" Value="Column" />
+                <Setter Property="ScrollViewer.CanContentScroll" Value="True" />
+                <Setter Property="ScrollViewer.PanningMode" Value="Both" />
+                <Setter Property="Stylus.IsFlicksEnabled" Value="False" />
+                <Setter Property="SelectionMode" Value="Single" />
+                <Setter Property="SelectionUnit" Value="FullRow" />
+                <Setter Property="AutoGenerateColumns" Value="False" />
+                <Setter Property="CanUserAddRows" Value="False" />
+                <Setter Property="CanUserDeleteRows" Value="False" />
+                <Setter Property="CanUserResizeColumns" Value="True" />
+                <Setter Property="CanUserResizeRows" Value="False" />
+                <Setter Property="CanUserSortColumns" Value="True" />
+                <Setter Property="IsReadOnly" Value="True" />
+                <Setter Property="FontFamily" Value="Segoe UI" />
+                <Setter Property="FontSize" Value="12" />
+            </Style>
+
+            <Style x:Key="StandardDataGridColumnHeader" TargetType="DataGridColumnHeader">
+                <Setter Property="Background" Value="#404A5D" />
+                <Setter Property="Foreground" Value="#EEEEEE" />
+                <Setter Property="FontWeight" Value="Bold" />
+                <Setter Property="Height" Value="35" />
+                <Setter Property="Padding" Value="10,5" />
+                <Setter Property="HorizontalContentAlignment" Value="Center" />
+                <Setter Property="BorderBrush" Value="#191E29" />
+                <Setter Property="BorderThickness" Value="0,0,1,1" />
+            </Style>
+
             <!--  DataGrid  -->
             <Style x:Key="DarkDataGrid" TargetType="DataGrid">
-                <Setter Property="FontFamily" Value="Candara" />
-                <Setter Property="FontSize" Value="16" />
+                <Setter Property="FontFamily" Value="Segoe UI" />
+                <Setter Property="FontSize" Value="14" />
                 <Setter Property="SelectionMode" Value="Single" />
                 <Setter Property="SelectionUnit" Value="FullRow" />
                 <Setter Property="AutoGenerateColumns" Value="False" />
@@ -83,12 +193,12 @@
             <Style x:Key="DarkDataGridHeader" TargetType="DataGridColumnHeader">
                 <Setter Property="Background" Value="#404a5d" />
                 <Setter Property="Foreground" Value="#eeeeee" />
-                <Setter Property="FontSize" Value="16" />
+                <Setter Property="FontSize" Value="14" />
                 <Setter Property="FontWeight" Value="Bold" />
                 <Setter Property="Height" Value="35" />
                 <Setter Property="HorizontalContentAlignment" Value="Center" />
                 <Setter Property="BorderBrush" Value="#191e29" />
-                <Setter Property="BorderThickness" Value="1,0,1,0" />
+                <Setter Property="BorderThickness" Value="0,0,1,1" />
             </Style>
 
             <Style
@@ -121,19 +231,19 @@
                             <Condition Binding="{Binding RelativeSource={RelativeSource Self}, Path=(ItemsControl.AlternationIndex)}" Value="0" />
                         </MultiDataTrigger.Conditions>
                         <Setter Property="Background" Value="#00838a" />
-                        <Setter Property="Foreground" Value="#ffffff" />
+                        <Setter Property="Foreground" Value="#eeeeee" />
                     </MultiDataTrigger>
 
                     <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=(ItemsControl.AlternationIndex)}" Value="0">
                         <Setter Property="Foreground" Value="#eeeeee" />
                         <Setter Property="Background" Value="#00ADB5" />
-                        <Setter Property="FontSize" Value="20" />
-                        <Setter Property="MinHeight" Value="60" />
+                        <Setter Property="FontSize" Value="16" />
+                        <Setter Property="MinHeight" Value="40" />
                     </DataTrigger>
 
                     <Trigger Property="IsSelected" Value="True">
                         <Setter Property="Background" Value="#4e6082" />
-                        <Setter Property="Foreground" Value="#ffffff" />
+                        <Setter Property="Foreground" Value="#eeeeee" />
                     </Trigger>
                 </Style.Triggers>
             </Style>
@@ -158,11 +268,22 @@
                 <Setter Property="TextBlock.TextWrapping" Value="Wrap" />
                 <Setter Property="Padding" Value="5,2" />
                 <Style.Triggers>
+
                     <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType=DataGridRow}, Path=(ItemsControl.AlternationIndex)}" Value="0">
                         <Setter Property="Foreground" Value="#eeeeee" />
-                        <Setter Property="Background" Value="#00ADB5" />
-                        <Setter Property="FontSize" Value="20" />
+                        <Setter Property="Background" Value="#00838a" />
+                        <Setter Property="FontSize" Value="16" />
                     </DataTrigger>
+
+                    <MultiDataTrigger>
+                        <MultiDataTrigger.Conditions>
+                            <Condition Binding="{Binding RelativeSource={RelativeSource AncestorType=DataGridRow}, Path=IsSelected}" Value="True" />
+                            <Condition Binding="{Binding RelativeSource={RelativeSource AncestorType=DataGridRow}, Path=(ItemsControl.AlternationIndex)}" Value="0" />
+                        </MultiDataTrigger.Conditions>
+                        <Setter Property="Background" Value="#00ADB5" />
+                        <Setter Property="Foreground" Value="#eeeeee" />
+                    </MultiDataTrigger>
+
                 </Style.Triggers>
             </Style>
 
@@ -221,14 +342,7 @@
                         Width="{TemplateBinding Width}"
                         Height="{TemplateBinding Height}"
                         Background="{TemplateBinding Background}"
-                        CornerRadius="8" />
-                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
-                </Grid>
-            </ControlTemplate>
-
-            <ControlTemplate x:Key="BasicButton" TargetType="Button">
-                <Grid Width="130" Height="40">
-                    <Border Background="{TemplateBinding Background}" CornerRadius="8" />
+                        CornerRadius="4" />
                     <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
                 </Grid>
             </ControlTemplate>

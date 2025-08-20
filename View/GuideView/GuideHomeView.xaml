@@ -1,0 +1,211 @@
+﻿<Window
+    x:Class="BookingApp.View.GuideHomeView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Guide Home"
+    Width="1065"
+    Height="625"
+    MinWidth="900"
+    MinHeight="630"
+    WindowStartupLocation="CenterScreen">
+
+    <WindowChrome.WindowChrome>
+        <WindowChrome
+            CaptionHeight="0"
+            CornerRadius="0"
+            GlassFrameThickness="0"
+            ResizeBorderThickness="7"
+            UseAeroCaptionButtons="False" />
+    </WindowChrome.WindowChrome>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="30" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid Background="#1a1f26" MouseLeftButtonDown="TitleBar_MouseDown">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="300" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="40" />
+                <ColumnDefinition Width="40" />
+                <ColumnDefinition Width="40" />
+            </Grid.ColumnDefinitions>
+
+            <Label
+                Grid.Column="0"
+                Margin="10,0,0,0"
+                Padding="0,0,0,0"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Center"
+                VerticalContentAlignment="Center"
+                Content="Ime turisticke agencije"
+                FontFamily="CandaraBold"
+                FontSize="16"
+                Foreground="#cccccc" />
+
+            <Button
+                Grid.Column="2"
+                Click="ButtonMinimize"
+                Style="{StaticResource SideMenuButton}"
+                Template="{StaticResource BlankButton}">
+                <Image
+                    Grid.Column="2"
+                    Width="12"
+                    Source="/Resources/Images/minimize.png" />
+            </Button>
+
+            <Button
+                Grid.Column="3"
+                Click="ButtonResize"
+                Style="{StaticResource SideMenuButton}"
+                Template="{StaticResource BlankButton}">
+                <Image
+                    Name="SizeImg"
+                    Grid.Column="3"
+                    Width="10"
+                    Source="/Resources/Images/max_window.png" />
+            </Button>
+
+            <Button
+                Grid.Column="4"
+                Click="ButtonClose"
+                Style="{StaticResource SideMenuButtonRed}"
+                Template="{StaticResource BlankButton}">
+                <Image
+                    Grid.Column="4"
+                    Width="10"
+                    Source="/Resources/Images/close.png" />
+            </Button>
+
+        </Grid>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="210" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Grid Grid.Column="0">
+                <Grid Background="#222831">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="0">
+
+                        <Grid>
+
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="55" />
+                                <RowDefinition Height="55" />
+                                <RowDefinition Height="55" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+
+                            <Rectangle
+                                Name="B0"
+                                Grid.Row="0"
+                                Fill="{x:Null}" />
+                            <Rectangle
+                                Name="B1"
+                                Grid.Row="1"
+                                Fill="{x:Null}" />
+                            <Rectangle
+                                Name="B2"
+                                Grid.Row="2"
+                                Fill="{x:Null}" />
+                            <Rectangle
+                                Name="B3"
+                                Grid.Row="3"
+                                Fill="{x:Null}" />
+
+                            <Button
+                                Grid.Row="0"
+                                Click="ButtonScheduledTours"
+                                Content="Scheduled Tours"
+                                Style="{StaticResource SideMenuButton}"
+                                Template="{StaticResource BlankButton}" />
+
+                            <Button
+                                Grid.Row="1"
+                                Click="ButtonTodayTours"
+                                Content="Today's Tours"
+                                Style="{StaticResource SideMenuButton}"
+                                Template="{StaticResource BlankButton}" />
+
+                            <Button
+                                Grid.Row="2"
+                                Click="ButtonFinishedTours"
+                                Content="Finished Tours"
+                                Style="{StaticResource SideMenuButton}"
+                                Template="{StaticResource BlankButton}" />
+
+                            <Button
+                                Grid.Row="3"
+                                Margin="0,10,10,10"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Bottom"
+                                Click="ButtonLogOut"
+                                Style="{StaticResource SideMenuButton}"
+                                Template="{StaticResource RoundButton}">
+                                <StackPanel Orientation="Horizontal">
+                                    <Image
+                                        Width="18"
+                                        Margin="8,0,0,0"
+                                        Source="/Resources/Images/exit.png" />
+                                    <Label
+                                        Content="LOG OUT"
+                                        FontSize="14"
+                                        Style="{StaticResource DefaultLabel}" />
+                                </StackPanel>
+                            </Button>
+
+
+                        </Grid>
+                    </Grid>
+                </Grid>
+            </Grid>
+
+
+            <Grid Grid.Column="1">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="50" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="25" />
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="0" Background="#2e343c" />
+
+                    <Grid Grid.Row="1" Background="#393E46">
+
+                        <Frame x:Name="SellectedTab" NavigationUIVisibility="Hidden" />
+
+                    </Grid>
+
+                    <Grid Grid.Row="2" Background="#2e343c">
+                        <Label
+                            Name="dateAndTime"
+                            Margin="0,0,10,0"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            VerticalContentAlignment="Center"
+                            Content="16:14 │ 12/07/2025"
+                            FontSize="12"
+                            Foreground="#FFC9C9C9" />
+
+                    </Grid>
+
+                </Grid>
+
+            </Grid>
+
+        </Grid>
+
+
+
+    </Grid>
+</Window>

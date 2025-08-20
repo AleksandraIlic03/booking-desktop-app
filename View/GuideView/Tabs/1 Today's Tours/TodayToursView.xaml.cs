@@ -1,5 +1,9 @@
 ﻿using BookingApp.Model;
+using BookingApp.Model.GuideModel;
+using BookingApp.Model.TouristModel;
 using BookingApp.Repository;
+using BookingApp.Repository.GuideRepository;
+using BookingApp.Repository.TouristRepository;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -24,12 +28,12 @@ namespace BookingApp.View
         public Tour SelectedTour { get; set; }
         public User LoggedInUser { get; set; }
 
-        private GuideHome _parentWindow;
+        private GuideHomeView _parentWindow;
 
         private readonly TourRepository _repository;
         private readonly TourExecutionRepository _executionRepository;
         private readonly TourReservationRepository _reservationRepository;
-        public TodayToursView(User user, GuideHome parent)
+        public TodayToursView(User user, GuideHomeView parent)
         {
             InitializeComponent();
             DataContext = this;
@@ -49,7 +53,7 @@ namespace BookingApp.View
         {
             if (SelectedTour != null)
             {
-                TourForm viewTourForm = new TourForm(SelectedTour);
+                TourFormView viewTourForm = new TourFormView(SelectedTour);
                 viewTourForm.Show();
             }
         }

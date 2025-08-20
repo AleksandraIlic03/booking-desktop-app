@@ -1,5 +1,6 @@
 ﻿using BookingApp.Model;
-using BookingApp.Repository;
+using BookingApp.Model.GuideModel;
+using BookingApp.Repository.GuideRepository;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -23,20 +24,44 @@ namespace BookingApp.View
         public Tour SelectedTour { get; set; }
         public User LoggedInUser { get; set; }
 
-        private readonly TourRepository _repository;
+        private readonly TourRepository _tourRepository;
+        private readonly TourExecutionRepository _executionRepository;
 
         public ScheduledToursView(User user)
         {
             InitializeComponent();
             DataContext = this;
+
             LoggedInUser = user;
-            _repository = new TourRepository();
-            Tours = new ObservableCollection<Tour>(_repository.GetByUser(user));
+            _tourRepository = new TourRepository();
+            _executionRepository = new TourExecutionRepository();
+            
+            LoadTours();
+        }
+
+        private void LoadTours()
+        {
+            var userTours = _tourRepository.GetByUser(LoggedInUser);
+
+            foreach (var tour in userTours)
+            {
+                tour.NextActiveStartTime = CalculateNextActiveStartTime(tour);
+            }
+
+            Tours = new ObservableCollection<Tour>(userTours);
+        }
+
+        private DateTime? CalculateNextActiveStartTime(Tour tour)
+        {
+            return tour.StartTimes
+                .Where(dt => !_executionRepository.IsFinished(tour.Id, dt))
+                .OrderBy(dt => dt)
+                .FirstOrDefault();
         }
 
         private void ShowCreateTourForm(object sender, RoutedEventArgs e)
         {
-            TourForm createTourForm = new TourForm(LoggedInUser.Id);
+            TourFormView createTourForm = new TourFormView(LoggedInUser.Id);
             createTourForm.Show();
         }
 
@@ -44,8 +69,45 @@ namespace BookingApp.View
         {
             if (SelectedTour != null)
             {
-                TourForm viewTourForm = new TourForm(SelectedTour);
+                TourFormView viewTourForm = new TourFormView(SelectedTour);
                 viewTourForm.Show();
+            }
+        }
+
+        private void ShowCancelTourForm(object sender, RoutedEventArgs e)
+        {
+            if (SelectedTour == null)
+            {
+                MessageBox.Show("Please select a tour to cancel appointments.",
+                    "No Tour Selected", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            var now = DateTime.Now;
+            var cancellableStartTimes = SelectedTour.StartTimes
+                .Where(startTime => (startTime - now).TotalHours >= 48)
+                .ToList();
+
+            if (!cancellableStartTimes.Any())
+            {
+                MessageBox.Show("No appointments can be cancelled. Only appointments 48+ hours away can be cancelled.",
+                    "No Cancellable Appointments", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
+            CancelTourView cancelWindow = new CancelTourView(SelectedTour);
+            cancelWindow.ShowDialog();
+
+            RefreshTours();
+        }
+
+        private void RefreshTours()
+        {
+            Tours.Clear();
+            var updatedTours = _tourRepository.GetByUser(LoggedInUser);
+            foreach (var tour in updatedTours)
+            {
+                Tours.Add(tour);
             }
         }
     }

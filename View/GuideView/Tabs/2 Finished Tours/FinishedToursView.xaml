@@ -52,13 +52,22 @@
             <Button
                 Click="ShowTourReviews"
                 Content="Reviews"
-                Style="{StaticResource GreenButton}"
-                Template="{StaticResource BasicButton}" />
+                Style="{StaticResource StandardButton}" />
             <Button
                 Margin="35,0,0,0"
-                Content="Tour Statistics"
-                Style="{StaticResource GreenButton}"
-                Template="{StaticResource BasicButton}" />
+                Click="ShowTourStatistics"
+                Content="Tourist Statistics"
+                Style="{StaticResource StandardButton}" />
+            <ComboBox
+                x:Name="YearFilterComboBox"
+                Width="100"
+                Height="30"
+                Margin="370,0,10,0"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Center"
+                HorizontalContentAlignment="Center"
+                VerticalContentAlignment="Center"
+                SelectionChanged="YearFilterComboBox_SelectionChanged" />
 
         </StackPanel>
 

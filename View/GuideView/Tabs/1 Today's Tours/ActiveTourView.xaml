@@ -126,29 +126,25 @@
                     Margin="0,0,0,30"
                     Click="AddTouristToKP"
                     Content="Add"
-                    Style="{StaticResource GreenButton}"
-                    Template="{StaticResource BasicButton}" />
+                    Style="{StaticResource StandardButton}" />
 
                 <Button
                     Margin="0,0,0,30"
                     Click="AddAllToKP"
                     Content="Add All"
-                    Style="{StaticResource GreenButton}"
-                    Template="{StaticResource BasicButton}" />
+                    Style="{StaticResource StandardButton}" />
 
                 <Button
                     Margin="0,0,0,30"
                     Click="ShowRemoveTourist"
                     Content="Remove"
-                    Style="{StaticResource GreenButton}"
-                    Template="{StaticResource BasicButton}" />
+                    Style="{StaticResource StandardRedButton}" />
 
                 <Button
                     Margin="0,0,0,30"
                     Click="FinishTour"
                     Content="Finish"
-                    Style="{StaticResource GreenButton}"
-                    Template="{StaticResource BasicButton}" />
+                    Style="{StaticResource StandardRedButton}" />
 
             </StackPanel>
 
