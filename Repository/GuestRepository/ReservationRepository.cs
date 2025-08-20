@@ -8,7 +8,7 @@ using System.Linq;
 
 namespace BookingApp.Repository.GuestRepository
 {
-    public class ReservationRepository
+    public class ReservationRepository : IReservationRepository
     {
         private const string FilePath = "../../../Resources/Data/reservations.csv";
         private readonly Serializer<Reservation> _serializer;
@@ -66,7 +66,7 @@ namespace BookingApp.Repository.GuestRepository
             var accommodationRepo = new AccommodationRepository();
             var allAccommodations = accommodationRepo.GetAll();
 
-            // Filtriraj boravke gde je vlasnik smeštaja ownerId, boravak nije ocenjen, i završen je
+            // Filtriramo boravke gde je vlasnik smeštaja ownerId, boravak nije ocenjen, i završen je
             var result = allStays.Where(stay =>
             {
                 var accommodation = allAccommodations.FirstOrDefault(a => a.Id == stay.AccommodationId);
@@ -99,6 +99,13 @@ namespace BookingApp.Repository.GuestRepository
         {
             return _reservations.FirstOrDefault(r => r.Id == id);
         }
+
+        public List<Reservation> GetReservationsByAccommodation(int accommodationId)
+        {
+            return _reservations.Where(r => r.AccommodationId == accommodationId).ToList();
+        }
+
+
 
     }
 }

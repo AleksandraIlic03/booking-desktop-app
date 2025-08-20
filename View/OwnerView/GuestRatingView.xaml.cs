@@ -29,7 +29,6 @@ namespace BookingApp.View
         private ObservableCollection<OwnerReviewViewModel> _ownerReviews = new();
         public ObservableCollection<OwnerReviewViewModel> OwnerReviews => _ownerReviews;
 
-
         public GuestRatingView(User user, MobileHostWindow hostWindow)
         {
             InitializeComponent();
@@ -42,46 +41,42 @@ namespace BookingApp.View
 
             LoadPendingReservations();
 
-            LoadOwnerReviews();
+           
+            LoadAllReviewedOwnerReviews();
 
             this.DataContext = this;
         }
 
-
-        private void LoadOwnerReviews()
+       
+        private void LoadAllReviewedOwnerReviews()
         {
-            var reviews = _ownerReviewRepo.GetAll();
-
             _ownerReviews.Clear();
 
-            foreach (var review in reviews)
+            var allGuestRatings = _guestRatingRepo.GetAll()
+                .Where(gr => gr.RaterID == _user.Id)
+                .Select(gr => gr.StayId)
+                .Distinct()
+                .ToList();
+
+            if (!allGuestRatings.Any())
+                return;
+
+            var allReviews = _ownerReviewRepo.GetAll()
+                .Where(review => allGuestRatings.Contains(review.ReservationId))
+                .ToList();
+
+            foreach (var review in allReviews)
             {
-                Debug.WriteLine($"OwnerReview Id: {review.Id}, ReservationId: {review.ReservationId}, Comment: {review.Comment}");
-
-                // Uzmi rezervaciju
-                var reservation = _reservationRepo.GetById(review.ReservationId);
-                if (reservation == null)
-                    continue;
-
-                // Proveri da li je vlasnik ocenio gosta za istu rezervaciju
                 var guestRating = _guestRatingRepo.GetAll()
                     .FirstOrDefault(gr => gr.StayId == review.ReservationId && gr.RaterID == _user.Id);
 
                 if (guestRating == null)
-                {
-                    // Vlasnik nije ocenio gosta za ovu rezervaciju, preskoči prikaz ove recenzije
                     continue;
-                }
 
-                // Ako je vlasnik ocenio gosta, prikaži recenziju koju je gost ostavio o vlasniku
                 var vm = OwnerReviewViewModel.FromOwnerReview(review);
                 _ownerReviews.Add(vm);
             }
         }
-
-
-
-
 
         private void LoadPendingReservations()
         {
@@ -89,7 +84,6 @@ namespace BookingApp.View
 
             Debug.WriteLine($"Broj rezervacija za ocenjivanje: {pendingReservations.Count}");
 
-            // Briši istekle rezervacije
             var expiredReservations = pendingReservations.Where(r => r.RemainingDays <= 0).ToList();
             foreach (var expired in expiredReservations)
             {
@@ -200,8 +194,10 @@ namespace BookingApp.View
 
             _pendingReservations.Remove(reservationDTO);
 
-            LoadOwnerReviews();
+          
+            LoadAllReviewedOwnerReviews();
 
+           
             RatingsTabButton.Background = Brushes.Transparent;
             RatingsTabButton.Foreground = Brushes.Black;
             RatingsTabButton.FontWeight = FontWeights.Normal;
@@ -266,7 +262,7 @@ namespace BookingApp.View
             RatingsContent.Visibility = Visibility.Visible;
             ReviewsContent.Visibility = Visibility.Collapsed;
 
-            RatingsTabButton.Background = (Brush)new BrushConverter().ConvertFromString("#B39DDB");
+            RatingsTabButton.Background = (Brush)new BrushConverter().ConvertFromString("#E89CAE");
             RatingsTabButton.Foreground = Brushes.White;
             RatingsTabButton.FontWeight = FontWeights.Bold;
 
@@ -280,7 +276,7 @@ namespace BookingApp.View
             RatingsContent.Visibility = Visibility.Collapsed;
             ReviewsContent.Visibility = Visibility.Visible;
 
-            ReviewsTabButton.Background = (Brush)new BrushConverter().ConvertFromString("#B39DDB");
+            ReviewsTabButton.Background = (Brush)new BrushConverter().ConvertFromString("#E89CAE");
             ReviewsTabButton.Foreground = Brushes.White;
             ReviewsTabButton.FontWeight = FontWeights.Bold;
 
@@ -289,7 +285,78 @@ namespace BookingApp.View
             RatingsTabButton.FontWeight = FontWeights.Normal;
         }
 
-      
+        private void HomeButton_Click(object sender, RoutedEventArgs e)
+        {
+            _hostWindow.MainContent.Content = new OwnerView(_user, _hostWindow);
+        }
 
+        private void MenuButton_Click(object sender, RoutedEventArgs e)
+        {
+            SidebarMenu.Visibility = Visibility.Visible;
+
+            var animation = new System.Windows.Media.Animation.DoubleAnimation
+            {
+                From = -280,
+                To = 0,
+                Duration = TimeSpan.FromMilliseconds(300),
+                AccelerationRatio = 0.3
+            };
+
+            var transform = SidebarMenu.RenderTransform as TranslateTransform;
+            if (transform != null)
+            {
+                transform.BeginAnimation(System.Windows.Media.TranslateTransform.XProperty, animation);
+            }
+        }
+
+        private void AddButton_Click(object sender, RoutedEventArgs e)
+        {
+            var registerAccommodationView = new RegisterAccommodationView(_user, _hostWindow, typeof(OwnerView));
+            _hostWindow.NavigateTo(registerAccommodationView);
+        }
+
+        private void HelpButton_Click(object sender, RoutedEventArgs e)
+        {
+            var helpView = new HelpView(_user, Window.GetWindow(this) as MobileHostWindow);
+            (Window.GetWindow(this) as MobileHostWindow).NavigateTo(helpView);
+        }
+
+        private void SuggestionsButton_Click(object sender, RoutedEventArgs e)
+        {
+            // implementacija ako je potrebna
+        }
+
+        private void GeneratePdfButton_Click(object sender, RoutedEventArgs e)
+        {
+            // implementacija ako je potrebna
+        }
+
+        private void RequestsButton_Click(object sender, RoutedEventArgs e)
+        {
+            var window = Window.GetWindow(this) as MobileHostWindow;
+            if (window != null)
+            {
+                window.NavigateTo(new RescheduleRequestsView(_user, _hostWindow));
+            }
+        }
+
+        private void CloseSidebar_Click(object sender, RoutedEventArgs e)
+        {
+            SidebarMenu.Visibility = Visibility.Collapsed;
+        }
+
+        private void RateGuestsButton_Click(object sender, RoutedEventArgs e)
+        {
+            var window = Window.GetWindow(this) as MobileHostWindow;
+            if (window != null)
+            {
+                window.NavigateTo(new GuestRatingView(_user, _hostWindow));
+            }
+        }
+
+        private void RateGuest_Click(object sender, RoutedEventArgs e)
+        {
+            // Logika za ocenjivanje gosta, ako je potrebna
+        }
     }
 }

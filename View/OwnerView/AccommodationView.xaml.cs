@@ -194,6 +194,77 @@ namespace BookingApp.View
             }
         }
 
+        private void HomeButton_Click(object sender, RoutedEventArgs e)
+        {
+            _hostWindow.MainContent.Content = new OwnerView(_user, _hostWindow);
+        }
+
+        private void MenuButton_Click(object sender, RoutedEventArgs e)
+        {
+
+            SidebarMenu.Visibility = Visibility.Visible;
+
+            var animation = new System.Windows.Media.Animation.DoubleAnimation
+            {
+                From = -280,
+                To = 0,
+                Duration = TimeSpan.FromMilliseconds(300),
+                AccelerationRatio = 0.3
+            };
+
+            var transform = SidebarMenu.RenderTransform as TranslateTransform;
+            if (transform != null)
+            {
+                transform.BeginAnimation(System.Windows.Media.TranslateTransform.XProperty, animation);
+            }
+        }
+
+
+        private void AddButton_Click(object sender, RoutedEventArgs e)
+        {
+            var registerAccommodationView = new RegisterAccommodationView(_user, _hostWindow, typeof(OwnerView));
+            _hostWindow.NavigateTo(registerAccommodationView);
+        }
+
+        private void HelpButton_Click(object sender, RoutedEventArgs e)
+        {
+            var helpView = new HelpView(_user, Window.GetWindow(this) as MobileHostWindow);
+            (Window.GetWindow(this) as MobileHostWindow).NavigateTo(helpView);
+        }
+
+        private void SuggestionsButton_Click(object sender, RoutedEventArgs e)
+        {
+        }
+
+        private void GeneratePdfButton_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void RequestsButton_Click(object sender, RoutedEventArgs e)
+        {
+            var window = Window.GetWindow(this) as MobileHostWindow;
+            if (window != null)
+            {
+                window.NavigateTo(new RescheduleRequestsView(_user, _hostWindow));
+            }
+        }
+
+        private void CloseSidebar_Click(object sender, RoutedEventArgs e)
+        {
+            SidebarMenu.Visibility = Visibility.Collapsed;
+        }
+
+
+        private void RateGuestsButton_Click(object sender, RoutedEventArgs e)
+        {
+            var window = Window.GetWindow(this) as MobileHostWindow;
+            if (window != null)
+            {
+                window.NavigateTo(new GuestRatingView(_user, _hostWindow));
+            }
+        }
+
 
 
     }

@@ -112,7 +112,31 @@ namespace BookingApp.View
                 sb.AppendLine($"{dayText}: {kvp.Value} {(kvp.Value == 1 ? "gost" : "gosta")}");
             }
 
-            await _notificationService.ShowToastAsync(sb.ToString());
+            ToastMessageText.Text = sb.ToString();
+            ToastNotification.Visibility = Visibility.Visible;
+
+            _hideToastCts?.Cancel();
+            _hideToastCts = new CancellationTokenSource();
+
+            try
+            {
+                await Task.Delay(7000, _hideToastCts.Token);
+
+                // Čekaj dok je miš iznad, osim ako je otkazano (klikom na X)
+                while (_isMouseOverToast && !_hideToastCts.IsCancellationRequested)
+                {
+                    await Task.Delay(500);
+                }
+
+                if (!_hideToastCts.IsCancellationRequested)
+                {
+                    ToastNotification.Visibility = Visibility.Collapsed;
+                }
+            }
+            catch (TaskCanceledException)
+            {
+                
+            }
         }
 
 
@@ -162,7 +186,32 @@ namespace BookingApp.View
 
         private void RequestsButton_Click(object sender, RoutedEventArgs e)
         {
+            var window = Window.GetWindow(this) as MobileHostWindow;
+            if (window != null)
+            {
+                window.NavigateTo(new RescheduleRequestsView(_user, _hostWindow));
+            }
         }
+        private void MenuButton_Click(object sender, RoutedEventArgs e)
+        {
+
+            SidebarMenu.Visibility = Visibility.Visible;
+
+            var animation = new System.Windows.Media.Animation.DoubleAnimation
+            {
+                From = -280,
+                To = 0,
+                Duration = TimeSpan.FromMilliseconds(300),
+                AccelerationRatio = 0.3
+            };
+
+            var transform = SidebarMenu.RenderTransform as TranslateTransform;
+            if (transform != null)
+            {
+                transform.BeginAnimation(System.Windows.Media.TranslateTransform.XProperty, animation);
+            }
+        }
+
 
         private void SuggestionsButton_Click(object sender, RoutedEventArgs e)
         {
@@ -232,9 +281,29 @@ namespace BookingApp.View
             SidebarMenu.Visibility = Visibility.Collapsed;
         }
 
-      
-       
 
-       
+        private void AddButton_Click(object sender, RoutedEventArgs e)
+        {
+            var registerAccommodationView = new RegisterAccommodationView(_user, _hostWindow, typeof(OwnerView));
+            _hostWindow.NavigateTo(registerAccommodationView);
+        }
+        private void GeneratePdfButton_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void HelpButton_Click(object sender, RoutedEventArgs e)
+        {
+            var helpView = new HelpView(_user, Window.GetWindow(this) as MobileHostWindow);
+            (Window.GetWindow(this) as MobileHostWindow).NavigateTo(helpView);
+        }
+
+
+        private void ToastCloseButton_Click(object sender, RoutedEventArgs e)
+        {
+            ToastNotification.Visibility = Visibility.Collapsed;
+        }
+
+
     }
 }
