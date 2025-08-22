@@ -7,45 +7,29 @@
         mc:Ignorable="d"
         Title="TourInfoTracker" Height="450" Width="800">
 
-    <Grid Margin="10">
-
-        <!-- Past key points -->
-        <TextBlock Text="Past key points:" 
-                   FontWeight="Bold"
-                   FontSize="14"/>
-
-        <ListBox Grid.Row="1"
-                 ItemsSource="{Binding PastKeyPoints}" 
-                 ScrollViewer.VerticalScrollBarVisibility="Auto">
-            <ListBox.ItemTemplate>
+    <StackPanel Margin="10">
+        <TextBlock Text="Past key points:" FontWeight="Bold"/>
+        <ItemsControl x:Name="PastKeyPointsList">
+            <ItemsControl.ItemTemplate>
                 <DataTemplate>
-                    <TextBlock Text="{Binding}" />
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="- "/>
+                        <TextBlock Text="{Binding Name}" Margin="0,0,5,0"/>
+                    </StackPanel>
                 </DataTemplate>
-            </ListBox.ItemTemplate>
-        </ListBox>
-
-        <!-- Upcoming key points -->
-        <TextBlock Grid.Row="2"
-                   Text="Upcoming key points:" 
-                   FontWeight="Bold"
-                   FontSize="14"/>
-
-        <ListBox Grid.Row="3"
-                 ItemsSource="{Binding UpcomingKeyPoints}" 
-                 ScrollViewer.VerticalScrollBarVisibility="Auto">
-            <ListBox.ItemTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <TextBlock Text="Upcoming key points" FontWeight="Bold" Margin="0,10,0,0"/>
+        <ItemsControl x:Name="UpcomingKeyPointsList">
+            <ItemsControl.ItemTemplate>
                 <DataTemplate>
-                    <TextBlock Text="{Binding}" />
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="- "/>
+                        <TextBlock Text="{Binding Name}" Margin="0,0,5,0"/>
+                    </StackPanel>
                 </DataTemplate>
-            </ListBox.ItemTemplate>
-        </ListBox>
-
-        <!-- Close button -->
-        <Button Grid.Row="4" 
-                Content="Close" 
-                Width="80" 
-                Height="30" 
-                HorizontalAlignment="Center"
-                Click="CloseButton_Click"/>
-    </Grid>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <Button Content="Close" Click="CloseButton_Click" HorizontalAlignment="Center" Margin="0,20,0,0"/>
+    </StackPanel>
 </Window>

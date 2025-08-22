@@ -56,27 +56,31 @@ namespace BookingApp.View
             _tourReviewRepository = new TourReviewRepository();
             Tours = _tourRepository.GetAll();
             Reservations = new ObservableCollection<Model.TourReservation>(_reservationRepository.GetAll());
+            var upcomingTourExecutions = _tourExecutionRepository.GetAll()
+                .Where(te => te.IsActive);
             ReservationsDisplay = new ObservableCollection<TourReservationDisplay>(
                 Reservations.Select(r => new TourReservationDisplay
                 {
+                    ExecutionId = r.TourId,
                     Name = Tours.FirstOrDefault(t => t.Id == r.TourId)?.Name ?? "Unknown Tour",
                     Location = Tours.FirstOrDefault(t => t.Id == r.TourId)?.Location.ToString() ?? "Unknown Location",
-                    Length = Tours.FirstOrDefault(t => t.Id == r.TourId).Duration,
+                    Length = Tours.First(t => t.Id == r.TourId).Duration,
                     Date = r.ReservationDate.Date,
                     Time = r.ReservationDate.TimeOfDay.ToString(@"hh\:mm"),
                 }));
             var pastTourExecutions = _tourExecutionRepository.GetAll()
-                .Where(te => te.IsFinished);
-            
+                .Where(te => te.IsFinished); // TODO filter to see if tourist attended the tour
+
             PastTours = new ObservableCollection<TourRatingDisplay>(pastTourExecutions.Select(r => new TourRatingDisplay
             {
-                ExecutionId = r.Id,
-                Name = r.Tour.Name,
-                Location = r.Tour.Location.ToString(),
+                Name = r.Tour?.Name ?? "Unknown Tour",
+                Location = r.Tour?.Location?.ToString() ?? "Unknown Location",
                 StartTime = r.StartTime,
-                Rating = double.Round((_tourReviewRepository.GetByExecutionId(r.Id)[0].TourInterestingness +
-                         _tourReviewRepository.GetByExecutionId(r.Id)[0].GuideLanguage +
-                         _tourReviewRepository.GetByExecutionId(r.Id)[0].GuideKnowledge) / 3.0, 2)
+                Rating = _tourReviewRepository.GetByExecutionId(r.Id).Any()
+                    ? double.Round((_tourReviewRepository.GetByExecutionId(r.Id)[0].TourInterestingness +
+                                    _tourReviewRepository.GetByExecutionId(r.Id)[0].GuideLanguage +
+                                    _tourReviewRepository.GetByExecutionId(r.Id)[0].GuideKnowledge) / 3.0, 2)
+                    : 0.0
             }));
 
         }
@@ -95,7 +99,7 @@ namespace BookingApp.View
 
         private void View_Click(object sender, RoutedEventArgs e)
         {
-            TourInfoTracker tourInfoTracker = new TourInfoTracker();
+            TourInfoTracker tourInfoTracker = new TourInfoTracker(SelectedReservationDisplay);
             tourInfoTracker.Show();
         }
 

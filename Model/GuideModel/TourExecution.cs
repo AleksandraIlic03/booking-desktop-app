@@ -11,6 +11,7 @@ namespace BookingApp.Model.GuideModel
 {
     public class TourExecution : ISerializable
     {
+        private readonly TourRepository _tourRepository = new TourRepository();
         public int Id { get; set; }
         public int TourId { get; set; }
         public DateTime StartTime { get; set; }
@@ -19,7 +20,6 @@ namespace BookingApp.Model.GuideModel
         public List<TouristInfo> Tourists { get; set; } = new();
         public bool IsActive { get; set; }
         public bool IsFinished { get; set; }
-
 
         public Tour Tour { get; set; }
 
@@ -53,6 +53,7 @@ namespace BookingApp.Model.GuideModel
         public void FromCSV(string[] values)
         {
             Id = Convert.ToInt32(values[0]);
+            TourId = Convert.ToInt32(values[1]);
             Tour = _tourRepository.GetById(Convert.ToInt32(values[1]));
             StartTime = DateTime.ParseExact(values[2], "yyyy-MM-ddTHH:mm", System.Globalization.CultureInfo.InvariantCulture);
 

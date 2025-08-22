@@ -1,5 +1,6 @@
 ﻿using BookingApp.Model;
 using BookingApp.Model.GuideModel;
+using BookingApp.Model.TouristModel;
 using BookingApp.Repository;
 using BookingApp.Repository.GuideRepository;
 using System;
@@ -28,7 +29,9 @@ namespace BookingApp.View.TouristView
         public ObservableCollection<KeyPoint> PastKeyPoints { get; set; } = new ObservableCollection<KeyPoint>();
         public ObservableCollection<KeyPoint> UpcomingKeyPoints { get; set; } = new ObservableCollection<KeyPoint>();
 
-        public TourInfoTracker()
+        public TourReservationDisplay SelectedTourReservation { get; set; }
+
+        public TourInfoTracker(TourReservationDisplay tour)
         {
             DataContext = this;
             InitializeComponent();
