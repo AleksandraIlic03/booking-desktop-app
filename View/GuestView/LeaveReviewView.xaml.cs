@@ -22,14 +22,42 @@ namespace BookingApp.View
     public partial class LeaveReviewView : UserControl
     {
         private LeaveReviewViewModel _viewModel;
+        private User _user;
 
-        public LeaveReviewView(User user, WebHostWindow hostWindow)
+        public LeaveReviewView(User user, int accomodationId, WebHostWindow hostWindow)
         {
             InitializeComponent();
 
-            _viewModel = new LeaveReviewViewModel();
+            _user = user;
+            _viewModel = new LeaveReviewViewModel(_user, accomodationId);
             DataContext = _viewModel;
 
+            _viewModel.NavigateToDisplayReviews += () =>
+            {
+                var displayReviewView = new DisplayReviewView(_user, hostWindow);
+                hostWindow.NavigateTo(displayReviewView);
+            };
+
+        }
+
+        private void Reviews_Click(object sender, RoutedEventArgs e)
+        {
+            var hostWindow = Window.GetWindow(this) as WebHostWindow;
+            if (hostWindow != null)
+            {
+                var displayReviewView = new DisplayReviewView(_user, hostWindow);
+                hostWindow.NavigateTo(displayReviewView);
+            }
+        }
+
+        private void Home_Click(object sender, RoutedEventArgs e)
+        {
+            var hostWindow = Window.GetWindow(this) as WebHostWindow;
+            if (hostWindow != null)
+            {
+                var guestView = new GuestView(_user);
+                hostWindow.NavigateTo(guestView);
+            }
         }
 
         private void Close_Click(object sender, RoutedEventArgs e)

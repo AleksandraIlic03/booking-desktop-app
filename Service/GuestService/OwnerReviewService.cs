@@ -41,11 +41,22 @@ namespace BookingApp.Service.GuestService
                 OwnerBehavior = reviewDto.OwnerBehavior,
                 Comment = reviewDto.Comment,
                 Images = reviewDto.Images,
-                ReviewDate = DateTime.Now
+                ReviewDate = DateTime.Now,
+                GuestId = reviewDto.GuestId,
+                OwnerId = reviewDto.OwnerId
             };
 
             _reviewRepository.Save(review);
         }
+
+        public List<OwnerReview> GetAll()
+        {
+            return _reviewRepository.GetAll();
+        }
+
+
+
+
 
     }
 }

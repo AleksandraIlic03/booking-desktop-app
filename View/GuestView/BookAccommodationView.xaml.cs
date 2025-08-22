@@ -174,6 +174,16 @@ namespace BookingApp.View
             }
         }
 
+        private void Reviews_Click(object sender, RoutedEventArgs e)
+        {
+            var hostWindow = Window.GetWindow(this) as WebHostWindow;
+            if (hostWindow != null)
+            {
+                var displayReviewView = new DisplayReviewView(_user, hostWindow);
+                hostWindow.NavigateTo(displayReviewView);
+            }
+        }
+
         private void Reserve_Click(object sender, RoutedEventArgs e)
         {
             HideMessages();
@@ -280,8 +290,28 @@ namespace BookingApp.View
             HideMessages();
         }
 
-       
 
+        private void PreviousImages_Click(object sender, RoutedEventArgs e)
+        {
+            if (_selectedAccommodation.CurrentImageIndex > 0)
+                _selectedAccommodation.CurrentImageIndex--;
+        }
+
+        private void NextImages_Click(object sender, RoutedEventArgs e)
+        {
+            if (_selectedAccommodation.CurrentImageIndex + 3 < _selectedAccommodation.Images.Count)
+                _selectedAccommodation.CurrentImageIndex++;
+        }
+
+        private void Home_Click(object sender, RoutedEventArgs e)
+        {
+            var hostWindow = Window.GetWindow(this) as WebHostWindow;
+            if (hostWindow != null)
+            {
+                var guestView = new GuestView(_user);
+                hostWindow.NavigateTo(guestView);
+            }
+        }
 
 
     }

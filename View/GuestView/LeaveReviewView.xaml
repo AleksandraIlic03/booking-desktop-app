@@ -58,9 +58,9 @@
             <StackPanel Orientation="Vertical">
                 <TextBlock Text="BookingApp" FontSize="30" FontWeight="Medium" Margin="50,0,0,10"/>
                 <StackPanel Orientation="Horizontal">
-                    <Button Content="🏨 Accommodations" FontSize="16" Margin="5,0"/>
+                    <Button Content="🏨 Accommodations" Click="Home_Click" FontSize="16" Margin="5,0"/>
                     <Button Content="🌍 Anytime/Anywhere" FontSize="16" Margin="5,0"/>
-                    <Button Content="⭐ Reviews" FontSize="16" Margin="5,0"/>
+                    <Button Content="⭐ Reviews" Click="Reviews_Click" FontSize="16" Margin="5,0"/>
                     <Button Content="💬 Forum" FontSize="16" Margin="5,0"/>
                 </StackPanel>
             </StackPanel>
