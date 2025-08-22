@@ -15,25 +15,25 @@
         <!-- Header with Notification Text and Bell Icon -->
         <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
             <Path Width="24" Height="24" Margin="0,0,10,0" Fill="Black" Data="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
-            <TextBlock Text="Notifications" FontSize="20" FontWeight="Bold" VerticalAlignment="Center"/>
+            <TextBlock Text="Notifications" FontSize="20" FontWeight="Bold" VerticalAlignment="Center" TextWrapping="Wrap"/>
         </StackPanel>
 
         <!-- Scrollable List of Notifications -->
-        <ListBox Grid.Row="1" ItemsSource="{Binding Notifications}" BorderThickness="1" BorderBrush="Gray">
+        <ListBox Grid.Row="1" ItemsSource="{Binding Notifications}" BorderThickness="1" BorderBrush="Gray" HorizontalContentAlignment="Stretch">
             <ListBox.ItemTemplate>
                 <DataTemplate>
                     <Border BorderBrush="LightGray" BorderThickness="0,0,0,1" Margin="0,0,0,5" Padding="5">
                         <StackPanel>
-                            <TextBlock Text="{Binding Title}" FontWeight="Bold" FontSize="14"/>
+                            <TextBlock Text="{Binding Title}" FontWeight="Bold" FontSize="14" TextWrapping="Wrap"/>
                             <TextBlock Text="{Binding Message}" TextWrapping="Wrap" FontSize="12"/>
-                            <TextBlock Text="{Binding Date, StringFormat='Received: {0:dd/MM/yyyy HH:mm}'}" FontSize="10" Foreground="Gray"/>
+                            <TextBlock Text="{Binding Date, StringFormat='Received: {0:dd/MM/yyyy HH:mm}'}" FontSize="10" Foreground="Gray" TextWrapping="Wrap"/>
                         </StackPanel>
                     </Border>
                 </DataTemplate>
             </ListBox.ItemTemplate>
             <ListBox.Template>
                 <ControlTemplate TargetType="ListBox">
-                    <ScrollViewer>
+                    <ScrollViewer HorizontalScrollBarVisibility="Disabled">
                         <ItemsPresenter/>
                     </ScrollViewer>
                 </ControlTemplate>

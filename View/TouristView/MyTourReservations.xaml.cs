@@ -55,7 +55,7 @@ namespace BookingApp.View
             _tourExecutionRepository = new TourExecutionRepository();
             _tourReviewRepository = new TourReviewRepository();
             Tours = _tourRepository.GetAll();
-            Reservations = new ObservableCollection<Model.TourReservation>(_reservationRepository.GetAll().Where(r => r.ReservationDate.Date > DateTime.Now.Date));
+            Reservations = new ObservableCollection<Model.TourReservation>(_reservationRepository.GetAll().Where(r => r.ReservationDate.Date >= DateTime.Today.Date));
             //var upcomingTourExecutions = _tourExecutionRepository.GetAll()
                 //.Where(te => te.IsActive);
             ReservationsDisplay = new ObservableCollection<TourReservationDisplay>(
