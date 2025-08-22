@@ -7,11 +7,14 @@ using BookingApp.Repository;
 using BookingApp.Serializer;
 using System.IO;
 using BookingApp.Repository.OwnerRepository;
+using System.Collections.ObjectModel;
 
 namespace BookingApp.Model.OwnerModel
 {
     public class Accommodation : ISerializable, INotifyPropertyChanged
     {
+        public ObservableCollection<string> VisibleImages { get; set; } = new ObservableCollection<string>();
+
         public int Id { get; set; }
         public string Name { get; set; }
         public Location Location { get; set; }
@@ -47,12 +50,22 @@ namespace BookingApp.Model.OwnerModel
                 _currentImageIndex = value;
                 OnPropertyChanged(nameof(CurrentImage));
                 OnPropertyChanged(nameof(CurrentBitmapImage));
+                UpdateVisibleImages(); // update tri slike
             }
         }
 
         public Image CurrentImage => Images != null && Images.Count > 0 && CurrentImageIndex < Images.Count
             ? Images[CurrentImageIndex]
             : null;
+
+        public void UpdateVisibleImages()
+        {
+            VisibleImages.Clear();
+            for (int i = CurrentImageIndex; i < CurrentImageIndex + 3 && i < Images.Count; i++)
+            {
+                VisibleImages.Add(Images[i].Path); // Path se koristi sa converterom
+            }
+        }
 
         public Accommodation() { }
 
