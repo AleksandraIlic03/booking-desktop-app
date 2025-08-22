@@ -20,21 +20,26 @@ namespace BookingApp.DTO.GuestDTO
         public List<Model.OwnerModel.Image> Images { get; set; } = new List<Model.OwnerModel.Image>();
         public DateTime ReviewDate { get; set; }
 
+        public int OwnerId { get; set; }
+        public int GuestId { get; set; }
 
-        public OwnerReviewDTO ToDTO()
+
+        // DTO iz modela
+        public static OwnerReviewDTO FromModel(OwnerReview review)
         {
             return new OwnerReviewDTO
             {
-                Id = this.Id,
-                ReservationId = this.ReservationId,
-                Cleanliness = this.Cleanliness,
-                OwnerBehavior = this.OwnerBehavior,
-                Comment = this.Comment,
-                Images = this.Images,
-                ReviewDate = this.ReviewDate
+                Id = review.Id,
+                ReservationId = review.ReservationId,
+                Cleanliness = review.Cleanliness,
+                OwnerBehavior = review.OwnerBehavior,
+                Comment = review.Comment,
+                Images = review.Images,
+                ReviewDate = review.ReviewDate
             };
         }
 
+        // Model iz DTO-a
         public static OwnerReview FromDTO(OwnerReviewDTO dto)
         {
             return new OwnerReview

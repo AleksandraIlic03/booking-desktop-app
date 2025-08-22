@@ -16,6 +16,8 @@ namespace BookingApp.Model
     public class OwnerReview : ISerializable, INotifyPropertyChanged
     {
         public int Id { get; set; }
+        public int GuestId { get; set; }
+        public int OwnerId { get; set; }
         public int ReservationId { get; set; }
         public int Cleanliness { get; set; }
         public int OwnerBehavior { get; set; }
@@ -52,16 +54,18 @@ namespace BookingApp.Model
         public void FromCSV(string[] values)
         {
             Id = int.Parse(values[0]);
-            ReservationId = int.Parse(values[1]);
-            Cleanliness = int.Parse(values[2]);
-            OwnerBehavior = int.Parse(values[3]);
-            Comment = values[4];
-            Images = values[5]
+            GuestId = int.Parse(values[1]);
+            OwnerId = int.Parse(values[2]);
+            ReservationId = int.Parse(values[3]);
+            Cleanliness = int.Parse(values[4]);
+            OwnerBehavior = int.Parse(values[5]);
+            Comment = values[6];
+            Images = values[7]
                 .Split(',', StringSplitOptions.RemoveEmptyEntries)
                 .Select(idStr => new Image { Id = int.Parse(idStr) })
                 .ToList();
 
-            ReviewDate = DateTime.Parse(values[6]);
+            ReviewDate = DateTime.Parse(values[8]);
         }
 
 
@@ -70,6 +74,8 @@ namespace BookingApp.Model
             return new string[]
             {
                 Id.ToString(),
+                GuestId.ToString(),
+                OwnerId.ToString(),
                 ReservationId.ToString(),
                 Cleanliness.ToString(),
                 OwnerBehavior.ToString(),
@@ -78,6 +84,7 @@ namespace BookingApp.Model
                 ReviewDate.ToString("yyyy-MM-dd")
             };
         }
+
 
         public BitmapImage CurrentBitmapImage
         {

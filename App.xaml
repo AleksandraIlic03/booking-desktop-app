@@ -3,9 +3,16 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="clr-namespace:BookingApp"
+    xmlns:converters="clr-namespace:BookingApp.Converters"
     StartupUri="View/SignInForm.xaml">
     <Application.Resources>
         <ResourceDictionary>
+
+            <converters:ImagePathToBitmapConverter x:Key="ImagePathConverter"/>
+            <converters:StarFillConverter x:Key="StarFillConverter"/>
+            <converters:NullToVisibilityConverter x:Key="NullToVisibilityConverter"/>
+            <converters:NotNullToVisibilityConverter x:Key="NotNullToVisibilityConverter"/>
+            <converters:ValueToWidthConverter x:Key="ValueToWidthConverter"/>
 
             <Style x:Key="DefaultLabel" TargetType="Label">
                 <Setter Property="TextElement.FontFamily" Value="Candara Light" />

@@ -12,13 +12,13 @@ namespace BookingApp.Service.OwnerService
 {
     public class GuestRatingService
     {
-        private readonly ReservationRepository _reservationRepo;
+        private readonly IReservationRepository _reservationRepo;
         private readonly GuestRatingRepository _guestRatingRepo;
         private readonly AccommodationRepository _accommodationRepo;
         private readonly UserRepository _userRepo;
 
         public GuestRatingService(
-            ReservationRepository reservationRepo,
+            IReservationRepository reservationRepo,
             GuestRatingRepository guestRatingRepo,
             AccommodationRepository accommodationRepo,
             UserRepository userRepo)

@@ -13,17 +13,25 @@ using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using BookingApp.Model;
+using BookingApp.View;
 
 namespace BookingApp.ViewModels
 {
     public class LeaveReviewViewModel : INotifyPropertyChanged
     {
+        public event Action NavigateToDisplayReviews; // da bismo se bvratili na DispleyReview
+
+
         private readonly OwnerReviewService _ownerReviewService;
+
+        private readonly IOwnerReviewRepository _ownerReviewRepository;
         private readonly IReservationRepository _reservationRepository;
         private readonly AccommodationRepository _accommodationRepository;
         private readonly ImageRepository _imageRepository;
 
-        private int _reservationId = 1;
+        private int _reservationId;
+        private Reservation _reservation;
         private int _hostBehaviorRating = 0;
         private int _cleanlinessRating = 0;
         private string _comment = "";
@@ -47,13 +55,19 @@ namespace BookingApp.ViewModels
 
         public event PropertyChangedEventHandler PropertyChanged;
 
-        public LeaveReviewViewModel()
+        private readonly User _user;
+
+        public LeaveReviewViewModel(User user, int reservationId)
         {
+            _reservationId = reservationId;
             _reservationRepository = new ReservationRepository();
-            var ownerReviewRepository = new OwnerReviewRepository();
-            _ownerReviewService = new OwnerReviewService(_reservationRepository, ownerReviewRepository);
+            _ownerReviewRepository = new OwnerReviewRepository();
+            _ownerReviewService = new OwnerReviewService(_reservationRepository, _ownerReviewRepository);
             _accommodationRepository = new AccommodationRepository();
             _imageRepository = new ImageRepository();
+
+            _reservation = _reservationRepository.GetById(reservationId);
+            _user = user;
 
             SetCleanlinessRatingCommand = new RelayCommand<object>(param =>
             {
@@ -79,7 +93,7 @@ namespace BookingApp.ViewModels
 
         private void LoadData()
         {
-            SelectedAccommodation = _accommodationRepository.GetById(_reservationId);
+            SelectedAccommodation = _accommodationRepository.GetById(_reservation.AccommodationId);
             SelectedAccommodation.Images = _imageRepository.GetByAccommodationId(SelectedAccommodation.Id);
             SelectedAccommodation.CurrentImageIndex = 0;
 
@@ -109,7 +123,7 @@ namespace BookingApp.ViewModels
                     _cleanlinessRating = value;
                     OnPropertyChanged(nameof(CleanlinessRating));
                     OnPropertyChanged(nameof(CleanlinessStarsDisplay));
-                    OnPropertyChanged(nameof(CleanlinessStars)); 
+                    OnPropertyChanged(nameof(CleanlinessStars));
                 }
             }
         }
@@ -124,7 +138,7 @@ namespace BookingApp.ViewModels
                     _hostBehaviorRating = value;
                     OnPropertyChanged(nameof(HostBehaviorRating));
                     OnPropertyChanged(nameof(HostBehaviorStarsDisplay));
-                    OnPropertyChanged(nameof(HostBehaviorStars)); 
+                    OnPropertyChanged(nameof(HostBehaviorStars));
                 }
             }
         }
@@ -191,7 +205,10 @@ namespace BookingApp.ViewModels
                 Cleanliness = CleanlinessRating,
                 Comment = Comment,
                 Images = new List<Model.OwnerModel.Image>(ImagePaths),
-                ReviewDate = DateTime.Now
+                ReviewDate = DateTime.Now,
+                GuestId = _user.Id,
+                OwnerId = SelectedAccommodation.OwnerId
+
             };
 
             try
@@ -199,6 +216,8 @@ namespace BookingApp.ViewModels
                 _ownerReviewService.AddRating(reviewDTO);
                 MessageBox.Show("Recenzija je uspešno poslata!");
                 ResetForm();
+
+                NavigateToDisplayReviews?.Invoke();
             }
             catch (Exception ex)
             {
@@ -262,22 +281,6 @@ namespace BookingApp.ViewModels
                 }
             }
         }
-
-        private void UpdateStarsRating(object parameter, bool isCleanliness)
-        {
-            if (parameter is TextBlock textBlock)
-            {
-                Point clickPosition = Mouse.GetPosition(textBlock);
-                double starWidth = textBlock.ActualWidth / 5;
-                int clickedStar = Math.Min(5, (int)(clickPosition.X / starWidth) + 1);
-
-                if (isCleanliness)
-                    CleanlinessRating = clickedStar;
-                else
-                    HostBehaviorRating = clickedStar;
-            }
-        }
-
 
 
 
