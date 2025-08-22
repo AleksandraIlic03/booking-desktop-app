@@ -1,5 +1,6 @@
 ﻿using BookingApp.Model;
 using BookingApp.Repository;
+using BookingApp.View.TouristView;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -47,6 +48,12 @@ namespace BookingApp.View
             MyTourReservations myTourReservations = new MyTourReservations(LoggedInUser);
             myTourReservations.Show();
             Close();
+        }
+
+        private void Notifications_Click(object sender, RoutedEventArgs e)
+        {
+            TouristNotificationWindow notificationWindow = new TouristNotificationWindow();
+            notificationWindow.Show();
         }
     }
 }

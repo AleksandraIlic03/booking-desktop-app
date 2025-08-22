@@ -55,24 +55,33 @@ namespace BookingApp.View
             _tourExecutionRepository = new TourExecutionRepository();
             _tourReviewRepository = new TourReviewRepository();
             Tours = _tourRepository.GetAll();
-            Reservations = new ObservableCollection<Model.TourReservation>(_reservationRepository.GetAll());
-            var upcomingTourExecutions = _tourExecutionRepository.GetAll()
-                .Where(te => te.IsActive);
+            Reservations = new ObservableCollection<Model.TourReservation>(_reservationRepository.GetAll().Where(r => r.ReservationDate.Date > DateTime.Now.Date));
+            //var upcomingTourExecutions = _tourExecutionRepository.GetAll()
+                //.Where(te => te.IsActive);
             ReservationsDisplay = new ObservableCollection<TourReservationDisplay>(
-                Reservations.Select(r => new TourReservationDisplay
+                Reservations.Select(r =>
                 {
-                    ExecutionId = r.TourId,
-                    Name = Tours.FirstOrDefault(t => t.Id == r.TourId)?.Name ?? "Unknown Tour",
-                    Location = Tours.FirstOrDefault(t => t.Id == r.TourId)?.Location.ToString() ?? "Unknown Location",
-                    Length = Tours.First(t => t.Id == r.TourId).Duration,
-                    Date = r.ReservationDate.Date,
-                    Time = r.ReservationDate.TimeOfDay.ToString(@"hh\:mm"),
-                }));
+                    // Find the matching TourExecution for this reservation
+                    var execution = _tourExecutionRepository.GetAll()
+                        .FirstOrDefault(te => te.TourId == r.TourId && te.StartTime.Date == r.ReservationDate.Date);
+
+                    return new TourReservationDisplay
+                    {
+                        ExecutionId = execution?.Id ?? 0, // 0 or another sentinel value if not found
+                        Name = Tours.FirstOrDefault(t => t.Id == r.TourId)?.Name ?? "Unknown Tour",
+                        Location = Tours.FirstOrDefault(t => t.Id == r.TourId)?.Location.ToString() ?? "Unknown Location",
+                        Length = Tours.First(t => t.Id == r.TourId).Duration,
+                        Date = r.ReservationDate.Date,
+                        Time = r.ReservationDate.TimeOfDay.ToString(@"hh\:mm"),
+                    };
+                })
+            );
             var pastTourExecutions = _tourExecutionRepository.GetAll()
                 .Where(te => te.IsFinished); // TODO filter to see if tourist attended the tour
 
             PastTours = new ObservableCollection<TourRatingDisplay>(pastTourExecutions.Select(r => new TourRatingDisplay
             {
+                ExecutionId = r.Id,
                 Name = r.Tour?.Name ?? "Unknown Tour",
                 Location = r.Tour?.Location?.ToString() ?? "Unknown Location",
                 StartTime = r.StartTime,
@@ -92,6 +101,11 @@ namespace BookingApp.View
                 MessageBox.Show("Please select a tour to rate.");
                 return;
             }
+            if (SelectedTourRating.ExecutionId <= 0)
+            {
+                MessageBox.Show("Invalid tour execution selected.");
+                return;
+            }
             var temp = _tourExecutionRepository.GetById(SelectedTourRating.ExecutionId);
             TourRatingForm ratingForm = new TourRatingForm(temp);
             ratingForm.ShowDialog();
@@ -99,8 +113,20 @@ namespace BookingApp.View
 
         private void View_Click(object sender, RoutedEventArgs e)
         {
-            TourInfoTracker tourInfoTracker = new TourInfoTracker(SelectedReservationDisplay);
-            tourInfoTracker.Show();
+            if (SelectedReservationDisplay == null)
+            {
+                MessageBox.Show("Please select a reservation to view.");
+                return;
+            }
+            try
+            {
+                TourInfoTracker tourInfoTracker = new TourInfoTracker(SelectedReservationDisplay);
+                tourInfoTracker.Show();
+            }
+            catch (InvalidOperationException ex)
+            {
+                MessageBox.Show(ex.Message, "Error", MessageBoxButton.OK);
+            }
         }
 
         private void Home_Click(object sender, RoutedEventArgs e)
@@ -108,6 +134,12 @@ namespace BookingApp.View
             TouristHome touristHome = new TouristHome(LoggedInUser);
             touristHome.Show();
             Close();
+        }
+
+        private void Notifications_Click(object sender, RoutedEventArgs e)
+        {
+            TouristNotificationWindow touristNotifications = new TouristNotificationWindow();
+            touristNotifications.Show();
         }
     }
 }
