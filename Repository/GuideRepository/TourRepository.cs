@@ -81,7 +81,7 @@ namespace BookingApp.Repository.GuideRepository
         public Tour GetById(int id)
         {
             _tours = _serializer.FromCSV(FilePath);
-            return _tours.Find(c => c.Id == id);
+            return _tours.Find(c => c.Id == id) ?? throw new InvalidOperationException($"Tour with ID {id} not found.");
         }
     }
 }

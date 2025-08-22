@@ -5,47 +5,21 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:BookingApp.View.TouristView"
         mc:Ignorable="d"
-        Title="TourInfoTracker" Height="450" Width="800">
+        Title="TourInfoTracker" Height="450" Width="400">
 
-    <Grid Margin="10">
-
-        <!-- Past key points -->
-        <TextBlock Text="Past key points:" 
-                   FontWeight="Bold"
-                   FontSize="14"/>
-
-        <ListBox Grid.Row="1"
-                 ItemsSource="{Binding PastKeyPoints}" 
-                 ScrollViewer.VerticalScrollBarVisibility="Auto">
-            <ListBox.ItemTemplate>
-                <DataTemplate>
-                    <TextBlock Text="{Binding}" />
-                </DataTemplate>
-            </ListBox.ItemTemplate>
-        </ListBox>
-
-        <!-- Upcoming key points -->
-        <TextBlock Grid.Row="2"
-                   Text="Upcoming key points:" 
-                   FontWeight="Bold"
-                   FontSize="14"/>
-
-        <ListBox Grid.Row="3"
-                 ItemsSource="{Binding UpcomingKeyPoints}" 
-                 ScrollViewer.VerticalScrollBarVisibility="Auto">
-            <ListBox.ItemTemplate>
-                <DataTemplate>
-                    <TextBlock Text="{Binding}" />
-                </DataTemplate>
-            </ListBox.ItemTemplate>
-        </ListBox>
-
-        <!-- Close button -->
-        <Button Grid.Row="4" 
-                Content="Close" 
-                Width="80" 
-                Height="30" 
-                HorizontalAlignment="Center"
-                Click="CloseButton_Click"/>
-    </Grid>
+    <StackPanel Margin="10">
+        <TextBlock Text="Past key points:" FontWeight="Bold" Margin="10"/>
+        <DataGrid x:Name="PastKeyPointsGrid" AutoGenerateColumns="False" ItemsSource="{Binding PastKeyPoints}" Height="100" CanUserAddRows="False" Width="208">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="200" />
+            </DataGrid.Columns>
+        </DataGrid>
+        <TextBlock Text="Upcoming key points" FontWeight="Bold" Margin="10"/>
+        <DataGrid x:Name="UpcomingKeyPointsGrid" AutoGenerateColumns="False" ItemsSource="{Binding UpcomingKeyPoints}" Height="100" CanUserAddRows="False" Width="208" >
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="200" />
+            </DataGrid.Columns>
+        </DataGrid>
+        <Button Content="Close" Click="CloseButton_Click" HorizontalAlignment="Center" Margin="0,20,0,0"/>
+    </StackPanel>
 </Window>

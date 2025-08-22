@@ -93,7 +93,7 @@ namespace BookingApp.View
         {
             string comments = CommentsBox.Text;
             string picturePath = PicturePathBox.Text;
-
+            /*
             // Go "up" from /bin/Debug to project root
             string projectRoot = Directory.GetParent(AppDomain.CurrentDomain.BaseDirectory).Parent.Parent.FullName;
 
@@ -109,8 +109,9 @@ namespace BookingApp.View
 
             // Save relative path for later
             string relativePath = System.IO.Path.Combine("Resources", "Images", fileName);
-
-            var HostAttendance = SelectedTourExecution.Tourists.FirstOrDefault();
+            */
+            string relativePath = string.Empty;
+            var HostAttendance = SelectedTourExecution.Tourists.FirstOrDefault(); // Assuming the first tourist is the host
             bool isHostPresent = false;
             foreach (var touristAttendance in SelectedTourExecution.TouristAttendances)
             {

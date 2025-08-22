@@ -1,5 +1,6 @@
 ﻿using BookingApp.Model;
 using BookingApp.Model.GuideModel;
+using BookingApp.Model.TouristModel;
 using BookingApp.Repository;
 using BookingApp.Repository.GuideRepository;
 using System;
@@ -28,32 +29,39 @@ namespace BookingApp.View.TouristView
         public ObservableCollection<KeyPoint> PastKeyPoints { get; set; } = new ObservableCollection<KeyPoint>();
         public ObservableCollection<KeyPoint> UpcomingKeyPoints { get; set; } = new ObservableCollection<KeyPoint>();
 
-        public TourInfoTracker()
-        {
-            DataContext = this;
-            InitializeComponent();
-            LoadKeyPoints();
+        public TourReservationDisplay SelectedTourReservation { get; set; }
 
+        public TourInfoTracker(TourReservationDisplay tour)
+        {
+            InitializeComponent();
+            DataContext = this;
+            SelectedTourReservation = tour;
+            if (!LoadKeyPoints())
+            {
+                throw new InvalidOperationException("Tour hasn't started yet");
+            }
         }
 
-        private void LoadKeyPoints()
+        private bool LoadKeyPoints()
         {
-            List<TourExecution> tourExecutions = _executionRepository.GetAll();
-            tourExecutions = tourExecutions.Where(te => te.IsActive).ToList();
-            foreach (var item in tourExecutions)
+            var item = _executionRepository.GetAll()
+                .FirstOrDefault(te => te.Id == SelectedTourReservation.ExecutionId);
+            if (item == null)
             {
-                foreach (var keyPoint in item.VisitedKeyPoints)
+                return false;
+            }
+            foreach (var keyPoint in item.VisitedKeyPoints)
+            {
+                PastKeyPoints.Add(keyPoint);
+            }
+            foreach (var keyPoint in item.Tour.KeyPoints)
+            {
+                if (!item.VisitedKeyPoints.Any(vkp => vkp.Order == keyPoint.Order))
                 {
-                    PastKeyPoints.Add(keyPoint);
-                }
-                foreach (var keyPoint in item.Tour.KeyPoints)
-                {
-                    if (!item.VisitedKeyPoints.Any(vkp => vkp.Order == keyPoint.Order))
-                    {
-                        UpcomingKeyPoints.Add(keyPoint);
-                    }
+                    UpcomingKeyPoints.Add(keyPoint);
                 }
             }
+            return true;
         }
 
         private void CloseButton_Click(object sender, RoutedEventArgs e)

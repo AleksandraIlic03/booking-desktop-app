@@ -3,6 +3,7 @@ namespace BookingApp.Model.TouristModel
 {
     public class TourReservationDisplay
     {
+        public int ExecutionId { get; set; }
         public string Name { get; set; }
         public string Location { get; set; }
         public TimeSpan Length { get; set; }
@@ -13,6 +14,7 @@ namespace BookingApp.Model.TouristModel
 
         public TourReservationDisplay()
         {
+            ExecutionId = 0;
             Name = string.Empty;
             Location = string.Empty;
             Length = TimeSpan.Zero;

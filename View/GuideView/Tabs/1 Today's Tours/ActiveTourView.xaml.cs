@@ -3,6 +3,7 @@ using BookingApp.Model.GuideModel;
 using BookingApp.Model.TouristModel;
 using BookingApp.Repository;
 using BookingApp.Repository.GuideRepository;
+using BookingApp.Repository.TouristRepository;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -32,6 +33,8 @@ namespace BookingApp.View
 
         private readonly TourExecutionRepository _executionRepository;
 
+        private readonly TouristNotificationRepository _notificationRepository;
+
         private GuideHomeView _parentWindow;
         public ActiveTourView(User user, TourExecution execution, Tour selectedTour, GuideHomeView parent)
         {
@@ -40,6 +43,7 @@ namespace BookingApp.View
             LoggedInUser = user;
             SelectedTour = selectedTour;
             _executionRepository = new TourExecutionRepository();
+            _notificationRepository = new TouristNotificationRepository();
             _parentWindow = parent;
             Execution = execution;
 
@@ -85,6 +89,15 @@ namespace BookingApp.View
             var lastChecked = KeyPointCheckboxes.LastOrDefault(kp => kp.IsChecked);
             Execution.TouristAttendances.Add(new TouristAttendance(SelectedTourist, lastChecked.KeyPoint));
 
+            TouristNotification notification = new TouristNotification
+            {
+                Title = "Tourist added to tour",
+                Message = $"Tourist {SelectedTourist.FirstName} {SelectedTourist.LastName} has joined the tour: {SelectedTour.Name} at key point: {lastChecked.KeyPoint.Name}",
+                Date = DateTime.Now,
+            };
+
+            _notificationRepository.Save(notification);
+
             MessageBox.Show($"Tourist {SelectedTourist.FirstName} assigned to key point: {lastChecked.KeyPoint.Name}");
             Tourists.Remove(SelectedTourist);
 
@@ -108,6 +121,17 @@ namespace BookingApp.View
             }
 
             MessageBox.Show($"{Tourists.Count} tourists assigned to key point: {lastChecked.KeyPoint.Name}");
+
+            var assignedTouristNames = string.Join(", ", Tourists.Select(t => $"{t.FirstName} {t.LastName}"));
+
+            TouristNotification notification = new TouristNotification
+            {
+                Title = "Tourists added to tour",
+                Message = $"Tourists have joined the tour: {SelectedTour.Name} at key point: {lastChecked.KeyPoint.Name}. Tourist names: {assignedTouristNames}",
+                Date = DateTime.Now,
+            };
+
+            _notificationRepository.Save(notification);
 
             Tourists.Clear();
 
