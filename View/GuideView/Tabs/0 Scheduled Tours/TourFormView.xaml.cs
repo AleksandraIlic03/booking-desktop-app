@@ -1,6 +1,5 @@
 ﻿using BookingApp.Model;
 using BookingApp.Model.GuideModel;
-using BookingApp.ViewModel;
 using BookingApp.Repository.GuideRepository;
 using BookingApp.Repository.OwnerRepository;
 using System;

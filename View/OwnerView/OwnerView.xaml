@@ -195,9 +195,10 @@
                 <Button Background="#E89CAE" Click="ZahteviPomeranje_Click" Style="{StaticResource CardButtonStyle}">
                     <StackPanel VerticalAlignment="Center">
                         <TextBlock Text="Zahtevi za pomeranje" FontWeight="Bold" Foreground="White" FontSize="14" HorizontalAlignment="Center" Margin="0,40,0,5"/>
-                        <TextBlock Text="1" FontSize="28" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
+                        <TextBlock x:Name="ZahteviPomeranjeCountTextBlock" Text="0" FontSize="28" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
                     </StackPanel>
                 </Button>
+
 
                 <!-- Dugme Predlozi sistema -->
                 <Button Background="#E89CAE" Click="PredloziSistema_Click" Style="{StaticResource CardButtonStyle}">

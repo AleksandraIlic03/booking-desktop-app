@@ -1,4 +1,5 @@
 ﻿using BookingApp.Model;
+using BookingApp.Model.OwnerModel;
 using BookingApp.Repository;
 using BookingApp.Repository.GuestRepository;
 using BookingApp.Repository.OwnerRepository;
@@ -42,6 +43,7 @@ namespace BookingApp.View
 
             _guestRatingRepository = new GuestRatingRepository();
             UpdateNeocenjeniGostiCount();
+            LoadRequestCounts();
 
             _notificationService = new NotificationService();
             _notificationService.OnShowToast += message =>
@@ -80,7 +82,16 @@ namespace BookingApp.View
 
             NeocenjeniGostiCountTextBlock.Text = pendingReservations.Count.ToString();
         }
+        private void LoadRequestCounts()
+        {
+            
+            RescheduleRequestRepository repo = new RescheduleRequestRepository();
+            int brojZahteva = repo.GetByOwnerId(_user.Id)
+                       .Count(r => r.Status == RequestStatus.Pending);
 
+
+            ZahteviPomeranjeCountTextBlock.Text = brojZahteva.ToString();
+        }
 
         private async Task ShowRatingReminderToast()
         {
@@ -231,6 +242,11 @@ namespace BookingApp.View
 
         private void ZahteviPomeranje_Click(object sender, RoutedEventArgs e)
         {
+            var window = Window.GetWindow(this) as MobileHostWindow;
+            if (window != null)
+            {
+                window.NavigateTo(new RescheduleRequestsView(_user, _hostWindow));
+            }
         }
 
         private void PredloziSistema_Click(object sender, RoutedEventArgs e)
