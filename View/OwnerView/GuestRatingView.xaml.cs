@@ -10,7 +10,7 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
-using BookingApp.ViewModel;
+using BookingApp.ViewModels.OwnerViewModels;
 
 namespace BookingApp.View
 {

@@ -1,6 +1,5 @@
 ﻿using BookingApp.Model;
 using BookingApp.Model.OwnerModel;
-using BookingApp.ViewModel;
 using System;
 using System.Collections.Generic;
 using System.Linq;

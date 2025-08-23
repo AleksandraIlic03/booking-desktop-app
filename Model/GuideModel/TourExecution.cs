@@ -21,7 +21,7 @@ namespace BookingApp.Model.GuideModel
         public bool IsActive { get; set; }
         public bool IsFinished { get; set; }
 
-        private TourRepository _tourRepository = new TourRepository();
+    //    private TourRepository _tourRepository = new TourRepository();
 
         public Tour Tour { get; set; }
 
