@@ -55,5 +55,12 @@ namespace BookingApp.View
             TouristNotificationWindow notificationWindow = new TouristNotificationWindow();
             notificationWindow.Show();
         }
+
+        private void SpecialRequests_Click(object sender, RoutedEventArgs e)
+        {
+            SpecialRequestsWindow specialRequestsWindow = new SpecialRequestsWindow(LoggedInUser);
+            specialRequestsWindow.Show();
+            Close();
+        }
     }
 }
