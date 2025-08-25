@@ -16,7 +16,7 @@
 
             <StackPanel Orientation="Horizontal" VerticalAlignment="Top">
                 <!--<Image Source="Icons/home.png" Width="30" Height="30" Margin="0,10,10,0"/>-->
-                <Button Content="LOG OUT" Padding="10,5" VerticalAlignment="Top" Click="LogOut_Click"/>
+                <Button Content="HOME" Padding="10,5" VerticalAlignment="Top" />
             </StackPanel>
 
             <StackPanel Orientation="Horizontal" Grid.Column="1" VerticalAlignment="Top" HorizontalAlignment="Right">
