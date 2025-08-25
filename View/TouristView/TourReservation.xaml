@@ -29,7 +29,7 @@
             </StackPanel>
             <StackPanel Margin="10" Width="150">
                 <TextBlock Text="Language" FontWeight="Bold"/>
-                <TextBlock Text="{Binding SelectedTour.Language}"/>
+                <TextBlock Text="{Binding SelectedTour.Language.DisplayName}" />
             </StackPanel>
             <StackPanel Margin="10" Width="150">
                 <TextBlock Text="Capacity" FontWeight="Bold"/>
