@@ -8,7 +8,7 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.Linq;
 
-namespace BookingApp.ViewModel
+namespace  BookingApp.ViewModels.OwnerViewModels
 {
     public class OwnerReviewViewModel : INotifyPropertyChanged
     {

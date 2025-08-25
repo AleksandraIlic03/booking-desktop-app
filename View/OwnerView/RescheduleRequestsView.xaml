@@ -195,7 +195,7 @@
 
                                     <StackPanel Grid.Column="0">
                                         <TextBlock Text="{Binding GuestName, StringFormat=Gost: {0}}" FontWeight="Bold"/>
-                                        <TextBlock Text="{Binding AccommodationName, StringFormat=Smeštaj: {0}}" Margin="0,5,0,0"/>
+                                        <TextBlock Text="{Binding AccommodationName, StringFormat=Smeštaj: {0}}" FontWeight="Bold" Margin="0,5,0,0"/>
                                     </StackPanel>
 
                                     <TextBlock Grid.Column="1" Text="{Binding NewDatesStatus}" FontWeight="Bold" HorizontalAlignment="Right" VerticalAlignment="Top" Foreground="{Binding NewDatesStatusColor}"/>
