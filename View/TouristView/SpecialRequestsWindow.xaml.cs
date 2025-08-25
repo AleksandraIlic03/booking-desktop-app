@@ -1,6 +1,7 @@
 ﻿using BookingApp.Converters;
 using BookingApp.Model;
 using BookingApp.Model.TouristModel;
+using BookingApp.Model.OwnerModel;
 using BookingApp.Repository.TouristRepository;
 using System;
 using System.Collections.Generic;

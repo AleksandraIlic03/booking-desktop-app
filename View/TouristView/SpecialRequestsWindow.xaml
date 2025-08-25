@@ -9,7 +9,7 @@
         Title="SpecialRequestsWindow" Height="450" Width="800">
     <Window.Resources>
         <!-- Declare the converter -->
-        <local1:DateTimeToStringConverter x:Key="DateTimeToStringConverter"/>
+        <converters:DateTimeToStringConverter x:Key="DateTimeToStringConverter"/>
     </Window.Resources>
     <Grid>
         <Grid.RowDefinitions>
@@ -30,16 +30,16 @@
                 <DataGrid x:Name="TourRequestsGrid" AutoGenerateColumns="False" CanUserAddRows="False" ItemsSource="{Binding SpecialRequests}" 
                           SelectedItem="{Binding SelectedRequest, Mode=TwoWay}" IsReadOnly="True">
                     <DataGrid.Columns>
-                        <DataGridTextColumn Header="Location" Binding="{Binding Location}"/>
-                        <DataGridTextColumn Header="Language" Binding="{Binding Language}"/>
-                        <DataGridTextColumn Header="Earliest date" Binding="{Binding EarliestDate}"/>
-                        <DataGridTextColumn Header="Latest date" Binding="{Binding LatestDate}"/>
-                        <DataGridTextColumn Header="Status" Binding="{Binding Status}"/>
+                        <DataGridTextColumn Header="Location" Binding="{Binding Destination}" Width="Auto"/>
+                        <DataGridTextColumn Header="Language" Binding="{Binding Language.DisplayName}" Width="Auto"/>
+                        <DataGridTextColumn Header="Earliest date" Binding="{Binding EarliestDate, StringFormat='dd/MM/yyyy'}" Width="150"/>
+                        <DataGridTextColumn Header="Latest date" Binding="{Binding LatestDate, StringFormat='dd/MM/yyyy'}" Width="150"/>
+                        <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="120"/>
                         <!-- Replace DataGridTextColumn with DataGridTemplateColumn for TimeOfTour -->
                         <DataGridTemplateColumn Header="Time of tour">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
-                                    <TextBlock Text="{Binding TimeOfTour, Converter={StaticResource DateTimeToStringConverter}}"/>
+                                    <TextBlock Text="{Binding TourDate, Converter={StaticResource DateTimeToStringConverter}}" Width="150"/>
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellTemplate>
                         </DataGridTemplateColumn>
