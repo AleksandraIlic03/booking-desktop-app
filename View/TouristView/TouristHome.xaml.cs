@@ -62,5 +62,12 @@ namespace BookingApp.View
             specialRequestsWindow.Show();
             Close();
         }
+
+        private void LogOut_Click(object sender, RoutedEventArgs e)
+        {
+            SignInForm signInForm = new SignInForm();
+            signInForm.Show();
+            Close();
+        }
     }
 }
