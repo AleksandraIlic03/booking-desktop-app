@@ -7,6 +7,9 @@ namespace BookingApp.DTO.GuestDTO
 {
     public class GuestReviewDTO : INotifyPropertyChanged
     {
+        public int Id { get; set; }
+
+
         private Accommodation _accommodation;
         public Accommodation Accommodation
         {

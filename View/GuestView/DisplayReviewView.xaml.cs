@@ -33,6 +33,8 @@ namespace BookingApp.View
             _viewModel = new DisplayReviewViewModel(user);
 
             _user = user;
+            UsernameTextBlock.Text = $"{_user.Username}";
+
             DataContext = _viewModel;
 
         }
@@ -96,6 +98,16 @@ namespace BookingApp.View
             {
                 var guestView = new GuestView(_user);
                 hostWindow.NavigateTo(guestView);
+            }
+        }
+
+        private void YourReservations_Click(object sender, RoutedEventArgs e)
+        {
+            var hostWindow = Window.GetWindow(this) as WebHostWindow;
+            if (hostWindow != null)
+            {
+                var displayReservations = new DisplayReservationsView(_user, hostWindow);
+                hostWindow.NavigateTo(displayReservations);
             }
         }
 

@@ -20,13 +20,9 @@ namespace BookingApp.ViewModels
 {
     public class LeaveReviewViewModel : INotifyPropertyChanged
     {
-        public event Action NavigateToDisplayReviews; // da bismo se bvratili na DispleyReview
-
-
         private readonly OwnerReviewService _ownerReviewService;
+        private readonly ReservationService _reservationService;
 
-        private readonly IOwnerReviewRepository _ownerReviewRepository;
-        private readonly IReservationRepository _reservationRepository;
         private readonly AccommodationRepository _accommodationRepository;
         private readonly ImageRepository _imageRepository;
 
@@ -57,16 +53,44 @@ namespace BookingApp.ViewModels
 
         private readonly User _user;
 
+        private string _statusMessage;
+        public string StatusMessage
+        {
+            get => _statusMessage;
+            set
+            {
+                if (_statusMessage != value)
+                {
+                    _statusMessage = value;
+                    OnPropertyChanged(nameof(StatusMessage));
+                }
+            }
+        }
+
+        private string _statusMessageColor = "Black"; // default
+        public string StatusMessageColor
+        {
+            get => _statusMessageColor;
+            set
+            {
+                if (_statusMessageColor != value)
+                {
+                    _statusMessageColor = value;
+                    OnPropertyChanged(nameof(StatusMessageColor));
+                }
+            }
+        }
+
         public LeaveReviewViewModel(User user, int reservationId)
         {
             _reservationId = reservationId;
-            _reservationRepository = new ReservationRepository();
-            _ownerReviewRepository = new OwnerReviewRepository();
-            _ownerReviewService = new OwnerReviewService(_reservationRepository, _ownerReviewRepository);
+
+            _reservationService = new ReservationService();
+            _ownerReviewService = new OwnerReviewService();
+
             _accommodationRepository = new AccommodationRepository();
             _imageRepository = new ImageRepository();
 
-            _reservation = _reservationRepository.GetById(reservationId);
             _user = user;
 
             SetCleanlinessRatingCommand = new RelayCommand<object>(param =>
@@ -93,11 +117,11 @@ namespace BookingApp.ViewModels
 
         private void LoadData()
         {
-            SelectedAccommodation = _accommodationRepository.GetById(_reservation.AccommodationId);
+            SelectedReservation = _reservationService.GetReservationById(_reservationId);
+
+            SelectedAccommodation = _accommodationRepository.GetById(SelectedReservation.AccommodationId);
             SelectedAccommodation.Images = _imageRepository.GetByAccommodationId(SelectedAccommodation.Id);
             SelectedAccommodation.CurrentImageIndex = 0;
-
-            SelectedReservation = _reservationRepository.GetById(_reservationId);
 
             OnPropertyChanged(nameof(SelectedAccommodation));
             OnPropertyChanged(nameof(SelectedReservation));
@@ -188,7 +212,7 @@ namespace BookingApp.ViewModels
         {
             if (CleanlinessRating == 0 || HostBehaviorRating == 0)
             {
-                MessageBox.Show("Molimo oceni i čistoću i korektnost vlasnika pre slanja.");
+                ShowError("Plase rate a Cleanliness and HostBehavior");
                 return;
             }
 
@@ -214,15 +238,26 @@ namespace BookingApp.ViewModels
             try
             {
                 _ownerReviewService.AddRating(reviewDTO);
-                MessageBox.Show("Recenzija je uspešno poslata!");
+                ShowSuccess("Review submitted successfully ✔");
                 ResetForm();
 
-                NavigateToDisplayReviews?.Invoke();
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Greška: {ex.Message}");
+                ShowError("Failed");
             }
+        }
+
+        private void ShowError(string message)
+        {
+            StatusMessage = message;
+            StatusMessageColor = "DarkRed";
+        }
+
+        private void ShowSuccess(string message)
+        {
+            StatusMessage = message;
+            StatusMessageColor = "DarkOliveGreen";
         }
 
         private string GetStarsString(int rating)

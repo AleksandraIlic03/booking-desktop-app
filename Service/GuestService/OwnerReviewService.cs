@@ -16,10 +16,10 @@ namespace BookingApp.Service.GuestService
         IReservationRepository _reservationRepository = new ReservationRepository();
         IOwnerReviewRepository _reviewRepository = new OwnerReviewRepository();
 
-        public OwnerReviewService(IReservationRepository reservationRepository, IOwnerReviewRepository ratingRepository)
+        public OwnerReviewService()
         {
-            _reservationRepository = reservationRepository;
-            _reviewRepository = ratingRepository;
+            _reservationRepository = new ReservationRepository();
+            _reviewRepository = new OwnerReviewRepository();
         }
 
         public void AddRating(OwnerReviewDTO reviewDto)

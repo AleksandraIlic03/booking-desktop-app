@@ -14,6 +14,7 @@ namespace BookingApp.Model.GuestModel
         public int NumberOfNights { get; set; }
         public int NumberOfGuests { get; set; }
         public bool IsReviewedByOwner { get; set; }
+        public bool CanChangeDates { get; set; } = true;
 
         public string RatingDeadlineInfo
         {
@@ -65,7 +66,8 @@ namespace BookingApp.Model.GuestModel
             StartDate.ToString("yyyy-MM-dd"),
             NumberOfNights.ToString(),
             NumberOfGuests.ToString(),
-            IsReviewedByOwner.ToString() // EndDate 
+            IsReviewedByOwner.ToString(), // EndDate
+            CanChangeDates.ToString()
             };
         }
 
@@ -79,6 +81,7 @@ namespace BookingApp.Model.GuestModel
             NumberOfNights = int.Parse(values[4]);
             NumberOfGuests = int.Parse(values[5]);
             IsReviewedByOwner = bool.Parse(values[6]);
+            CanChangeDates = bool.Parse(values[7]);
             // EndDate se automatski računa, ne čita se iz CSV
         }
 

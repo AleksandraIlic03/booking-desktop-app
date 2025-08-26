@@ -1,0 +1,259 @@
+﻿<UserControl x:Class="BookingApp.View.ChangeDatesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sys="clr-namespace:System;assembly=mscorlib"
+             xmlns:converters="clr-namespace:BookingApp.Converters"
+             Background="White"
+             Height="900" Width="1200">
+
+    <UserControl.Resources>
+        <converters:ImagePathToBitmapConverter x:Key="ImagePathToBitmapConverter"/>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="40"/>
+            <!-- Title Bar -->
+            <RowDefinition Height="30"/>
+            <!-- Address Bar -->
+            <RowDefinition Height="Auto"/>
+            <!-- Header -->
+            <RowDefinition Height="*"/>
+            <!-- Content -->
+        </Grid.RowDefinitions>
+
+        <!-- Title Bar -->
+        <Border Grid.Row="0" Background="#EEE" BorderBrush="Gray" BorderThickness="0,0,0,1">
+            <DockPanel VerticalAlignment="Center" Height="40">
+                <TextBlock Text="BookingApp" 
+                   FontSize="18" 
+                   FontWeight="Bold" 
+                   Foreground="#333" 
+                   VerticalAlignment="Center" 
+                   Margin="15,0,0,0"/>
+                <Button Content="✕" 
+                Width="30" Height="30" 
+                Margin="0,0,10,0"
+                Background="Transparent"
+                BorderThickness="0"
+                FontSize="14"
+                Foreground="#444"
+                HorizontalAlignment="Right" 
+                VerticalAlignment="Center"
+                Cursor="Hand"
+                Click="Close_Click" 
+                DockPanel.Dock="Right"/>
+            </DockPanel>
+        </Border>
+
+        <!-- Address Bar -->
+        <Border Grid.Row="1" Background="#EEE" BorderBrush="Gray" BorderThickness="0,0,0,1">
+            <DockPanel LastChildFill="True" Margin="10,0">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Content="◀" Width="28" Height="24" Margin="0,0,5,0"/>
+                    <Button Content="▶" Width="28" Height="24" Margin="0,0,5,0"/>
+                    <Button Content="🔄" Width="28" Height="24" Margin="0,0,5,0" Click="Refresh_Click"/>
+                    <TextBox Text="https://www.bookingapp.com/" 
+                     Width="1100" Height="24" 
+                     Margin="0,0,5,0" 
+                     BorderBrush="#CCC" 
+                     BorderThickness="1" 
+                     Padding="5,0"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- Header -->
+        <DockPanel Grid.Row="2" Margin="20,15,20,10">
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Top">
+                <TextBlock FontSize="18" FontWeight="Medium" Margin="10,0" VerticalAlignment="Center">
+            <Hyperlink Click="YourReservations_Click" Foreground="CadetBlue" Cursor="Hand">
+                Your reservations
+            </Hyperlink>
+                </TextBlock>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="15,0,0,0">
+                    <TextBlock Text="👤" FontSize="18" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                    <TextBlock x:Name="UsernameTextBlock" FontWeight="Medium" FontSize="16" VerticalAlignment="Center" Foreground="#333"/>
+                </StackPanel>
+            </StackPanel>
+
+            <StackPanel Orientation="Vertical">
+                <TextBlock Text="BookingApp" 
+                   FontSize="32" 
+                   FontWeight="SemiBold" 
+                   Foreground="#222" 
+                   Margin="40,0,0,10"/>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                    <Button Content="🏨 Accommodations" Click="Home_Click" FontSize="16" Padding="12,6" Margin="5,0" Background="#EEE" BorderThickness="0" Cursor="Hand"/>
+                    <Button Content="🌍 Anytime/Anywhere" FontSize="16" Padding="12,6" Margin="5,0" Background="#EEE" BorderThickness="0" Cursor="Hand"/>
+                    <Button Content="⭐ Reviews" Click="Reviews_Click"  FontSize="16" Padding="12,6" Margin="5,0" Background="#EEE" BorderThickness="0" Cursor="Hand"/>
+                    <Button Content="💬 Forum" FontSize="16" Padding="12,6" Margin="5,0" Background="#EEE" BorderThickness="0" Cursor="Hand"/>
+                </StackPanel>
+            </StackPanel>
+        </DockPanel>
+
+
+        <!-- Content -->
+        <Border Grid.Row="2" CornerRadius="10" Margin="40,150,60,135" Background="LightGray" Padding="20" Grid.RowSpan="2">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2*"/>
+                    <!-- Left side -->
+                    <ColumnDefinition Width="Auto"/>
+                    <!-- Spacer -->
+                    <ColumnDefinition Width="1.2*"/>
+                    <!-- Right side -->
+                </Grid.ColumnDefinitions>
+
+                <!-- Left side: Accommodation info + images -->
+                <StackPanel Grid.Column="0" Margin="0,0,30,0">
+
+                    <!-- Accommodation Name -->
+                    <TextBlock Text="{Binding SelectedReservation.Accommodation.Name}" 
+               FontSize="22" FontWeight="Bold" Margin="10,0,0,10"/>
+
+                    <!-- Images carousel -->
+                    <Border Background="#F9F9F9" Padding="10" CornerRadius="10" Margin="0,0,0,15" BorderBrush="#DDDDDD" BorderThickness="1">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Left arrow -->
+                            <Button Content="⮜" Width="25" Height="40" Command="{Binding PreviousImagesCommand}" Grid.Column="0" VerticalAlignment="Center" Background="#E0E0E0" BorderThickness="0" Cursor="Hand"/>
+
+                            <!-- Images -->
+                            <ItemsControl ItemsSource="{Binding SelectedReservation.Accommodation.VisibleImages}" Grid.Column="1">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Orientation="Horizontal"/>
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="5" Margin="3" Background="White">
+                                            <Border Width="178" Height="120"
+                                                CornerRadius="10"
+                                                BorderBrush="#CCC"
+                                                BorderThickness="0"
+                                                SnapsToDevicePixels="True"
+                                                ClipToBounds="True">
+
+                                                <Image Source="{Binding Converter={StaticResource ImagePathToBitmapConverter}}"
+                                                    Stretch="UniformToFill">
+                                                </Image>
+                                            </Border>
+
+
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+
+                            <!-- Right arrow -->
+                            <Button Content="⮞" Width="25" Height="40" Command="{Binding NextImagesCommand}" Grid.Column="2" VerticalAlignment="Center" Background="#E0E0E0" BorderThickness="0" Cursor="Hand"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- Location -->
+                    <TextBlock FontSize="16" FontWeight="SemiBold" Margin="10,0,0,5">
+        <Run Text="{Binding SelectedReservation.Accommodation.Location.City}" />
+        <Run Text=", " />
+        <Run Text="{Binding SelectedReservation.Accommodation.Location.Country}" />
+                    </TextBlock>
+
+                    <!-- Type -->
+                    <TextBlock FontSize="14" Foreground="Gray" Margin="10,0,0,2">
+        <Run Text="{Binding SelectedReservation.Accommodation.Type.Name}" />
+                    </TextBlock>
+
+                    <!-- Minimum stay & Max guests -->
+                    <StackPanel Orientation="Horizontal" Margin="10,5,0,0">
+                        <TextBlock FontSize="13" Foreground="Gray" Margin="0,0,15,0">
+            <Run Text="📅 Minimum stay: " />
+            <Run Text="{Binding SelectedReservation.Accommodation.MinReservationDays}" />
+            <Run Text=" nights"/>
+                        </TextBlock>
+                        <TextBlock FontSize="13" Foreground="Gray">
+            <Run Text="👥 Max guests: " />
+            <Run Text="{Binding SelectedReservation.Accommodation.MaxGuests}" />
+                        </TextBlock>
+                    </StackPanel>
+                </StackPanel>
+
+
+                <!-- Right: date + submit -->
+                <Border Background="White" Padding="25" CornerRadius="15" 
+                BorderBrush="#DDDDDD" BorderThickness="1" Margin="662,0,10,0" 
+                Grid.ColumnSpan="3">
+                    <StackPanel>
+
+                        <!-- Current Reservation -->
+                        <TextBlock Text="Current Reservation" FontWeight="Bold" FontSize="16" Margin="0,0,0,10"/>
+                        <Border Background="#F0F0F0" CornerRadius="10" Padding="15" Margin="0,0,0,20">
+                            <TextBlock FontSize="14" HorizontalAlignment="Center">
+                                <TextBlock.Text>
+                                    <MultiBinding StringFormat=" {0:MMM dd} - {1:MMM dd}">
+                                        <Binding Path="SelectedReservation.StartDate"/>
+                                        <Binding Path="SelectedReservation.EndDate"/>
+                                    </MultiBinding>
+                                </TextBlock.Text>
+                            </TextBlock>
+                        </Border>
+
+                        <!-- Change Dates Section -->
+                        <TextBlock Text="Change the dates" FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
+                        <Border Background="#F9F9F9" CornerRadius="10" Padding="15" BorderBrush="#E0E0E0" BorderThickness="1" Margin="0,0,0,20">
+                            <Grid Margin="0,0,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <!-- From -->
+                                <TextBlock Text="📅 From" VerticalAlignment="Center" Grid.Row="0" Grid.Column="0" Margin="0,0,10,0"/>
+                                <DatePicker SelectedDate="{Binding NewStartDate}" Grid.Row="0" Grid.Column="1" Width="200" Height="28"/>
+
+                                <!-- To -->
+                                <TextBlock Text="📅 To" VerticalAlignment="Center" Grid.Row="1" Grid.Column="0" Margin="0,10,10,0"/>
+                                <DatePicker SelectedDate="{Binding NewEndDate}" Grid.Row="1" Grid.Column="1" Width="200" Height="28" Margin="0,10,0,0"/>
+
+                                <!-- Minimum stay -->
+                                <TextBlock FontStyle="Italic" FontSize="13" Grid.Row="2" Grid.Column="1" Foreground="Gray" 
+                           HorizontalAlignment="Right" Margin="0,5,0,0">
+                                    <Run Text="Minimum stay: " />
+                                    <Run Text="{Binding SelectedReservation.Accommodation.MinReservationDays}" />
+                                </TextBlock>
+                            </Grid>
+                        </Border>
+
+                        <!-- Submit Button -->
+                        <Button Content="Submit Request" Command="{Binding SubmitRequestCommand}" 
+                        Width="170" 
+                        Height="30"
+                        FontSize="16"
+                        Background="CadetBlue" 
+                        Foreground="White"
+                        Margin="0,0,0,10"/>
+
+                        <!-- Status Message -->
+                        <TextBlock Text="{Binding StatusMessage}" 
+                           Foreground="DarkRed" 
+                           HorizontalAlignment="Center"
+                           FontWeight="Bold"
+                           TextWrapping="Wrap"
+                           Margin="0,20,0,20"/>
+                    </StackPanel>
+                </Border>
+
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>
