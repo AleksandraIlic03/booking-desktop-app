@@ -66,11 +66,7 @@ namespace BookingApp.Repository.OwnerRepository
             }
         }
 
- 
-        public List<GuestRating> GetByGuestId(int guestId)
-        {
-            return GetAll().Where(gr => gr.GuestID == guestId).ToList();
-        }
+
 
        
         public List<GuestRating> GetByRaterId(int raterId)

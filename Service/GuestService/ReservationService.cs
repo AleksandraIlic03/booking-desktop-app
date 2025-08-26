@@ -24,7 +24,34 @@ namespace BookingApp.Service.GuestService
                 .ToList();
         }
 
-       
+        public Reservation GetReservationById(int reservationId)
+        {
+            return _reservationRepository.GetById(reservationId);
+        }
+
+        public List<Reservation> GetAll()
+        {
+            return _reservationRepository.GetAll();
+        }
+
+        public void UpdateCanChangeDates(int reservationId)
+        {
+            var reservation = GetReservationById(reservationId);
+            if (reservation == null) return;
+
+            reservation.CanChangeDates = false;
+
+            _reservationRepository.Update(reservation);
+
+        }
+
+        public List<Reservation> GetReservationsByGuestId(int guestId)
+        {
+            return _reservationRepository.GetAll()
+                .Where(r => r.GuestId == guestId)
+                .ToList();
+        }
+
         public bool IsAvailable(Accommodation accommodation, DateTime startDate, int numberOfNights)
         {
             var existingReservations = GetReservationsForAccommodation(accommodation.Id);

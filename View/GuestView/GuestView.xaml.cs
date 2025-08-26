@@ -121,15 +121,17 @@ namespace BookingApp.View
             }
         }
 
-        private void Reservations_Click(object sender, RoutedEventArgs e)
+        private void YourReservations_Click(object sender, RoutedEventArgs e)
         {
-
+            var hostWindow = Window.GetWindow(this) as WebHostWindow;
+            if (hostWindow != null)
+            {
+                var displayReservations = new DisplayReservationsView(_user, hostWindow);
+                hostWindow.NavigateTo(displayReservations);
+            }
         }
 
-        private void Forums_Click(object sender, RoutedEventArgs e)
-        {
 
-        }
         private void Reviews_Click(object sender, RoutedEventArgs e)
         {
             var hostWindow = Window.GetWindow(this) as WebHostWindow;

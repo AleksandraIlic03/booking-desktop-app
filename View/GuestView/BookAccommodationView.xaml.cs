@@ -42,38 +42,28 @@ namespace BookingApp.View
 
             UsernameTextBlock.Text = $"{_user.Username}";
 
-            FillFromLastSearch(parameters);
-
+            FillSearchUIFromParameters(parameters);
         }
 
-        private void Search_Click(object sender, RoutedEventArgs e)
+        private SearchParameters GetSearchParametersFromUI()
         {
-            string name = NameTextBox.Text.ToLower();
-            string city = CityTextBox.Text.ToLower();
-            string country = CountryTextBox.Text.ToLower();
-            string type = (TypeComboBox.SelectedItem as ComboBoxItem)?.Content.ToString().ToLower();
             int.TryParse(GuestsTextBox.Text, out int guests);
             int.TryParse(DaysTextBox.Text, out int days);
 
-            var searchParams = new SearchParameters
+            string type = (TypeComboBox.SelectedItem as ComboBoxItem)?.Content.ToString();
+
+            return new SearchParameters
             {
-                Name = name,
-                City = city,
-                Country = country,
+                Name = NameTextBox.Text,
+                City = CityTextBox.Text,
+                Country = CountryTextBox.Text,
                 Type = type,
                 Guests = guests,
                 Days = days
             };
-
-            var hostWindow = Window.GetWindow(this) as WebHostWindow;
-            if (hostWindow != null)
-            {
-                var displaySearch = new DisplaySearchAccommodation(_user, hostWindow, searchParams);
-                hostWindow.NavigateTo(displaySearch);
-            }
         }
 
-        private void FillFromLastSearch(SearchParameters parameters)
+        private void FillSearchUIFromParameters(SearchParameters parameters)
         {
             NameTextBox.Text = parameters.Name;
             CityTextBox.Text = parameters.City;
@@ -83,80 +73,96 @@ namespace BookingApp.View
 
             if (!string.IsNullOrEmpty(parameters.Type))
             {
-                foreach (ComboBoxItem item in TypeComboBox.Items)
-                {
-                    if (item.Content.ToString().ToLower() == parameters.Type)
-                    {
-                        TypeComboBox.SelectedItem = item;
-                        break;
-                    }
-                }
+                var match = TypeComboBox.Items.Cast<ComboBoxItem>()
+                    .FirstOrDefault(i => i.Content.ToString().Equals(parameters.Type, StringComparison.OrdinalIgnoreCase));
+                if (match != null) TypeComboBox.SelectedItem = match;
+            }
+        }
+
+
+        private void Search_Click(object sender, RoutedEventArgs e)
+        {
+            var searchParams = GetSearchParametersFromUI();
+
+            var hostWindow = Window.GetWindow(this) as WebHostWindow;
+            if (hostWindow != null)
+            {
+                var displaySearch = new DisplaySearchAccommodation(_user, hostWindow, searchParams);
+                hostWindow.NavigateTo(displaySearch);
             }
         }
 
         private void CheckDates_Click(object sender, RoutedEventArgs e)
         {
-            if (StartDatePicker.SelectedDate == null || EndDatePicker.SelectedDate == null)
+            if (!ValidateDates(out DateTime startDate, out DateTime endDate, out int nights)) return;
+
+            AvailableRangesTextBlock.Text = $"Available date ranges for a {nights}-day stay:";
+
+
+            var availableDates = reservationService.FindAvailableStartDates(
+                _selectedAccommodation, startDate, endDate, nights);
+
+            while (availableDates.Count == 0)
+            {
+                endDate = endDate.AddDays(30);
+
+                availableDates = reservationService.FindAvailableStartDates(
+                _selectedAccommodation, startDate, endDate, nights);
+            }
+
+            ShowAvailableDates(availableDates, nights);
+        }
+
+        private bool ValidateDates(out DateTime startDate, out DateTime endDate, out int nights)
+        {
+            startDate = StartDatePicker.SelectedDate ?? DateTime.MinValue;
+            endDate = EndDatePicker.SelectedDate ?? DateTime.MinValue;
+            nights = int.TryParse(NightsTextBox.Text, out int n) ? n : -1;
+
+            HideMessages();
+
+            if (startDate == DateTime.MinValue || endDate == DateTime.MinValue)
             {
                 ShowError("Please select both start and end date.");
-                return;
+                return false;
             }
 
-            if (!int.TryParse(NightsTextBox.Text, out int numberOfNights))
+            if (nights <= 0)
             {
                 ShowError("Please enter a valid number of nights.");
-                return;
-            }
-
-            DateTime startDate = StartDatePicker.SelectedDate.Value;
-            DateTime endDate = EndDatePicker.SelectedDate.Value;
-
-            if (numberOfNights < _selectedAccommodation.MinReservationDays)
-            {
-                ShowError($"Minimum stay is {_selectedAccommodation.MinReservationDays} nights.");
-                return;
+                return false;
             }
 
             if (startDate < DateTime.Today || endDate < DateTime.Today)
             {
                 ShowError("Date can't be in the past.");
-                return;
+                return false;
             }
 
             if (startDate >= endDate)
             {
                 ShowError("Start date must be before end date.");
-                return;
+                return false;
             }
 
-            int totalIntervalDays = (endDate - startDate).Days;
-
-            if (numberOfNights > totalIntervalDays)
+            if (nights < _selectedAccommodation.MinReservationDays)
             {
-                ShowError($"Number of nights ({numberOfNights}) can't be greater than the selected date range ({totalIntervalDays} days).");
-                return;
+                ShowError($"Minimum stay is {_selectedAccommodation.MinReservationDays} nights.");
+                return false;
             }
 
-
-            AvailableRangesTextBlock.Text = $"Available date ranges for a {numberOfNights}-day stay:";
-
-
-            var availableDates = reservationService.FindAvailableStartDates(
-                _selectedAccommodation, startDate, endDate, numberOfNights);
-
-            if (availableDates.Count == 0)
+            if (nights > (endDate - startDate).Days)
             {
-                ShowError("No available dates in this range. Try changing the range.");
-                return;
+                ShowError($"Number of nights ({nights}) can't exceed selected date range.");
+                return false;
             }
 
-            ShowAvailableDates(availableDates, numberOfNights);
+            return true;
         }
 
         private void ShowAvailableDates(List<DateTime> dates, int numberOfNights)
         {
             HideMessages();
-
             DatesPanel.Children.Clear();
 
             foreach (var date in dates)
@@ -220,6 +226,12 @@ namespace BookingApp.View
             if (numberOfGuests > _selectedAccommodation.MaxGuests)
             {
                 ShowError($"Maximum allowed guests is {_selectedAccommodation.MaxGuests}");
+                return false;
+            }
+
+            if (numberOfGuests == 0)
+            {
+                ShowError("Minimun allowed guests is 0");
                 return false;
             }
 
@@ -290,6 +302,15 @@ namespace BookingApp.View
             HideMessages();
         }
 
+        private void YourReservations_Click(object sender, RoutedEventArgs e)
+        {
+            var hostWindow = Window.GetWindow(this) as WebHostWindow;
+            if (hostWindow != null)
+            {
+                var displayReservations = new DisplayReservationsView(_user, hostWindow);
+                hostWindow.NavigateTo(displayReservations);
+            }
+        }
 
         private void PreviousImages_Click(object sender, RoutedEventArgs e)
         {

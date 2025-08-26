@@ -1,67 +1,56 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Collections.ObjectModel;
 using BookingApp.DTO.GuestDTO;
-using System.Windows.Input;
 using BookingApp.Service.GuestService;
-using BookingApp.Utill;
 using BookingApp.Service.OwnerService;
+using BookingApp.Repository;
 using BookingApp.Repository.GuestRepository;
 using BookingApp.Repository.OwnerRepository;
-using BookingApp.Repository;
 using BookingApp.Model;
-using BookingApp.Model.OwnerModel;
-using BookingApp.View;
-using System.Windows;
+using System.ComponentModel;
 
 namespace BookingApp.ViewModels.GuestViewModel
 {
-    class DisplayReviewViewModel 
+    class DisplayReviewViewModel : INotifyPropertyChanged
     {
+        public ObservableCollection<GuestReviewDTO> AllReviews { get; private set; }
+        public ObservableCollection<GuestReviewDTO> PendingReviews { get; private set; }
+        public ObservableCollection<GuestReviewDTO> CompletedReviews { get; private set; }
+
         private readonly GuestRatingService _reviewService;
         private readonly ReservationService _reservationService;
-
         private readonly OwnerReviewService _ownerReviewService;
-        private readonly IReservationRepository _reservationRepository;
-        private readonly IOwnerReviewRepository _ownerReviewRepository;
-        private readonly AccommodationRepository _accommodationRepository;
-        private readonly GuestRatingRepository _guestRatingRepository;
-        private UserRepository _userRepository = new UserRepository();
-        private readonly ImageRepository _imageRepository;
 
-        public ObservableCollection<GuestReviewDTO> AllReviews { get; set; }
-        public ObservableCollection<GuestReviewDTO> PendingReviews { get; set; }
-        public ObservableCollection<GuestReviewDTO> CompletedReviews { get; set; }
+        private readonly AccommodationRepository _accommodationRepository;
+        private readonly UserRepository _userRepository;
+        private readonly ImageRepository _imageRepository;
 
         private readonly User _user;
 
+        public event PropertyChangedEventHandler PropertyChanged;
+        protected void OnPropertyChanged(string propertyName)
+            => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
 
         public DisplayReviewViewModel(User user)
         {
-            _reservationRepository = new ReservationRepository();
-            _accommodationRepository = new AccommodationRepository();
-            _guestRatingRepository = new GuestRatingRepository();
-            _imageRepository = new ImageRepository();
-            _ownerReviewRepository = new OwnerReviewRepository();
-
             _user = user;
 
-            _reviewService = new GuestRatingService(_reservationRepository, _guestRatingRepository, _accommodationRepository, _userRepository);
-            _reservationService = new ReservationService();
-            _ownerReviewService = new OwnerReviewService(_reservationRepository, _ownerReviewRepository);
+            _imageRepository = new ImageRepository();
+            _userRepository = new UserRepository();
+            _accommodationRepository = new AccommodationRepository();
 
-            PendingReviews = new ObservableCollection<GuestReviewDTO>();
-            CompletedReviews = new ObservableCollection<GuestReviewDTO>();
+            _reviewService = new GuestRatingService();
+            _reservationService = new ReservationService();
+            _ownerReviewService = new OwnerReviewService();
+
 
             PendingReviews = new ObservableCollection<GuestReviewDTO>();
             CompletedReviews = new ObservableCollection<GuestReviewDTO>();
             AllReviews = new ObservableCollection<GuestReviewDTO>();
 
             LoadReviews();
-
             ShowAll();
         }
 
@@ -72,22 +61,26 @@ namespace BookingApp.ViewModels.GuestViewModel
 
             int guestId = _user.Id;
 
-            var reservations = _reservationRepository.GetAll()
+            var allAccommodations = _accommodationRepository.GetAll().ToDictionary(a => a.Id);
+
+            var reservations = _reservationService.GetAll()
                 .Where(r => r.GuestId == guestId && r.EndDate < DateTime.Now)
                 .ToList();
 
             foreach (var reservation in reservations)
             {
-                // Proveravamo da li je gost već ocenio vlasnika za ovu rezervaciju
+                // Proveravamo da li je gost već ocenio vlasnika
                 var ownerReview = _ownerReviewService.GetAll()
                     .FirstOrDefault(gr => gr.ReservationId == reservation.Id && gr.GuestId == guestId);
 
-                // Ako nije ocenio, dodajemo u PendingReviews
+                if (!allAccommodations.TryGetValue(reservation.AccommodationId, out var accommodation)) continue;
+
+                accommodation.Images = _imageRepository.GetByAccommodationId(accommodation.Id);
+                accommodation.CurrentImageIndex = 0;
+
                 if (ownerReview == null)
                 {
-                    var accommodation = _accommodationRepository.GetById(reservation.AccommodationId);
-                    accommodation.Images = _imageRepository.GetByAccommodationId(accommodation.Id);
-                    accommodation.CurrentImageIndex = 0; // postavljamo prvu sliku 
+                    // Pending review
                     PendingReviews.Add(new GuestReviewDTO
                     {
                         Accommodation = accommodation,
@@ -96,21 +89,19 @@ namespace BookingApp.ViewModels.GuestViewModel
                 }
                 else
                 {
-                    // Ako je već ocenio, učitavamo recenziju vlasnika za ovu rezervaciju
-                    var _guestRating = _guestRatingRepository.GetByGuestId(guestId)
+                    // Completed review
+                    var guestRating = _reviewService.GetByGuestId(guestId)
                         .FirstOrDefault(gr => gr.StayId == reservation.Id);
 
-                    if (_guestRating != null)
+                    if (guestRating != null)
                     {
-                        var accommodation = _accommodationRepository.GetById(reservation.AccommodationId);
-                        accommodation.Images = _imageRepository.GetByAccommodationId(accommodation.Id);
-                        accommodation.CurrentImageIndex = 0; // postavljamo prvu sliku 
                         CompletedReviews.Add(new GuestReviewDTO
                         {
+                            Id = guestRating.Id,
                             Accommodation = accommodation,
-                            Cleanliness = (int)_guestRating.Cleanliness,
-                            RuleRespect = (int)_guestRating.RuleRespect,
-                            Comment = _guestRating.Comment, 
+                            Cleanliness = (int)guestRating.Cleanliness,
+                            RuleRespect = (int)guestRating.RuleRespect,
+                            Comment = guestRating.Comment,
                             Reservation = reservation
                         });
                     }
@@ -118,27 +109,17 @@ namespace BookingApp.ViewModels.GuestViewModel
             }
         }
 
-        public void ShowAll()
+        // Univerzalna metoda za filtriranje
+        private void ShowReviews(IEnumerable<GuestReviewDTO> reviews)
         {
             AllReviews.Clear();
-            foreach (var r in PendingReviews) AllReviews.Add(r);
-            foreach (var r in CompletedReviews) AllReviews.Add(r);
+            foreach (var r in reviews.OrderByDescending(r => r.Id))
+                AllReviews.Add(r);
+            OnPropertyChanged(nameof(AllReviews));
         }
 
-        public void ShowPending()
-        {
-            AllReviews.Clear();
-            foreach (var r in PendingReviews) AllReviews.Add(r);
-        }
-
-        public void ShowCompleted()
-        {
-            AllReviews.Clear();
-            foreach (var r in CompletedReviews) AllReviews.Add(r);
-        }
-
-        
-
-
+        public void ShowAll() => ShowReviews(PendingReviews.Concat(CompletedReviews));
+        public void ShowPending() => ShowReviews(PendingReviews);
+        public void ShowCompleted() => ShowReviews(CompletedReviews);
     }
 }
