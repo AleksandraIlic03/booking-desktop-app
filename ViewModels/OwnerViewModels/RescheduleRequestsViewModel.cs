@@ -54,7 +54,7 @@ public class RescheduleRequestsViewModel : INotifyPropertyChanged
     public RescheduleRequestsViewModel()
     {
         _requestRepo = new RescheduleRequestRepository();
-        _reservationRepo = new ReservationRepository(); // INICIJALIZUJ REPOZITORIJUM REZERVACIJA
+        _reservationRepo = new ReservationRepository(); 
         _userRepo = new UserRepository();
         _accommodationRepo = new AccommodationRepository();
         LoadRecentRequests();

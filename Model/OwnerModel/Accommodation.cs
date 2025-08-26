@@ -50,7 +50,7 @@ namespace BookingApp.Model.OwnerModel
                 _currentImageIndex = value;
                 OnPropertyChanged(nameof(CurrentImage));
                 OnPropertyChanged(nameof(CurrentBitmapImage));
-                UpdateVisibleImages(); // update tri slike
+                UpdateVisibleImages(); 
             }
         }
 
@@ -63,7 +63,7 @@ namespace BookingApp.Model.OwnerModel
             VisibleImages.Clear();
             for (int i = CurrentImageIndex; i < CurrentImageIndex + 3 && i < Images.Count; i++)
             {
-                VisibleImages.Add(Images[i].Path); // Path se koristi sa converterom
+                VisibleImages.Add(Images[i].Path); 
             }
         }
 
@@ -118,7 +118,7 @@ namespace BookingApp.Model.OwnerModel
 
             Images = new List<Image>();
 
-            if (values.Length > 9) // ako je oznaceno da je favorit
+            if (values.Length > 9) 
                 IsFavorite = bool.Parse(values[9]);
             else
                 IsFavorite = false;

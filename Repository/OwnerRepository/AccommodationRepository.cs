@@ -97,7 +97,7 @@ namespace BookingApp.Repository.OwnerRepository
 
         public int GetIdByName(string name)
         {
-            _accommodations = _serializer.FromCSV(FilePath); // osveži listu
+            _accommodations = _serializer.FromCSV(FilePath); 
             var accommodation = _accommodations.FirstOrDefault(a => a.Name == name);
             return accommodation != null ? accommodation.Id : 0;
         }

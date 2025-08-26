@@ -30,12 +30,15 @@ namespace BookingApp.View
 
         }
 
-      
+        private void LogoutButton_Click(object sender, RoutedEventArgs e)
+        {
 
-  
+            var signInForm = new SignInForm();
+            signInForm.Show();
 
 
-      
+            Window.GetWindow(this)?.Close();
+        }
 
         private void BackButton_Click(object sender, RoutedEventArgs e)
         {

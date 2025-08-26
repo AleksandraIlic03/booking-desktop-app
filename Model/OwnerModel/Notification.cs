@@ -11,8 +11,8 @@ namespace BookingApp.Model.OwnerModel
     {
         public int Id { get; set; }
 
-        public int ReceiverId { get; set; }   // Vlasnik koji prima obaveštenje
-        public int StayId { get; set; }      // Za koji boravak je obaveštenje (opciono)
+        public int OwnerId { get; set; }   // Vlasnik koji prima obaveštenje
+        public int ReservationId { get; set; }      // Za koji boravak je obaveštenje 
 
         public string Message { get; set; }
         public DateTime SentDate { get; set; }
@@ -20,10 +20,10 @@ namespace BookingApp.Model.OwnerModel
 
         public Notification() { }
 
-        public Notification(int receiverId, int stayId, string message, DateTime sentDate, bool isRead)
+        public Notification(int ownerId, int reservationId, string message, DateTime sentDate, bool isRead)
         {
-            ReceiverId = receiverId;
-            StayId = stayId;
+            OwnerId = ownerId;
+            ReservationId = reservationId;
             Message = message;
             SentDate = sentDate;
             IsRead = isRead;
@@ -34,8 +34,8 @@ namespace BookingApp.Model.OwnerModel
             return new string[]
             {
                 Id.ToString(),
-                ReceiverId.ToString(),
-                StayId.ToString(),
+                OwnerId.ToString(),
+                ReservationId.ToString(),
                 Message,
                 SentDate.ToString("yyyy-MM-dd"),
                 IsRead.ToString()
@@ -45,8 +45,8 @@ namespace BookingApp.Model.OwnerModel
         public void FromCSV(string[] values)
         {
             Id = Convert.ToInt32(values[0]);
-            ReceiverId = Convert.ToInt32(values[1]);
-            StayId = Convert.ToInt32(values[2]);
+            OwnerId = Convert.ToInt32(values[1]);
+            ReservationId = Convert.ToInt32(values[2]);
             Message = values[3];
             SentDate = DateTime.Parse(values[4]);
             IsRead = Convert.ToBoolean(values[5]);

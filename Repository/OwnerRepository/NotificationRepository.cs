@@ -68,12 +68,12 @@ namespace BookingApp.Repository.OwnerRepository
 
         public List<Notification> GetByReceiverId(int receiverId)
         {
-            return GetAll().Where(n => n.ReceiverId == receiverId).ToList();
+            return GetAll().Where(n => n.OwnerId == receiverId).ToList();
         }
 
         public List<Notification> GetUnreadByReceiverId(int receiverId)
         {
-            return GetAll().Where(n => n.ReceiverId == receiverId && !n.IsRead).ToList();
+            return GetAll().Where(n => n.OwnerId == receiverId && !n.IsRead).ToList();
         }
 
         private int NextId()

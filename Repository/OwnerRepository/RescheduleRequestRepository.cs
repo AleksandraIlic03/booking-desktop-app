@@ -78,9 +78,6 @@ namespace BookingApp.Repository.OwnerRepository
 
         public List<RescheduleRequest> GetByOwnerId(int ownerId)
         {
-            // Ako je potrebno filtrirati po ownerId,
-            // Pretpostavljam da treba da se pretraga radi preko AccommodationId i da postoji neki način da se dođe do ownera.
-            // Ovo je primer ako imaš pristup AccommodationRepository da dobiješ ownerId po AccommodationId.
 
             var accommodationRepo = new AccommodationRepository();
             _requests = _serializer.FromCSV(FilePath);
@@ -115,7 +112,7 @@ namespace BookingApp.Repository.OwnerRepository
 
                     if (newStartDate <= reservation.EndDate && newEndDate >= reservation.StartDate)
                     {
-                        return false; // Datumi su zauzeti
+                        return false; 
                     }
                 }
             }
