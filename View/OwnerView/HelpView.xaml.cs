@@ -37,6 +37,16 @@ namespace BookingApp.View
             ScrollHelpDocumentToTop();
         }
 
+        private void LogoutButton_Click(object sender, RoutedEventArgs e)
+        {
+
+            var signInForm = new SignInForm();
+            signInForm.Show();
+
+
+            Window.GetWindow(this)?.Close();
+        }
+
         private void TopicsListBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (TopicsListBox.SelectedItem is ListBoxItem selectedItem && selectedItem.Content is TextBlock textBlock)

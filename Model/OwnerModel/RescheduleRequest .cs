@@ -29,7 +29,7 @@ namespace BookingApp.Model.OwnerModel
         public RequestStatus Status { get; set; } = RequestStatus.Pending;
         public string OwnerComment { get; set; } = "";
 
-        // Dinamičko svojstvo koje se setuje u viewmodelu/servisu
+       
         public bool AreNewDatesAvailable { get; set; } = true;
 
         public string NewDatesStatus => AreNewDatesAvailable ? "Dostupno" : "Zauzeto";

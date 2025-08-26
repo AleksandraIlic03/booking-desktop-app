@@ -37,6 +37,15 @@ namespace BookingApp.View
             this.DataContext = _viewModel;
         }
 
+        private void LogoutButton_Click(object sender, RoutedEventArgs e)
+        {
+
+            var signInForm = new SignInForm();
+            signInForm.Show();
+
+
+            Window.GetWindow(this)?.Close();
+        }
 
         private void AccommodationButton_Click(object sender, RoutedEventArgs e)
         {

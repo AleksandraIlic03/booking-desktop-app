@@ -39,7 +39,7 @@ namespace  BookingApp.ViewModels.OwnerViewModels
 
         public static OwnerReviewViewModel FromOwnerReview(OwnerReview review)
         {
-            // Instanciraj repozitorijume (možeš kasnije ovo poboljšati da ih prosleđuješ spolja)
+         
             var reservationRepo = new ReservationRepository();
             var userRepo = new UserRepository();
             var accommodationRepo = new AccommodationRepository();
