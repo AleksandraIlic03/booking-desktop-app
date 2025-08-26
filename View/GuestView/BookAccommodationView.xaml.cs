@@ -231,7 +231,7 @@ namespace BookingApp.View
 
             if (numberOfGuests == 0)
             {
-                ShowError("Minimun allowed guests is 0");
+                ShowError("Minimun allowed guests is 1");
                 return false;
             }
 
@@ -310,6 +310,21 @@ namespace BookingApp.View
                 var displayReservations = new DisplayReservationsView(_user, hostWindow);
                 hostWindow.NavigateTo(displayReservations);
             }
+        }
+
+        private void UserMenuButton_Click(object sender, RoutedEventArgs e)
+        {
+            UserContextMenu.PlacementTarget = UserMenuButton;
+            UserContextMenu.Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom;
+            UserContextMenu.IsOpen = true;
+        }
+
+        private void LogOut_Click(object sender, RoutedEventArgs e)
+        {
+            var signInForm = new SignInForm();
+            signInForm.Show();
+
+            Window.GetWindow(this)?.Close();
         }
 
         private void PreviousImages_Click(object sender, RoutedEventArgs e)

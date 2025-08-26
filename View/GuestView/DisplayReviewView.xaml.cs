@@ -111,6 +111,21 @@ namespace BookingApp.View
             }
         }
 
+        private void UserMenuButton_Click(object sender, RoutedEventArgs e)
+        {
+            UserContextMenu.PlacementTarget = UserMenuButton;
+            UserContextMenu.Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom;
+            UserContextMenu.IsOpen = true;
+        }
+
+        private void LogOut_Click(object sender, RoutedEventArgs e)
+        {
+            var signInForm = new SignInForm();
+            signInForm.Show();
+
+            Window.GetWindow(this)?.Close();
+        }
+
 
     }
 }
