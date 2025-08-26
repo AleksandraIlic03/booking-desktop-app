@@ -35,6 +35,16 @@ namespace BookingApp.View
             StartImageRotationTimer();
         }
 
+
+        private void LogoutButton_Click(object sender, RoutedEventArgs e)
+        {
+
+            var signInForm = new SignInForm();
+            signInForm.Show();
+
+
+            Window.GetWindow(this)?.Close();
+        }
         private void LoadAccommodations()
         {
             var accommodations = accommodationRepository.GetByOwnerId(_user.Id);

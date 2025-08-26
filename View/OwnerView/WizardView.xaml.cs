@@ -59,10 +59,10 @@ namespace BookingApp.View
 
         private void UpdateStep()
         {
-            // Svi step grid-ovi u listu
+            
             var allSteps = new[] { Step1, Step2, Step3, Step4, Step5, Step6, Step7, Step8 };
 
-            // Fade out i sakrij sve
+            
             foreach (var grid in allSteps)
             {
                 var fadeOut = new DoubleAnimation(0, TimeSpan.FromMilliseconds(300));
@@ -70,7 +70,7 @@ namespace BookingApp.View
                 grid.Visibility = Visibility.Collapsed;
             }
 
-            // Izaberi trenutno aktivni korak na osnovu _step
+           
             Grid currentStep = _step switch
             {
                 1 => Step1,
