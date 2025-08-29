@@ -1,22 +1,16 @@
 ﻿using BookingApp.Model;
 using BookingApp.Model.OwnerModel;
 using BookingApp.Repository.OwnerRepository;
+using BookingApp.Service.OwnerService;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
-using System.Windows.Threading;
 
 namespace BookingApp.View
 {
-    /// <summary>
-    /// Interaction logic for AccommodationView.xaml
-    /// </summary>
     public partial class AccommodationView : UserControl
     {
         private User _user;
@@ -24,258 +18,73 @@ namespace BookingApp.View
         private AccommodationRepository accommodationRepository = new AccommodationRepository();
         private ImageRepository imageRepository = new ImageRepository();
         private ObservableCollection<Accommodation> _accommodations;
-        private DispatcherTimer _imageTimer;
+        private readonly AccommodationUIService _service;
+        private readonly Dictionary<string, Action> _navigationMap;
 
         public AccommodationView(User user, MobileHostWindow hostWindow)
         {
             InitializeComponent();
-            _user = user;
-            _hostWindow = hostWindow;
+            _user = user; _hostWindow = hostWindow;
+            _service = new AccommodationUIService(_user, _hostWindow, SidebarMenu);
+            _navigationMap = new Dictionary<string, Action>{
+                { "Help",()=>_service.Navigation.NavigateToHelpView()},
+                { "Requests",()=>_service.Navigation.NavigateToRequestsView()},
+                { "RateGuests",()=>_service.Navigation.NavigateToGuestRatingView()},
+                { "RegisterAccommodation",()=>_service.Navigation.NavigateToRegisterAccommodationView()},
+                { "OwnerView",()=>_service.Navigation.NavigateToOwnerView()},
+                { "AccommodationView",()=>_service.Navigation.NavigateToAccommodationView()},
+                { "Logout",()=>{ new SignInForm().Show(); Window.GetWindow(this)?.Close(); } },
+                { "Exit",()=>Window.GetWindow(this)?.Close()},
+                { "Home",()=>_hostWindow.MainContent.Content=new OwnerView(_user,_hostWindow)},
+                { "Suggestions",()=>{} },
+                { "GeneratePdf",()=>{} } };
             LoadAccommodations();
-            StartImageRotationTimer();
+            _service.Images.StartImageRotation(_accommodations);
         }
 
-
-        private void LogoutButton_Click(object sender, RoutedEventArgs e)
-        {
-
-            var signInForm = new SignInForm();
-            signInForm.Show();
-
-
-            Window.GetWindow(this)?.Close();
-        }
         private void LoadAccommodations()
         {
             var accommodations = accommodationRepository.GetByOwnerId(_user.Id);
-
-            foreach (var accommodation in accommodations)
-            {
-                accommodation.Images = imageRepository.GetByAccommodationId(accommodation.Id);
-                accommodation.CurrentImageIndex = 0;
-            }
-
+            foreach (var a in accommodations) { a.Images = imageRepository.GetByAccommodationId(a.Id); a.CurrentImageIndex = 0; }
             _accommodations = new ObservableCollection<Accommodation>(accommodations);
             AccommodationListPanel.ItemsSource = _accommodations;
         }
 
-        private void StartImageRotationTimer()
-        {
-            _imageTimer = new DispatcherTimer();
-            _imageTimer.Interval = TimeSpan.FromSeconds(5);
-            _imageTimer.Tick += ImageTimer_Tick;
-            _imageTimer.Start();
-        }
-
-        private void StopImageRotationTimer()
-        {
-            if (_imageTimer != null)
-            {
-                _imageTimer.Stop();
-                _imageTimer.Tick -= ImageTimer_Tick;
-            }
-        }
-
-        private void ImageTimer_Tick(object sender, EventArgs e)
-        {
-            if (_accommodations == null) return;
-
-            foreach (var accommodation in _accommodations)
-            {
-                if (accommodation.Images != null && accommodation.Images.Count > 0)
-                {
-                    accommodation.CurrentImageIndex = (accommodation.CurrentImageIndex + 1) % accommodation.Images.Count;
-                }
-            }
-        }
-
-        private void BackButton_Click(object sender, RoutedEventArgs e)
-        {
-            StopImageRotationTimer();
-            _hostWindow.MainContent.Content = new OwnerView(_user,_hostWindow);
-        }
-
-        private void ExitButton_Click(object sender, RoutedEventArgs e)
-        {
-            StopImageRotationTimer();
-            Window.GetWindow(this)?.Close();
-        }
-
-        private void Button_Click(object sender, RoutedEventArgs e)
-        {
-            StopImageRotationTimer();
-            _hostWindow.MainContent.Content = new OwnerView(_user, _hostWindow);
-        }
-
-        private void AccommodationButton_Click(object sender, RoutedEventArgs e)
-        {
-            StopImageRotationTimer();
-            _hostWindow.MainContent.Content = new AccommodationView(_user, _hostWindow);
-        }
-
-        private void AddAccommodationButton_Click(object sender, RoutedEventArgs e)
-        {
-            StopImageRotationTimer();
-            var registerView = new RegisterAccommodationView(_user, _hostWindow, typeof(AccommodationView));
-
-            _hostWindow.NavigateTo(registerView);
-        }
-
         private void DeleteAccommodation_Click(object sender, RoutedEventArgs e)
         {
-            Button button = sender as Button;
-            Accommodation accommodation = button?.DataContext as Accommodation;
-
-            if (accommodation != null)
-            {
-                accommodationRepository.Delete(accommodation);
-                LoadAccommodations();
-            }
+            var a = (sender as Button)?.DataContext as Accommodation;
+            if (a != null) { accommodationRepository.Delete(a); LoadAccommodations(); }
         }
 
         private void SearchBox_GotFocus(object sender, RoutedEventArgs e)
         {
-            var box = sender as TextBox;
-            if (box != null && box.Text == "Pretraži...")
-            {
-                box.Text = "";
-                box.Foreground = new SolidColorBrush(Colors.Black);
-            }
+            var b = sender as TextBox;
+            if (b != null && b.Text == "Pretraži...") { b.Text = ""; b.Foreground = new SolidColorBrush(Colors.Black); }
         }
 
         private void SearchBox_LostFocus(object sender, RoutedEventArgs e)
         {
-            var box = sender as TextBox;
-            if (box != null && string.IsNullOrWhiteSpace(box.Text))
-            {
-                box.Text = "Pretraži...";
-                box.Foreground = new SolidColorBrush(Colors.Gray);
-            }
+            var b = sender as TextBox;
+            if (b != null && string.IsNullOrWhiteSpace(b.Text)) { b.Text = "Pretraži..."; b.Foreground = new SolidColorBrush(Colors.Gray); }
         }
 
         private void SearchBox_TextChanged(object sender, TextChangedEventArgs e)
         {
             if (_accommodations == null) return;
-
-            var query = SearchBox.Text.Trim().ToLower();
-
-            if (string.IsNullOrWhiteSpace(query) || query == "pretraži...")
-            {
-                AccommodationListPanel.ItemsSource = _accommodations;
-                return;
-            }
-
-            var filtered = _accommodations.Where(a =>
-            {
-                string name = a.Name?.ToLower() ?? "";
-                string city = a.Location?.City?.ToLower() ?? "";
-                string combined = $"{name} {city}";
-
-                return name.Contains(query) || combined.Contains(query);
-            }).ToList();
-
-            AccommodationListPanel.ItemsSource = filtered;
+            AccommodationListPanel.ItemsSource = _service.Search.FilterAccommodations(_accommodations, SearchBox.Text);
         }
 
+        private void PreviousImage_Click(object sender, RoutedEventArgs e) => _service.Images.ShowPreviousImage((sender as Button)?.Tag as Accommodation);
+        private void NextImage_Click(object sender, RoutedEventArgs e) => _service.Images.ShowNextImage((sender as Button)?.Tag as Accommodation);
+        private void HomeButton_Click(object sender, RoutedEventArgs e) => _hostWindow.MainContent.Content = new OwnerView(_user, _hostWindow);
+        private void MenuButton_Click(object sender, RoutedEventArgs e) => _service.Sidebar.Show();
+        private void CloseSidebar_Click(object sender, RoutedEventArgs e) => _service.Sidebar.Hide();
+        private void AddButton_Click(object sender, RoutedEventArgs e) => _service.Navigation.NavigateToRegisterAccommodationView();
 
-        private void PreviousImage_Click(object sender, RoutedEventArgs e)
+        private void NavigateButton_Click(object sender, RoutedEventArgs e)
         {
-            var button = sender as Button;
-            var accommodation = button?.Tag as Accommodation;
-            if (accommodation != null && accommodation.Images != null && accommodation.Images.Count > 0)
-            {
-                accommodation.CurrentImageIndex = (accommodation.CurrentImageIndex - 1 + accommodation.Images.Count) % accommodation.Images.Count;
-
-                _imageTimer.Stop();
-                _imageTimer.Start();
-            }
+            if (sender is Button btn && btn.Tag is string dest && _navigationMap.ContainsKey(dest))
+            { _service.Images?.StopImageRotation(); _navigationMap[dest].Invoke(); }
         }
-
-        private void NextImage_Click(object sender, RoutedEventArgs e)
-        {
-            var button = sender as Button;
-            var accommodation = button?.Tag as Accommodation;
-            if (accommodation != null && accommodation.Images != null && accommodation.Images.Count > 0)
-            {
-                accommodation.CurrentImageIndex = (accommodation.CurrentImageIndex + 1) % accommodation.Images.Count;
-
-                _imageTimer.Stop();
-                _imageTimer.Start();
-            }
-        }
-
-        private void HomeButton_Click(object sender, RoutedEventArgs e)
-        {
-            _hostWindow.MainContent.Content = new OwnerView(_user, _hostWindow);
-        }
-
-        private void MenuButton_Click(object sender, RoutedEventArgs e)
-        {
-
-            SidebarMenu.Visibility = Visibility.Visible;
-
-            var animation = new System.Windows.Media.Animation.DoubleAnimation
-            {
-                From = -280,
-                To = 0,
-                Duration = TimeSpan.FromMilliseconds(300),
-                AccelerationRatio = 0.3
-            };
-
-            var transform = SidebarMenu.RenderTransform as TranslateTransform;
-            if (transform != null)
-            {
-                transform.BeginAnimation(System.Windows.Media.TranslateTransform.XProperty, animation);
-            }
-        }
-
-
-        private void AddButton_Click(object sender, RoutedEventArgs e)
-        {
-            var registerAccommodationView = new RegisterAccommodationView(_user, _hostWindow, typeof(OwnerView));
-            _hostWindow.NavigateTo(registerAccommodationView);
-        }
-
-        private void HelpButton_Click(object sender, RoutedEventArgs e)
-        {
-            var helpView = new HelpView(_user, Window.GetWindow(this) as MobileHostWindow);
-            (Window.GetWindow(this) as MobileHostWindow).NavigateTo(helpView);
-        }
-
-        private void SuggestionsButton_Click(object sender, RoutedEventArgs e)
-        {
-        }
-
-        private void GeneratePdfButton_Click(object sender, RoutedEventArgs e)
-        {
-
-        }
-
-        private void RequestsButton_Click(object sender, RoutedEventArgs e)
-        {
-            var window = Window.GetWindow(this) as MobileHostWindow;
-            if (window != null)
-            {
-                window.NavigateTo(new RescheduleRequestsView(_user, _hostWindow));
-            }
-        }
-
-        private void CloseSidebar_Click(object sender, RoutedEventArgs e)
-        {
-            SidebarMenu.Visibility = Visibility.Collapsed;
-        }
-
-
-        private void RateGuestsButton_Click(object sender, RoutedEventArgs e)
-        {
-            var window = Window.GetWindow(this) as MobileHostWindow;
-            if (window != null)
-            {
-                window.NavigateTo(new GuestRatingView(_user, _hostWindow));
-            }
-        }
-
-
-
     }
 }
