@@ -59,35 +59,45 @@ namespace BookingApp.View
 
         private void UpdateStep()
         {
-            
-            var allSteps = new[] { Step1, Step2, Step3, Step4, Step5, Step6, Step7, Step8 };
+            HideAllSteps();
+            ShowStep(GetCurrentStep());
+        }
 
-            
+        private void HideAllSteps()
+        {
+            var allSteps = new[] { Step1, Step2, Step3, Step4, Step5, Step6, Step7, Step8 };
             foreach (var grid in allSteps)
             {
-                var fadeOut = new DoubleAnimation(0, TimeSpan.FromMilliseconds(300));
-                grid.BeginAnimation(UIElement.OpacityProperty, fadeOut);
+                AnimateFade(grid, 0);
                 grid.Visibility = Visibility.Collapsed;
             }
-
-           
-            Grid currentStep = _step switch
-            {
-                1 => Step1,
-                2 => Step2,
-                3 => Step3,
-                4 => Step4,
-                5 => Step5,
-                6 => Step6,
-                7 => Step7,
-                8 => Step8,
-                _ => Step1
-            };
-
-            currentStep.Visibility = Visibility.Visible;
-            var fadeIn = new DoubleAnimation(1, TimeSpan.FromMilliseconds(300));
-            currentStep.BeginAnimation(UIElement.OpacityProperty, fadeIn);
         }
+
+        private Grid GetCurrentStep() => _step switch
+        {
+            1 => Step1,
+            2 => Step2,
+            3 => Step3,
+            4 => Step4,
+            5 => Step5,
+            6 => Step6,
+            7 => Step7,
+            8 => Step8,
+            _ => Step1
+        };
+
+        private void ShowStep(Grid step)
+        {
+            step.Visibility = Visibility.Visible;
+            AnimateFade(step, 1);
+        }
+
+        private void AnimateFade(UIElement element, double targetOpacity)
+        {
+            var fade = new DoubleAnimation(targetOpacity, TimeSpan.FromMilliseconds(300));
+            element.BeginAnimation(UIElement.OpacityProperty, fade);
+        }
+
 
         private void Finish_Click(object sender, RoutedEventArgs e)
         {

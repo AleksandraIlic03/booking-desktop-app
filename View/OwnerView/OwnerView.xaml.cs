@@ -1,4 +1,5 @@
 ﻿using BookingApp.Model;
+using BookingApp.Model.GuestModel;
 using BookingApp.Model.OwnerModel;
 using BookingApp.Repository;
 using BookingApp.Repository.GuestRepository;
@@ -103,20 +104,46 @@ namespace BookingApp.View
 
         private async Task ShowRatingReminderToast()
         {
+            var ungraded = GetUnratedGuestStays();
+
+            if (!ungraded.Any()) return;
+
+            string toastMessage = BuildToastMessage(ungraded);
+            ShowToast(toastMessage);
+
+            _hideToastCts?.Cancel();
+            _hideToastCts = new CancellationTokenSource();
+
+            try
+            {
+                await Task.Delay(7000, _hideToastCts.Token);
+
+                while (_isMouseOverToast && !_hideToastCts.IsCancellationRequested)
+                {
+                    await Task.Delay(500);
+                }
+
+                if (!_hideToastCts.IsCancellationRequested)
+                    ToastNotification.Visibility = Visibility.Collapsed;
+            }
+            catch (TaskCanceledException) { }
+        }
+
+        private List<Reservation> GetUnratedGuestStays()
+        {
             var reservationRepo = new ReservationRepository();
             var guestRatingRepo = new GuestRatingRepository();
-
             var now = DateTime.Now;
-            var allStays = reservationRepo.GetGuestStaysForOwner(_user.Id);
 
-            var ungraded = allStays
+            return reservationRepo.GetGuestStaysForOwner(_user.Id)
                 .Where(s => !guestRatingRepo.HasRating(s.Id))
                 .Where(s => (now - s.EndDate).TotalDays <= 5 && (now - s.EndDate).TotalDays >= 0)
                 .ToList();
+        }
 
-            if (ungraded.Count == 0)
-                return;
-
+        private string BuildToastMessage(List<Reservation> ungraded)
+        {
+            var now = DateTime.Now;
             var groupByDaysLeft = ungraded
                 .GroupBy(s => 5 - (int)(now - s.EndDate).TotalDays)
                 .OrderBy(g => g.Key)
@@ -131,32 +158,15 @@ namespace BookingApp.View
                 sb.AppendLine($"{dayText}: {kvp.Value} {(kvp.Value == 1 ? "gost" : "gosta")}");
             }
 
-            ToastMessageText.Text = sb.ToString();
-            ToastNotification.Visibility = Visibility.Visible;
-
-            _hideToastCts?.Cancel();
-            _hideToastCts = new CancellationTokenSource();
-
-            try
-            {
-                await Task.Delay(7000, _hideToastCts.Token);
-
-                // Čekaj dok je miš iznad, osim ako je otkazano (klikom na X)
-                while (_isMouseOverToast && !_hideToastCts.IsCancellationRequested)
-                {
-                    await Task.Delay(500);
-                }
-
-                if (!_hideToastCts.IsCancellationRequested)
-                {
-                    ToastNotification.Visibility = Visibility.Collapsed;
-                }
-            }
-            catch (TaskCanceledException)
-            {
-                
-            }
+            return sb.ToString();
         }
+
+        private void ShowToast(string message)
+        {
+            ToastMessageText.Text = message;
+            ToastNotification.Visibility = Visibility.Visible;
+        }
+
 
 
         private void ToastNotification_MouseEnter(object sender, MouseEventArgs e)

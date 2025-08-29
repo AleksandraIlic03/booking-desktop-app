@@ -1,9 +1,11 @@
 ﻿using BookingApp.Model;
+using BookingApp.Model.GuestModel;
 using BookingApp.Model.OwnerModel;
 using BookingApp.Repository;
 using BookingApp.Repository.GuestRepository;
 using BookingApp.Repository.OwnerRepository;
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
@@ -31,22 +33,32 @@ namespace BookingApp.ViewModels.OwnerViewModels
 
         private void LoadPendingReservations()
         {
-            var pending = _reservationRepo.GetPendingReviewsByOwner(_user.Id);
+            RemoveExpiredReservations();
+            var filtered = GetFilteredPendingReservations();
+            PopulatePendingReservations(filtered);
+        }
 
-            
+        private void RemoveExpiredReservations()
+        {
+            var pending = _reservationRepo.GetPendingReviewsByOwner(_user.Id);
             var expired = pending.Where(r => r.RemainingDays <= 0).ToList();
             foreach (var r in expired)
                 _reservationRepo.Delete(r);
+        }
 
-            pending = _reservationRepo.GetPendingReviewsByOwner(_user.Id);
-
-            var filtered = pending
+        private List<Reservation> GetFilteredPendingReservations()
+        {
+            var pending = _reservationRepo.GetPendingReviewsByOwner(_user.Id);
+            return pending
                 .Where(r => r.RemainingDays > 0 && !r.IsReviewedByOwner)
                 .OrderBy(r => r.RemainingDays)
                 .ToList();
+        }
 
+        private void PopulatePendingReservations(List<Reservation> reservations)
+        {
             PendingReservations.Clear();
-            foreach (var r in filtered)
+            foreach (var r in reservations)
             {
                 var guest = _userRepo.GetById(r.GuestId);
                 PendingReservations.Add(new ReservationDTO
@@ -64,9 +76,9 @@ namespace BookingApp.ViewModels.OwnerViewModels
                     Comment = ""
                 });
             }
-
             OnPropertyChanged(nameof(PendingReservations));
         }
+
 
         private void LoadAllReviewedOwnerReviews()
         {
@@ -94,12 +106,25 @@ namespace BookingApp.ViewModels.OwnerViewModels
 
         public void SaveRating(ReservationDTO dto)
         {
+            EnsureValidRating(dto);
+            SaveOrUpdateRating(dto);
+            MarkReservationReviewed(dto.Id);
+
+            PendingReservations.Remove(dto);
+            LoadAllReviewedOwnerReviews();
+        }
+
+        private void EnsureValidRating(ReservationDTO dto)
+        {
             if (!ValidateRating(dto.Cleanliness, dto.RuleRespect))
                 throw new Exception("Ocene moraju biti u rasponu 1-5.");
 
-            string comment = dto.Comment?.Trim() ?? "";
-            if (comment == "Komentar") comment = "";
+            dto.Comment = dto.Comment?.Trim() ?? "";
+            if (dto.Comment == "Komentar") dto.Comment = "";
+        }
 
+        private void SaveOrUpdateRating(ReservationDTO dto)
+        {
             var existing = _guestRatingRepo.GetAll()
                 .FirstOrDefault(gr => gr.StayId == dto.Id && gr.RaterID == _user.Id);
 
@@ -112,7 +137,7 @@ namespace BookingApp.ViewModels.OwnerViewModels
                     AccommodationId = _accommodationRepo.GetIdByName(dto.AccommodationName),
                     Cleanliness = dto.Cleanliness,
                     RuleRespect = dto.RuleRespect,
-                    Comment = comment,
+                    Comment = dto.Comment,
                     RatingDate = DateTime.Now,
                     DeadlineDate = dto.EndDate.AddDays(5),
                     StayId = dto.Id
@@ -123,25 +148,35 @@ namespace BookingApp.ViewModels.OwnerViewModels
             {
                 existing.Cleanliness = dto.Cleanliness;
                 existing.RuleRespect = dto.RuleRespect;
-                existing.Comment = comment;
+                existing.Comment = dto.Comment;
                 existing.RatingDate = DateTime.Now;
                 existing.DeadlineDate = dto.EndDate.AddDays(5);
                 _guestRatingRepo.Update(existing);
             }
+        }
 
-            var reservation = _reservationRepo.GetById(dto.Id);
+        private void MarkReservationReviewed(int reservationId)
+        {
+            var reservation = _reservationRepo.GetById(reservationId);
             if (reservation != null)
             {
                 reservation.IsReviewedByOwner = true;
                 _reservationRepo.Update(reservation);
             }
-
-            PendingReservations.Remove(dto);
-            LoadAllReviewedOwnerReviews();
         }
 
-        private bool ValidateRating(int cleanliness, int ruleRespect) =>
-            cleanliness >= 1 && cleanliness <= 5 && ruleRespect >= 1 && ruleRespect <= 5;
+
+        private bool ValidateRating(int cleanliness, int ruleRespect)
+        {
+            if (cleanliness < 1 || cleanliness > 5)
+                return false;
+
+            if (ruleRespect < 1 || ruleRespect > 5)
+                return false;
+
+            return true;
+        }
+
 
         public event PropertyChangedEventHandler PropertyChanged;
         private void OnPropertyChanged(string name) =>

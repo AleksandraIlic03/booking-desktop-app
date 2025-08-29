@@ -41,33 +41,44 @@ namespace BookingApp.View
 
             if (button.DataContext is not ReservationDTO reservationDTO)
             {
-                MessageBox.Show("Greška: nije moguće pronaći podatke o rezervaciji.");
+                ShowError("Greška: nije moguće pronaći podatke o rezervaciji.");
                 return;
             }
 
+            TrySaveRating(reservationDTO);
+        }
+
+        private void TrySaveRating(ReservationDTO reservationDTO)
+        {
             try
             {
                 _viewModel.SaveRating(reservationDTO);
-
-                MessageBox.Show("Gost je uspešno ocenjen.");
-
-               
-                RatingsTabButton.Background = Brushes.Transparent;
-                RatingsTabButton.Foreground = Brushes.Black;
-                RatingsTabButton.FontWeight = FontWeights.Normal;
-
-                ReviewsTabButton.Background = (Brush)new BrushConverter().ConvertFromString("#B39DDB");
-                ReviewsTabButton.Foreground = Brushes.White;
-                ReviewsTabButton.FontWeight = FontWeights.Bold;
-
-                RatingsContent.Visibility = Visibility.Collapsed;
-                ReviewsContent.Visibility = Visibility.Visible;
+                ShowSuccess("Gost je uspešno ocenjen.");
+                SwitchToReviewsTab();
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Greška pri ocenjivanju gosta: {ex.Message}");
+                ShowError($"Greška pri ocenjivanju gosta: {ex.Message}");
             }
         }
+
+        private void ShowSuccess(string message) => MessageBox.Show(message);
+        private void ShowError(string message) => MessageBox.Show(message);
+
+        private void SwitchToReviewsTab()
+        {
+            RatingsTabButton.Background = Brushes.Transparent;
+            RatingsTabButton.Foreground = Brushes.Black;
+            RatingsTabButton.FontWeight = FontWeights.Normal;
+
+            ReviewsTabButton.Background = (Brush)new BrushConverter().ConvertFromString("#B39DDB");
+            ReviewsTabButton.Foreground = Brushes.White;
+            ReviewsTabButton.FontWeight = FontWeights.Bold;
+
+            RatingsContent.Visibility = Visibility.Collapsed;
+            ReviewsContent.Visibility = Visibility.Visible;
+        }
+
 
         private void BackButton_Click(object sender, RoutedEventArgs e)
         {
