@@ -5,6 +5,7 @@ using BookingApp.Model.OwnerModel;
 using BookingApp.Repository.GuestRepository;
 using BookingApp.Repository.OwnerRepository;
 using BookingApp.Service.GuestService;
+using BookingApp.Service.GuestService.Helper;
 using BookingApp.ViewModels;
 using BookingApp.ViewModels.GuestViewModel;
 using Microsoft.Win32;
@@ -38,35 +39,18 @@ namespace BookingApp.View
             DataContext = _viewModel;
 
         }
-
         private void Refresh_Click(object sender, RoutedEventArgs e)
         {
             _viewModel.ShowReservations();
         }
-
-
-        private void Close_Click(object sender, RoutedEventArgs e)
-        {
-            Window.GetWindow(this)?.Close();
-        }
-
-
-        private void Reviews_Click(object sender, RoutedEventArgs e)
-        {
-            var hostWindow = Window.GetWindow(this) as WebHostWindow;
-            if (hostWindow != null)
-            {
-                var displayReviewView = new DisplayReviewView(_user, hostWindow);
-                hostWindow.NavigateTo(displayReviewView);
-            }
-        }
+        private void Close_Click(object sender, RoutedEventArgs e) => Window.GetWindow(this)?.Close();
 
         private void ChangeDates_Click(object sender, RoutedEventArgs e)
         {
             var button = sender as Button;
             if (button == null) return;
 
-            var reservation = button.DataContext as ReservationADTO;
+            var reservation = button.DataContext as AccommodationReservationDTO;
             if (reservation == null) return;
 
             var hostWindow = Window.GetWindow(this) as WebHostWindow;
@@ -78,35 +62,24 @@ namespace BookingApp.View
             }
 
         }
-
-
         private void Home_Click(object sender, RoutedEventArgs e)
         {
-            var hostWindow = Window.GetWindow(this) as WebHostWindow;
-            if (hostWindow != null)
-            {
-                var guestView = new GuestView(_user);
-                hostWindow.NavigateTo(guestView);
-            }
+            NavigationHelper.Navigate(this, host => new GuestView(_user, host));
         }
-
         private void YourReservations_Click(object sender, RoutedEventArgs e)
         {
-            var hostWindow = Window.GetWindow(this) as WebHostWindow;
-            if (hostWindow != null)
-            {
-                var displayReservations = new DisplayReservationsView(_user, hostWindow);
-                hostWindow.NavigateTo(displayReservations);
-            }
+            NavigationHelper.Navigate(this, host => new DisplayReservationsView(_user, host));
         }
-
+        private void Reviews_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationHelper.Navigate(this, host => new DisplayReviewView(_user, host));
+        }
         private void UserMenuButton_Click(object sender, RoutedEventArgs e)
         {
             UserContextMenu.PlacementTarget = UserMenuButton;
             UserContextMenu.Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom;
             UserContextMenu.IsOpen = true;
         }
-
         private void LogOut_Click(object sender, RoutedEventArgs e)
         {
             var signInForm = new SignInForm();
@@ -114,8 +87,6 @@ namespace BookingApp.View
 
             Window.GetWindow(this)?.Close();
         }
-
-
         private void SeeRequest_Click(object sender, RoutedEventArgs e)
         {
             var hostWindow = Window.GetWindow(this) as WebHostWindow;

@@ -2,6 +2,7 @@
 using BookingApp.Model.GuestModel;
 using BookingApp.Model.OwnerModel;
 using BookingApp.Service.GuestService;
+using BookingApp.Service.GuestService.Helper;
 using BookingApp.ViewModels;
 using System;
 using System.Collections.Generic;
@@ -30,20 +31,15 @@ namespace BookingApp.View
         }
         private void NavigateTo(UserControl view) =>
             (Window.GetWindow(this) as WebHostWindow)?.NavigateTo(view);
-        private void Reviews_Click(object sender, RoutedEventArgs e)
-        {
-            var displayReviews = new DisplayReviewView(_user, Window.GetWindow(this) as WebHostWindow);
-            NavigateTo(displayReviews);
-        }
         private void Close_Click(object sender, RoutedEventArgs e) => Window.GetWindow(this)?.Close();
-
-
         private void YourReservations_Click(object sender, RoutedEventArgs e)
         {
-            var displayReservations = new DisplayReservationsView(_user, Window.GetWindow(this) as WebHostWindow);
-            NavigateTo(displayReservations);
+            NavigationHelper.Navigate(this, host => new DisplayReservationsView(_user, host));
         }
-
+        private void Reviews_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationHelper.Navigate(this, host => new DisplayReviewView(_user, host));
+        }
         private void UserMenuButton_Click(object sender, RoutedEventArgs e)
         {
             UserContextMenu.PlacementTarget = UserMenuButton;
@@ -71,8 +67,7 @@ namespace BookingApp.View
         }
         private void Home_Click(object sender, RoutedEventArgs e)
         {
-            var guestView = new GuestView(_user);
-            NavigateTo(guestView);
+            NavigationHelper.Navigate(this, host => new GuestView(_user, host));
         }
     }
 }

@@ -126,7 +126,7 @@
                 <StackPanel Grid.Column="0" Margin="0,0,30,0">
 
                     <!-- Accommodation Name -->
-                    <TextBlock Text="{Binding SelectedReservation.Accommodation.Name}" 
+                    <TextBlock Text="{Binding NewRequest.Accommodation.Name}" 
                FontSize="22" FontWeight="Bold" Margin="10,0,0,10"/>
 
                     <!-- Images carousel -->
@@ -142,7 +142,7 @@
                             <Button Content="⮜" Width="25" Height="40" Command="{Binding PreviousImagesCommand}" Grid.Column="0" VerticalAlignment="Center" Background="#E0E0E0" BorderThickness="0" Cursor="Hand"/>
 
                             <!-- Images -->
-                            <ItemsControl ItemsSource="{Binding SelectedReservation.Accommodation.VisibleImages}" Grid.Column="1">
+                            <ItemsControl ItemsSource="{Binding NewRequest.Accommodation.VisibleImages}" Grid.Column="1">
                                 <ItemsControl.ItemsPanel>
                                     <ItemsPanelTemplate>
                                         <StackPanel Orientation="Horizontal"/>
@@ -176,26 +176,26 @@
 
                     <!-- Location -->
                     <TextBlock FontSize="16" FontWeight="SemiBold" Margin="10,0,0,5">
-        <Run Text="{Binding SelectedReservation.Accommodation.Location.City}" />
-        <Run Text=", " />
-        <Run Text="{Binding SelectedReservation.Accommodation.Location.Country}" />
+                        <Run Text="{Binding NewRequest.Accommodation.Location.City}" />
+                        <Run Text=", " />
+                        <Run Text="{Binding NewRequest.Accommodation.Location.Country}" />
                     </TextBlock>
 
                     <!-- Type -->
                     <TextBlock FontSize="14" Foreground="Gray" Margin="10,0,0,2">
-        <Run Text="{Binding SelectedReservation.Accommodation.Type.Name}" />
+        <Run Text="{Binding NewRequest.Accommodation.Type.Name}" />
                     </TextBlock>
 
                     <!-- Minimum stay & Max guests -->
                     <StackPanel Orientation="Horizontal" Margin="10,5,0,0">
                         <TextBlock FontSize="13" Foreground="Gray" Margin="0,0,15,0">
             <Run Text="📅 Minimum stay: " />
-            <Run Text="{Binding SelectedReservation.Accommodation.MinReservationDays}" />
+            <Run Text="{Binding NewRequest.Accommodation.MinReservationDays}" />
             <Run Text=" nights"/>
                         </TextBlock>
                         <TextBlock FontSize="13" Foreground="Gray">
             <Run Text="👥 Max guests: " />
-            <Run Text="{Binding SelectedReservation.Accommodation.MaxGuests}" />
+            <Run Text="{Binding NewRequest.Accommodation.MaxGuests}" />
                         </TextBlock>
                     </StackPanel>
                 </StackPanel>
@@ -213,8 +213,8 @@
                             <TextBlock FontSize="14" HorizontalAlignment="Center">
                                 <TextBlock.Text>
                                     <MultiBinding StringFormat=" {0:MMM dd} - {1:MMM dd}">
-                                        <Binding Path="SelectedReservation.StartDate"/>
-                                        <Binding Path="SelectedReservation.EndDate"/>
+                                        <Binding Path="NewRequest.Reservation.StartDate"/>
+                                        <Binding Path="NewRequest.Reservation.EndDate"/>
                                     </MultiBinding>
                                 </TextBlock.Text>
                             </TextBlock>
@@ -246,7 +246,7 @@
                                 <TextBlock FontStyle="Italic" FontSize="13" Grid.Row="2" Grid.Column="1" Foreground="Gray" 
                            HorizontalAlignment="Right" Margin="0,5,0,0">
                                     <Run Text="Minimum stay: " />
-                                    <Run Text="{Binding SelectedReservation.Accommodation.MinReservationDays}" />
+                                    <Run Text="{Binding NewRequest.Accommodation.MinReservationDays}" />
                                 </TextBlock>
                             </Grid>
                         </Border>

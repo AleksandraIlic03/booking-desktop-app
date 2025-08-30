@@ -1,8 +1,6 @@
 ﻿using BookingApp.DTO.GuestDTO;
 using BookingApp.Model;
-using BookingApp.Model.GuestModel;
 using BookingApp.Model.OwnerModel;
-using BookingApp.Repository.OwnerRepository;
 using BookingApp.Service.OwnerService;
 using BookingApp.Utill;
 using System;
@@ -11,9 +9,6 @@ using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
 using System.Windows.Input;
 
 namespace BookingApp.ViewModels.GuestViewModel
@@ -65,14 +60,14 @@ namespace BookingApp.ViewModels.GuestViewModel
         }
         public void ApplySearch(SearchParametersDTO parameters)
         {
-            var filtered = Accommodations.Where(a =>
-                Matches(x => x.Name, a, parameters.Name) &&
-                Matches(x => x.Location?.City, a, parameters.City) &&
-                Matches(x => x.Location?.Country, a, parameters.Country) &&
-                Matches(x => x.Type?.Name, a, parameters.Type) &&
-                MatchesGuests(a, parameters.Guests) &&
-                MatchesDays(a, parameters.Days)
-            ).ToList();
+            var filtered = Accommodations
+                .Where(a => Matches(x => x.Name, a, parameters.Name))
+                .Where(a => Matches(x => x.Location?.City, a, parameters.City))
+                .Where(a => Matches(x => x.Location?.Country, a, parameters.Country))
+                .Where(a => Matches(x => x.Type?.Name, a, parameters.Type))
+                .Where(a => MatchesGuests(a, parameters.Guests))
+                .Where(a => MatchesDays(a, parameters.Days))
+                .ToList();
 
             FilteredAccommodations.Clear();
             foreach (var acc in filtered)
@@ -100,6 +95,7 @@ namespace BookingApp.ViewModels.GuestViewModel
         public void Refresh()
         {
             LastSearchParameters = new SearchParametersDTO();
+            FilteredAccommodations.Clear();
         }
 
         public event PropertyChangedEventHandler PropertyChanged;

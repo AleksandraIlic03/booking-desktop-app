@@ -26,7 +26,7 @@ namespace BookingApp.View
 
             _guest = user;
 
-            MainContent.Content = new GuestView(_guest);
+            MainContent.Content = new GuestView(_guest, this);
         }
 
         public void NavigateTo(UserControl nextPage)

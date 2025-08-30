@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace BookingApp.DTO.GuestDTO
     {
-        public class ReservationADTO : INotifyPropertyChanged
+        public class AccommodationReservationDTO : INotifyPropertyChanged
         {
             public int Id { get; set; }
             public int GuestId { get; set; }
@@ -41,9 +41,9 @@ namespace BookingApp.DTO.GuestDTO
                 }
             }
 
-        public static ReservationADTO From(Reservation reservation, Accommodation accommodation)
+        public static AccommodationReservationDTO From(Reservation reservation, Accommodation accommodation)
         {
-            return new ReservationADTO
+            return new AccommodationReservationDTO
             {
                 Id = reservation.Id,
                 GuestId = reservation.GuestId,
@@ -56,7 +56,7 @@ namespace BookingApp.DTO.GuestDTO
             };
         }
 
-        public static Reservation FromDTO(ReservationADTO reservationDTO)
+        public static Reservation FromDTO(AccommodationReservationDTO reservationDTO)
         {
             return new Reservation
             {

@@ -32,12 +32,9 @@ namespace BookingApp.ViewModels
         }
         public ObservableCollection<Model.OwnerModel.Image> SelectedImages { get; set; } = new ObservableCollection<Model.OwnerModel.Image>();
         public ObservableCollection<Model.OwnerModel.Image> ImagePaths { get; set; } = new ObservableCollection<Model.OwnerModel.Image>();
-        public Reservation SelectedReservation { get; set; }
-        public Accommodation SelectedAccommodation { get; set; }
+        public AccommodationReservationDTO SelectedReservation { get; set; }
 
         public event PropertyChangedEventHandler PropertyChanged;
-
-        private readonly User _user;
 
         private string _statusMessage;
         public string StatusMessage
@@ -54,8 +51,8 @@ namespace BookingApp.ViewModels
         }
         public LeaveReviewViewModel(User user, int reservationId)
         {
-            _user = user;
             SelectedReview = new OwnerReviewDTO();
+            SelectedReview.GuestId = user.Id;
 
             SetCleanlinessRatingCommand = new RelayCommand<object>(p =>
             {
@@ -72,12 +69,12 @@ namespace BookingApp.ViewModels
         }
         private void LoadData(int _reservationId)
         {
-            SelectedReservation = _reservationService.GetReservationById(_reservationId);
-            SelectedAccommodation = _reservationService.GetAccommodatioById(SelectedReservation.AccommodationId);
+            var reservation = _reservationService.GetReservationById(_reservationId);
+            var accommodation = _reservationService.GetAccommodatioById(reservation.AccommodationId);
 
+            SelectedReservation = AccommodationReservationDTO.From(reservation, accommodation);
             SelectedReview.ReservationId = _reservationId;
-            SelectedReview.GuestId = _user.Id;
-            SelectedReview.OwnerId = SelectedAccommodation.OwnerId;
+            SelectedReview.OwnerId = accommodation.OwnerId;
         }
         public string ReservationDateRange =>
             SelectedReservation == null ? string.Empty :
@@ -133,6 +130,7 @@ namespace BookingApp.ViewModels
                 ImagePaths.Add(img);
                 SelectedImages.Add(img);
             }
+            SelectedReview.Images = new List<Model.OwnerModel.Image>(ImagePaths);
         }
         protected void OnPropertyChanged(string propertyName)
         {

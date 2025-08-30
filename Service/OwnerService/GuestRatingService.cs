@@ -26,7 +26,10 @@ namespace BookingApp.Service.OwnerService
             _accommodationRepo = new AccommodationRepository();
             _userRepo = new UserRepository();
         }
-
+        public bool IsPendingReview(Reservation reservation)
+        {
+            return reservation.EndDate.AddDays(5) >= DateTime.Now;
+        }
         public List<GuestRating> GetByGuestId(int guestId)
         {
             return _guestRatingRepo.GetAll().Where(gr => gr.GuestID == guestId).ToList();
