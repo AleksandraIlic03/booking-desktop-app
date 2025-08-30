@@ -73,46 +73,21 @@ namespace BookingApp.View
 
         private void TextBox_LostFocus(object sender, RoutedEventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(NameBox.Text))
-            {
-                NameBox.Text = "Naziv smeštaja";
-                NameBox.Foreground = Brushes.Gray;
-            }
+            SetPlaceholderIfEmpty(NameBox, "Naziv smeštaja");
+            SetPlaceholderIfEmpty(CityBox, "Grad");
+            SetPlaceholderIfEmpty(CountryBox, "Država");
+            SetPlaceholderIfEmpty(MaxGuestsBox, "Max broj gostiju");
+            SetPlaceholderIfEmpty(MinDaysBox, "Min broj dana za rezervaciju");
+            SetPlaceholderIfEmpty(CancelDeadlineBox, "Broj dana do otkazivanja (default 1)");
+            SetPlaceholderIfEmpty(ImagesBox, "Putanje do slika, odvojene zarezom");
+        }
 
-            if (string.IsNullOrWhiteSpace(CityBox.Text))
+        private void SetPlaceholderIfEmpty(TextBox box, string placeholder)
+        {
+            if (string.IsNullOrWhiteSpace(box.Text))
             {
-                CityBox.Text = "Grad";
-                CityBox.Foreground = Brushes.Gray;
-            }
-
-            if (string.IsNullOrWhiteSpace(CountryBox.Text))
-            {
-                CountryBox.Text = "Država";
-                CountryBox.Foreground = Brushes.Gray;
-            }
-
-            if (string.IsNullOrWhiteSpace(MaxGuestsBox.Text))
-            {
-                MaxGuestsBox.Text = "Max broj gostiju";
-                MaxGuestsBox.Foreground = Brushes.Gray;
-            }
-
-            if (string.IsNullOrWhiteSpace(MinDaysBox.Text))
-            {
-                MinDaysBox.Text = "Min broj dana za rezervaciju";
-                MinDaysBox.Foreground = Brushes.Gray;
-            }
-
-            if (string.IsNullOrWhiteSpace(CancelDeadlineBox.Text))
-            {
-                CancelDeadlineBox.Text = "Broj dana do otkazivanja (default 1)";
-                CancelDeadlineBox.Foreground = Brushes.Gray;
-            }
-
-            if (string.IsNullOrWhiteSpace(ImagesBox.Text))
-            {
-                ImagesBox.Text = "Putanje do slika, odvojene zarezom";
-                ImagesBox.Foreground = Brushes.Gray;
+                box.Text = placeholder;
+                box.Foreground = Brushes.Gray;
             }
         }
 
@@ -123,132 +98,119 @@ namespace BookingApp.View
                 Multiselect = true,
                 Filter = "Image files (*.png;*.jpg;*.jpeg)|*.png;*.jpg;*.jpeg"
             };
+            if (dlg.ShowDialog() != true) return;
 
-            bool? result = dlg.ShowDialog();
-
-            if (result == true)
-            {
-                string projectDirectory = AppDomain.CurrentDomain.BaseDirectory;
-                string relativeFolder = @"Resources\Images\";
-                string destinationFolder = System.IO.Path.Combine(projectDirectory, relativeFolder);
-
-                if (!Directory.Exists(destinationFolder))
-                    Directory.CreateDirectory(destinationFolder);
-
-                string[] relativePaths = new string[dlg.FileNames.Length];
-
-                for (int i = 0; i < dlg.FileNames.Length; i++)
-                {
-                    string originalPath = dlg.FileNames[i];
-                    string fileName = System.IO.Path.GetFileName(originalPath);
-                    string destinationPath = System.IO.Path.Combine(destinationFolder, fileName);
-
-                    try
-                    {
-                        if (!File.Exists(destinationPath))
-                            File.Copy(originalPath, destinationPath);
-
-                        relativePaths[i] = System.IO.Path.Combine(relativeFolder, fileName).Replace("\\", "/");
-                    }
-                    catch (Exception ex)
-                    {
-                        MessageBox.Show($"Greška pri kopiranju slike: {ex.Message}");
-                    }
-                }
-
-                ImagesBox.Text = string.Join(", ", relativePaths);
-                ImagesBox.Foreground = Brushes.Black;
-            }
+            string[] paths = CopyImagesToProject(dlg.FileNames);
+            ImagesBox.Text = string.Join(", ", paths);
+            ImagesBox.Foreground = Brushes.Black;
         }
+
+        private string[] CopyImagesToProject(string[] files)
+        {
+            string projectDir = AppDomain.CurrentDomain.BaseDirectory;
+            string relFolder = @"Resources\Images\";
+            string destFolder = Path.Combine(projectDir, relFolder);
+            if (!Directory.Exists(destFolder)) Directory.CreateDirectory(destFolder);
+
+            string[] relativePaths = new string[files.Length];
+            for (int i = 0; i < files.Length; i++)
+            {
+                string fileName = Path.GetFileName(files[i]);
+                string destPath = Path.Combine(destFolder, fileName);
+                try { if (!File.Exists(destPath)) File.Copy(files[i], destPath); }
+                catch (Exception ex) { MessageBox.Show($"Greška pri kopiranju slike: {ex.Message}"); }
+                relativePaths[i] = Path.Combine(relFolder, fileName).Replace("\\", "/");
+            }
+            return relativePaths;
+        }
+
 
         private void Submit_Click(object sender, RoutedEventArgs e)
         {
-            bool IsFilled(TextBox box) =>
-                !string.IsNullOrWhiteSpace(box.Text) && box.Foreground != Brushes.Gray;
-
-            if (!(IsFilled(NameBox) &&
-                  IsFilled(CityBox) &&
-                  IsFilled(CountryBox) &&
-                  IsFilled(MaxGuestsBox) && int.TryParse(MaxGuestsBox.Text, out int maxGuests) && maxGuests > 0 &&
-                  IsFilled(MinDaysBox) && int.TryParse(MinDaysBox.Text, out int minDays) && minDays > 0 &&
-                  (ApartmentRadio.IsChecked == true || HouseRadio.IsChecked == true || CabinRadio.IsChecked == true)))
+            if (!IsFormValid(out int maxGuests, out int minDays))
             {
                 MessageBox.Show("Unesi sve podatke!", "Greška", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
-            LocationRepository locationRepository = new LocationRepository();
-            AccommodationTypeRepository typeRepository = new AccommodationTypeRepository();
-            AccommodationRepository accommodationRepository = new AccommodationRepository();
+            Location location = GetOrCreateLocation(CityBox.Text, CountryBox.Text);
+            AccommodationType type = GetSelectedAccommodationType();
+            int cancelDeadline = ParseCancelDeadline();
+            Accommodation accommodation = SaveAccommodation(location, type, maxGuests, minDays, cancelDeadline);
+            SaveImages(accommodation.Id);
 
-            Location location = locationRepository.GetByCityAndCountry(CityBox.Text, CountryBox.Text);
-            if (location == null)
-            {
-                location = new Location
-                {
-                    City = CityBox.Text,
-                    Country = CountryBox.Text
-                };
-                location = locationRepository.Save(location);
-            }
+            MessageBox.Show("Smeštaj uspešno dodat!");
+            _hostWindow.MainContent.Content = new AccommodationView(_user, _hostWindow);
+        }
 
-            string selectedTypeName = null;
-            if (ApartmentRadio.IsChecked == true) selectedTypeName = "Apartman";
-            else if (HouseRadio.IsChecked == true) selectedTypeName = "Kuća";
-            else if (CabinRadio.IsChecked == true) selectedTypeName = "Koliba";
+        private bool IsFormValid(out int maxGuests, out int minDays)
+        {
+            maxGuests = 0; minDays = 0;
+            bool IsFilled(TextBox box) => !string.IsNullOrWhiteSpace(box.Text) && box.Foreground != Brushes.Gray;
 
-            AccommodationType type = typeRepository.GetOrCreateByName(selectedTypeName);
+            if (!IsFilled(NameBox) || !IsFilled(CityBox) || !IsFilled(CountryBox) ||
+                !IsFilled(MaxGuestsBox) || !IsFilled(MinDaysBox) ||
+                !(ApartmentRadio.IsChecked == true || HouseRadio.IsChecked == true || CabinRadio.IsChecked == true))
+                return false;
 
-            int cancelDeadlineDays = 1;
+            if (!int.TryParse(MaxGuestsBox.Text, out maxGuests) || maxGuests <= 0) return false;
+            if (!int.TryParse(MinDaysBox.Text, out minDays) || minDays <= 0) return false;
 
-            if (!string.IsNullOrWhiteSpace(CancelDeadlineBox.Text) &&
-                CancelDeadlineBox.Foreground != Brushes.Gray)
-            {
-                bool parseOk = int.TryParse(CancelDeadlineBox.Text, out int parsedValue);
-                if (parseOk && parsedValue >= 1)
-                {
-                    cancelDeadlineDays = parsedValue;
-                }
-                else
-                {
-                    MessageBox.Show("Broj dana do otkazivanja mora biti ceo broj veći ili jednak 1. Koristi se podrazumevana vrednost 1.");
-                }
-            }
+            return true;
+        }
 
-            Accommodation accommodation = new Accommodation
+        private Location GetOrCreateLocation(string city, string country)
+        {
+            var repo = new LocationRepository();
+            var loc = repo.GetByCityAndCountry(city, country);
+            if (loc == null) loc = repo.Save(new Location { City = city, Country = country });
+            return loc;
+        }
+
+        private AccommodationType GetSelectedAccommodationType()
+        {
+            string selected = ApartmentRadio.IsChecked == true ? "Apartman" :
+                              HouseRadio.IsChecked == true ? "Kuća" : "Koliba";
+            return new AccommodationTypeRepository().GetOrCreateByName(selected);
+        }
+
+        private int ParseCancelDeadline()
+        {
+            if (!string.IsNullOrWhiteSpace(CancelDeadlineBox.Text) && CancelDeadlineBox.Foreground != Brushes.Gray &&
+                int.TryParse(CancelDeadlineBox.Text, out int days) && days >= 1)
+                return days;
+
+            MessageBox.Show("Broj dana do otkazivanja mora biti ceo broj ≥ 1. Koristi se podrazumevana vrednost 1.");
+            return 1;
+        }
+
+        private Accommodation SaveAccommodation(Location location, AccommodationType type, int maxGuests, int minDays, int cancelDeadline)
+        {
+            var accommodation = new Accommodation
             {
                 Name = NameBox.Text,
                 Location = location,
                 Type = type,
                 MaxGuests = maxGuests,
                 MinReservationDays = minDays,
-                CancellationDeadLineDays = cancelDeadlineDays,
+                CancellationDeadLineDays = cancelDeadline,
                 OwnerId = _user.Id
             };
-
-            accommodation = accommodationRepository.Save(accommodation);
-
-            if (!string.IsNullOrWhiteSpace(ImagesBox.Text) && ImagesBox.Foreground != Brushes.Gray)
-            {
-                string[] imagePaths = ImagesBox.Text.Split(',');
-
-                ImageRepository imageRepository = new ImageRepository();
-
-                foreach (string path in imagePaths)
-                {
-                    string trimmedPath = path.Trim();
-                    if (!string.IsNullOrEmpty(trimmedPath))
-                    {
-                        ModelImage image = new ModelImage(trimmedPath, accommodation.Id);
-                        imageRepository.Save(image);
-                    }
-                }
-            }
-
-            MessageBox.Show("Smeštaj uspešno dodat!");
-
-            _hostWindow.MainContent.Content = new AccommodationView(_user, _hostWindow);
+            return new AccommodationRepository().Save(accommodation);
         }
+
+        private void SaveImages(int accommodationId)
+        {
+            if (string.IsNullOrWhiteSpace(ImagesBox.Text) || ImagesBox.Foreground == Brushes.Gray) return;
+
+            var repo = new ImageRepository();
+            foreach (string path in ImagesBox.Text.Split(','))
+            {
+                string trimmed = path.Trim();
+                if (!string.IsNullOrEmpty(trimmed)) repo.Save(new ModelImage(trimmed, accommodationId));
+            }
+        }
+
 
         private void ExitButton_Click(object sender, RoutedEventArgs e)
         {

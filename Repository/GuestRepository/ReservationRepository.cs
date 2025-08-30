@@ -63,22 +63,28 @@ namespace BookingApp.Repository.GuestRepository
         public List<Reservation> GetPendingReviewsByOwner(int ownerId)
         {
             var allStays = GetAll();
-            var accommodationRepo = new AccommodationRepository();
-            var allAccommodations = accommodationRepo.GetAll();
+            var ownerAccommodationIds = GetOwnerAccommodationIds(ownerId);
 
-            // Filtriramo boravke gde je vlasnik smeštaja ownerId, boravak nije ocenjen, i završen je
-            var result = allStays.Where(stay =>
-            {
-                var accommodation = allAccommodations.FirstOrDefault(a => a.Id == stay.AccommodationId);
-                if (accommodation == null) return false;
-
-                return accommodation.OwnerId == ownerId
-                    && stay.IsReviewedByOwner == false
-                    && stay.EndDate < DateTime.Now;
-            }).ToList();
-
-            return result;
+            return allStays
+                .Where(stay => IsPendingReview(stay, ownerAccommodationIds))
+                .ToList();
         }
+
+        private HashSet<int> GetOwnerAccommodationIds(int ownerId)
+        {
+            var accommodationRepo = new AccommodationRepository();
+            return accommodationRepo.GetByOwnerId(ownerId)
+                                    .Select(a => a.Id)
+                                    .ToHashSet();
+        }
+
+        private bool IsPendingReview(Reservation stay, HashSet<int> ownerAccommodationIds)
+        {
+            return ownerAccommodationIds.Contains(stay.AccommodationId)
+                && stay.IsReviewedByOwner == false
+                && stay.EndDate < DateTime.Now;
+        }
+
 
         public List<Reservation> GetGuestStaysForOwner(int ownerId)
         {
