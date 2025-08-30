@@ -104,22 +104,6 @@ namespace BookingApp.Repository.OwnerRepository
                             .ToList();
         }
 
-        public void ApproveRequest(RescheduleRequest request)
-        {
-            var reservationRepo = new ReservationRepository();
-            var reservation = reservationRepo.GetById(request.ReservationId);
-
-            if (reservation != null)
-            {
-                reservation.StartDate = request.NewStartDate;
-                reservation.EndDate = request.NewEndDate;
-                reservationRepo.Update(reservation);
-            }
-
-            request.Status = RequestStatus.Approved;
-            request.OwnerComment = "";
-            Update(request);
-        }
 
     }
 }

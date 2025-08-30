@@ -22,11 +22,6 @@ namespace BookingApp.Repository.OwnerRepository
             _images = _serializer.FromCSV(FilePath);
         }
 
-        public List<Image> GetAll()
-        {
-            return _serializer.FromCSV(FilePath);
-        }
-
         public List<Image> GetByAccommodationId(int accommodationId)
         {
             _images = _serializer.FromCSV(FilePath);
@@ -40,25 +35,6 @@ namespace BookingApp.Repository.OwnerRepository
             _images.Add(image);
             _serializer.ToCSV(FilePath, _images);
             return image;
-        }
-
-        public Image Update(Image image)
-        {
-            _images = _serializer.FromCSV(FilePath);
-            Image current = _images.Find(i => i.Id == image.Id);
-            int index = _images.IndexOf(current);
-            _images.Remove(current);
-            _images.Insert(index, image);
-            _serializer.ToCSV(FilePath, _images);
-            return image;
-        }
-
-        public void Delete(Image image)
-        {
-            _images = _serializer.FromCSV(FilePath);
-            Image found = _images.Find(i => i.Id == image.Id);
-            _images.Remove(found);
-            _serializer.ToCSV(FilePath, _images);
         }
 
         private int NextId()

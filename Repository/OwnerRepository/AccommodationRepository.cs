@@ -39,16 +39,6 @@ namespace BookingApp.Repository.OwnerRepository
             return accommodation;
         }
 
-        public Accommodation Update(Accommodation accommodation)
-        {
-            _accommodations = _serializer.FromCSV(FilePath);
-            Accommodation current = _accommodations.Find(a => a.Id == accommodation.Id);
-            int index = _accommodations.IndexOf(current);
-            _accommodations.Remove(current);
-            _accommodations.Insert(index, accommodation);
-            _serializer.ToCSV(FilePath, _accommodations);
-            return accommodation;
-        }
 
         public void Delete(Accommodation accommodation)
         {

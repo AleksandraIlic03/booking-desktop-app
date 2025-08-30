@@ -27,11 +27,7 @@ namespace BookingApp.Repository.OwnerRepository
             return _guestRatings;
         }
 
-        public GuestRating GetById(int id)
-        {
-            _guestRatings = _serializer.FromCSV(FilePath);
-            return _guestRatings.FirstOrDefault(gr => gr.Id == id);
-        }
+      
 
         public GuestRating Save(GuestRating guestRating)
         {
@@ -55,25 +51,7 @@ namespace BookingApp.Repository.OwnerRepository
             return guestRating;
         }
 
-        public void Delete(GuestRating guestRating)
-        {
-            _guestRatings = _serializer.FromCSV(FilePath);
-            GuestRating found = _guestRatings.Find(gr => gr.Id == guestRating.Id);
-            if (found != null)
-            {
-                _guestRatings.Remove(found);
-                _serializer.ToCSV(FilePath, _guestRatings);
-            }
-        }
-
-
-
-       
-        public List<GuestRating> GetByRaterId(int raterId)
-        {
-            return GetAll().Where(gr => gr.RaterID == raterId).ToList();
-        }
-
+     
         private int NextId()
         {
             _guestRatings = _serializer.FromCSV(FilePath);
