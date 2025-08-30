@@ -1,0 +1,134 @@
+﻿using BookingApp.Model;
+using BookingApp.Model.GuideModel;
+using BookingApp.Model.TouristModel;
+using BookingApp.Repository.TouristRepository;
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Linq;
+using System.Runtime.CompilerServices;
+using System.Windows;
+
+namespace BookingApp.ViewModels.TouristViewModel
+{
+    public class TourReservationViewModel : INotifyPropertyChanged
+    {
+        private readonly TourReservationRepository _repository;
+
+        public Tour SelectedTour { get; }
+        public ObservableCollection<DateTime> AvailableDates { get; }
+        public ObservableCollection<TouristInfo> Tourists { get; } = new();
+
+        private TouristInfo _selectedTourist;
+        public TouristInfo SelectedTourist
+        {
+            get => _selectedTourist;
+            set { _selectedTourist = value; OnPropertyChanged(); }
+        }
+
+        private string _firstName;
+        public string FirstName { get => _firstName; set { _firstName = value; OnPropertyChanged(); } }
+
+        private string _lastName;
+        public string LastName { get => _lastName; set { _lastName = value; OnPropertyChanged(); } }
+
+        private string _phoneNumber;
+        public string PhoneNumber { get => _phoneNumber; set { _phoneNumber = value; OnPropertyChanged(); } }
+
+        private string _age;
+        public string Age { get => _age; set { _age = value; OnPropertyChanged(); } }
+
+        private DateTime _selectedDate;
+        public DateTime SelectedDate { get => _selectedDate; set { _selectedDate = value; OnPropertyChanged(); } }
+
+        public TourReservationViewModel(Tour selected)
+        {
+            SelectedTour = selected;
+            _repository = new TourReservationRepository();
+            AvailableDates = new ObservableCollection<DateTime>(selected.StartTimes);
+        }
+
+        public void AddTourist()
+        {
+            if (string.IsNullOrWhiteSpace(FirstName) ||
+                string.IsNullOrWhiteSpace(LastName) ||
+                string.IsNullOrWhiteSpace(PhoneNumber) ||
+                string.IsNullOrWhiteSpace(Age))
+            {
+                MessageBox.Show("Please fill in all fields.");
+                return;
+            }
+
+            if (!long.TryParse(PhoneNumber, out _) || !int.TryParse(Age, out _))
+            {
+                MessageBox.Show("Phone number and age must be numeric.");
+                return;
+            }
+
+            var tourist = new TouristInfo(FirstName, LastName, PhoneNumber, Age);
+            Tourists.Add(tourist);
+
+            FirstName = LastName = PhoneNumber = Age = string.Empty;
+        }
+
+        public void RemoveTourist()
+        {
+            if (SelectedTourist != null)
+                Tourists.Remove(SelectedTourist);
+        }
+
+        public bool ReserveTour(Action<string, Tour> showAlternatives)
+        {
+            if (Tourists.Count == 0)
+            {
+                MessageBox.Show("Please add at least one tourist.");
+                return false;
+            }
+
+            if (!CheckIfAvailable(showAlternatives))
+                return false;
+
+            var reservation = new Model.TourReservation(
+                SelectedTour.Id, Tourists.ToList(), SelectedDate, Tourists.Count);
+
+            _repository.Save(reservation);
+            MessageBox.Show("Tour reserved successfully!");
+            return true;
+        }
+
+        private bool CheckIfAvailable(Action<string, Tour> showAlternatives)
+        {
+            if (Tourists.Count > SelectedTour.Capacity)
+            {
+                MessageBox.Show($"Cannot reserve for more than {SelectedTour.Capacity} tourists.");
+                return false;
+            }
+
+            var allReservations = _repository.GetAll();
+            int touristCount = allReservations
+                .Where(r => r.TourId == SelectedTour.Id && r.ReservationDate.Date == SelectedDate.Date)
+                .Sum(r => r.TouristCount);
+
+            if (touristCount == SelectedTour.Capacity)
+            {
+                MessageBox.Show("The selected date is fully booked. Here are other tours in the area.");
+                showAlternatives?.Invoke(SelectedTour.Location.Country, SelectedTour);
+                return false;
+            }
+
+            if (touristCount + Tourists.Count > SelectedTour.Capacity)
+            {
+                int spotsLeft = SelectedTour.Capacity - touristCount;
+                MessageBox.Show($"Not enough space. Spots left: {spotsLeft}");
+                return false;
+            }
+
+            return true;
+        }
+
+        public event PropertyChangedEventHandler PropertyChanged;
+        protected void OnPropertyChanged([CallerMemberName] string n = "") =>
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(n));
+    }
+}
