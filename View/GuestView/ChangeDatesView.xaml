@@ -236,11 +236,11 @@
 
                                 <!-- From -->
                                 <TextBlock Text="📅 From" VerticalAlignment="Center" Grid.Row="0" Grid.Column="0" Margin="0,0,10,0"/>
-                                <DatePicker SelectedDate="{Binding NewStartDate}" Grid.Row="0" Grid.Column="1" Width="200" Height="28"/>
+                                <DatePicker SelectedDate="{Binding NewRequest.NewStartDate}" Grid.Row="0" Grid.Column="1" Width="200" Height="28"/>
 
                                 <!-- To -->
                                 <TextBlock Text="📅 To" VerticalAlignment="Center" Grid.Row="1" Grid.Column="0" Margin="0,10,10,0"/>
-                                <DatePicker SelectedDate="{Binding NewEndDate}" Grid.Row="1" Grid.Column="1" Width="200" Height="28" Margin="0,10,0,0"/>
+                                <DatePicker SelectedDate="{Binding NewRequest.NewEndDate}" Grid.Row="1" Grid.Column="1" Width="200" Height="28" Margin="0,10,0,0"/>
 
                                 <!-- Minimum stay -->
                                 <TextBlock FontStyle="Italic" FontSize="13" Grid.Row="2" Grid.Column="1" Foreground="Gray" 

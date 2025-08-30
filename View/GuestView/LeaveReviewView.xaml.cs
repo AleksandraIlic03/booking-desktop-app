@@ -1,21 +1,7 @@
-﻿using BookingApp.DTO.GuestDTO;
-using BookingApp.Model;
-using BookingApp.Model.GuestModel;
-using BookingApp.Model.OwnerModel;
-using BookingApp.Repository.GuestRepository;
-using BookingApp.Repository.OwnerRepository;
-using BookingApp.Service.GuestService;
+﻿using BookingApp.Model;
 using BookingApp.ViewModels;
-using Microsoft.Win32;
-using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Input;
-using System.Windows.Media.Imaging;
-
 
 namespace BookingApp.View
 {
@@ -23,7 +9,6 @@ namespace BookingApp.View
     {
         private LeaveReviewViewModel _viewModel;
         private User _user;
-
         public LeaveReviewView(User user, int accomodationId, WebHostWindow hostWindow)
         {
             InitializeComponent();
@@ -45,14 +30,12 @@ namespace BookingApp.View
                 hostWindow.NavigateTo(guestView);
             }
         }
-
         private void UserMenuButton_Click(object sender, RoutedEventArgs e)
         {
             UserContextMenu.PlacementTarget = UserMenuButton;
             UserContextMenu.Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom;
             UserContextMenu.IsOpen = true;
         }
-
         private void LogOut_Click(object sender, RoutedEventArgs e)
         {
             var signInForm = new SignInForm();
@@ -60,7 +43,6 @@ namespace BookingApp.View
 
             Window.GetWindow(this)?.Close();
         }
-
         private void Reviews_Click(object sender, RoutedEventArgs e)
         {
             var hostWindow = Window.GetWindow(this) as WebHostWindow;
@@ -70,17 +52,14 @@ namespace BookingApp.View
                 hostWindow.NavigateTo(displayReviewView);
             }
         }
-
         private void Close_Click(object sender, RoutedEventArgs e)
         {
             Window.GetWindow(this)?.Close();
         }
-
         private void Refresh_Click(object sender, RoutedEventArgs e)
         {
             _viewModel.ResetForm();
         }
-
         private void YourReservations_Click(object sender, RoutedEventArgs e)
         {
             var hostWindow = Window.GetWindow(this) as WebHostWindow;

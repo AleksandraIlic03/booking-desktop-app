@@ -1,17 +1,41 @@
 ﻿using BookingApp.Model.OwnerModel;
+using BookingApp.Repository.OwnerRepository;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.IO;
 using System.Windows.Threading;
 
 namespace BookingApp.Service.OwnerService
 {
     internal class AccommodationImageService
     {
+        string _destDirectory = "../../../Resources/Images/";
+        private readonly ImageRepository _imageRepository = new ImageRepository();
+        public Model.OwnerModel.Image SaveImage(string sourceFile)
+        {
+            string fileName = System.IO.Path.GetFileName(sourceFile);
+            string destPath = System.IO.Path.Combine(_destDirectory, fileName);
 
+            int counter = 1;
+            while (File.Exists(destPath))
+            {
+                string nameWithoutExt = System.IO.Path.GetFileNameWithoutExtension(fileName);
+                string ext = System.IO.Path.GetExtension(fileName);
+                destPath = System.IO.Path.Combine(_destDirectory, $"{nameWithoutExt}_{counter}{ext}");
+                counter++;
+            }
+
+            System.IO.File.Copy(sourceFile, destPath, overwrite: false);
+
+            return new Model.OwnerModel.Image
+            {
+                Path = destPath.Replace("../../../", "") // relativna putanja
+            };
+        }
         private readonly DispatcherTimer _imageTimer;
 
         public AccommodationImageService()
@@ -68,5 +92,16 @@ namespace BookingApp.Service.OwnerService
             _imageTimer.Start();
         }
 
+        public List<Model.OwnerModel.Image> SaveImages(IEnumerable<string> sourceFiles)
+        {
+            var images = new List<Model.OwnerModel.Image>();
+            foreach (var file in sourceFiles)
+            {
+                var image = SaveImage(file);
+                images.Add(image);
+                _imageRepository.Save(image);
+            }
+            return images;
+        }
     }
 }

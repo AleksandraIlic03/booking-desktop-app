@@ -6,7 +6,6 @@ namespace BookingApp.Model
     public class ReservationDTO : INotifyPropertyChanged
     {
         public int Id { get; set; }
-
         public int GuestId { get; set; }
         public string GuestName { get; set; }
         public string AccommodationName { get; set; }

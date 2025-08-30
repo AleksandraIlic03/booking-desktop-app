@@ -13,46 +13,28 @@ namespace BookingApp.DTO.GuestDTO
     {
         public int Id { get; set; }
         public int ReservationId { get; set; }
-        public int Cleanliness { get; set; }
-        public int OwnerBehavior { get; set; }
+        public int CleanlinessRating { get; set; }
+        public int HostBehaviorRating { get; set; }
         public string Comment { get; set; }
         public List<Model.OwnerModel.Image> Images { get; set; } = new List<Model.OwnerModel.Image>();
         public DateTime ReviewDate { get; set; }
 
         public int OwnerId { get; set; }
         public int GuestId { get; set; }
-
-
-        // DTO iz modela
-        public static OwnerReviewDTO FromModel(OwnerReview review)
-        {
-            return new OwnerReviewDTO
-            {
-                Id = review.Id,
-                ReservationId = review.ReservationId,
-                Cleanliness = review.Cleanliness,
-                OwnerBehavior = review.OwnerBehavior,
-                Comment = review.Comment,
-                Images = review.Images,
-                ReviewDate = review.ReviewDate
-            };
-        }
-
-        // Model iz DTO-a
-        public static OwnerReview FromDTO(OwnerReviewDTO dto)
+        public OwnerReview ToEntity()
         {
             return new OwnerReview
             {
-                Id = dto.Id,
-                ReservationId = dto.ReservationId,
-                Cleanliness = dto.Cleanliness,
-                OwnerBehavior = dto.OwnerBehavior,
-                Comment = dto.Comment,
-                Images = dto.Images,
-                ReviewDate = dto.ReviewDate
+                ReservationId = this.ReservationId,
+                Cleanliness = this.CleanlinessRating,
+                OwnerBehavior = this.HostBehaviorRating,
+                Comment = this.Comment,
+                Images = this.Images,
+                ReviewDate = DateTime.Now,
+                GuestId = this.GuestId,
+                OwnerId = this.OwnerId
             };
         }
-
 
     }
 }

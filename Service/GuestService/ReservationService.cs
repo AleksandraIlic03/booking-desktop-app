@@ -6,17 +6,15 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using BookingApp.Model;
+using BookingApp.Service.OwnerService;
 
 namespace BookingApp.Service.GuestService
 {
     public class ReservationService
     {
         private readonly IReservationRepository _reservationRepository = new ReservationRepository();
-
-        public ReservationService()
-        {
-            _reservationRepository = new ReservationRepository();
-        }
+        private readonly AccommodationService _accommodationService = new AccommodationService();
+        public ReservationService() {}
 
         private List<Reservation> GetReservationsByFilter(Func<Reservation, bool> filter)
         {
@@ -75,6 +73,11 @@ namespace BookingApp.Service.GuestService
 
             return availableDates;
         }
-
+        public Accommodation GetAccommodatioById(int id)
+        {
+            var acc = _accommodationService.GetById(id);
+            _accommodationService.LoadImages(acc);
+            return acc;
+        }
     }
 }

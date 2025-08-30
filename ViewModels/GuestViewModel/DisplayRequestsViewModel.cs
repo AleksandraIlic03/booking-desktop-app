@@ -1,32 +1,27 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Collections.ObjectModel;
 using BookingApp.DTO.GuestDTO;
 using BookingApp.Service.GuestService;
-using BookingApp.Repository;
-using BookingApp.Repository.GuestRepository;
 using BookingApp.Repository.OwnerRepository;
 using BookingApp.Model;
 using BookingApp.Model.OwnerModel;
 using System.ComponentModel;
 using BookingApp.View;
+using BookingApp.Service.OwnerService;
 
 namespace BookingApp.ViewModels.GuestViewModel
 {
     class DisplayRequestsViewModel : INotifyPropertyChanged
     {
-        public ObservableCollection<RequestReservationDTO> AllRequests { get; private set; }
-        public ObservableCollection<RequestReservationDTO> PendingRequests { get; private set; }
-        public ObservableCollection<RequestReservationDTO> ApprovedRequests { get; private set; }
-        public ObservableCollection<RequestReservationDTO> RejectedRequests { get; private set; }
+        public ObservableCollection<RequestReservationDTO> AllRequests { get; private set; } = new();
+        public ObservableCollection<RequestReservationDTO> PendingRequests { get; private set; } = new();
+        public ObservableCollection<RequestReservationDTO> ApprovedRequests { get; private set; } = new();
+        public ObservableCollection<RequestReservationDTO> RejectedRequests { get; private set; } = new();
 
-        private readonly RescheduleRequestRepository _rescheduleRequestRepository;
-        private readonly AccommodationRepository _accommodationRepository;
-        private readonly ImageRepository _imageRepository;
-        private readonly ReservationService _reservationService;
+        private readonly RescheduleRequestRepository _rescheduleRequestRepository = new RescheduleRequestRepository();
+        private readonly AccommodationService _accommodationService = new AccommodationService();
+        private readonly ReservationService _reservationService = new ReservationService();
 
         private readonly User _user;
         private readonly WebHostWindow _webHostWindow;
@@ -40,72 +35,44 @@ namespace BookingApp.ViewModels.GuestViewModel
             _user = user;
             _webHostWindow = hostWindow;
 
-            AllRequests = new ObservableCollection<RequestReservationDTO>();
-            PendingRequests = new ObservableCollection<RequestReservationDTO>();
-            ApprovedRequests = new ObservableCollection<RequestReservationDTO>();
-            RejectedRequests = new ObservableCollection<RequestReservationDTO>();
-
-            _accommodationRepository = new AccommodationRepository();
-            _rescheduleRequestRepository = new RescheduleRequestRepository();
-            _imageRepository = new ImageRepository();
-            _reservationService = new ReservationService();
-
             LoadRequests();
             ShowAll();
         }
 
         private void LoadRequests()
         {
-            // Učitamo sve zahteve za korisnika
             var requests = _rescheduleRequestRepository.GetRequestByGuestId(_user.Id);
+            ClearRequests();
 
-            AllRequests.Clear();
-            PendingRequests.Clear();
-            ApprovedRequests.Clear();
-            RejectedRequests.Clear();
-
-            var accommodations = _accommodationRepository.GetAll().ToDictionary(a => a.Id);
+            var accommodations = _accommodationService.GetAll().ToDictionary(a => a.Id);
             var reservations = _reservationService.GetAll().ToDictionary(r => r.Id);
+
+            var statusMap = new Dictionary<RequestStatus, ObservableCollection<RequestReservationDTO>>
+            {
+                { RequestStatus.Pending, PendingRequests },
+                { RequestStatus.Approved, ApprovedRequests },
+                { RequestStatus.Rejected, RejectedRequests }
+            };
 
             foreach (var request in requests)
             {
                 if (!accommodations.TryGetValue(request.AccommodationId, out var accommodation)) continue;
                 if (!reservations.TryGetValue(request.ReservationId, out var reservation)) continue;
+                accommodation = _accommodationService.LoadImages(accommodation);
 
-                accommodation.Images = _imageRepository.GetByAccommodationId(accommodation.Id);
-                accommodation.CurrentImageIndex = 0;
-
-                var dto = new RequestReservationDTO
+                if (statusMap.TryGetValue(request.Status, out var list))
                 {
-                    Id = request.RequestId,
-                    GuestId = request.GuestId,
-                    Accommodation = accommodation,
-                    NewStartDate = request.NewStartDate,
-                    NewEndDate = request.NewEndDate,
-                    OldStartDate = request.OldStartDate,
-                    OldEndDate = request.OldEndDate,
-                    Reservation = reservation,
-                    NumberOfGuests = reservation.NumberOfGuests,
-                    NumberOfNights = (request.NewEndDate - request.NewStartDate).Days,
-                    OwnerComment = request.OwnerComment,
-                    Status = request.Status.ToString()
-                };
-
-                switch (request.Status)
-                {
-                    case RequestStatus.Pending:
-                        PendingRequests.Add(dto);
-                        break;
-                    case RequestStatus.Approved:
-                        ApprovedRequests.Add(dto);
-                        break;
-                    case RequestStatus.Rejected:
-                        RejectedRequests.Add(dto);
-                        break;
+                    list.Add(RequestReservationDTO.From(request, accommodation, reservation));
                 }
             }
         }
-
+        private void ClearRequests()
+        {
+            AllRequests.Clear();
+            PendingRequests.Clear();
+            ApprovedRequests.Clear();
+            RejectedRequests.Clear();
+        }
         // Metoda za filtriranje kolekcija
         private void ShowRequests(IEnumerable<RequestReservationDTO> requests)
         {
@@ -114,7 +81,6 @@ namespace BookingApp.ViewModels.GuestViewModel
                 AllRequests.Add(r);
             OnPropertyChanged(nameof(AllRequests));
         }
-
         public void ShowAll() => ShowRequests(PendingRequests.Concat(ApprovedRequests).Concat(RejectedRequests));
         public void ShowApproved() => ShowRequests(ApprovedRequests);
         public void ShowPending() => ShowRequests(PendingRequests);

@@ -25,30 +25,19 @@ namespace BookingApp.Service.GuestService
         public void AddRating(OwnerReviewDTO reviewDto)
         {
             var reservation = _reservationRepository.GetById(reviewDto.ReservationId);
-            if (reservation == null)
-                throw new Exception("Reservation does not exist.");
-            if (DateTime.Now < reservation.EndDate)
-                throw new Exception("Stay has not yet ended.");
-            if ((DateTime.Now - reservation.EndDate).TotalDays > 5)
-                throw new Exception("Rating period expired.");
-            if (_reviewRepository.ExistsForReservation(reviewDto.ReservationId))
-                throw new Exception("Rating already submitted.");
 
-            var review = new OwnerReview
+            var error = new[]
             {
-                ReservationId = reviewDto.ReservationId,
-                Cleanliness = reviewDto.Cleanliness,
-                OwnerBehavior = reviewDto.OwnerBehavior,
-                Comment = reviewDto.Comment,
-                Images = reviewDto.Images,
-                ReviewDate = DateTime.Now,
-                GuestId = reviewDto.GuestId,
-                OwnerId = reviewDto.OwnerId
-            };
+                (IsInvalid: reservation == null, Message: "Reservation does not exist."),
+                (IsInvalid: reservation != null && DateTime.Now < reservation.EndDate, Message: "Stay has not yet ended."),
+                (IsInvalid: reservation != null && (DateTime.Now - reservation.EndDate).TotalDays > 5, Message: "Rating period expired."),
+                (IsInvalid: _reviewRepository.ExistsForReservation(reviewDto.ReservationId), Message: "Rating already submitted.")
+            }.FirstOrDefault(x => x.IsInvalid).Message;
 
-            _reviewRepository.Save(review);
+            if (error != null) throw new Exception(error);
+
+            _reviewRepository.Save(reviewDto.ToEntity());
         }
-
         public List<OwnerReview> GetAll()
         {
             return _reviewRepository.GetAll();
