@@ -1,4 +1,6 @@
-﻿using BookingApp.Model.TouristModel;
+﻿using BookingApp.Model.GuideModel;
+using BookingApp.Model.TouristModel;
+using BookingApp.Repository.GuideRepository;
 using BookingApp.Repository.TouristRepository;
 using System;
 using System.Collections.Generic;
@@ -25,17 +27,30 @@ namespace BookingApp.View
     public partial class TourReviewsView : Page
     {
 
-        public static ObservableCollection<TourReview> Reviews { get; set; } = new();
+        public ObservableCollection<TourReview> Reviews { get; set; } = new();
 
         private readonly TourReviewRepository _reviewRepository;
 
         public TourReview SelectedReview { get; set; }
-        public TourReviewsView(List<TourReview> reviews)
+        public TourExecution SelectedExecution { get; set; }
+        public TourReviewsView(TourExecution selectedExecution)
         {
             InitializeComponent();
             DataContext = this;
             _reviewRepository = new TourReviewRepository();
-            Reviews = new ObservableCollection<TourReview>(reviews);
+            SelectedExecution = selectedExecution;
+            LoadReviews();
+        }
+
+        private void LoadReviews()
+        {
+            var tourReviews = new ObservableCollection<TourReview>(_reviewRepository.GetByExecutionId(SelectedExecution.Id));
+
+            Reviews.Clear();
+            foreach (var review in tourReviews)
+            {
+                Reviews.Add(review);
+            }
         }
 
         private void MarkButtonClick(object sender, RoutedEventArgs e)
@@ -44,14 +59,9 @@ namespace BookingApp.View
             {
                 SelectedReview.IsValid = !SelectedReview.IsValid;
                 _reviewRepository.Save(SelectedReview);
-                var updated = _reviewRepository.GetAll();
-
-                Reviews.Clear();
-                foreach (var r in updated)
-                    Reviews.Add(r);
+                LoadReviews();
             }
         }
-
     }
 
     public class StarImageConverter : IValueConverter

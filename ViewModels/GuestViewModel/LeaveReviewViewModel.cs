@@ -1,57 +1,40 @@
 ﻿using BookingApp.DTO.GuestDTO;
-using BookingApp.Model.GuestModel;
-using BookingApp.Model.OwnerModel;
 using BookingApp.Utill;
-using BookingApp.Repository.GuestRepository;
-using BookingApp.Repository.OwnerRepository;
 using BookingApp.Service.GuestService;
 using Microsoft.Win32;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
-using System.Windows;
-using System.Windows.Controls;
 using System.Windows.Input;
 using BookingApp.Model;
-using BookingApp.View;
+using BookingApp.Service.OwnerService;
+using BookingApp.Model.GuestModel;
+using BookingApp.Model.OwnerModel;
 
 namespace BookingApp.ViewModels
 {
     public class LeaveReviewViewModel : INotifyPropertyChanged
     {
-        private readonly OwnerReviewService _ownerReviewService;
-        private readonly ReservationService _reservationService;
+        private readonly OwnerReviewService _ownerReviewService = new OwnerReviewService();
+        private readonly ReservationService _reservationService = new ReservationService();
+        private readonly AccommodationImageService _imageService = new AccommodationImageService();
 
-        private readonly AccommodationRepository _accommodationRepository;
-        private readonly ImageRepository _imageRepository;
-
-        private int _reservationId;
-        private Reservation _reservation;
-        private int _hostBehaviorRating = 0;
-        private int _cleanlinessRating = 0;
-        private string _comment = "";
-
-        public string CleanlinessStarsDisplay => GenerateStars(CleanlinessRating);
-        public string HostBehaviorStarsDisplay => GetStarsString(HostBehaviorRating);
-
-        public List<int> StarPositions => new List<int> { 1, 2, 3, 4, 5 };
-
-
-        private string GenerateStars(int rating)
+        private OwnerReviewDTO _ownerReviewDTO;
+        public OwnerReviewDTO SelectedReview
         {
-            return new string('★', rating) + new string('☆', 5 - rating);
+            get => _ownerReviewDTO;
+            set
+            {
+                _ownerReviewDTO = value;
+                OnPropertyChanged(nameof(SelectedReview));
+            }
         }
-
         public ObservableCollection<Model.OwnerModel.Image> SelectedImages { get; set; } = new ObservableCollection<Model.OwnerModel.Image>();
         public ObservableCollection<Model.OwnerModel.Image> ImagePaths { get; set; } = new ObservableCollection<Model.OwnerModel.Image>();
-
-        public Accommodation SelectedAccommodation { get; set; }
-        public Reservation SelectedReservation { get; set; }
+        public AccommodationReservationDTO SelectedReservation { get; set; }
 
         public event PropertyChangedEventHandler PropertyChanged;
-
-        private readonly User _user;
 
         private string _statusMessage;
         public string StatusMessage
@@ -66,217 +49,68 @@ namespace BookingApp.ViewModels
                 }
             }
         }
-
-        private string _statusMessageColor = "Black"; // default
-        public string StatusMessageColor
-        {
-            get => _statusMessageColor;
-            set
-            {
-                if (_statusMessageColor != value)
-                {
-                    _statusMessageColor = value;
-                    OnPropertyChanged(nameof(StatusMessageColor));
-                }
-            }
-        }
-
         public LeaveReviewViewModel(User user, int reservationId)
         {
-            _reservationId = reservationId;
+            SelectedReview = new OwnerReviewDTO();
+            SelectedReview.GuestId = user.Id;
 
-            _reservationService = new ReservationService();
-            _ownerReviewService = new OwnerReviewService();
-
-            _accommodationRepository = new AccommodationRepository();
-            _imageRepository = new ImageRepository();
-
-            _user = user;
-
-            SetCleanlinessRatingCommand = new RelayCommand<object>(param =>
+            SetCleanlinessRatingCommand = new RelayCommand<object>(p =>
             {
-                if (int.TryParse(param?.ToString(), out int rating))
-                {
-                    CleanlinessRating = rating;
-                }
+                SelectedReview.CleanlinessRating = int.TryParse(p?.ToString(), out var r) ? r : 0;
+                SelectedReview = SelectedReview;
             });
 
-            SetHostBehaviorRatingCommand = new RelayCommand<object>(param =>
+            SetHostBehaviorRatingCommand = new RelayCommand<object>(p =>
             {
-                if (int.TryParse(param?.ToString(), out int rating))
-                {
-                    HostBehaviorRating = rating;
-                }
+                SelectedReview.HostBehaviorRating = int.TryParse(p?.ToString(), out var r) ? r : 0;
+                SelectedReview = SelectedReview;
             });
-
-
-
-
-            LoadData();
+            LoadData(reservationId);
         }
-
-        private void LoadData()
+        private void LoadData(int _reservationId)
         {
-            SelectedReservation = _reservationService.GetReservationById(_reservationId);
+            var reservation = _reservationService.GetReservationById(_reservationId);
+            var accommodation = _reservationService.GetAccommodatioById(reservation.AccommodationId);
 
-            SelectedAccommodation = _accommodationRepository.GetById(SelectedReservation.AccommodationId);
-            SelectedAccommodation.Images = _imageRepository.GetByAccommodationId(SelectedAccommodation.Id);
-            SelectedAccommodation.CurrentImageIndex = 0;
-
-            OnPropertyChanged(nameof(SelectedAccommodation));
-            OnPropertyChanged(nameof(SelectedReservation));
-            OnPropertyChanged(nameof(ReservationDateRange));
+            SelectedReservation = AccommodationReservationDTO.From(reservation, accommodation);
+            SelectedReview.ReservationId = _reservationId;
+            SelectedReview.OwnerId = accommodation.OwnerId;
         }
-
-        public string ReservationDateRange
-        {
-            get
-            {
-                if (SelectedReservation == null) return string.Empty;
-                return $"{SelectedReservation.StartDate:dd.MM.yyyy} - {SelectedReservation.EndDate:dd.MM.yyyy}";
-            }
-        }
-
-        public int CleanlinessRating
-        {
-            get => _cleanlinessRating;
-            set
-            {
-                if (_cleanlinessRating != value)
-                {
-                    _cleanlinessRating = value;
-                    OnPropertyChanged(nameof(CleanlinessRating));
-                    OnPropertyChanged(nameof(CleanlinessStarsDisplay));
-                    OnPropertyChanged(nameof(CleanlinessStars));
-                }
-            }
-        }
-
-        public int HostBehaviorRating
-        {
-            get => _hostBehaviorRating;
-            set
-            {
-                if (_hostBehaviorRating != value)
-                {
-                    _hostBehaviorRating = value;
-                    OnPropertyChanged(nameof(HostBehaviorRating));
-                    OnPropertyChanged(nameof(HostBehaviorStarsDisplay));
-                    OnPropertyChanged(nameof(HostBehaviorStars));
-                }
-            }
-        }
-
-
-        public string Comment
-        {
-            get => _comment;
-            set
-            {
-                if (_comment != value)
-                {
-                    _comment = value;
-                    OnPropertyChanged(nameof(Comment));
-                }
-            }
-        }
-
+        public string ReservationDateRange =>
+            SelectedReservation == null ? string.Empty :
+            $"{SelectedReservation.StartDate:dd.MM.yyyy} - {SelectedReservation.EndDate:dd.MM.yyyy}";
         public ICommand SubmitReviewCommand => new RelayCommand<object>(_ => SubmitReview());
         public ICommand CancelCommand => new RelayCommand<object>(_ => ResetForm());
         public ICommand SelectImagesCommand => new RelayCommand<object>(_ => SelectImages());
         public ICommand SetCleanlinessRatingCommand { get; }
         public ICommand SetHostBehaviorRatingCommand { get; }
-
-        public List<string> CleanlinessStars
-        {
-            get
-            {
-                var stars = new List<string>();
-                for (int i = 1; i <= 5; i++)
-                    stars.Add(i <= CleanlinessRating ? "★" : "☆");
-                return stars;
-            }
-        }
-
-        public List<string> HostBehaviorStars
-        {
-            get
-            {
-                var stars = new List<string>();
-                for (int i = 1; i <= 5; i++)
-                    stars.Add(i <= HostBehaviorRating ? "★" : "☆");
-                return stars;
-            }
-        }
         private void SubmitReview()
         {
-            if (CleanlinessRating == 0 || HostBehaviorRating == 0)
+            if (SelectedReview.CleanlinessRating == 0 || SelectedReview.HostBehaviorRating == 0)
             {
-                ShowError("Plase rate a Cleanliness and HostBehavior");
+                StatusMessage = "Plase rate a Cleanliness and HostBehavior";
                 return;
             }
-
-            foreach (var image in SelectedImages)
-            {
-                _imageRepository.Save(image);
-            }
-
-
-            var reviewDTO = new OwnerReviewDTO
-            {
-                ReservationId = _reservationId,
-                OwnerBehavior = HostBehaviorRating,
-                Cleanliness = CleanlinessRating,
-                Comment = Comment,
-                Images = new List<Model.OwnerModel.Image>(ImagePaths),
-                ReviewDate = DateTime.Now,
-                GuestId = _user.Id,
-                OwnerId = SelectedAccommodation.OwnerId
-
-            };
-
+            SelectedReview.Images = new List<Model.OwnerModel.Image>(ImagePaths);
             try
             {
-                _ownerReviewService.AddRating(reviewDTO);
-                ShowSuccess("Review submitted successfully ✔");
-                ResetForm();
-
+                _ownerReviewService.AddRating(SelectedReview);
+                StatusMessage = "Review submitted successfully ✔";
             }
             catch (Exception ex)
             {
-                ShowError("Failed");
+                StatusMessage = $"Already submited review";
             }
+            ResetForm();
         }
-
-        private void ShowError(string message)
-        {
-            StatusMessage = message;
-            StatusMessageColor = "DarkRed";
-        }
-
-        private void ShowSuccess(string message)
-        {
-            StatusMessage = message;
-            StatusMessageColor = "DarkOliveGreen";
-        }
-
-        private string GetStarsString(int rating)
-        {
-            return new string('★', rating) + new string('☆', 5 - rating);
-        }
-
-
         public void ResetForm()
         {
-            CleanlinessRating = 0;
-            HostBehaviorRating = 0;
-            Comment = "";
+            SelectedReview.CleanlinessRating = 0;
+            SelectedReview.HostBehaviorRating = 0;
+            SelectedReview.Comment = "";
             ImagePaths.Clear();
             SelectedImages.Clear();
-
-            OnPropertyChanged(nameof(CleanlinessRating));
-            OnPropertyChanged(nameof(HostBehaviorRating));
-            OnPropertyChanged(nameof(Comment));
+            SelectedReview = SelectedReview;
         }
 
         private void SelectImages()
@@ -287,38 +121,17 @@ namespace BookingApp.ViewModels
                 Multiselect = true
             };
 
-            if (dialog.ShowDialog() == true)
+            if (dialog.ShowDialog() != true) return;
+
+            var newImages = _imageService.SaveImages(dialog.FileNames);
+
+            foreach (var img in newImages)
             {
-                foreach (string file in dialog.FileNames)
-                {
-                    string fileName = System.IO.Path.GetFileName(file);
-                    string destDirectory = "../../../Resources/Images/";
-                    string destPath = System.IO.Path.Combine(destDirectory, fileName);
-
-                    int counter = 1;
-                    while (System.IO.File.Exists(destPath))
-                    {
-                        string nameWithoutExt = System.IO.Path.GetFileNameWithoutExtension(fileName);
-                        string ext = System.IO.Path.GetExtension(fileName);
-                        destPath = System.IO.Path.Combine(destDirectory, $"{nameWithoutExt}_{counter}{ext}");
-                        counter++;
-                    }
-
-                    System.IO.File.Copy(file, destPath, overwrite: false);
-
-                    Model.OwnerModel.Image newImage = new Model.OwnerModel.Image
-                    {
-                        Path = destPath.Replace("../../../", "") // relativna putanja
-                    };
-
-                    ImagePaths.Add(newImage);
-                    SelectedImages.Add(newImage);
-                }
+                ImagePaths.Add(img);
+                SelectedImages.Add(img);
             }
+            SelectedReview.Images = new List<Model.OwnerModel.Image>(ImagePaths);
         }
-
-
-
         protected void OnPropertyChanged(string propertyName)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));

@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace BookingApp.DTO.GuestDTO
     {
-        public class ReservationADTO : INotifyPropertyChanged
+        public class AccommodationReservationDTO : INotifyPropertyChanged
         {
             public int Id { get; set; }
             public int GuestId { get; set; }
@@ -28,9 +28,7 @@ namespace BookingApp.DTO.GuestDTO
             public DateTime StartDate { get; set; }
             public int NumberOfNights { get; set; }
             public int NumberOfGuests { get; set; }
-
             public bool CanChangeDates { get; set; }
-
 
             private DateTime _endDate;
             public DateTime EndDate
@@ -43,9 +41,34 @@ namespace BookingApp.DTO.GuestDTO
                 }
             }
 
+        public static AccommodationReservationDTO From(Reservation reservation, Accommodation accommodation)
+        {
+            return new AccommodationReservationDTO
+            {
+                Id = reservation.Id,
+                GuestId = reservation.GuestId,
+                Accommodation = accommodation,
+                StartDate = reservation.StartDate,
+                EndDate = reservation.EndDate,
+                NumberOfGuests = reservation.NumberOfGuests,
+                NumberOfNights = reservation.NumberOfNights,
+                CanChangeDates = reservation.CanChangeDates
+            };
+        }
 
+        public static Reservation FromDTO(AccommodationReservationDTO reservationDTO)
+        {
+            return new Reservation
+            {
+                GuestId = reservationDTO.GuestId,
+                AccommodationId = reservationDTO.Accommodation.Id,
+                StartDate = reservationDTO.StartDate,
+                NumberOfNights = reservationDTO.NumberOfNights,
+                NumberOfGuests = reservationDTO.NumberOfGuests
+            };
+        }
 
-            public event PropertyChangedEventHandler PropertyChanged;
+        public event PropertyChangedEventHandler PropertyChanged;
             protected void OnPropertyChanged(string propertyName)
             {
                 PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));

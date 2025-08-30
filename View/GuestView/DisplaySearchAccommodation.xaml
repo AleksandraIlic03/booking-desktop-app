@@ -48,7 +48,7 @@
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                     <Button Content="◀" Width="28" Height="24" Margin="0,0,5,0"/>
                     <Button Content="▶" Width="28" Height="24" Margin="0,0,5,0"/>
-                    <Button Content="🔄" Width="28" Height="24" Margin="0,0,5,0" Click="Refresh_Click"/>
+                    <Button Content="🔄" Width="28" Height="24" Margin="0,0,5,0" Command="{Binding RefreshCommand}"/>
                     <TextBox Text="https://www.bookingapp.com/" 
                      Width="1100" Height="24" 
                      Margin="0,0,5,0" 
@@ -113,25 +113,27 @@
                         <!-- Name -->
                         <StackPanel Margin="5" Width="140">
                             <TextBlock Text="🏷 Name" FontSize="14" Foreground="#555"/>
-                            <TextBox x:Name="NameTextBox" FontSize="16" BorderBrush="#CCC"/>
+                            <TextBox Text="{Binding LastSearchParameters.Name}"  FontSize="16" BorderBrush="#CCC"/>
                         </StackPanel>
 
                         <!-- City -->
                         <StackPanel Margin="5" Width="140">
                             <TextBlock Text="🏙️ City" FontSize="14" Foreground="#555"/>
-                            <TextBox x:Name="CityTextBox" FontSize="16" BorderBrush="#CCC"/>
+                            <TextBox Text="{Binding LastSearchParameters.City}" FontSize="16" BorderBrush="#CCC"/>
                         </StackPanel>
 
                         <!-- Country -->
                         <StackPanel Margin="5" Width="140">
                             <TextBlock Text="🌍 Country" FontSize="14" Foreground="#555"/>
-                            <TextBox x:Name="CountryTextBox" FontSize="16" BorderBrush="#CCC"/>
+                            <TextBox Text="{Binding LastSearchParameters.Country}" FontSize="16" BorderBrush="#CCC"/>
                         </StackPanel>
 
                         <!-- Type -->
                         <StackPanel Margin="5" Width="120">
                             <TextBlock Text="🏡 Type" FontSize="14" Foreground="#555"/>
-                            <ComboBox x:Name="TypeComboBox" Height="30" BorderBrush="#CCC">
+                            <ComboBox SelectedValue="{Binding LastSearchParameters.Type, Mode=TwoWay}"
+                              SelectedValuePath="Content"
+                              Height="30" BorderBrush="#CCC">
                                 <ComboBoxItem Content="Apartman"/>
                                 <ComboBoxItem Content="Kuća"/>
                                 <ComboBoxItem Content="Koliba"/>
@@ -141,13 +143,13 @@
                         <!-- Guests -->
                         <StackPanel Margin="5" Width="120">
                             <TextBlock Text="👥 Guests" FontSize="14" Foreground="#555"/>
-                            <TextBox x:Name="GuestsTextBox" FontSize="16" BorderBrush="#CCC"/>
+                            <TextBox Text="{Binding LastSearchParameters.Guest}" FontSize="16" BorderBrush="#CCC"/>
                         </StackPanel>
 
                         <!-- Days -->
                         <StackPanel Margin="5" Width="120">
                             <TextBlock Text="📅 Days" FontSize="14" Foreground="#555"/>
-                            <TextBox x:Name="DaysTextBox" FontSize="16" BorderBrush="#CCC"/>
+                            <TextBox Text="{Binding LastSearchParameters.Days}" FontSize="16" BorderBrush="#CCC"/>
                         </StackPanel>
 
                         <!-- Search Button -->
@@ -158,7 +160,7 @@
                             Foreground="White"
                             BorderThickness="0"
                             Cursor="Hand"
-                            Click="Search_Click"
+                            Command="{Binding SearchCommand}"
                             FontSize="16"
                             Content="🔍">
                                 <Button.Template>
@@ -186,7 +188,7 @@
                       HorizontalScrollBarVisibility="Disabled"
                       VerticalAlignment="Stretch"
                       HorizontalAlignment="Stretch">
-            <ItemsControl x:Name="AccommodationItemsControl" HorizontalContentAlignment="Stretch">
+            <ItemsControl ItemsSource="{Binding FilteredAccommodations}" HorizontalContentAlignment="Stretch">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
                         <Border Background="White" 
@@ -218,10 +220,10 @@
                                 <!-- Opis -->
                                 <StackPanel Grid.Column="1" Margin="10,0,20,0" VerticalAlignment="Top">
                                     <TextBlock Text="{Binding Name}" 
-                           FontSize="18" 
-                           FontWeight="Bold" 
-                           Foreground="#222" 
-                           Margin="0,0,0,5"/>
+                                   FontSize="18" 
+                                   FontWeight="Bold" 
+                                   Foreground="#222" 
+                                   Margin="0,0,0,5"/>
 
                                     <TextBlock FontSize="13" Foreground="Gray" Margin="0,0,0,8">
                     <Run Text="{Binding Location.City}" /><Run Text=", " /><Run Text="{Binding Location.Country}" />

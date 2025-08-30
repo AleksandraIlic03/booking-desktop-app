@@ -2,30 +2,25 @@
 using BookingApp.Model.GuideModel;
 using BookingApp.Repository.GuideRepository;
 using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
+
 
 namespace BookingApp.View
 {
-    public partial class ScheduledToursView : Page
+    public partial class ScheduledToursView : Page, INotifyPropertyChanged
     {
-        public static ObservableCollection<Tour> Tours { get; set; } = new();
+        public ObservableCollection<Tour> Tours { get; set; } = new();
         public Tour SelectedTour { get; set; }
         public User LoggedInUser { get; set; }
 
         private readonly TourRepository _tourRepository;
         private readonly TourExecutionRepository _executionRepository;
+
+        public event PropertyChangedEventHandler PropertyChanged;
 
         public ScheduledToursView(User user)
         {
@@ -35,7 +30,7 @@ namespace BookingApp.View
             LoggedInUser = user;
             _tourRepository = new TourRepository();
             _executionRepository = new TourExecutionRepository();
-            
+
             LoadTours();
         }
 
@@ -48,7 +43,18 @@ namespace BookingApp.View
                 tour.NextActiveStartTime = CalculateNextActiveStartTime(tour);
             }
 
-            Tours = new ObservableCollection<Tour>(userTours);
+            Tours.Clear();
+            foreach (var tour in userTours)
+            {
+                Tours.Add(tour);
+            }
+
+            OnPropertyChanged(nameof(Tours));
+        }
+
+        protected virtual void OnPropertyChanged(string propertyName)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
 
         private DateTime? CalculateNextActiveStartTime(Tour tour)
@@ -62,7 +68,10 @@ namespace BookingApp.View
         private void ShowCreateTourForm(object sender, RoutedEventArgs e)
         {
             TourFormView createTourForm = new TourFormView(LoggedInUser.Id);
-            createTourForm.Show();
+            if (createTourForm.ShowDialog() == true)
+            {
+                LoadTours();
+            }
         }
 
         private void ShowViewTourForm(object sender, RoutedEventArgs e)
@@ -70,7 +79,7 @@ namespace BookingApp.View
             if (SelectedTour != null)
             {
                 TourFormView viewTourForm = new TourFormView(SelectedTour);
-                viewTourForm.Show();
+                viewTourForm.ShowDialog();
             }
         }
 
@@ -98,17 +107,7 @@ namespace BookingApp.View
             CancelTourView cancelWindow = new CancelTourView(SelectedTour);
             cancelWindow.ShowDialog();
 
-            RefreshTours();
-        }
-
-        private void RefreshTours()
-        {
-            Tours.Clear();
-            var updatedTours = _tourRepository.GetByUser(LoggedInUser);
-            foreach (var tour in updatedTours)
-            {
-                Tours.Add(tour);
-            }
+            LoadTours();
         }
     }
 }

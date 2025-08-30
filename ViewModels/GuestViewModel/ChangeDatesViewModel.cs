@@ -1,48 +1,19 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Collections.ObjectModel;
 using BookingApp.DTO.GuestDTO;
 using System.Windows.Input;
 using BookingApp.Service.GuestService;
 using BookingApp.Utill;
 using BookingApp.Service.OwnerService;
-using BookingApp.Repository.GuestRepository;
-using BookingApp.Repository.OwnerRepository;
-using BookingApp.Repository;
 using BookingApp.Model;
-using BookingApp.Model.OwnerModel;
-using BookingApp.View;
-using System.Windows;
 using System.ComponentModel;
-using BookingApp.Model.GuestModel;
-using System.Xml.Linq;
 
 namespace BookingApp.ViewModels.GuestViewModel
 {
     class ChangeDatesViewModel : INotifyPropertyChanged
     {
-        private readonly ReservationService _reservationService;
-        private readonly AccommodationRepository _accommodationRepository;
-        private readonly RescheduleRequestRepository _rescheduleRequestRepository;
-        private ImageRepository _imageRepository;
-
+        private readonly ReservationService _reservationService = new ReservationService();
+        private readonly RescheduleRequestService _rescheduleService = new RescheduleRequestService();
         public Action NavigateToReservations { get; set; }
-
-
-
-        private ReservationADTO _selectedReservation;
-        public ReservationADTO SelectedReservation
-        {
-            get => _selectedReservation;
-            set
-            {
-                _selectedReservation = value;
-                OnPropertyChanged(nameof(SelectedReservation));
-            }
-        }
 
         private string _statusMessage;
         public string StatusMessage
@@ -54,172 +25,70 @@ namespace BookingApp.ViewModels.GuestViewModel
                 OnPropertyChanged(nameof(StatusMessage));
             }
         }
-
-        private DateTime _newStartDate = DateTime.Today;
-        public DateTime NewStartDate
+        private RescheduleRequestDTO _request;
+        public RescheduleRequestDTO NewRequest
         {
-            get => _newStartDate;
+            get => _request;
             set
             {
-                _newStartDate = value;
-                OnPropertyChanged(nameof(NewStartDate));
+                _request = value;
+                OnPropertyChanged(nameof(NewRequest));
             }
         }
-
-        private DateTime _newEndDate = DateTime.Today;
-        public DateTime NewEndDate
-        {
-            get => _newEndDate;
-            set
-            {
-                _newEndDate = value;
-                OnPropertyChanged(nameof(NewEndDate));
-            }
-        }
-
-
         private readonly User _user;
         public ICommand SubmitRequestCommand => new RelayCommand<object>(_ => SubmitRequest());
-        //public ICommand CancelCommand => new RelayCommand<object>(_ => ResetForm());
-        public ICommand PreviousImagesCommand { get; }
-        public ICommand NextImagesCommand { get; }
+        public ICommand PreviousImagesCommand => new RelayCommand<object>(_ => PreviousImage());
+        public ICommand NextImagesCommand => new RelayCommand<object>(_ => NextImage());
 
         public ChangeDatesViewModel(User user, int reservationId)
         {
-            
             _user = user;
-
-            _reservationService = new ReservationService();
-            _accommodationRepository = new AccommodationRepository();
-            _rescheduleRequestRepository = new RescheduleRequestRepository();
-            _imageRepository = new ImageRepository();
-
-
-            LoadData(reservationId, _user.Id);
-
-            PreviousImagesCommand = new RelayCommand<object>(_ => PreviousImage());
-            NextImagesCommand = new RelayCommand<object>(_ => NextImage());
-        }
-
-        private void LoadData(int reservationId, int guestId)
-        {
-            var reservation = _reservationService.GetReservationById(reservationId);
-            if (reservation == null)
+            NewRequest = new RescheduleRequestDTO
             {
-                StatusMessage = "Greška: rezervacija nije pronađena.";
-                return;
-            }
-
-            var accommodation = _accommodationRepository.GetById(reservation.AccommodationId);
-            accommodation.Images = _imageRepository.GetByAccommodationId(accommodation.Id);
-            accommodation.CurrentImageIndex = 0;
-
-            SelectedReservation = new ReservationADTO
-            {
-                Id = reservation.Id,
-                GuestId = reservation.GuestId,
-                Accommodation = accommodation,
-                StartDate = reservation.StartDate,
-                EndDate = reservation.EndDate,
-                NumberOfNights = reservation.NumberOfNights,
-                NumberOfGuests = reservation.NumberOfGuests,
+                NewStartDate = DateTime.Today,
+                NewEndDate = DateTime.Today
             };
-
-
+            LoadReservation(reservationId);
         }
-
-        private bool ValidateDates(out string errorMessage)
+        private void LoadReservation(int reservationId)
         {
-            if (NewStartDate < DateTime.Today || NewEndDate < DateTime.Today)
-            {
-                errorMessage = "Dates must be in the future.";
-                return false;
-            }
-
-            if (NewStartDate > NewEndDate)
-            {
-                errorMessage = "Start date cannot be after end date.";
-                return false;
-            }
-
-            int newNumberOfNights = (NewEndDate - NewStartDate).Days;
-            if (newNumberOfNights < SelectedReservation.Accommodation.MinReservationDays)
-            {
-                errorMessage = $"Reservation must be at least {SelectedReservation.Accommodation.MinReservationDays} nights.";
-                return false;
-            }
-
-            errorMessage = null;
-            return true;
+            NewRequest.Reservation = _reservationService.GetReservationById(reservationId);
+            NewRequest.Accommodation = _reservationService.GetAccommodatioById(NewRequest.Reservation.AccommodationId);
+            NewRequest.GuestId = _user.Id;
         }
-
         private void SubmitRequest()
         {
-            if (SelectedReservation == null)
-            {
-                StatusMessage = "Nije izabrana rezervacija.";
-                return;
-            }
-
-            if (!ValidateDates(out string error))
+            string error = null;
+            if (!_rescheduleService.ValidateDates(NewRequest.Accommodation, NewRequest, out error))
             {
                 StatusMessage = error;
                 return;
             }
-
-            var request = new RescheduleRequest
-            {
-                ReservationId = SelectedReservation.Id,
-                AccommodationId = SelectedReservation.Accommodation.Id,
-                GuestId = _user.Id,
-                OldStartDate = SelectedReservation.StartDate,
-                OldEndDate = SelectedReservation.StartDate.AddDays(SelectedReservation.NumberOfNights),
-                NewStartDate = NewStartDate,
-                NewEndDate = NewEndDate,
-                RequestDate = DateTime.Now,
-                Status = RequestStatus.Pending
-            };
-
-            _reservationService.UpdateCanChangeDates(SelectedReservation.Id);
-
-            _rescheduleRequestRepository.Save(request);
-            StatusMessage = "Zahtev za promenu datuma je poslat vlasniku.";
+            _rescheduleService.SaveRequest(NewRequest);
 
             NavigateToReservations?.Invoke();
         }
-
-
+        public void ResetForm()
+        {
+            NewRequest.NewStartDate = DateTime.Today;
+            NewRequest.NewEndDate = DateTime.Today;
+            StatusMessage = string.Empty;
+        }
+        private void PreviousImage()
+        {
+            if (NewRequest.Accommodation.CurrentImageIndex > 0)
+                NewRequest.Accommodation.CurrentImageIndex--;
+        }
+        private void NextImage()
+        {
+            if (NewRequest.Accommodation.CurrentImageIndex + 3 < NewRequest.Accommodation.Images.Count)
+                NewRequest.Accommodation.CurrentImageIndex++;
+        }
 
         public event PropertyChangedEventHandler PropertyChanged;
         protected void OnPropertyChanged(string propertyName)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
-        }
-
-        public void ResetForm()
-        {
-            NewStartDate = DateTime.Today;
-            NewEndDate = DateTime.Today;
-            StatusMessage = string.Empty;
-        }
-
-
-        private void PreviousImage()
-        {
-            if (SelectedReservation.Accommodation.CurrentImageIndex > 0)
-            {
-                SelectedReservation.Accommodation.CurrentImageIndex--;
-                OnPropertyChanged(nameof(SelectedReservation));
-            }
-        }
-
-        private void NextImage()
-        {
-            if (SelectedReservation.Accommodation.CurrentImageIndex + 3 < SelectedReservation.Accommodation.Images.Count)
-            {
-                SelectedReservation.Accommodation.CurrentImageIndex++;
-                OnPropertyChanged(nameof(SelectedReservation));
-            }
         }
     }
 }

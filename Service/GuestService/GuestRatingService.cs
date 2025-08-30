@@ -1,4 +1,5 @@
-﻿using BookingApp.Model;
+﻿using BookingApp.DTO.GuestDTO;
+using BookingApp.Model;
 using BookingApp.Model.GuestModel;
 using BookingApp.Model.OwnerModel;
 using BookingApp.Repository;
@@ -8,7 +9,6 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
-using System.Xml.Linq;
 
 namespace BookingApp.Service.OwnerService
 {
@@ -26,7 +26,10 @@ namespace BookingApp.Service.OwnerService
             _accommodationRepo = new AccommodationRepository();
             _userRepo = new UserRepository();
         }
-
+        public bool IsPendingReview(Reservation reservation)
+        {
+            return reservation.EndDate.AddDays(5) >= DateTime.Now;
+        }
         public List<GuestRating> GetByGuestId(int guestId)
         {
             return _guestRatingRepo.GetAll().Where(gr => gr.GuestID == guestId).ToList();
@@ -52,7 +55,6 @@ namespace BookingApp.Service.OwnerService
             foreach (var r in expired)
                 _reservationRepo.Delete(r);
         }
-
         private ReservationDTO MapToDTO(Reservation r)
         {
             var guest = _userRepo.GetById(r.GuestId);
@@ -70,13 +72,10 @@ namespace BookingApp.Service.OwnerService
                 Comment = ""
             };
         }
-
-
         public bool ValidateRating(int cleanliness, int ruleRespect)
         {
             return cleanliness >= 1 && cleanliness <= 5 && ruleRespect >= 1 && ruleRespect <= 5;
         }
-
         public bool SaveOrUpdateRating(User rater, ReservationDTO reservationDto)
         {
             string comment = CleanComment(reservationDto.Comment);
@@ -94,14 +93,15 @@ namespace BookingApp.Service.OwnerService
 
             return true;
         }
-
-
         private string CleanComment(string comment)
         {
             comment = comment?.Trim() ?? "";
             return comment == "Komentar" ? "" : comment;
         }
-
+        public bool IsPendingReview(Reservation reservation, int guestId)
+        {
+            return reservation.EndDate.AddDays(5) >= DateTime.Now;
+        }
         private GuestRating GetOrCreateRating(int raterId, ReservationDTO dto)
         {
             return _guestRatingRepo.GetAll()
@@ -114,7 +114,6 @@ namespace BookingApp.Service.OwnerService
                     StayId = dto.Id
                 };
         }
-
         private void SaveOrUpdateRatingInRepo(GuestRating rating)
         {
             if (rating.Id == 0)
@@ -122,7 +121,6 @@ namespace BookingApp.Service.OwnerService
             else
                 _guestRatingRepo.Update(rating);
         }
-
         private void MarkReservationReviewed(int reservationId)
         {
             var reservation = _reservationRepo.GetById(reservationId);
@@ -132,8 +130,12 @@ namespace BookingApp.Service.OwnerService
                 _reservationRepo.Update(reservation);
             }
         }
+        public GuestReviewDTO? GetCompletedReview(Reservation reservation, Accommodation accommodation, int guestId)
+        {
+            var guestReview = GetByGuestId(guestId)
+                .FirstOrDefault(gr => gr.StayId == reservation.Id);
 
-        
-
+            return guestReview != null ? GuestReviewDTO.From(reservation, accommodation, guestReview) : null;
+        }
     }
 }

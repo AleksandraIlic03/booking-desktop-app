@@ -115,25 +115,25 @@
                             <!-- Name -->
                             <StackPanel Margin="5" Width="140">
                                 <TextBlock Text="🏷 Name" FontSize="14" Foreground="#555"/>
-                                <TextBox x:Name="NameTextBox" FontSize="16" BorderBrush="#CCC"/>
+                                <TextBox Text="{Binding SearchParameters.Name}" FontSize="16" BorderBrush="#CCC"/>
                             </StackPanel>
 
                             <!-- City -->
                             <StackPanel Margin="5" Width="140">
                                 <TextBlock Text="🏙️ City" FontSize="14" Foreground="#555"/>
-                                <TextBox x:Name="CityTextBox" FontSize="16" BorderBrush="#CCC"/>
+                                <TextBox Text="{Binding SearchParameters.City}" FontSize="16" BorderBrush="#CCC"/>
                             </StackPanel>
 
                             <!-- Country -->
                             <StackPanel Margin="5" Width="140">
                                 <TextBlock Text="🌍 Country" FontSize="14" Foreground="#555"/>
-                                <TextBox x:Name="CountryTextBox" FontSize="16" BorderBrush="#CCC"/>
+                                <TextBox Text="{Binding SearchParameters.Country}" FontSize="16" BorderBrush="#CCC"/>
                             </StackPanel>
 
                             <!-- Type -->
                             <StackPanel Margin="5" Width="120">
                                 <TextBlock Text="🏡 Type" FontSize="14" Foreground="#555"/>
-                                <ComboBox x:Name="TypeComboBox" Height="30" BorderBrush="#CCC">
+                                <ComboBox Text="{Binding SearchParameters.Type}" Height="30" BorderBrush="#CCC">
                                     <ComboBoxItem Content="Apartman"/>
                                     <ComboBoxItem Content="Kuća"/>
                                     <ComboBoxItem Content="Koliba"/>
@@ -143,13 +143,13 @@
                             <!-- Guests -->
                             <StackPanel Margin="5" Width="120">
                                 <TextBlock Text="👥 Guests" FontSize="14" Foreground="#555"/>
-                                <TextBox x:Name="GuestsTextBox" FontSize="16" BorderBrush="#CCC"/>
+                                <TextBox Text="{Binding SearchParameters.Guests}" FontSize="16" BorderBrush="#CCC"/>
                             </StackPanel>
 
                             <!-- Days -->
                             <StackPanel Margin="5" Width="120">
                                 <TextBlock Text="📅 Days" FontSize="14" Foreground="#555"/>
-                                <TextBox x:Name="DaysTextBox" FontSize="16" BorderBrush="#CCC"/>
+                                <TextBox Text="{Binding SearchParameters.Days}" FontSize="16" BorderBrush="#CCC"/>
                             </StackPanel>
 
                             <!-- Search Button -->

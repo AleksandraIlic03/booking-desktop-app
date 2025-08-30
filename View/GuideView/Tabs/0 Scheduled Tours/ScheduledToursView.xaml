@@ -95,7 +95,7 @@
                     Width="*"
                     Binding="{Binding Duration}"
                     ElementStyle="{StaticResource DataGridTextBlockStyle}"
-                    Header="Tour Duration" />
+                    Header="Duration" />
                 <DataGridTextColumn
                     Width="*"
                     Binding="{Binding Language.DisplayName}"

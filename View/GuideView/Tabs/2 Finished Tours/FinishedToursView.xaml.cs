@@ -81,9 +81,7 @@ namespace BookingApp.View
                 return;
             }
 
-            var reviews = _reviewRepository.GetByExecutionId(SelectedExecution.Id);
-
-            _parentWindow.SellectedTab.Content = new TourReviewsView(reviews);
+            _parentWindow.SellectedTab.Content = new TourReviewsView(SelectedExecution);
         }
 
         private bool IsExecutionSelected()
