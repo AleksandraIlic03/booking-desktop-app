@@ -73,13 +73,17 @@ namespace BookingApp.Model.OwnerModel
         public void Approve()
         {
             Status = RequestStatus.Approved;
-            OwnerComment = "";
+            if (string.IsNullOrEmpty(OwnerComment))
+                OwnerComment = "Zahtev odobren.";
         }
 
         public void Reject(string comment)
         {
             Status = RequestStatus.Rejected;
-            OwnerComment = comment ?? "";
+            if (!string.IsNullOrEmpty(comment))
+                OwnerComment = comment;
+            else if (string.IsNullOrEmpty(OwnerComment))
+                OwnerComment = "Zahtev odbijen."; 
         }
 
         public bool AreNewDatesValid()
