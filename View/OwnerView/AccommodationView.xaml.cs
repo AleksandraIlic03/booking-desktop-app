@@ -21,26 +21,26 @@ namespace BookingApp.View
         private readonly AccommodationUIService _service;
         private readonly Dictionary<string, Action> _navigationMap;
 
-        public AccommodationView(User user, MobileHostWindow hostWindow)
-        {
-            InitializeComponent();
-            _user = user; _hostWindow = hostWindow;
-            _service = new AccommodationUIService(_user, _hostWindow, SidebarMenu);
-            _navigationMap = new Dictionary<string, Action>{
-                { "Help",()=>_service.Navigation.NavigateToHelpView()},
-                { "Requests",()=>_service.Navigation.NavigateToRequestsView()},
-                { "RateGuests",()=>_service.Navigation.NavigateToGuestRatingView()},
-                { "RegisterAccommodation",()=>_service.Navigation.NavigateToRegisterAccommodationView()},
-                { "OwnerView",()=>_service.Navigation.NavigateToOwnerView()},
-                { "AccommodationView",()=>_service.Navigation.NavigateToAccommodationView()},
-                { "Logout",()=>{ new SignInForm().Show(); Window.GetWindow(this)?.Close(); } },
-                { "Exit",()=>Window.GetWindow(this)?.Close()},
-                { "Home",()=>_hostWindow.MainContent.Content=new OwnerView(_user,_hostWindow)},
-                { "Suggestions",()=>{} },
-                { "GeneratePdf",()=>{} } };
-            LoadAccommodations();
-            _service.Images.StartImageRotation(_accommodations);
-        }
+            public AccommodationView(User user, MobileHostWindow hostWindow)
+            {
+                InitializeComponent();
+                _user = user; _hostWindow = hostWindow;
+                _service = new AccommodationUIService(_user, _hostWindow, SidebarMenu);
+                _navigationMap = new Dictionary<string, Action>{
+                    { "Help",()=>_service.Navigation.NavigateToHelpView()},
+                    { "Requests",()=>_service.Navigation.NavigateToRequestsView()},
+                    { "RateGuests",()=>_service.Navigation.NavigateToGuestRatingView()},
+                    { "RegisterAccommodation",()=>_service.Navigation.NavigateToRegisterAccommodationView()},
+                    { "OwnerView",()=>_service.Navigation.NavigateToOwnerView()},
+                    { "AccommodationView",()=>_service.Navigation.NavigateToAccommodationView()},
+                    { "Logout",()=>{ new SignInForm().Show(); Window.GetWindow(this)?.Close(); } },
+                    { "Exit",()=>Window.GetWindow(this)?.Close()},
+                    { "Home",()=>_hostWindow.MainContent.Content=new OwnerView(_user,_hostWindow)},
+                    { "Suggestions",()=>{} },
+                    { "GeneratePdf",()=>{} } };
+                LoadAccommodations();
+                _service.Images.StartImageRotation(_accommodations);
+            }
 
         private void LoadAccommodations()
         {

@@ -11,7 +11,7 @@ namespace BookingApp.Service.OwnerService
 {
     internal class SidebarService
     {
-        private readonly FrameworkElement _sidebar; // bilo koji UI element
+        private readonly FrameworkElement _sidebar;
 
         public SidebarService(FrameworkElement sidebar)
         {
