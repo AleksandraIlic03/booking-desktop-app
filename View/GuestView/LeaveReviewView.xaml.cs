@@ -2,6 +2,7 @@
 using BookingApp.ViewModels;
 using System.Windows;
 using System.Windows.Controls;
+using BookingApp.Service.GuestService.Helper;
 
 namespace BookingApp.View
 {
@@ -20,15 +21,9 @@ namespace BookingApp.View
             DataContext = _viewModel;
 
         }
-
         private void Home_Click(object sender, RoutedEventArgs e)
         {
-            var hostWindow = Window.GetWindow(this) as WebHostWindow;
-            if (hostWindow != null)
-            {
-                var guestView = new GuestView(_user);
-                hostWindow.NavigateTo(guestView);
-            }
+            NavigationHelper.Navigate(this, host => new GuestView(_user, host));
         }
         private void UserMenuButton_Click(object sender, RoutedEventArgs e)
         {
@@ -43,31 +38,18 @@ namespace BookingApp.View
 
             Window.GetWindow(this)?.Close();
         }
+        private void YourReservations_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationHelper.Navigate(this, host => new DisplayReservationsView(_user, host));
+        }
         private void Reviews_Click(object sender, RoutedEventArgs e)
         {
-            var hostWindow = Window.GetWindow(this) as WebHostWindow;
-            if (hostWindow != null)
-            {
-                var displayReviewView = new DisplayReviewView(_user, hostWindow);
-                hostWindow.NavigateTo(displayReviewView);
-            }
+            NavigationHelper.Navigate(this, host => new DisplayReviewView(_user, host));
         }
-        private void Close_Click(object sender, RoutedEventArgs e)
-        {
-            Window.GetWindow(this)?.Close();
-        }
+        private void Close_Click(object sender, RoutedEventArgs e) => Window.GetWindow(this)?.Close();
         private void Refresh_Click(object sender, RoutedEventArgs e)
         {
             _viewModel.ResetForm();
-        }
-        private void YourReservations_Click(object sender, RoutedEventArgs e)
-        {
-            var hostWindow = Window.GetWindow(this) as WebHostWindow;
-            if (hostWindow != null)
-            {
-                var displayReservations = new DisplayReservationsView(_user, hostWindow);
-                hostWindow.NavigateTo(displayReservations);
-            }
         }
     }
 }

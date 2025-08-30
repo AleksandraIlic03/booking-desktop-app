@@ -14,7 +14,7 @@ namespace BookingApp.View
         private readonly User _user; private readonly MobileHostWindow _hostWindow;
         private readonly GuestRatingViewModel _viewModel;
         private readonly SidebarService _sidebarService;
-        private readonly AccommodationNavigationService _navigationService;
+        private readonly NavigationService _navigationService;
         private readonly Dictionary<string, Action> _navigationMap;
 
         public GuestRatingView(User user, MobileHostWindow hostWindow)
@@ -25,7 +25,7 @@ namespace BookingApp.View
             _viewModel = new GuestRatingViewModel(_user); 
              DataContext = _viewModel;
             _sidebarService = new SidebarService(SidebarMenu);
-            _navigationService = new AccommodationNavigationService(_user, _hostWindow);
+            _navigationService = new NavigationService(_user, _hostWindow);
             _navigationMap = new Dictionary<string, Action>{
             {"Back",()=>_navigationService.NavigateToOwnerView()},
             {"Home",()=>_navigationService.NavigateToOwnerView()},

@@ -7,6 +7,7 @@ using BookingApp.Service.GuestService;
 using BookingApp.Service.OwnerService;
 using BookingApp.Model;
 using System.ComponentModel;
+using BookingApp.Model.GuestModel;
 
 namespace BookingApp.ViewModels.GuestViewModel
 {
@@ -38,7 +39,7 @@ namespace BookingApp.ViewModels.GuestViewModel
 
             var accommodations = _accommodationService.GetAll().ToDictionary(a => a.Id);
             var reservations = _reservationService.GetAll()
-                .Where(r => r.GuestId == _user.Id && r.EndDate < DateTime.Now)
+                .Where(IsGuestReservation)
                 .ToList();
 
             foreach (var reservation in reservations)
@@ -47,20 +48,26 @@ namespace BookingApp.ViewModels.GuestViewModel
                 _accommodationService.LoadImages(accommodation);
 
                 var ownerReview = _ownerReviewService.GetAll()
-                    .FirstOrDefault(gr => gr.ReservationId == reservation.Id && gr.GuestId == _user.Id);
+                    .FirstOrDefault(gr => IsReviewByGuest(gr, reservation));
                 if (ownerReview == null)
                 {
-                    if (_reviewService.IsPendingReview(reservation, _user.Id))
+                    if (_reviewService.IsPendingReview(reservation))
+                    {
                         PendingReviews.Add(GuestReviewDTO.From(reservation, accommodation));
+                    }
                 }
                 else
                 {
                     var completedReview = _reviewService.GetCompletedReview(reservation, accommodation, _user.Id);
                     if (completedReview != null)
+                    {
                         CompletedReviews.Add(completedReview);
+                    }
                 }
             }
         }
+        private bool IsGuestReservation(Reservation r) => r.GuestId == _user.Id && r.EndDate < DateTime.Now;
+        private bool IsReviewByGuest(OwnerReview review, Reservation r) => review.ReservationId == r.Id && review.GuestId == _user.Id;
         private void ClearReviews()
         {
             AllReviews.Clear();
@@ -73,7 +80,6 @@ namespace BookingApp.ViewModels.GuestViewModel
             AllReviews.Clear();
             foreach (var r in reviews.OrderByDescending(r => r.Id))
                 AllReviews.Add(r);
-            OnPropertyChanged(nameof(AllReviews));
         }
         public void ShowAll() => ShowReviews(PendingReviews.Concat(CompletedReviews));
         public void ShowPending() => ShowReviews(PendingReviews);

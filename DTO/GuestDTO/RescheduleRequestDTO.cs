@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace BookingApp.DTO.GuestDTO
 {
-    internal class RequestReservationDTO : INotifyPropertyChanged
+    internal class RescheduleRequestDTO : INotifyPropertyChanged
     {
         public int Id { get; set; }
         public int GuestId { get; set; }
@@ -45,9 +45,9 @@ namespace BookingApp.DTO.GuestDTO
                 OnPropertyChanged(nameof(Accommodation));
             }
         }
-        public static RequestReservationDTO From(RescheduleRequest request, Accommodation accommodation, Reservation reservation)
+        public static RescheduleRequestDTO From(RescheduleRequest request, Accommodation accommodation, Reservation reservation)
         {
-            return new RequestReservationDTO
+            return new RescheduleRequestDTO
             {
                 Id = request.RequestId,
                 GuestId = request.GuestId,
@@ -61,6 +61,21 @@ namespace BookingApp.DTO.GuestDTO
                 NumberOfNights = (request.NewEndDate - request.NewStartDate).Days,
                 OwnerComment = request.OwnerComment,
                 Status = request.Status
+            };
+        }
+        public RescheduleRequest ToEntity()
+        {
+            return new RescheduleRequest
+            {
+                ReservationId = this.Reservation.Id,
+                AccommodationId = this.Accommodation.Id,
+                GuestId = this.GuestId,
+                OldStartDate = Reservation.StartDate,
+                OldEndDate = Reservation.EndDate,
+                NewStartDate = this.NewStartDate,
+                NewEndDate = this.NewEndDate,
+                RequestDate = DateTime.Now,
+                Status = RequestStatus.Pending
             };
         }
         public event PropertyChangedEventHandler PropertyChanged;

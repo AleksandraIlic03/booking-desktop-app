@@ -15,11 +15,9 @@ namespace BookingApp.ViewModels
     public class BookAccommodationViewModel : INotifyPropertyChanged
     {
         public event PropertyChangedEventHandler PropertyChanged;
-
-        private User _user;
         private string _errorMessage;
         private string _successMessage;
-        public ReservationADTO CurrentReservation { get; set; } = new ReservationADTO();
+        public AccommodationReservationDTO CurrentReservation { get; set; } = new AccommodationReservationDTO();
         public ObservableCollection<DateTime> AvailableDates { get; set; } = new ObservableCollection<DateTime>();
         public ObservableCollection<string> AvailableDateRanges { get; set; } = new ObservableCollection<string>();
 
@@ -40,7 +38,7 @@ namespace BookingApp.ViewModels
         public ICommand SelectAvailableDateCommand { get; }
         public BookAccommodationViewModel(Accommodation accommodation, User user)
         {
-            _user = user;
+            CurrentReservation.GuestId = user.Id;
             CurrentReservation.Accommodation = accommodation;
             CurrentReservation.StartDate = DateTime.Today;
             CurrentReservation.EndDate = DateTime.Today.AddDays(30);
@@ -95,7 +93,7 @@ namespace BookingApp.ViewModels
 
             var acc = CurrentReservation.Accommodation;
 
-            if (!ReservationHelper.TryMakeReservation(_user, CurrentReservation, out string error))
+            if (!ReservationHelper.TryMakeReservation(CurrentReservation, out string error))
                 {
                     ErrorMessage = error;
                     return;

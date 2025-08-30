@@ -130,15 +130,15 @@
                     <Rectangle Width="330" Height="230" RadiusX="10" RadiusY="10" Margin="0,0,10,0" 
                     Stroke="#CCC" StrokeThickness="1">
                         <Rectangle.Fill>
-                            <ImageBrush ImageSource="{Binding SelectedAccommodation.CurrentBitmapImage}" Stretch="UniformToFill"/>
+                            <ImageBrush ImageSource="{Binding SelectedReservation.Accommodation.CurrentBitmapImage}" Stretch="UniformToFill"/>
                         </Rectangle.Fill>
                     </Rectangle>
-                    <TextBlock Text="{Binding SelectedAccommodation.Name}" FontWeight="Bold" Margin="0,10,0,0"/>
+                    <TextBlock Text="{Binding SelectedReservation.Accommodation.Name}" FontWeight="Bold" Margin="0,10,0,0"/>
                     <TextBlock>
                         <TextBlock.Text>
                             <MultiBinding StringFormat="{}{0}, {1}">
-                                <Binding Path="SelectedAccommodation.Location.City"/>
-                                <Binding Path="SelectedAccommodation.Location.Country"/>
+                                <Binding Path="SelectedReservation.Accommodation.Location.City"/>
+                                <Binding Path="SelectedReservation.Accommodation.Location.Country"/>
                             </MultiBinding>
                         </TextBlock.Text>
                     </TextBlock>

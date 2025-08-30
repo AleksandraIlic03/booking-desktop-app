@@ -16,44 +16,42 @@ namespace BookingApp.Service.GuestService
     {
         private readonly RescheduleRequestRepository _repository = new RescheduleRequestRepository();
         private readonly ReservationService _reservationService = new ReservationService();
-
-        public RescheduleRequest CreateRequest(User guest, ReservationADTO reservationDto, DateTime newStart, DateTime newEnd)
+        public void SaveRequest(RescheduleRequestDTO dto)
         {
-            if (reservationDto == null)
-                throw new ArgumentNullException(nameof(reservationDto));
-
-            return new RescheduleRequest
-            {
-                ReservationId = reservationDto.Id,
-                AccommodationId = reservationDto.Accommodation.Id,
-                GuestId = guest.Id,
-                OldStartDate = reservationDto.StartDate,
-                OldEndDate = reservationDto.StartDate.AddDays(reservationDto.NumberOfNights),
-                NewStartDate = newStart,
-                NewEndDate = newEnd,
-                RequestDate = DateTime.Now,
-                Status = RequestStatus.Pending
-            };
-        }
-
-        public void SaveRequest(RescheduleRequest request)
-        {
+            var request = dto.ToEntity();
             _reservationService.UpdateCanChangeDates(request.ReservationId);
             _repository.Save(request);
         }
 
-        public bool ValidateDates(ReservationADTO reservation, RequestReservationDTO request, out string errorMessage)
+        public bool ValidateDates(Accommodation accommodation, RescheduleRequestDTO request, out string errorMessage)
         {
-            int minNights = reservation.Accommodation.MinReservationDays;
+            int minNights = accommodation.MinReservationDays;
             int newNights = (request.NewEndDate - request.NewStartDate).Days;
 
-            errorMessage = (request.NewStartDate < DateTime.Today || request.NewEndDate < DateTime.Today) ? "Dates must be in the future." :
-                           (request.NewStartDate > request.NewEndDate) ? "Start date cannot be after end date." :
-                           (newNights < minNights) ? $"Reservation must be at least {minNights} night{(minNights > 1 ? "s" : "")}." :
-                           null;
+            if (AreDatesInPast(request))
+            {
+                errorMessage = "Dates must be in the future.";
+                return false;
+            }
 
-            return errorMessage == null;
+            if (IsStartAfterEnd(request))
+            {
+                errorMessage = "Start date cannot be after end date.";
+                return false;
+            }
+
+            if (IsTooShort(newNights, minNights))
+            {
+                errorMessage = $"Reservation must be at least {minNights} night.";
+                return false;
+            }
+
+            errorMessage = null;
+            return true;
         }
+        private bool AreDatesInPast(RescheduleRequestDTO request) => request.NewStartDate < DateTime.Today || request.NewEndDate < DateTime.Today;
+        private bool IsStartAfterEnd(RescheduleRequestDTO request) => request.NewStartDate > request.NewEndDate;
+        private bool IsTooShort(int newNights, int minNights) => newNights < minNights;
     }
 
 

@@ -484,8 +484,8 @@
                             </CheckBox>
                         </StackPanel>
 
-                        <Button Content="📖 Vodič kroz aplikaciju" Click="NavigationButton_Click"
-                                Style="{StaticResource SidebarMenuButtonStyle}"   Tag="Help" Margin="0,0,0,15"/>
+                        <Button Content="📖 Vodič kroz aplikaciju" Click="NavigationButton_Click"  Tag="Help"
+                                Style="{StaticResource SidebarMenuButtonStyle}"   Margin="0,0,0,15"/>
                     </ItemsControl>
 
                     <Button Content="🚪 Odjava" 

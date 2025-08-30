@@ -14,19 +14,19 @@ namespace BookingApp.Service.GuestService
     {
         private readonly IReservationRepository _reservationRepository = new ReservationRepository();
         private readonly AccommodationService _accommodationService = new AccommodationService();
-        public ReservationService() {}
-
-        private List<Reservation> GetReservationsByFilter(Func<Reservation, bool> filter)
-        {
-            return _reservationRepository.GetAll().Where(filter).ToList();
-        }
         public List<Reservation> GetReservationsByGuestId(int guestId)
         {
-            return GetReservationsByFilter(r => r.GuestId == guestId);
+            return _reservationRepository.GetAll().Where(r => r.GuestId == guestId).ToList();
         }
         public Reservation GetReservationById(int reservationId)
         {
             return _reservationRepository.GetById(reservationId);
+        }
+        public Accommodation GetAccommodatioById(int id)
+        {
+            var acc = _accommodationService.GetById(id);
+            _accommodationService.LoadImages(acc);
+            return acc;
         }
         public List<Reservation> GetAll()
         {
@@ -35,12 +35,8 @@ namespace BookingApp.Service.GuestService
         public void UpdateCanChangeDates(int reservationId)
         {
             var reservation = GetReservationById(reservationId);
-            if (reservation == null) return;
-
             reservation.CanChangeDates = false;
-
             _reservationRepository.Update(reservation);
-
         }
         public bool IsAvailable(Accommodation accommodation, DateTime startDate, int numberOfNights)
         {
@@ -53,31 +49,28 @@ namespace BookingApp.Service.GuestService
             return !existingReservations.Any(reservation =>
                 reservation.ReservedDates.Any(requestedDates.Contains));
         }
-        public bool MakeReservation(int guestId, ReservationADTO dto)
+        public bool MakeReservation(AccommodationReservationDTO dto)
         {
-            _reservationRepository.Add(ReservationADTO.FromDTO(dto));
+            _reservationRepository.Add(AccommodationReservationDTO.FromDTO(dto));
             return true;
         }
-        public List<DateTime> FindAvailableStartDates(Accommodation accommodation, DateTime searchStart, DateTime searchEnd, int stayLength)
+        public List<DateTime> FindAvailableStartDates(AccommodationReservationDTO dto)
         {
             var availableDates = new List<DateTime>();
 
-            if (stayLength < accommodation.MinReservationDays)
+            var searchStart = dto.StartDate;
+            var searchEnd = dto.EndDate;
+            int stayLength = dto.NumberOfNights;
+            if (stayLength < dto.Accommodation.MinReservationDays)
                 return availableDates;
 
             for (DateTime current = searchStart; current.AddDays(stayLength) <= searchEnd; current = current.AddDays(1))
             {
-                if (IsAvailable(accommodation, current, stayLength))
+                if (IsAvailable(dto.Accommodation, current, stayLength))
                     availableDates.Add(current);
             }
 
             return availableDates;
-        }
-        public Accommodation GetAccommodatioById(int id)
-        {
-            var acc = _accommodationService.GetById(id);
-            _accommodationService.LoadImages(acc);
-            return acc;
         }
     }
 }
