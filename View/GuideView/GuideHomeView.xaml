@@ -124,23 +124,26 @@
 
                             <Button
                                 Grid.Row="0"
-                                Click="ButtonScheduledTours"
+                                Click="HandleTabButtonClick"
                                 Content="Scheduled Tours"
                                 Style="{StaticResource SideMenuButton}"
+                                Tag="0"
                                 Template="{StaticResource BlankButton}" />
 
                             <Button
                                 Grid.Row="1"
-                                Click="ButtonTodayTours"
+                                Click="HandleTabButtonClick"
                                 Content="Today's Tours"
                                 Style="{StaticResource SideMenuButton}"
+                                Tag="1"
                                 Template="{StaticResource BlankButton}" />
 
                             <Button
                                 Grid.Row="2"
-                                Click="ButtonFinishedTours"
+                                Click="HandleTabButtonClick"
                                 Content="Finished Tours"
                                 Style="{StaticResource SideMenuButton}"
+                                Tag="2"
                                 Template="{StaticResource BlankButton}" />
 
                             <Button

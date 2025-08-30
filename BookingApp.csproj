@@ -69,7 +69,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Service\GuideService\" />
     <Folder Include="Service\TouristService\" />
   </ItemGroup>
 </Project>

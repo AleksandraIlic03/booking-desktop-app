@@ -89,7 +89,7 @@
                     Width="*"
                     Binding="{Binding Duration}"
                     ElementStyle="{StaticResource DataGridTextBlockStyle}"
-                    Header="Attendance" />
+                    Header="Duration" />
                 <DataGridTextColumn
                     Width="*"
                     Binding="{Binding Language.DisplayName}"
