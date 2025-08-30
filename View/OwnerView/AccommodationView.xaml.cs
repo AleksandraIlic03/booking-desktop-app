@@ -76,10 +76,8 @@ namespace BookingApp.View
 
         private void PreviousImage_Click(object sender, RoutedEventArgs e) => _service.Images.ShowPreviousImage((sender as Button)?.Tag as Accommodation);
         private void NextImage_Click(object sender, RoutedEventArgs e) => _service.Images.ShowNextImage((sender as Button)?.Tag as Accommodation);
-        private void HomeButton_Click(object sender, RoutedEventArgs e) => _hostWindow.MainContent.Content = new OwnerView(_user, _hostWindow);
         private void MenuButton_Click(object sender, RoutedEventArgs e) => _service.Sidebar.Show();
         private void CloseSidebar_Click(object sender, RoutedEventArgs e) => _service.Sidebar.Hide();
-        private void AddButton_Click(object sender, RoutedEventArgs e) => _service.Navigation.NavigateToRegisterAccommodationView();
 
         private void NavigateButton_Click(object sender, RoutedEventArgs e)
         {
