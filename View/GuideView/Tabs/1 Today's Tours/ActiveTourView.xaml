@@ -124,25 +124,25 @@
 
                 <Button
                     Margin="0,0,0,30"
-                    Click="AddTouristToKP"
+                    Command="{Binding AddTouristCommand}"
                     Content="Add"
                     Style="{StaticResource StandardButton}" />
 
                 <Button
                     Margin="0,0,0,30"
-                    Click="AddAllToKP"
+                    Command="{Binding AddAllCommand}"
                     Content="Add All"
                     Style="{StaticResource StandardButton}" />
 
                 <Button
                     Margin="0,0,0,30"
-                    Click="ShowRemoveTourist"
+                    Command="{Binding RemoveTouristCommand}"
                     Content="Remove"
                     Style="{StaticResource StandardRedButton}" />
 
                 <Button
                     Margin="0,0,0,30"
-                    Click="FinishTour"
+                    Command="{Binding FinishTourCommand}"
                     Content="Finish"
                     Style="{StaticResource StandardRedButton}" />
 

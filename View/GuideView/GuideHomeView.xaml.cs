@@ -1,9 +1,7 @@
 ﻿using BookingApp.Model;
 using BookingApp.Model.GuideModel;
-using BookingApp.Repository;
 using BookingApp.Repository.GuideRepository;
 using System;
-using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
@@ -36,35 +34,37 @@ namespace BookingApp.View
 
         private void SetStatusBarClock()
         {
+            UpdateClock();
+
+            var timer = new DispatcherTimer(new TimeSpan(0, 0, 1), DispatcherPriority.Normal,
+                (s, e) => UpdateClock(), this.Dispatcher);
+        }
+
+        private void UpdateClock()
+        {
             this.dateAndTime.Content = DateTime.Now.ToString("HH:mm │ dd.MM.yyyy.");
+        }
 
-            DispatcherTimer timer = new DispatcherTimer(new TimeSpan(0, 0, 1), DispatcherPriority.Normal, delegate
+        private void HandleTabButtonClick(object sender, RoutedEventArgs e)
+        {
+            if (sender is Button { Tag: string tag } && int.TryParse(tag, out int tabIndex))
             {
-                this.dateAndTime.Content = DateTime.Now.ToString("HH:mm │ dd.MM.yyyy.");
-            }, this.Dispatcher);
-        }
-        private void ButtonScheduledTours(object sender, RoutedEventArgs e)
-        {
-            ChangeTab(0);
-        }
-
-        private void ButtonTodayTours(object sender, RoutedEventArgs e)
-        {
-            ChangeTab(1);
-        }
-
-        private void ButtonFinishedTours(object sender, RoutedEventArgs e)
-        {
-            ChangeTab(2);
+                ChangeTab(tabIndex);
+            }
         }
 
         public void ChangeTab(int tabNum)
         {
-            switch (tabNum)
+            var tabActions = new Action[]
             {
-                case 0: LoadScheduledToursTab(); break;
-                case 1: LoadTodayToursTab(); break;
-                case 2: LoadFinishedToursTab(); break;
+                LoadScheduledToursTab,
+                LoadTodayToursTab,
+                LoadFinishedToursTab
+            };
+
+            if (tabNum >= 0 && tabNum < tabActions.Length)
+            {
+                tabActions[tabNum]();
             }
         }
         private void ButtonLogOut(object sender, RoutedEventArgs e)
@@ -78,9 +78,11 @@ namespace BookingApp.View
         }
         private void ResetActiveButtons()
         {
-            B0.Fill = new SolidColorBrush(Colors.Transparent);
-            B1.Fill = new SolidColorBrush(Colors.Transparent);
-            B2.Fill = new SolidColorBrush(Colors.Transparent);
+            var buttons = new[] { B0, B1, B2 };
+            foreach (var button in buttons)
+            {
+                button.Fill = new SolidColorBrush(Colors.Transparent);
+            }
         }
         private void TitleBar_MouseDown(object sender, MouseButtonEventArgs e)
         {
@@ -100,10 +102,9 @@ namespace BookingApp.View
 
         public void ButtonResize(object sender, RoutedEventArgs e)
         {
-            if (this.WindowState == WindowState.Maximized)
-                this.WindowState = WindowState.Normal;
-            else
-                this.WindowState = WindowState.Maximized;
+            this.WindowState = this.WindowState == WindowState.Maximized
+                ? WindowState.Normal
+                : WindowState.Maximized;
         }
 
         private void LoadScheduledToursTab()
@@ -122,9 +123,8 @@ namespace BookingApp.View
 
             if (execution != null)
             {
-                var tour = _tourRepository.GetById(execution.Tour.Id);
                 CurrentActiveExecution = execution;
-                SellectedTab.Content = new ActiveTourView(LoggedInUser, execution, tour, this);
+                SellectedTab.Content = new ActiveTourView(LoggedInUser, execution, this);
             }
             else
             {

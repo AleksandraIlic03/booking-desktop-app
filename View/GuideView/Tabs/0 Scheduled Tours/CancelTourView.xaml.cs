@@ -1,20 +1,10 @@
 ﻿using BookingApp.Model.GuideModel;
 using BookingApp.Repository.GuideRepository;
 using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
 
 namespace BookingApp.View
 {
@@ -64,77 +54,131 @@ namespace BookingApp.View
 
             if (!CancellableStartTimes.Any())
             {
-                MessageBox.Show("There are no appointments that can be cancelled. Only appointments 48+ hours away can be cancelled.",
-                    "No Cancellable Appointments", MessageBoxButton.OK, MessageBoxImage.Information);
+                ShowNoCancellableAppointmentsMessage();
             }
         }
 
         private void CancelSelected_Click(object sender, RoutedEventArgs e)
         {
+            if (!ValidateSelection()) return;
+
+            if (ConfirmCancellation())
+            {
+                ProcessCancellation();
+            }
+        }
+
+        private bool ValidateSelection()
+        {
             if (SelectedStartTime == default(DateTime))
             {
                 MessageBox.Show("Please select an appointment to cancel.", "No Selection",
                     MessageBoxButton.OK, MessageBoxImage.Warning);
-                return;
+                return false;
             }
+            return true;
+        }
 
-            bool isLastStartTime = _tour.StartTimes.Count == 1;
-
-            string confirmationMessage;
-            if (isLastStartTime)
-            {
-                confirmationMessage = $"This is the last appointment for this tour. Cancelling it will delete the entire tour.\n\n" +
-                                    $"Are you sure you want to cancel the appointment on {SelectedStartTime:dd/MM/yyyy - HH:mm} and delete the tour?";
-            }
-            else
-            {
-                confirmationMessage = $"Are you sure you want to cancel the appointment on {SelectedStartTime:dd/MM/yyyy - HH:mm}?";
-            }
+        private bool ConfirmCancellation()
+        {
+            string confirmationMessage = BuildConfirmationMessage();
 
             var result = MessageBox.Show(confirmationMessage, "Confirm Cancellation",
                 MessageBoxButton.YesNo, MessageBoxImage.Question);
 
-            if (result == MessageBoxResult.Yes)
+            return result == MessageBoxResult.Yes;
+        }
+
+        private string BuildConfirmationMessage()
+        {
+            bool isLastStartTime = _tour.StartTimes.Count == 1;
+
+            if (isLastStartTime)
             {
-                try
-                {
-                    if (isLastStartTime)
-                    {
-                        _repository.Delete(_tour);
-
-                        MessageBox.Show("Tour deleted successfully since it had no remaining appointments!",
-                            "Tour Deleted", MessageBoxButton.OK, MessageBoxImage.Information);
-                    }
-                    else
-                    {
-                        _tour.StartTimes.Remove(SelectedStartTime);
-
-                        _repository.Update(_tour);
-
-                        MessageBox.Show("Appointment cancelled successfully!", "Success",
-                            MessageBoxButton.OK, MessageBoxImage.Information);
-                    }
-
-                    CancellableStartTimes.Remove(SelectedStartTime);
-
-                    SelectedStartTime = default(DateTime);
-
-                    if (!CancellableStartTimes.Any())
-                    {
-                        if (!isLastStartTime)
-                        {
-                            MessageBox.Show("No more appointments available for cancellation.",
-                                "No More Appointments", MessageBoxButton.OK, MessageBoxImage.Information);
-                        }
-                        Close();
-                    }
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show($"Error cancelling appointment: {ex.Message}", "Error",
-                        MessageBoxButton.OK, MessageBoxImage.Error);
-                }
+                return $"This is the last appointment for this tour. Cancelling it will delete the entire tour.\n\n" +
+                       $"Are you sure you want to cancel the appointment on {SelectedStartTime:dd/MM/yyyy - HH:mm} and delete the tour?";
             }
+            else
+            {
+                return $"Are you sure you want to cancel the appointment on {SelectedStartTime:dd/MM/yyyy - HH:mm}?";
+            }
+        }
+
+        private void ProcessCancellation()
+        {
+            try
+            {
+                bool isLastStartTime = _tour.StartTimes.Count == 1;
+
+                if (isLastStartTime)
+                {
+                    DeleteEntireTour();
+                }
+                else
+                {
+                    CancelSingleAppointment();
+                }
+
+                UpdateUI();
+                HandlePostCancellationLogic(isLastStartTime);
+            }
+            catch (Exception ex)
+            {
+                ShowErrorMessage(ex.Message);
+            }
+        }
+
+        private void DeleteEntireTour()
+        {
+            _repository.Delete(_tour);
+            ShowSuccessMessage("Tour deleted successfully since it had no remaining appointments!", "Tour Deleted");
+        }
+
+        private void CancelSingleAppointment()
+        {
+            _tour.StartTimes.Remove(SelectedStartTime);
+            _repository.Update(_tour);
+            ShowSuccessMessage("Appointment cancelled successfully!", "Success");
+        }
+
+        private void UpdateUI()
+        {
+            CancellableStartTimes.Remove(SelectedStartTime);
+            SelectedStartTime = default(DateTime);
+        }
+
+        private void HandlePostCancellationLogic(bool wasLastStartTime)
+        {
+            if (!CancellableStartTimes.Any())
+            {
+                if (!wasLastStartTime)
+                {
+                    ShowInfoMessage("No more appointments available for cancellation.", "No More Appointments");
+                }
+                Close();
+            }
+        }
+
+        private void ShowNoCancellableAppointmentsMessage()
+        {
+            ShowInfoMessage("There are no appointments that can be cancelled. Only appointments 48+ hours away can be cancelled.",
+                "No Cancellable Appointments");
+        }
+
+        private void ShowSuccessMessage(string message, string title)
+        {
+            MessageBox.Show(message, title, MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+
+        private void ShowInfoMessage(string message, string title)
+        {
+            MessageBox.Show(message, title, MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+
+        private void ShowErrorMessage(string errorMessage)
+        {
+            MessageBox.Show($"Error cancelling appointment: {errorMessage}", "Error",
+                MessageBoxButton.OK, MessageBoxImage.Error);
         }
 
         private void Close_Click(object sender, RoutedEventArgs e)

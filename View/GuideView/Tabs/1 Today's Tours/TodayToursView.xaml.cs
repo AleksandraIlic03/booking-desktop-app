@@ -7,6 +7,7 @@ using BookingApp.Repository.TouristRepository;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -21,32 +22,62 @@ using System.Windows.Shapes;
 
 namespace BookingApp.View
 {
-    public partial class TodayToursView : Page
+    public partial class TodayToursView : Page, INotifyPropertyChanged
     {
-        public static ObservableCollection<Tour> Tours { get; set; } = new();
-        public static ObservableCollection<Tour> TodayTours { get; set; } = new();
+        public ObservableCollection<Tour> TodayTours { get; set; } = new();
         public Tour SelectedTour { get; set; }
         public User LoggedInUser { get; set; }
 
         private GuideHomeView _parentWindow;
 
-        private readonly TourRepository _repository;
+        private readonly TourRepository _tourRepository;
         private readonly TourExecutionRepository _executionRepository;
         private readonly TourReservationRepository _reservationRepository;
+
+        public event PropertyChangedEventHandler PropertyChanged;
+
         public TodayToursView(User user, GuideHomeView parent)
         {
             InitializeComponent();
             DataContext = this;
             LoggedInUser = user;
             _parentWindow = parent;
-            _repository = new TourRepository();
+            _tourRepository = new TourRepository();
             _executionRepository = new TourExecutionRepository();
             _reservationRepository = new TourReservationRepository();
 
-            Tours = new ObservableCollection<Tour>(_repository.GetByUser(user));
-            TodayTours = new ObservableCollection<Tour>(
-                Tours.Where(t => t.StartTimes.Any(dt => dt.Date == DateTime.Today && !_executionRepository.IsFinished(t.Id, dt)))
-            );
+            LoadTours();
+        }
+
+        private void LoadTours()
+        {
+            var userTours = _tourRepository.GetByUser(LoggedInUser).Where(t => t.StartTimes.Any(dt => dt.Date == DateTime.Today && !_executionRepository.IsFinished(t.Id, dt)));
+
+            foreach (var tour in userTours)
+            {
+                tour.NextActiveStartTime = CalculateNextActiveStartTime(tour);
+            }
+
+            TodayTours.Clear();
+            foreach (var tour in userTours)
+            {
+                TodayTours.Add(tour);
+            }
+
+            OnPropertyChanged(nameof(TodayTours));
+        }
+
+        protected virtual void OnPropertyChanged(string propertyName)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+        }
+
+        private DateTime? CalculateNextActiveStartTime(Tour tour)
+        {
+            return tour.StartTimes
+                .Where(dt => !_executionRepository.IsFinished(tour.Id, dt))
+                .OrderBy(dt => dt)
+                .FirstOrDefault();
         }
 
         private void ShowViewTourForm(object sender, RoutedEventArgs e)
@@ -54,7 +85,7 @@ namespace BookingApp.View
             if (SelectedTour != null)
             {
                 TourFormView viewTourForm = new TourFormView(SelectedTour);
-                viewTourForm.Show();
+                viewTourForm.ShowDialog();
             }
         }
 
@@ -79,7 +110,7 @@ namespace BookingApp.View
 
             _executionRepository.Save(tourExecution);
             _parentWindow.CurrentActiveExecution = tourExecution;
-            _parentWindow.SellectedTab.Content = new ActiveTourView(LoggedInUser, tourExecution, SelectedTour, _parentWindow);
+            _parentWindow.SellectedTab.Content = new ActiveTourView(LoggedInUser, tourExecution, _parentWindow);
         }
 
         private bool IsTourSelected()
@@ -95,7 +126,7 @@ namespace BookingApp.View
         private bool HasReservations(Tour tour)
         {
             var reservations = _reservationRepository.GetByTourId(tour.Id);
-            if (reservations.Count == 0)
+            if (reservations.Count == 0 || tour.NextActiveStartTime != reservations[0].ReservationDate)
             {
                 MessageBox.Show("Cannot start tour. No reservations for this tour.");
                 return false;
