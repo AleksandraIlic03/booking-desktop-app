@@ -13,7 +13,6 @@ using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
 using System.Windows.Shapes;
 
 namespace BookingApp.View
@@ -24,7 +23,7 @@ namespace BookingApp.View
         private readonly MobileHostWindow _hostWindow;
         private readonly RescheduleRequestsViewModel _viewModel;
         private readonly SidebarService _sidebarService;
-        private readonly AccommodationNavigationService _navigationService;
+        private readonly NavigationService _navigationService;
         private readonly Dictionary<string, Action> _navigationMap;
         public RescheduleRequestsView(User user, MobileHostWindow hostWindow)
         {
@@ -37,7 +36,7 @@ namespace BookingApp.View
             DataContext = _viewModel;
 
             _sidebarService = new SidebarService(SidebarMenu);
-            _navigationService = new AccommodationNavigationService(_user, _hostWindow);
+            _navigationService = new NavigationService(_user, _hostWindow);
 
             _navigationMap = new Dictionary<string, Action>
             {

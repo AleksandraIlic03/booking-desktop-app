@@ -16,7 +16,6 @@ public class RescheduleRequestsViewModel : INotifyPropertyChanged
     private readonly UserRepository _userRepo;
     private readonly AccommodationRepository _accommodationRepo;
     private readonly RescheduleReservationService _reservationService;
-
     public class RescheduleRequestDisplay : INotifyPropertyChanged
     {
         public RescheduleRequest Request { get; set; }
@@ -83,18 +82,17 @@ public class RescheduleRequestsViewModel : INotifyPropertyChanged
     {
         if (display == null) return;
         _reservationService.ApplyReschedule(display.Request);
-        display.Request.Approve();
+        _reservationService.Approve(display.Request);
         _requestRepo.Update(display.Request);
         RescheduleRequests.Remove(display);
     }
     public void RejectRequest(RescheduleRequestDisplay display)
     {
         if (display == null) return;
-        display.Request.Reject(display.Request.OwnerComment);
+        _reservationService.Reject(display.Request, display.Request.OwnerComment);
         _requestRepo.Update(display.Request);
         RescheduleRequests.Remove(display);
     }
     public event PropertyChangedEventHandler PropertyChanged;
-    protected void OnPropertyChanged(string name) =>
-        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
+    protected void OnPropertyChanged(string name) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
 }

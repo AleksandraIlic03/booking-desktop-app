@@ -14,7 +14,6 @@ namespace BookingApp.Model.OwnerModel
         Approved,
         Rejected
     }
-
     public class RescheduleRequest : ISerializable
     {
         public int RequestId { get; set; }
@@ -28,13 +27,8 @@ namespace BookingApp.Model.OwnerModel
         public DateTime RequestDate { get; set; }
         public RequestStatus Status { get; set; } = RequestStatus.Pending;
         public string OwnerComment { get; set; } = "";
-
        
         public bool AreNewDatesAvailable { get; set; } = true;
-
-        public string NewDatesStatus => AreNewDatesAvailable ? "Dostupno" : "Zauzeto";
-
-
         public RescheduleRequest() { }
 
         public string[] ToCSV()
@@ -54,7 +48,6 @@ namespace BookingApp.Model.OwnerModel
                 OwnerComment ?? ""
             };
         }
-
         public void FromCSV(string[] values)
         {
             RequestId = int.Parse(values[0]);
@@ -69,23 +62,6 @@ namespace BookingApp.Model.OwnerModel
             Status = Enum.TryParse<RequestStatus>(values[9], out var status) ? status : RequestStatus.Pending;
             OwnerComment = values[10];
         }
-
-        public void Approve()
-        {
-            Status = RequestStatus.Approved;
-            if (string.IsNullOrEmpty(OwnerComment))
-                OwnerComment = "Zahtev odobren.";
-        }
-
-        public void Reject(string comment)
-        {
-            Status = RequestStatus.Rejected;
-            if (!string.IsNullOrEmpty(comment))
-                OwnerComment = comment;
-            else if (string.IsNullOrEmpty(OwnerComment))
-                OwnerComment = "Zahtev odbijen."; 
-        }
-
         public bool AreNewDatesValid()
         {
             return NewStartDate <= NewEndDate;

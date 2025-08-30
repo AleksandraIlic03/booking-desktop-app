@@ -22,7 +22,7 @@ namespace BookingApp.View
         private User _user;
         private Type _previousView;
         private SidebarService _sidebarService;
-        private AccommodationNavigationService _navigationService;
+        private NavigationService _navigationService;
         private readonly Dictionary<string, Action> _navigationMap;
         public RegisterAccommodationView(User user, MobileHostWindow hostWindow, Type previousView)
         {
@@ -32,7 +32,7 @@ namespace BookingApp.View
             _previousView = previousView;
             DataContext = new RegisterAccommodationViewModel(_user);
             _sidebarService = new SidebarService(SidebarMenu);
-            _navigationService = new AccommodationNavigationService(_user, _hostWindow);
+            _navigationService = new NavigationService(_user, _hostWindow);
             _navigationMap = new Dictionary<string, Action>
             {
                 {"Back", () => {

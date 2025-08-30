@@ -14,14 +14,14 @@ namespace BookingApp.Service.OwnerService
     {
         public AccommodationSearchService Search { get; }
         public AccommodationImageService Images { get; }
-        public AccommodationNavigationService Navigation { get; }
+        public NavigationService Navigation { get; }
         public SidebarService Sidebar { get; }
 
         public AccommodationUIService(User user, MobileHostWindow hostWindow, FrameworkElement sidebarMenu)
         {
             Search = new AccommodationSearchService();
             Images = new AccommodationImageService();
-            Navigation = new AccommodationNavigationService(user, hostWindow);
+            Navigation = new NavigationService(user, hostWindow);
 
             // Ovde tip može biti FrameworkElement da Border radi
             Sidebar = new SidebarService(sidebarMenu);

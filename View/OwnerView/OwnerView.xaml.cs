@@ -14,7 +14,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
-using System.Windows.Navigation;
+
 
 namespace BookingApp.View
 {
@@ -26,7 +26,7 @@ namespace BookingApp.View
         private static bool _hasShownRatingReminder = false;
         private NotificationService _notificationService;
         private SidebarService _sidebarService;
-        private AccommodationNavigationService _navigationService;
+        private NavigationService _navigationService;
         private Dictionary<string, Action> _navigationMap;
         public OwnerView(User user, MobileHostWindow hostWindow)
         {
@@ -62,7 +62,7 @@ namespace BookingApp.View
                 ShowUnratedGuestsToast();
                 _hasShownRatingReminder = true;
             }
-            _navigationService = new AccommodationNavigationService(_user, _hostWindow);
+            _navigationService = new NavigationService(_user, _hostWindow);
             _sidebarService = new SidebarService(SidebarMenu);
             _navigationMap = new Dictionary<string, Action>
             {
