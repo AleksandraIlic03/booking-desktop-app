@@ -19,16 +19,17 @@ namespace BookingApp.Service.OwnerService
         private readonly AccommodationRepository _accommodationRepo;
         private readonly UserRepository _userRepo;
 
-        public GuestRatingService(
-            IReservationRepository reservationRepo,
-            GuestRatingRepository guestRatingRepo,
-            AccommodationRepository accommodationRepo,
-            UserRepository userRepo)
+        public GuestRatingService()
         {
-            _reservationRepo = reservationRepo;
-            _guestRatingRepo = guestRatingRepo;
-            _accommodationRepo = accommodationRepo;
-            _userRepo = userRepo;
+            _reservationRepo = new ReservationRepository();
+            _guestRatingRepo = new GuestRatingRepository();
+            _accommodationRepo = new AccommodationRepository();
+            _userRepo = new UserRepository();
+        }
+
+        public List<GuestRating> GetByGuestId(int guestId)
+        {
+            return _guestRatingRepo.GetAll().Where(gr => gr.GuestID == guestId).ToList();
         }
 
         public ObservableCollection<ReservationDTO> GetPendingReservationsForOwner(int ownerId)

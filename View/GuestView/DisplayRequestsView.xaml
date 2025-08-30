@@ -1,0 +1,219 @@
+﻿<UserControl x:Class="BookingApp.View.DisplayRequestsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:BookingApp.ViewModels.GuestViewModel"
+             xmlns:local="clr-namespace:BookingApp.Converters"
+             Height="800" Width="1200"
+             Background="White">
+
+    <UserControl.Resources>
+        <local:NullToVisibilityConverter x:Key="NullToVisibilityConverter"/>
+        <local:NotNullToVisibilityConverter x:Key="NotNullToVisibilityConverter"/>
+        <local:StarFillConverter x:Key="StarFillConverter"/>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="40"/>
+            <!-- Title Bar -->
+            <RowDefinition Height="30"/>
+            <!-- Address Bar -->
+            <RowDefinition Height="Auto"/>
+            <!-- Header -->
+            <RowDefinition Height="*"/>
+            <!-- Glavi sadrzaj -->
+        </Grid.RowDefinitions>
+
+        <!-- Title Bar -->
+        <Border Grid.Row="0" Background="#EEE" BorderBrush="Gray" BorderThickness="0,0,0,1">
+            <DockPanel VerticalAlignment="Center" Height="40">
+                <TextBlock Text="BookingApp" 
+                   FontSize="18" 
+                   FontWeight="Bold" 
+                   Foreground="#333" 
+                   VerticalAlignment="Center" 
+                   Margin="15,0,0,0"/>
+                <Button Content="✕" 
+                Width="30" Height="30" 
+                Margin="0,0,10,0"
+                Background="Transparent"
+                BorderThickness="0"
+                FontSize="14"
+                Foreground="#444"
+                HorizontalAlignment="Right" 
+                VerticalAlignment="Center"
+                Cursor="Hand"
+                Click="Close_Click" 
+                DockPanel.Dock="Right"/>
+            </DockPanel>
+        </Border>
+
+        <!-- Address Bar -->
+        <Border Grid.Row="1" Background="#EEE" BorderBrush="Gray" BorderThickness="0,0,0,1">
+            <DockPanel LastChildFill="True" Margin="10,0">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Content="◀" Width="28" Height="24" Margin="0,0,5,0"/>
+                    <Button Content="▶" Width="28" Height="24" Margin="0,0,5,0"/>
+                    <Button Content="🔄" Width="28" Height="24" Margin="0,0,5,0" Click="Refresh_Click"/>
+                    <TextBox Text="https://www.bookingapp.com/" 
+                     Width="1100" Height="24" 
+                     Margin="0,0,5,0" 
+                     BorderBrush="#CCC" 
+                     BorderThickness="1" 
+                     Padding="5,0"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- Header -->
+        <DockPanel Grid.Row="2" Margin="20,15,20,10">
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Top">
+                <TextBlock FontSize="18" FontWeight="Medium" Margin="10,0" VerticalAlignment="Center">
+            <Hyperlink Click="YourReservations_Click" Foreground="CadetBlue" Cursor="Hand">
+                Your reservations
+            </Hyperlink>
+                </TextBlock>
+                <Button Name="UserMenuButton" 
+                    Background="Transparent" 
+                    BorderThickness="0" 
+                    Padding="5" 
+                    Cursor="Hand"
+                    Click="UserMenuButton_Click">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="15,0,0,0">
+                        <TextBlock Text="👤" FontSize="18" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                        <TextBlock x:Name="UsernameTextBlock" 
+                           FontWeight="Medium" 
+                           FontSize="16" 
+                           VerticalAlignment="Center" 
+                           Foreground="#333" />
+                    </StackPanel>
+
+                    <Button.ContextMenu>
+                        <ContextMenu x:Name="UserContextMenu">
+                            <MenuItem Header="🚪 Logout" Click="LogOut_Click"/>
+                        </ContextMenu>
+                    </Button.ContextMenu>
+                </Button>
+            </StackPanel>
+
+            <StackPanel Orientation="Vertical">
+                <TextBlock Text="BookingApp" 
+                   FontSize="32" 
+                   FontWeight="SemiBold" 
+                   Foreground="#222" 
+                   Margin="40,0,0,10"/>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                    <Button Content="🏨 Accommodations" Click="Home_Click" FontSize="16" Padding="12,6" Margin="5,0" Background="#EEE" BorderThickness="0" Cursor="Hand"/>
+                    <Button Content="🌍 Anytime/Anywhere" FontSize="16" Padding="12,6" Margin="5,0" Background="#EEE" BorderThickness="0" Cursor="Hand"/>
+                    <Button Content="⭐ Reviews" Click="Reviews_Click"  FontSize="16" Padding="12,6" Margin="5,0" Background="#EEE" BorderThickness="0" Cursor="Hand"/>
+                    <Button Content="💬 Forum" FontSize="16" Padding="12,6" Margin="5,0" Background="#EEE" BorderThickness="0" Cursor="Hand"/>
+                </StackPanel>
+            </StackPanel>
+        </DockPanel>
+
+
+        <!-- Zahtevi Content -->
+        <Grid Grid.Row="3" Margin="20,20,60,20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="80"/>
+                <!-- Leva kolona: filter -->
+                <ColumnDefinition Width="*"/>
+                <!-- Desna kolona: liste -->
+            </Grid.ColumnDefinitions>
+
+            <!-- Filter Dugmad (leva strana) -->
+            <StackPanel Grid.Column="0" Margin="0,40,0,0" Orientation="Vertical" VerticalAlignment="Top">
+                <Button Content="All" Width="60" Height="35" Click="ShowAll_Click"/>
+                <Button Content="Pending" Width="60" Height="35" Click="ShowPending_Click"/>
+                <Button Content="Approved" Width="60" Height="35" Click="ShowApproved_Click"/>
+                <Button Content="Rejected" Width="60" Height="35" Click="ShowRejected_Click"/>
+            </StackPanel>
+            <!-- Zahtevi Content (desna strana) -->
+            <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Visible" 
+                       Padding="0,0,10,10" Margin="0,0,0,20">
+                <ItemsControl ItemsSource="{Binding AllRequests}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Background="White" CornerRadius="12" Margin="0,10,0,0" Padding="15" 
+                        BorderBrush="#E0E0E0" BorderThickness="1">
+                                
+
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="220"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="180"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <!-- Leva kolona: Slika + ime + lokacija -->
+                                    <StackPanel Grid.Column="0" Margin="0,0,15,0">
+                                        <Rectangle Width="200" Height="120" RadiusX="10" RadiusY="10"
+                                    Stroke="#CCC" StrokeThickness="1">
+                                            <Rectangle.Fill>
+                                                <ImageBrush ImageSource="{Binding Accommodation.CurrentBitmapImage}" 
+                                    Stretch="UniformToFill"/>
+                                            </Rectangle.Fill>
+                                        </Rectangle>
+                                        <TextBlock HorizontalAlignment="Center" FontSize="16" FontWeight="Bold" Margin="0,5,0,0">
+                                        <Run Text="{Binding Accommodation.Name}"/>
+                                        </TextBlock>
+                                        <TextBlock HorizontalAlignment="Center" FontSize="13" Foreground="Gray">
+                                        <Run Text="{Binding Accommodation.Location.City}"/>, 
+                                        <Run Text="{Binding Accommodation.Location.Country}"/>
+                                        </TextBlock>
+                                    </StackPanel>
+
+                                    <!-- Srednja kolona: Detalji zahteva -->
+                                    <StackPanel Grid.Column="1" Margin="0,0,20,0" VerticalAlignment="Top">
+                                        <TextBlock FontSize="13" Margin="0,0,0,3">
+                                            <Run Text="New Dates: "/>
+                                            <Run FontSize="14" Text="{Binding NewStartDate, StringFormat={}{0:dd MMM}}" FontWeight="SemiBold"/>
+                                            <Run FontSize="14" Text=" - "/>
+                                            <Run FontSize="14" Text="{Binding NewEndDate, StringFormat={}{0:dd MMM}}" FontWeight="SemiBold"/>
+                                        </TextBlock>
+                                        <TextBlock FontSize="13" Margin="0,0,0,3">
+                                            <Run Text="Old Dates: "/>
+                                            <Run Text="{Binding OldStartDate, StringFormat={}{0:dd MMM}}"/>
+                                            <Run Text=" - "/>
+                                            <Run Text="{Binding OldEndDate, StringFormat={}{0:dd MMM}}"/>
+                                        </TextBlock>
+                                        <TextBlock FontSize="13" Margin="0,0,0,2">
+                                        <Run Text="Nights: "/>
+                                        <Run Text="{Binding NumberOfNights}" FontWeight="SemiBold"/>
+                                        </TextBlock>
+                                        <TextBlock FontSize="13">
+                                        <Run Text="Guests: "/>
+                                        <Run Text="{Binding NumberOfGuests}" FontWeight="SemiBold"/>
+                                        </TextBlock>
+                                    </StackPanel>
+
+
+                                    <!-- Desna kolona: Status -->
+                                    <StackPanel Grid.Column="2" HorizontalAlignment="Center" Margin="0,10,0,10" VerticalAlignment="Top">
+                                        <!-- Status -->
+                                        <Border Background="#FFB74D" CornerRadius="6" Padding="6" Width="140" HorizontalAlignment="Center">
+                                            <TextBlock Text="{Binding Status}" VerticalAlignment="Center" HorizontalAlignment="Center"
+                                        Height="15" Foreground="White" FontWeight="Bold"/>
+                                        </Border>
+
+                                        <Rectangle Height="90" Fill="Transparent"/>
+
+                                        <TextBlock Margin="0,25,0,0"
+                                        TextAlignment="Center"
+                                        TextWrapping="Wrap"
+                                        Text="{Binding OwnerComment, StringFormat='&quot;{0}&quot;'}"
+                                        Visibility="{Binding OwnerComment, Converter={StaticResource StringNullOrEmptyToVisibilityConverter}}"/>
+
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+
+
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+
+        </Grid>
+    </Grid>
+</UserControl>

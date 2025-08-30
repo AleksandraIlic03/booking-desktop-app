@@ -106,10 +106,7 @@ namespace BookingApp.Repository.GuestRepository
             return _reservations.FirstOrDefault(r => r.Id == id);
         }
 
-        public List<Reservation> GetReservationsByAccommodation(int accommodationId)
-        {
-            return _reservations.Where(r => r.AccommodationId == accommodationId).ToList();
-        }
+        
 
 
 

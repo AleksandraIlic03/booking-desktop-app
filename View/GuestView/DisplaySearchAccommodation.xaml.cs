@@ -23,15 +23,6 @@ namespace BookingApp.View
 
         private SearchParameters _lastSearchParameters;
 
-        public DisplaySearchAccommodation(User user, WebHostWindow hostWindow)
-        {
-            InitializeComponent();
-            _user = user;
-            _hostWindow = hostWindow;
-
-            LoadAccommodations();
-        }
-
         public DisplaySearchAccommodation(User user, WebHostWindow hostWindow, SearchParameters parameters)
         {
             InitializeComponent();
@@ -41,10 +32,12 @@ namespace BookingApp.View
 
             LoadAccommodations();
 
-            _lastSearchParameters = parameters;
-
-            FillFromPreviousSearch(parameters);
-            RunPreviousSearch(parameters);
+            if (parameters != null)
+            {
+                _lastSearchParameters = parameters;
+                FillFromPreviousSearch(parameters);
+                ApplySearch(parameters);
+            }
         }
 
         private void LoadAccommodations()
@@ -61,6 +54,27 @@ namespace BookingApp.View
             _filteredAccommodations = new ObservableCollection<Accommodation>(accommodations);
 
             AccommodationItemsControl.ItemsSource = _filteredAccommodations;
+        }
+
+        private void ApplySearch(SearchParameters parameters)
+        {
+            string SafeToLower(string s) => s?.ToLower() ?? "";
+
+            var filtered = _accommodations.Where(a =>
+            SafeToLower(a.Name).Contains(SafeToLower(parameters.Name)) &&
+            SafeToLower(a.Location?.City).Contains(SafeToLower(parameters.City)) &&
+            SafeToLower(a.Location?.Country).Contains(SafeToLower(parameters.Country)) &&
+            SafeToLower(a.Type?.Name) == SafeToLower(parameters.Type) &&
+            (parameters.Guests == 0 || parameters.Guests <= a.MaxGuests) &&
+            (parameters.Days == 0 || parameters.Days >= a.MinReservationDays)).ToList();
+
+
+            _filteredAccommodations.Clear();
+            foreach (var acc in filtered)
+                _filteredAccommodations.Add(acc);
+
+            AccommodationItemsControl.ItemsSource = _filteredAccommodations;
+
         }
 
         private void Search_Click(object sender, RoutedEventArgs e)
@@ -88,41 +102,12 @@ namespace BookingApp.View
                 Days = days
             };
 
-            var filtered = _accommodations.Where(a =>
-                (string.IsNullOrEmpty(name) || a.Name.ToLower().Contains(name)) &&
-                (string.IsNullOrEmpty(city) || a.Location.City.ToLower().Contains(city)) &&
-                (string.IsNullOrEmpty(country) || a.Location.Country.ToLower().Contains(country)) &&
-                (string.IsNullOrEmpty(type) || (a.Type != null && a.Type.Name.ToLower() == type)) &&
-                (guests == 0 || guests <= a.MaxGuests) &&
-                (days == 0 || days >= a.MinReservationDays)
-            ).ToList();
-
-            _filteredAccommodations.Clear();
-            foreach (var acc in filtered)
-                _filteredAccommodations.Add(acc);
-
-            AccommodationItemsControl.ItemsSource = _filteredAccommodations;
-
-
+            ApplySearch(_lastSearchParameters);
         }
 
         private void RunPreviousSearch(SearchParameters parameters)
         {
-            var filtered = _accommodations.Where(a =>
-                (string.IsNullOrEmpty(parameters.Name) || a.Name.ToLower().Contains(parameters.Name)) &&
-                (string.IsNullOrEmpty(parameters.City) || (a.Location != null && a.Location.City != null && a.Location.City.ToLower().Contains(parameters.City))) &&
-                (string.IsNullOrEmpty(parameters.Country) || (a.Location != null && a.Location.Country != null && a.Location.Country.ToLower().Contains(parameters.Country))) &&
-                (string.IsNullOrEmpty(parameters.Type) || (a.Type != null && a.Type.Name.ToLower() == parameters.Type)) &&
-                (parameters.Guests == 0 || parameters.Guests <= a.MaxGuests) &&
-                (parameters.Days == 0 || parameters.Days >= a.MinReservationDays)
-            ).ToList();
-
-
-            _filteredAccommodations.Clear();
-            foreach (var acc in filtered)
-                _filteredAccommodations.Add(acc);
-
-            AccommodationItemsControl.ItemsSource = _filteredAccommodations;
+            ApplySearch(parameters);
         }
 
         private void FillFromPreviousSearch(SearchParameters parameters)
@@ -133,17 +118,16 @@ namespace BookingApp.View
             GuestsTextBox.Text = parameters.Guests.ToString();
             DaysTextBox.Text = parameters.Days.ToString();
 
+            //Popunjavanje ComboBox-a za tip
             if (!string.IsNullOrEmpty(parameters.Type))
             {
-                foreach (ComboBoxItem item in TypeComboBox.Items)
-                {
-                    if (item.Content.ToString().ToLower() == parameters.Type)
-                    {
-                        TypeComboBox.SelectedItem = item;
-                        break;
-                    }
-                }
+                var match = TypeComboBox.Items
+                    .Cast<ComboBoxItem>()
+                    .FirstOrDefault(item => item.Content.ToString().ToLower() == parameters.Type.ToLower());
+
+                if (match != null) TypeComboBox.SelectedItem = match;
             }
+
         }
 
 
@@ -162,14 +146,54 @@ namespace BookingApp.View
         }
 
 
-        private void Close_Click(object sender, RoutedEventArgs e)
+        private void Home_Click(object sender, RoutedEventArgs e)
         {
+            var hostWindow = Window.GetWindow(this) as WebHostWindow;
+            if (hostWindow != null)
+            {
+                var guestView = new GuestView(_user);
+                hostWindow.NavigateTo(guestView);
+            }
+        }
+
+        private void YourReservations_Click(object sender, RoutedEventArgs e)
+        {
+            var hostWindow = Window.GetWindow(this) as WebHostWindow;
+            if (hostWindow != null)
+            {
+                var displayReservations = new DisplayReservationsView(_user, hostWindow);
+                hostWindow.NavigateTo(displayReservations);
+            }
+        }
+
+        private void UserMenuButton_Click(object sender, RoutedEventArgs e)
+        {
+            UserContextMenu.PlacementTarget = UserMenuButton;
+            UserContextMenu.Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom;
+            UserContextMenu.IsOpen = true;
+        }
+
+        private void LogOut_Click(object sender, RoutedEventArgs e)
+        {
+            var signInForm = new SignInForm();
+            signInForm.Show();
+
             Window.GetWindow(this)?.Close();
         }
 
-        private void Home_Click(object sender, MouseButtonEventArgs e)
+        private void Reviews_Click(object sender, RoutedEventArgs e)
         {
-            _hostWindow.MainContent.Content = new GuestView(_user);
+            var hostWindow = Window.GetWindow(this) as WebHostWindow;
+            if (hostWindow != null)
+            {
+                var displayReviewView = new DisplayReviewView(_user, hostWindow);
+                hostWindow.NavigateTo(displayReviewView);
+            }
+        }
+
+        private void Close_Click(object sender, RoutedEventArgs e)
+        {
+            Window.GetWindow(this)?.Close();
         }
 
         private void Refresh_Click(object sender, RoutedEventArgs e)

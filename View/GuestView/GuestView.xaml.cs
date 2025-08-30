@@ -121,15 +121,17 @@ namespace BookingApp.View
             }
         }
 
-        private void Reservations_Click(object sender, RoutedEventArgs e)
+        private void YourReservations_Click(object sender, RoutedEventArgs e)
         {
-
+            var hostWindow = Window.GetWindow(this) as WebHostWindow;
+            if (hostWindow != null)
+            {
+                var displayReservations = new DisplayReservationsView(_user, hostWindow);
+                hostWindow.NavigateTo(displayReservations);
+            }
         }
 
-        private void Forums_Click(object sender, RoutedEventArgs e)
-        {
 
-        }
         private void Reviews_Click(object sender, RoutedEventArgs e)
         {
             var hostWindow = Window.GetWindow(this) as WebHostWindow;
@@ -138,6 +140,21 @@ namespace BookingApp.View
                 var displayReviewView = new DisplayReviewView(_user, hostWindow);
                 hostWindow.NavigateTo(displayReviewView);
             }
+        }
+
+        private void UserMenuButton_Click(object sender, RoutedEventArgs e)
+        {
+            UserContextMenu.PlacementTarget = UserMenuButton;
+            UserContextMenu.Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom;
+            UserContextMenu.IsOpen = true;
+        }
+
+        private void LogOut_Click(object sender, RoutedEventArgs e)
+        {
+            var signInForm = new SignInForm();
+            signInForm.Show();
+
+            Window.GetWindow(this)?.Close();
         }
 
         private void Close_Click(object sender, RoutedEventArgs e)

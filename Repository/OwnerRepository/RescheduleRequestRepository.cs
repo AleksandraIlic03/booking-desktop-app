@@ -127,6 +127,12 @@ namespace BookingApp.Repository.OwnerRepository
             return GetAll().Where(r => r.RequestDate >= cutoffDate).ToList();
         }
 
+        public List<RescheduleRequest> GetRequestByGuestId(int guestId)
+        {
+            return _requests.Where(r => r.GuestId == guestId)
+                            .ToList();
+        }
+
         public void ApproveRequest(RescheduleRequest request)
         {
             var reservationRepo = new ReservationRepository();
