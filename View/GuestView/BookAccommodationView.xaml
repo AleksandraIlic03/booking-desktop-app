@@ -8,6 +8,7 @@
 
     <UserControl.Resources>
         <converters:ImagePathToBitmapConverter x:Key="ImagePathToBitmapConverter"/>
+        <converters:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
     </UserControl.Resources>
 
     <Grid>
@@ -36,7 +37,7 @@
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                     <Button Content="◀" Width="28" Height="24" Margin="0,0,5,0"/>
                     <Button Content="▶" Width="28" Height="24" Margin="0,0,5,0"/>
-                    <Button Content="🔄" Width="28" Height="24" Margin="0,0,5,0" Click="Refresh_Click"/>
+                    <Button Content="🔄" Width="28" Height="24" Margin="0,0,5,0" Command="{Binding RefreshCommand}"/>
                     <TextBox Text="https://www.bookingapp.com/" Width="1100" Height="24" Margin="0,0,5,0" BorderBrush="#CCC" BorderThickness="1" Padding="5,0"/>
                 </StackPanel>
             </DockPanel>
@@ -140,7 +141,6 @@
                 Foreground="White"
                 BorderThickness="0"
                 Cursor="Hand"
-                Click="Search_Click"
                 FontSize="16"
                 Content="🔍">
                                 <Button.Template>
@@ -169,7 +169,7 @@
 
                 <!-- Left side: Accommodation info + images -->
                 <StackPanel Grid.Column="0" Margin="-30,0,40,0">
-                    <TextBlock Text="{Binding Name}" FontSize="22" FontWeight="Bold" Margin="50,0,0,10"/>
+                    <TextBlock Text="{Binding CurrentReservation.Accommodation.Name}" FontSize="22" FontWeight="Bold" Margin="50,0,0,10"/>
                     <Border Background="#F9F9F9" Padding="10" CornerRadius="10" Width="620" BorderBrush="#DDDDDD" BorderThickness="1">
                         <Grid>
                             <Grid.ColumnDefinitions>
@@ -182,7 +182,7 @@
                             <Button Content="⮜" Width="25" Height="40" Click="PreviousImages_Click" Grid.Column="0" VerticalAlignment="Center" Background="#E0E0E0" BorderThickness="0" Cursor="Hand"/>
 
                             <!-- Images -->
-                            <ItemsControl ItemsSource="{Binding VisibleImages}" Grid.Column="1" Grid.ColumnSpan="2">
+                            <ItemsControl ItemsSource="{Binding CurrentReservation.Accommodation.VisibleImages}" Grid.Column="1" Grid.ColumnSpan="2">
                                 <ItemsControl.ItemsPanel>
                                     <ItemsPanelTemplate>
                                         <StackPanel Orientation="Horizontal"/>
@@ -215,12 +215,12 @@
 
 
                     <TextBlock FontSize="16" FontWeight="SemiBold" Margin="40,0,0,5">
-                        <Run Text="{Binding Location.City}" /><Run Text=", " /><Run Text="{Binding Location.Country}" />
+                        <Run Text="{Binding CurrentReservation.Accommodation.Location.City}" /><Run Text=", " /><Run Text="{Binding CurrentReservation.Accommodation.Location.Country}" />
                     </TextBlock>
-                    <TextBlock FontSize="14" Foreground="Gray" Margin="40,0,0,2"><Run Text="{Binding Type.Name}" /></TextBlock>
+                    <TextBlock FontSize="14" Foreground="Gray" Margin="40,0,0,2"><Run Text="{Binding CurrentReservation.Accommodation.Type.Name}" /></TextBlock>
                     <StackPanel Orientation="Horizontal" Margin="40,5,0,0">
                         <TextBlock FontSize="13" Foreground="Gray" Margin="0,0,15,0">
-                            <Run Text="📅 Minimum stay: " /><Run Text="{Binding MinReservationDays}" /><Run Text=" nights"/>
+                            <Run Text="📅 Minimum stay: " /><Run Text="{Binding CurrentReservation.Accommodation.MinReservationDays}" /><Run Text=" nights"/>
                         </TextBlock>
                         <TextBlock FontSize="13" Foreground="Gray">
                             <Run Text="👥 Max guests: " /><Run Text="{Binding MaxGuests}" />
@@ -244,48 +244,105 @@
                                 <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
 
-                            <TextBlock Text="📅 From" VerticalAlignment="Center" Grid.Row="0" Grid.Column="0" Margin="20,0,6,0" FontSize="12"/>
-                            <DatePicker x:Name="StartDatePicker" Grid.Row="0" Grid.Column="1" Width="180" Height="24"/>
+                            <Grid Margin="20">
+                                <!-- Definišemo kolone -->
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <!-- za labelu -->
+                                    <ColumnDefinition Width="31*"/>
+                                    <ColumnDefinition Width="59*"/>
+                                    <!-- za DatePicker -->
+                                </Grid.ColumnDefinitions>
 
-                            <TextBlock Text="📅 To" VerticalAlignment="Center" Grid.Row="1" Grid.Column="0" Margin="20,6,6,0" FontSize="12"/>
-                            <DatePicker x:Name="EndDatePicker" Grid.Row="1" Grid.Column="1" Width="180" Height="24" Margin="0,6,0,0"/>
+                                <!-- Definišemo redove -->
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <!-- prvi red -->
+                                    <RowDefinition Height="Auto"/>
+                                    <!-- drugi red -->
+                                </Grid.RowDefinitions>
+
+                                <!-- From -->
+                                <TextBlock Text="📅 From" VerticalAlignment="Center" Grid.Column="0" Margin="0,0,6,0" FontSize="12"/>
+                                <DatePicker SelectedDate="{Binding CurrentReservation.StartDate}" Grid.Row="0" Width="180" Height="24" Grid.ColumnSpan="3" Margin="53,0,0,0"/>
+
+                                <!-- To -->
+                                <TextBlock Text="📅 To" VerticalAlignment="Top" Grid.Row="1" Grid.Column="0" Margin="0,10,6,0" FontSize="12"/>
+                                <DatePicker SelectedDate="{Binding CurrentReservation.EndDate}" Grid.Row="1" Width="180" Height="24" Margin="53,6,0,0" Grid.ColumnSpan="3"/>
+                            </Grid>
 
                             <TextBlock FontStyle="Italic" FontSize="11" Grid.Row="2" Grid.Column="1" Foreground="Gray" HorizontalAlignment="Center" Margin="0,3,0,0">
                                 <Run Text="Minimum stay: " />
-                                <Run Text="{Binding MinReservationDays}" />
+                                <Run Text="{Binding CurrentReservation.Accommodation.MinReservationDays}" />
                             </TextBlock>
                         </Grid>
 
                         <!-- Number of Nights -->
                         <TextBlock Text="Number of Nights" FontWeight="Bold" HorizontalAlignment="Center" FontSize="12" Margin="6,4,6,2"/>
-                        <TextBox x:Name="NightsTextBox" Width="45" Margin="0,2,0,4" HorizontalAlignment="Center" Height="20"/>
+                        <TextBox Text="{Binding CurrentReservation.NumberOfNights}" Width="45" Margin="0,2,0,4" HorizontalAlignment="Center" Height="20"/>
 
                         <!-- Check Dates -->
-                        <Button Content="Check Dates ➤" Click="CheckDates_Click" Height="26" Width="140" Background="#FFB74D" Foreground="White" FontWeight="Bold" BorderThickness="0" Cursor="Hand" Margin="0,4,0,8"/>
+                        <Button Content="Check Dates ➤" Command="{Binding CheckDatesCommand}" Height="26" Width="140" Background="#FFB74D" Foreground="White" FontWeight="Bold" BorderThickness="0" Cursor="Hand" Margin="0,4,0,8"/>
 
                         <!-- Available Dates -->
                         <TextBlock x:Name="AvailableRangesTextBlock" Text="Available date ranges:" HorizontalAlignment="Center" FontWeight="Bold" Margin="0,6,0,3" FontSize="12"/>
-                        <ScrollViewer VerticalScrollBarVisibility="Auto" Height="100" Margin="0,0,0,8">
-                            <StackPanel x:Name="DatesPanel" Orientation="Vertical"/>
-                        </ScrollViewer>
+                        <ListBox ItemsSource="{Binding AvailableDateRanges}"
+         Height="60"
+         Width="250"
+         Margin="0,10,0,0"
+         SelectedItem="{Binding SelectedDate, Mode=TwoWay}">
+
+                            <ListBox.ItemContainerStyle>
+                                <Style TargetType="ListBoxItem">
+                                    <Setter Property="Background" Value="White"/>
+                                    <Style.Triggers>
+                                        <Trigger Property="IsSelected" Value="True">
+                                            <Setter Property="Background" Value="LightBlue"/>
+                                            <Setter Property="Foreground" Value="Blue"/>
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </ListBox.ItemContainerStyle>
+
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding}" 
+                       VerticalAlignment="Center"
+                       HorizontalAlignment="Center"
+                       Cursor="Hand">
+                                        <TextBlock.InputBindings>
+                                            <MouseBinding Command="{Binding DataContext.SelectAvailableDateCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                  CommandParameter="{Binding}"
+                                  MouseAction="LeftClick"/>
+                                        </TextBlock.InputBindings>
+                                    </TextBlock>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+
+
+
+
+
+
 
                         <!-- Reservation Section -->
-                        <StackPanel x:Name="ReservationSection" Margin="0,8,0,0" Visibility="Collapsed">
+                        <StackPanel x:Name="ReservationSection" Margin="0,8,0,0" >
                             <TextBlock Text="Number of Guests" FontWeight="Bold" HorizontalAlignment="Center" FontSize="12" Margin="0,0,0,2"/>
-                            <TextBox x:Name="ReservationGuestsTextBox" Width="45" Margin="0,2,0,4" HorizontalAlignment="Center" Height="20"/>
+                            <TextBox Text="{Binding CurrentReservation.NumberOfGuests}" Width="45" Margin="0,2,0,4" HorizontalAlignment="Center" Height="20"/>
                             <TextBlock FontStyle="Italic" FontSize="11" Foreground="Gray" HorizontalAlignment="Center" Margin="0,0,0,6">
-                                <Run Text="Maximum allowed: " /><Run Text="{Binding MaxGuests}" />
+                                <Run Text="Maximum allowed: " /><Run Text="{Binding CurrentReservation.Accommodation.MaxGuests}" />
                             </TextBlock>
 
-                            <Button Content="Confirm Reservation ➤" Click="ConfirmReservation_Click" Width="160" Height="28" Background="CadetBlue" Foreground="White" FontWeight="Bold" BorderThickness="0" HorizontalAlignment="Center"/>
+                            <Button Content="Confirm Reservation ➤" Command="{Binding ConfirmReservationCommand}" Width="160" Height="28" Background="CadetBlue" Foreground="White" FontWeight="Bold" BorderThickness="0" HorizontalAlignment="Center"/>
 
 
                         </StackPanel>
 
                         <StackPanel x:Name="MessageSection" Margin="0,10,0,0" Orientation="Horizontal" HorizontalAlignment="Center">
                             <!-- Messages -->
-                            <TextBlock x:Name="ErrorMessageTextBlock" Foreground="DarkRed" HorizontalAlignment="Center" FontSize="12" Visibility="Collapsed" Margin="4"/>
-                            <TextBlock x:Name="SuccessMessageTextBlock" Foreground="DarkOliveGreen" HorizontalAlignment="Center" FontSize="12" Visibility="Collapsed" Margin="4,6,4,0"/>
+                            <TextBlock Text="{Binding ErrorMessage}" Foreground="DarkRed"/>
+                            <TextBlock Text="{Binding SuccessMessage}" Foreground="DarkOliveGreen"/>
                         </StackPanel>
                     </StackPanel>
                 </Border>

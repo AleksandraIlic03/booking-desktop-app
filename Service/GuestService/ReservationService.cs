@@ -1,9 +1,11 @@
 ﻿using BookingApp.Model.GuestModel;
 using BookingApp.Model.OwnerModel;
+using BookingApp.DTO.GuestDTO;
 using BookingApp.Repository.GuestRepository;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using BookingApp.Model;
 
 namespace BookingApp.Service.GuestService
 {
@@ -16,24 +18,22 @@ namespace BookingApp.Service.GuestService
             _reservationRepository = new ReservationRepository();
         }
 
-       
-        public List<Reservation> GetReservationsForAccommodation(int accommodationId)
+        private List<Reservation> GetReservationsByFilter(Func<Reservation, bool> filter)
         {
-            return _reservationRepository.GetAll()
-                .Where(r => r.AccommodationId == accommodationId)
-                .ToList();
+            return _reservationRepository.GetAll().Where(filter).ToList();
         }
-
+        public List<Reservation> GetReservationsByGuestId(int guestId)
+        {
+            return GetReservationsByFilter(r => r.GuestId == guestId);
+        }
         public Reservation GetReservationById(int reservationId)
         {
             return _reservationRepository.GetById(reservationId);
         }
-
         public List<Reservation> GetAll()
         {
             return _reservationRepository.GetAll();
         }
-
         public void UpdateCanChangeDates(int reservationId)
         {
             var reservation = GetReservationById(reservationId);
@@ -44,33 +44,22 @@ namespace BookingApp.Service.GuestService
             _reservationRepository.Update(reservation);
 
         }
-
-        public List<Reservation> GetReservationsByGuestId(int guestId)
-        {
-            return _reservationRepository.GetAll()
-                .Where(r => r.GuestId == guestId)
-                .ToList();
-        }
-
         public bool IsAvailable(Accommodation accommodation, DateTime startDate, int numberOfNights)
         {
-            var existingReservations = GetReservationsForAccommodation(accommodation.Id);
+            var existingReservations = _reservationRepository.GetForAccommodation(accommodation.Id);
 
             var requestedDates = Enumerable.Range(0, numberOfNights)
                                            .Select(i => startDate.AddDays(i))
                                            .ToHashSet();
 
-            foreach (var reservation in existingReservations)
-            {
-                var reservedDates = reservation.ReservedDates;
-                if (reservedDates.Any(d => requestedDates.Contains(d)))
-                    return false; 
-            }
-
+            return !existingReservations.Any(reservation =>
+                reservation.ReservedDates.Any(requestedDates.Contains));
+        }
+        public bool MakeReservation(int guestId, ReservationADTO dto)
+        {
+            _reservationRepository.Add(ReservationADTO.FromDTO(dto));
             return true;
         }
-
-      
         public List<DateTime> FindAvailableStartDates(Accommodation accommodation, DateTime searchStart, DateTime searchEnd, int stayLength)
         {
             var availableDates = new List<DateTime>();
@@ -87,27 +76,5 @@ namespace BookingApp.Service.GuestService
             return availableDates;
         }
 
-       
-        public bool MakeReservation(int guestId, Accommodation accommodation, DateTime startDate, int numberOfNights, int numberOfGuests)
-        {
-            if (numberOfGuests > accommodation.MaxGuests || numberOfNights < accommodation.MinReservationDays)
-                return false;
-
-            if (!IsAvailable(accommodation, startDate, numberOfNights))
-                return false;
-
-            var reservation = new Reservation
-            {
-                Id = _reservationRepository.NextId(),
-                GuestId = guestId,
-                AccommodationId = accommodation.Id,
-                StartDate = startDate,
-                NumberOfNights = numberOfNights,
-                NumberOfGuests = numberOfGuests
-            };
-
-            _reservationRepository.Add(reservation);
-            return true;
-        }
     }
 }

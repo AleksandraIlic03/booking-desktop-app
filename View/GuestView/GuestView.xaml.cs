@@ -6,28 +6,32 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using BookingApp.Utill;
 using BookingApp.Model.OwnerModel;
-using BookingApp.Repository.OwnerRepository;
-using BookingApp.Model.GuestModel;
+using BookingApp.DTO.GuestDTO;
+using BookingApp.Service.OwnerService;
+using System.ComponentModel;
+using System.Runtime.CompilerServices;
 
 
 namespace BookingApp.View
 {
-    public partial class GuestView : UserControl
+    public partial class GuestView : UserControl, INotifyPropertyChanged
     {
         private readonly User _user;
         private readonly WebHostWindow _hostWindow;
+
+        private SearchParametersDTO _searchParameters;
+        public SearchParametersDTO SearchParameters
+        {
+            get => _searchParameters;
+            set
+            {
+                _searchParameters = value;
+                OnPropertyChanged(nameof(SearchParameters));
+            }
+        }
         public ObservableCollection<Accommodation> _favoriteAccommodations { get; set; }
 
-        private AccommodationRepository accommodationRepository = new AccommodationRepository();
-        private ImageRepository imageRepository = new ImageRepository();
-
-        public string NameSearch { get; set; }
-        public string CitySearch { get; set; }
-        public string CountrySearch { get; set; }
-        public string SelectedType { get; set; }
-        public string GuestsSearch { get; set; }
-        public string DaysSearch { get; set; }
-
+        private AccommodationService _accommodationService = new AccommodationService();
         public ICommand SearchCommand { get; }
 
         public GuestView(User user)
@@ -36,35 +40,26 @@ namespace BookingApp.View
             _user = user;
             UsernameTextBlock.Text = $"{_user.Username}";
 
+            SearchParameters = new SearchParametersDTO();
             SearchCommand = new RelayCommand<object>(_ => OpenSearchResults());
+
+            DataContext = this;
 
             LoadFavoriteAccommodations();
         }
 
         private void OpenSearchResults()
         {
-            var parameters = new SearchParameters
-            {
-                Name = NameSearch?.ToLower() ?? "",
-                City = CitySearch?.ToLower() ?? "",
-                Country = CitySearch?.ToLower() ?? "",
-                Type = (TypeComboBox.SelectedItem as ComboBoxItem)?.Content.ToString().ToLower(),
-                Guests = int.TryParse(GuestsSearch, out int g) ? g : 0,
-                Days = int.TryParse(DaysSearch, out int d) ? d : 0
-            };
-
-            var searchControl = new DisplaySearchAccommodation(_user, Window.GetWindow(this) as WebHostWindow, parameters);
+            var searchControl = new DisplaySearchAccommodation(_user, Window.GetWindow(this) as WebHostWindow, SearchParameters);
             (Window.GetWindow(this) as WebHostWindow).NavigateTo(searchControl);
         }
-
         private void LoadFavoriteAccommodations()
         {
-            var accommodations = accommodationRepository.GetAll();
+            var accommodations = _accommodationService.GetAll();
 
             foreach (var accommodation in accommodations)
             {
-                accommodation.Images = imageRepository.GetByAccommodationId(accommodation.Id);
-                accommodation.CurrentImageIndex = 0;
+                _accommodationService.LoadImages(accommodation);
             }
 
             _favoriteAccommodations = new ObservableCollection<Accommodation>(
@@ -73,44 +68,15 @@ namespace BookingApp.View
 
             DataContext = this;
         }
-
-        private void ScrollLeft_Click(object sender, RoutedEventArgs e)
-        {
-            FavoritesScrollViewer.ScrollToHorizontalOffset(FavoritesScrollViewer.HorizontalOffset - 250);
-        }
-
-        private void ScrollRight_Click(object sender, RoutedEventArgs e)
-        {
-            FavoritesScrollViewer.ScrollToHorizontalOffset(FavoritesScrollViewer.HorizontalOffset + 250);
-        }
-
         private void Search_Click(object sender, RoutedEventArgs e)
         {
-            string name = NameTextBox.Text.ToLower();
-            string city = CityTextBox.Text.ToLower();
-            string country = CountryTextBox.Text.ToLower();
-            string type = (TypeComboBox.SelectedItem as ComboBoxItem)?.Content.ToString().ToLower();
-            int.TryParse(GuestsTextBox.Text, out int guests);
-            int.TryParse(DaysTextBox.Text, out int days);
-
-            var searchParams = new SearchParameters
-            {
-                Name = name,
-                City = city,
-                Country = country,
-                Type = type,
-                Guests = guests,
-                Days = days
-            };
-
             var hostWindow = Window.GetWindow(this) as WebHostWindow;
             if (hostWindow != null)
             {
-                var displaySearch = new DisplaySearchAccommodation(_user, hostWindow, searchParams);
+                var displaySearch = new DisplaySearchAccommodation(_user, hostWindow, SearchParameters);
                 hostWindow.NavigateTo(displaySearch);
             }
         }
-
         private void Home_Click(object sender, RoutedEventArgs e)
         {
             var hostWindow = Window.GetWindow(this) as WebHostWindow;
@@ -120,7 +86,6 @@ namespace BookingApp.View
                 hostWindow.NavigateTo(guestView);
             }
         }
-
         private void YourReservations_Click(object sender, RoutedEventArgs e)
         {
             var hostWindow = Window.GetWindow(this) as WebHostWindow;
@@ -130,8 +95,6 @@ namespace BookingApp.View
                 hostWindow.NavigateTo(displayReservations);
             }
         }
-
-
         private void Reviews_Click(object sender, RoutedEventArgs e)
         {
             var hostWindow = Window.GetWindow(this) as WebHostWindow;
@@ -141,14 +104,12 @@ namespace BookingApp.View
                 hostWindow.NavigateTo(displayReviewView);
             }
         }
-
         private void UserMenuButton_Click(object sender, RoutedEventArgs e)
         {
             UserContextMenu.PlacementTarget = UserMenuButton;
             UserContextMenu.Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom;
             UserContextMenu.IsOpen = true;
         }
-
         private void LogOut_Click(object sender, RoutedEventArgs e)
         {
             var signInForm = new SignInForm();
@@ -156,22 +117,16 @@ namespace BookingApp.View
 
             Window.GetWindow(this)?.Close();
         }
-
         private void Close_Click(object sender, RoutedEventArgs e)
         {
             Window.GetWindow(this)?.Close();
         }
-
         private void Refresh_Click(object sender, RoutedEventArgs e)
         {
-            NameTextBox.Text = "";
-            CityTextBox.Text = "";
-            CountryTextBox.Text = "";
-            GuestsTextBox.Text = "";
-            DaysTextBox.Text = "";
-            TypeComboBox.SelectedIndex = -1;
+            SearchParameters = new SearchParametersDTO();
         }
-
-
+        public event PropertyChangedEventHandler PropertyChanged;
+        protected void OnPropertyChanged([CallerMemberName] string name = null) =>
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
     }
 }

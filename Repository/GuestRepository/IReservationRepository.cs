@@ -18,6 +18,7 @@ namespace BookingApp.Repository.GuestRepository
         List<Reservation> GetPendingReviewsByOwner(int ownerId);
         List<Reservation> GetGuestStaysForOwner(int ownerId);
         Reservation GetById(int id);
+        List<Reservation> GetForAccommodation(int accommodationId);
 
     }
 }

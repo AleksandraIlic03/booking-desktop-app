@@ -29,6 +29,7 @@ namespace BookingApp.Repository.GuestRepository
 
         public void Add(Reservation reservation)
         {
+            reservation.Id = NextId();
             _reservations.Add(reservation);
             Save();
         }
@@ -100,15 +101,16 @@ namespace BookingApp.Repository.GuestRepository
                 .Where(stay => ownerAccommodationIds.Contains(stay.AccommodationId))
                 .ToList();
         }
-
         public Reservation GetById(int id)
         {
             return _reservations.FirstOrDefault(r => r.Id == id);
         }
-
-        
-
-
+        public List<Reservation> GetForAccommodation(int accommodationId)
+        {
+            return _reservations
+                .Where(r => r.AccommodationId == accommodationId)
+                .ToList();
+        }
 
     }
 }
