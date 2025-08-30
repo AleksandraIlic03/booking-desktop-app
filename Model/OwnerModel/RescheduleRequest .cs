@@ -62,10 +62,7 @@ namespace BookingApp.Model.OwnerModel
             Status = Enum.TryParse<RequestStatus>(values[9], out var status) ? status : RequestStatus.Pending;
             OwnerComment = values[10];
         }
-        public bool AreNewDatesValid()
-        {
-            return NewStartDate <= NewEndDate;
-        }
+       
     }
 }
 

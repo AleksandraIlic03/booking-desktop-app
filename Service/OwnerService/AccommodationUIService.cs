@@ -22,8 +22,6 @@ namespace BookingApp.Service.OwnerService
             Search = new AccommodationSearchService();
             Images = new AccommodationImageService();
             Navigation = new NavigationService(user, hostWindow);
-
-            // Ovde tip može biti FrameworkElement da Border radi
             Sidebar = new SidebarService(sidebarMenu);
         }
     }

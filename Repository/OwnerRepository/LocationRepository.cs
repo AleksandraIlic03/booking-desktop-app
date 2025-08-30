@@ -23,11 +23,6 @@ namespace BookingApp.Repository
             _locations = _serializer.FromCSV(FilePath);
         }
 
-        public List<Location> GetAll()
-        {
-            return _serializer.FromCSV(FilePath);
-        }
-
         public Location Save(Location location)
         {
             location.Id = NextId();
@@ -51,23 +46,6 @@ namespace BookingApp.Repository
             _locations = _serializer.FromCSV(FilePath);
             _locations.RemoveAll(l => l.Id == location.Id);
             _serializer.ToCSV(FilePath, _locations);
-        }
-
-        public Location Update(Location location)
-        {
-            _locations = _serializer.FromCSV(FilePath);
-            Location current = _locations.Find(l => l.Id == location.Id);
-            int index = _locations.IndexOf(current);
-            _locations.Remove(current);
-            _locations.Insert(index, location);
-            _serializer.ToCSV(FilePath, _locations);
-            return location;
-        }
-
-        public Location GetById(int id)
-        {
-            _locations = _serializer.FromCSV(FilePath);
-            return _locations.FirstOrDefault(l => l.Id == id);
         }
 
         public Location GetByCityAndCountry(string city, string country)

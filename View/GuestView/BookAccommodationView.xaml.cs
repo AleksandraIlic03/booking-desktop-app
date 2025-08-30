@@ -29,8 +29,7 @@ namespace BookingApp.View
             this.DataContext = new BookAccommodationViewModel(accommodation, user);
             _selectedAccommodation = accommodation;
         }
-        private void NavigateTo(UserControl view) =>
-            (Window.GetWindow(this) as WebHostWindow)?.NavigateTo(view);
+       
         private void Close_Click(object sender, RoutedEventArgs e) => Window.GetWindow(this)?.Close();
         private void YourReservations_Click(object sender, RoutedEventArgs e)
         {

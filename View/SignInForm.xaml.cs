@@ -6,14 +6,10 @@ using System.Windows;
 
 namespace BookingApp.View
 {
-    /// <summary>
-    /// Interaction logic for SignInForm.xaml
-    /// </summary>
+
     public partial class SignInForm : Window
     {
-
         private readonly UserRepository _repository;
-
         private string _username;
         public string Username
         {
@@ -27,67 +23,50 @@ namespace BookingApp.View
                 }
             }
         }
-
         public event PropertyChangedEventHandler PropertyChanged;
-
         protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = null)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
-
         public SignInForm()
         {
             InitializeComponent();
             DataContext = this;
             _repository = new UserRepository();
         }
-
         private void SignIn(object sender, RoutedEventArgs e)
         {
-            User user = _repository.GetByUsername(Username);
-
-            if (user != null && user.Password == txtPassword.Password)
+            var user = _repository.GetByUsername(Username);
+            if (!ValidateUser(user, txtPassword.Password))
             {
-                string role = user.Role.ToLower();
-
-                switch (role)
-                {
-                    case "vlasnik":
-
-                        var mobileWindow = new MobileHostWindow(user);
-                        mobileWindow.Show();
-                        this.Close();
-                        break;
-
-                    case "gost":
-                        var webWindow = new WebHostWindow(user);
-                        webWindow.Show();
-                        this.Close();
-                        break;
-
-                    case "turista":
-                        var touristWindow = new TouristHome(user);
-                        touristWindow.Show();
-                        this.Close();
-                        break;
-
-                    case "vodic":
-                        var guideHome = new GuideHomeView(user);
-                        guideHome.Show();
-                        this.Close();
-                        break;
-
-                    default:
-                        MessageBox.Show("Nepoznata uloga korisnika!");
-                        break;
-                }
+                MessageBox.Show("Pogrešno korisničko ime ili lozinka.");
+                return;
+            }
+            OpenWindowForRole(user.Role.ToLower(), user);
+        }
+        private bool ValidateUser(User user, string password)
+        {
+            return user != null && user.Password == password;
+        }
+        private void OpenWindowForRole(string role, User user)
+        {
+            Window window = role switch
+            {
+                "vlasnik" => new MobileHostWindow(user),
+                "gost" => new WebHostWindow(user),
+                "turista" => new TouristHome(user),
+                "vodic" => new GuideHomeView(user),
+                _ => null
+            };
+            if (window != null)
+            {
+                window.Show();
+                this.Close();
             }
             else
             {
-                MessageBox.Show("Pogrešno korisničko ime ili lozinka.");
+                MessageBox.Show("Nepoznata uloga korisnika!");
             }
         }
-
-
     }
 }

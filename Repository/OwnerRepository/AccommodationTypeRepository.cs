@@ -35,16 +35,7 @@ namespace BookingApp.Repository.OwnerRepository
             return type;
         }
 
-        public AccommodationType Update(AccommodationType type)
-        {
-            _types = _serializer.FromCSV(FilePath);
-            AccommodationType current = _types.Find(t => t.Id == type.Id);
-            int index = _types.IndexOf(current);
-            _types.Remove(current);
-            _types.Insert(index, type);
-            _serializer.ToCSV(FilePath, _types);
-            return type;
-        }
+       
 
         public void Delete(AccommodationType type)
         {
@@ -53,11 +44,7 @@ namespace BookingApp.Repository.OwnerRepository
             _serializer.ToCSV(FilePath, _types);
         }
 
-        public AccommodationType GetById(int id)
-        {
-            _types = _serializer.FromCSV(FilePath);
-            return _types.FirstOrDefault(t => t.Id == id);
-        }
+      
 
         private int NextId()
         {
