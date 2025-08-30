@@ -20,26 +20,21 @@ namespace  BookingApp.ViewModels.OwnerViewModels
         public string GuestName { get; set; }
         public string AccommodationName { get; set; }
         public int Year => ReviewDateProperty.Year;
-
         public ObservableCollection<string> Images { get; set; } = new ObservableCollection<string>();
         public DateTime ReviewDateProperty { get; set; }
 
         // Prikaz zvezdica kao string ★★★☆☆
         public string CleanlinessStars => GenerateStars(Cleanliness);
         public string OwnerBehaviorStars => GenerateStars(OwnerBehavior);
-
         private string GenerateStars(int rating)
         {
             int filled = Math.Clamp(rating, 0, 5);
             int empty = 5 - filled;
             return new string('★', filled) + new string('☆', empty);
         }
-
         public event PropertyChangedEventHandler PropertyChanged;
-
         public static OwnerReviewViewModel FromOwnerReview(OwnerReview review)
         {
-         
             var reservationRepo = new ReservationRepository();
             var userRepo = new UserRepository();
             var accommodationRepo = new AccommodationRepository();
@@ -47,9 +42,6 @@ namespace  BookingApp.ViewModels.OwnerViewModels
             var reservation = reservationRepo.GetById(review.ReservationId);
             var guest = reservation != null ? userRepo.GetById(reservation.GuestId) : null; 
             var accommodation = reservation != null ? accommodationRepo.GetById(reservation.AccommodationId) : null;
-         
-
-
             return new OwnerReviewViewModel
             {
                 Id = review.Id,

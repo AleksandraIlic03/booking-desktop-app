@@ -8,13 +8,13 @@ using System.Threading.Tasks;
 
 namespace BookingApp.Service.OwnerService
 {
-    internal class AccommodationNavigationService
+    internal class NavigationService
     {
 
         private readonly MobileHostWindow _hostWindow;
         private readonly User _user;
 
-        public AccommodationNavigationService(User user, MobileHostWindow hostWindow)
+        public NavigationService(User user, MobileHostWindow hostWindow)
         {
             _user = user;
             _hostWindow = hostWindow;

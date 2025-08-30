@@ -20,22 +20,18 @@ namespace BookingApp.Repository.OwnerRepository
     {
 
         private const string FilePath = "../../../Resources/Data/reschedule_requests.csv";
-
         private readonly Serializer<RescheduleRequest> _serializer;
         private List<RescheduleRequest> _requests;
-
         public RescheduleRequestRepository()
         {
             _serializer = new Serializer<RescheduleRequest>();
             _requests = _serializer.FromCSV(FilePath);
         }
-
         public List<RescheduleRequest> GetAll()
         {
             _requests = _serializer.FromCSV(FilePath);
             return _requests;
         }
-
         public RescheduleRequest Save(RescheduleRequest request)
         {
             request.RequestId = NextId();
@@ -44,7 +40,6 @@ namespace BookingApp.Repository.OwnerRepository
             _serializer.ToCSV(FilePath, _requests);
             return request;
         }
-
         public RescheduleRequest Update(RescheduleRequest request)
         {
             _requests = _serializer.FromCSV(FilePath);
@@ -58,24 +53,6 @@ namespace BookingApp.Repository.OwnerRepository
             }
             return request;
         }
-
-        public void Delete(RescheduleRequest request)
-        {
-            _requests = _serializer.FromCSV(FilePath);
-            var found = _requests.Find(r => r.RequestId == request.RequestId);
-            if (found != null)
-            {
-                _requests.Remove(found);
-                _serializer.ToCSV(FilePath, _requests);
-            }
-        }
-
-        public RescheduleRequest GetById(int requestId)
-        {
-            _requests = _serializer.FromCSV(FilePath);
-            return _requests.FirstOrDefault(r => r.RequestId == requestId);
-        }
-
         public List<RescheduleRequest> GetByOwnerId(int ownerId)
         {
 
@@ -88,7 +65,6 @@ namespace BookingApp.Repository.OwnerRepository
                 return accommodation != null && accommodation.OwnerId == ownerId;
             }).ToList();
         }
-
         private int NextId()
         {
             _requests = _serializer.FromCSV(FilePath);
@@ -96,8 +72,6 @@ namespace BookingApp.Repository.OwnerRepository
                 return 1;
             return _requests.Max(r => r.RequestId) + 1;
         }
-
-
         public bool AreDatesAvailable(int accommodationId, DateTime newStartDate, DateTime newEndDate, int? excludeReservationId = null)
         {
             var reservationRepo = new ReservationRepository();
@@ -116,11 +90,8 @@ namespace BookingApp.Repository.OwnerRepository
                     }
                 }
             }
-            return true; // Datumi slobodni
+            return true; 
         }
-
-
-
         public List<RescheduleRequest> GetRequestsFromLastMonth()
         {
             DateTime cutoffDate = DateTime.Now.AddMonths(-1);
@@ -149,8 +120,6 @@ namespace BookingApp.Repository.OwnerRepository
             request.OwnerComment = "";
             Update(request);
         }
-
-
 
     }
 }

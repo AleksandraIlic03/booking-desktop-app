@@ -11,13 +11,11 @@ namespace BookingApp.Service.OwnerService
 {
     internal class SidebarService
     {
-        private readonly FrameworkElement _sidebar; // bilo koji UI element
-
+        private readonly FrameworkElement _sidebar;
         public SidebarService(FrameworkElement sidebar)
         {
             _sidebar = sidebar;
         }
-
         public void Show()
         {
             _sidebar.Visibility = Visibility.Visible;
@@ -33,7 +31,6 @@ namespace BookingApp.Service.OwnerService
             var transform = _sidebar.RenderTransform as TranslateTransform;
             transform?.BeginAnimation(System.Windows.Media.TranslateTransform.XProperty, animation);
         }
-
         public void Hide()
         {
             _sidebar.Visibility = Visibility.Collapsed;
