@@ -83,9 +83,11 @@ namespace BookingApp.View
         {
             OpenFileDialog dlg = new OpenFileDialog();
             dlg.Filter = "Image Files|*.jpg;*.jpeg;*.png;*.bmp";
+            dlg.Multiselect = true;
             if (dlg.ShowDialog() == true)
             {
-                PicturePathBox.Text = dlg.FileName;
+                string selectedFilesText = string.Join(";", dlg.FileNames);
+                PicturePathBox.Text = selectedFilesText;
             }
         }
 
@@ -93,36 +95,8 @@ namespace BookingApp.View
         {
             string comments = CommentsBox.Text;
             string picturePath = PicturePathBox.Text;
-            /*
-            // Go "up" from /bin/Debug to project root
-            string projectRoot = Directory.GetParent(AppDomain.CurrentDomain.BaseDirectory).Parent.Parent.FullName;
 
-            // Project Images folder
-            string imagesFolder = System.IO.Path.Combine(projectRoot, "Resources", "Images");
-            Directory.CreateDirectory(imagesFolder);
-
-            // Copy image into the project Images folder
-            string fileName = System.IO.Path.GetFileName(picturePath);
-            string destPath = System.IO.Path.Combine(imagesFolder, fileName);
-            File.Copy(picturePath, destPath, overwrite: true);
-
-
-            // Save relative path for later
-            string relativePath = System.IO.Path.Combine("Resources", "Images", fileName);
-            */
-            string relativePath = string.Empty;
-            var HostAttendance = SelectedTourExecution.Tourists.FirstOrDefault(); // Assuming the first tourist is the host
-            bool isHostPresent = false;
-            foreach (var touristAttendance in SelectedTourExecution.TouristAttendances)
-            {
-                    if (touristAttendance.Tourist.Id == HostAttendance?.Id)
-                    {
-                        isHostPresent = true;
-                        break;
-                    }
-            }
-
-            if (!isHostPresent)
+            if (!IsHostPresent())
             {
                 MessageBox.Show("You cannot submit a review if you didn't come to the tour!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
@@ -130,7 +104,7 @@ namespace BookingApp.View
             {
                 TourReview review = new TourReview(SelectedTourExecution.Id, SelectedTourExecution.TouristAttendances.First().Tourist,
                     SelectedTourExecution.TouristAttendances.First().JoinedAt, Ratings["Guide knowledge"],
-                    Ratings["Guide language"], Ratings["Tour likeability"], comments,relativePath, true);
+                    Ratings["Guide language"], Ratings["Tour likeability"], comments,picturePath, true);
 
                 _repository.Save(review);
 
@@ -138,6 +112,19 @@ namespace BookingApp.View
             }
 
             Close();
+        }
+
+        private bool IsHostPresent()
+        {
+            var HostAttendance = SelectedTourExecution.Tourists.FirstOrDefault(); // Assuming the first tourist is the host
+            foreach (var touristAttendance in SelectedTourExecution.TouristAttendances)
+            {
+                if (touristAttendance.Tourist.Id == HostAttendance?.Id)
+                {
+                    return true;
+                }
+            }
+            return false;
         }
 
         private void OnPropertyChanged([CallerMemberName] string propertyName = null)
