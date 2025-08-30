@@ -1,0 +1,118 @@
+﻿using BookingApp.Model;
+using BookingApp.Model.TouristModel;
+using BookingApp.Repository.TouristRepository;
+using System;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Globalization;
+using System.Linq;
+using System.Runtime.CompilerServices;
+using System.Windows;
+
+namespace BookingApp.ViewModels.TouristViewModel
+{
+    public class SpecialRequestFormViewModel : INotifyPropertyChanged
+    {
+        private readonly SpecialTourRequestRepository _repository = new();
+        public User LoggedInUser { get; }
+        public ObservableCollection<TouristInfo> Tourists { get; } = new();
+
+        public ObservableCollection<CultureInfo> Languages { get; }
+
+        public SpecialRequestFormViewModel(User user)
+        {
+            LoggedInUser = user;
+            Languages = new ObservableCollection<CultureInfo>(
+                CultureInfo.GetCultures(CultureTypes.SpecificCultures));
+            EarliestDate = DateTime.Now;
+            LatestDate = DateTime.Now;
+        }
+
+        private string _city;
+        public string City { get => _city; set { _city = value; OnPropertyChanged(); } }
+
+        private string _country;
+        public string Country { get => _country; set { _country = value; OnPropertyChanged(); } }
+
+        private CultureInfo _selectedLanguage;
+        public CultureInfo SelectedLanguage { get => _selectedLanguage; set { _selectedLanguage = value; OnPropertyChanged(); } }
+
+        private string _description;
+        public string Description { get => _description; set { _description = value; OnPropertyChanged(); } }
+
+        public DateTime EarliestDate { get; set; }
+        public DateTime LatestDate { get; set; }
+
+        private string _firstName;
+        public string FirstName { get => _firstName; set { _firstName = value; OnPropertyChanged(); } }
+
+        private string _lastName;
+        public string LastName { get => _lastName; set { _lastName = value; OnPropertyChanged(); } }
+
+        private string _phoneNumber;
+        public string PhoneNumber { get => _phoneNumber; set { _phoneNumber = value; OnPropertyChanged(); } }
+
+        private string _age;
+        public string Age { get => _age; set { _age = value; OnPropertyChanged(); } }
+
+        private TouristInfo _selectedTourist;
+        public TouristInfo SelectedTourist { get => _selectedTourist; set { _selectedTourist = value; OnPropertyChanged(); } }
+
+        public void AddTourist()
+        {
+            if (string.IsNullOrWhiteSpace(FirstName) || string.IsNullOrWhiteSpace(LastName) ||
+                string.IsNullOrWhiteSpace(PhoneNumber) || string.IsNullOrWhiteSpace(Age))
+            {
+                MessageBox.Show("Please fill in all fields.", "Warning", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            if (!long.TryParse(PhoneNumber, out _) || !int.TryParse(Age, out _))
+            {
+                MessageBox.Show("Phone number and age must be numeric.", "Invalid Input", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            Tourists.Add(new TouristInfo(FirstName, LastName, PhoneNumber, Age));
+            FirstName = LastName = PhoneNumber = Age = string.Empty;
+        }
+
+        public void RemoveTourist()
+        {
+            if (SelectedTourist != null)
+                Tourists.Remove(SelectedTourist);
+            else
+                MessageBox.Show("Please select a tourist to remove.", "No Selection", MessageBoxButton.OK, MessageBoxImage.Warning);
+        }
+
+        public void ReserveTour(Window owner)
+        {
+            if (string.IsNullOrWhiteSpace(City) || string.IsNullOrWhiteSpace(Country) ||
+                string.IsNullOrWhiteSpace(Description) || SelectedLanguage == null)
+            {
+                MessageBox.Show("Please fill in all required fields.");
+                return;
+            }
+            if (Tourists.Count == 0)
+            {
+                MessageBox.Show("Please add at least one tourist.");
+                return;
+            }
+
+            var reservation = new SpecialTourRequest(
+                new Location(City, Country),
+                Description,
+                SelectedLanguage,
+                Tourists.ToList(),
+                EarliestDate,
+                LatestDate);
+
+            _repository.Save(reservation);
+            MessageBox.Show("Tour reserved successfully!");
+        }
+
+        public event PropertyChangedEventHandler PropertyChanged;
+        private void OnPropertyChanged([CallerMemberName] string n = "") =>
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(n));
+    }
+}

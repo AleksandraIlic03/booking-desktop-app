@@ -67,8 +67,4 @@
       <Generator>MSBuild:Compile</Generator>
     </None>
   </ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="Service\TouristService\" />
-  </ItemGroup>
 </Project>

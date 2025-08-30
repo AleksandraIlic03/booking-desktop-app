@@ -51,5 +51,16 @@ namespace BookingApp.Repository.TouristRepository
         {
             return _reservations.Where(r => r.TourId == tourId).ToList();
         }
+
+        public void Delete(TourReservation reservation)
+        {
+            _reservations = _serializer.FromCSV(FilePath);
+            TourReservation found = _reservations.Find(a => a.Id == reservation.Id);
+            if (found != null)
+            {
+                _reservations.Remove(found);
+                _serializer.ToCSV(FilePath, _reservations);
+            }
+        }
     }
 }

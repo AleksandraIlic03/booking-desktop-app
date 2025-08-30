@@ -79,12 +79,12 @@
 
             <!-- Comments -->
             <TextBlock Text="Leave any additional comments:" Margin="0,15,0,5"/>
-            <TextBox Name="CommentsBox" AcceptsReturn="True" Height="100" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"/>
+            <TextBox Name="CommentsBox" AcceptsReturn="True" Height="72" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"/>
 
             <!-- Upload picture -->
             <StackPanel Orientation="Horizontal" Margin="0,15,0,0" VerticalAlignment="Center">
-                <TextBox Name="PicturePathBox" Width="200" IsReadOnly="True"/>
-                <Button Content="Browse..." Width="80" Margin="5,0,0,0" Click="Browse_Click"/>
+                <TextBox Name="PicturePathBox" Width="260" IsReadOnly="True" Height="41" AcceptsReturn="True" HorizontalScrollBarVisibility="Auto"/>
+                <Button Content="Browse..." Width="80" Height="20" Margin="5,0,0,0" Click="Browse_Click"/>
             </StackPanel>
 
             <!-- Submit -->

@@ -65,8 +65,7 @@
                 Click="Reset_Click"/>
         </Grid>
 
-        <DataGrid Grid.Row="1" x:Name="TourDisplay" ItemsSource="{Binding Tours}"
-            SelectedItem="{Binding Path=SelectedTour}"
+        <DataGrid Grid.Row="1" x:Name="TourDisplay" ItemsSource="{Binding FilteredTours}"
             IsReadOnly="True" SelectionMode="Single" 
             AutoGenerateColumns="False" HeadersVisibility="Column" FontSize="16">
             <DataGrid.Columns>
