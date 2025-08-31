@@ -34,6 +34,20 @@ namespace BookingApp.Repository.TouristRepository
             return reservation;
         }
 
+        public void Update(SpecialTourRequest reservation)
+        {
+            _special_requests = _serializer.FromCSV(FilePath);
+            for (int i = 0; i < _special_requests.Count; i++)
+            {
+                if (_special_requests[i].Id == reservation.Id)
+                {
+                    _special_requests[i] = reservation;
+                    break;
+                }
+            }
+            _serializer.ToCSV(FilePath, _special_requests);
+        }
+
         public int NextId()
         {
             _special_requests = _serializer.FromCSV(FilePath);

@@ -36,6 +36,7 @@ namespace BookingApp.View.TouristView
             DataContext = this;
             Title = "Special Tour Requests";
             SpecialRequests = new ObservableCollection<SpecialTourRequest>(_repository.GetAll());
+            UpdateRequests();
             LoggedInUser = user;
         }
 
@@ -57,6 +58,20 @@ namespace BookingApp.View.TouristView
             SpecialRequestForm specialRequestForm = new SpecialRequestForm(LoggedInUser);
             specialRequestForm.Show();
             Close();
+        }
+
+        public void UpdateRequests()
+        {
+            SpecialRequests.Clear();
+            foreach (var request in _repository.GetAll())
+            {
+                if(request.EarliestDate <= DateTime.Now.AddHours(48) && request.Status == Model.TouristModel.RequestStatus.Pending)
+                {
+                    request.Status = Model.TouristModel.RequestStatus.Invalid;
+                    _repository.Update(request);
+                }
+                SpecialRequests.Add(request);
+            }
         }
     }
 }

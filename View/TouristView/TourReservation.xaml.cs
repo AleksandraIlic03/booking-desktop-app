@@ -28,6 +28,7 @@ namespace BookingApp.View
                 if (Owner is TourSearch parentWindow && parentWindow.DataContext is TourSearchViewModel vm)
                 {
                     vm.SearchAltTours(country, excludedTour);
+                    Close();
                 }
             });
 
