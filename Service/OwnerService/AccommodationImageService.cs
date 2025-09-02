@@ -1,11 +1,8 @@
-﻿using BookingApp.Model.OwnerModel;
+﻿using BookingApp.DTO.OwnerDTO;
 using BookingApp.Repository.OwnerRepository;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.IO;
 using System.Windows.Threading;
 
@@ -13,29 +10,8 @@ namespace BookingApp.Service.OwnerService
 {
     internal class AccommodationImageService
     {
-        string _destDirectory = "../../../Resources/Images/";
+        private readonly string _destDirectory = "../../../Resources/Images/";
         private readonly ImageRepository _imageRepository = new ImageRepository();
-        public Model.OwnerModel.Image SaveImage(string sourceFile)
-        {
-            string fileName = System.IO.Path.GetFileName(sourceFile);
-            string destPath = System.IO.Path.Combine(_destDirectory, fileName);
-
-            int counter = 1;
-            while (File.Exists(destPath))
-            {
-                string nameWithoutExt = System.IO.Path.GetFileNameWithoutExtension(fileName);
-                string ext = System.IO.Path.GetExtension(fileName);
-                destPath = System.IO.Path.Combine(_destDirectory, $"{nameWithoutExt}_{counter}{ext}");
-                counter++;
-            }
-
-            System.IO.File.Copy(sourceFile, destPath, overwrite: false);
-
-            return new Model.OwnerModel.Image
-            {
-                Path = destPath.Replace("../../../", "") // relativna putanja
-            };
-        }
         private readonly DispatcherTimer _imageTimer;
 
         public AccommodationImageService()
@@ -46,7 +22,43 @@ namespace BookingApp.Service.OwnerService
             };
         }
 
-        public void StartImageRotation(ObservableCollection<Accommodation> accommodations)
+        public ImageDTO SaveImage(string sourceFile, int accommodationId)
+        {
+            string fileName = Path.GetFileName(sourceFile);
+            string destPath = Path.Combine(_destDirectory, fileName);
+
+            int counter = 1;
+            while (File.Exists(destPath))
+            {
+                string nameWithoutExt = Path.GetFileNameWithoutExtension(fileName);
+                string ext = Path.GetExtension(fileName);
+                destPath = Path.Combine(_destDirectory, $"{nameWithoutExt}_{counter}{ext}");
+                counter++;
+            }
+
+            File.Copy(sourceFile, destPath, overwrite: false);
+
+            var image = new ImageDTO
+            {
+                Path = destPath.Replace("../../../", ""),
+                AccommodationId = accommodationId
+            };
+
+            _imageRepository.Save(new Model.OwnerModel.Image { Path = image.Path, AccommodationId = accommodationId });
+            return image;
+        }
+
+        public List<ImageDTO> SaveImages(IEnumerable<string> sourceFiles, int accommodationId)
+        {
+            var images = new List<ImageDTO>();
+            foreach (var file in sourceFiles)
+            {
+                images.Add(SaveImage(file, accommodationId));
+            }
+            return images;
+        }
+
+        public void StartImageRotation(ObservableCollection<AccommodationDTO> accommodations)
         {
             _imageTimer.Tick += (s, e) => RotateImages(accommodations);
             _imageTimer.Start();
@@ -57,7 +69,7 @@ namespace BookingApp.Service.OwnerService
             _imageTimer.Stop();
         }
 
-        private void RotateImages(ObservableCollection<Accommodation> accommodations)
+        private void RotateImages(ObservableCollection<AccommodationDTO> accommodations)
         {
             if (accommodations == null) return;
 
@@ -66,23 +78,24 @@ namespace BookingApp.Service.OwnerService
                 if (accommodation.Images != null && accommodation.Images.Count > 0)
                 {
                     accommodation.CurrentImageIndex = (accommodation.CurrentImageIndex + 1) % accommodation.Images.Count;
+                    accommodation.UpdateVisibleImages();
                 }
             }
         }
 
-        public void ShowNextImage(Accommodation accommodation)
+        public void ShowNextImage(AccommodationDTO accommodation)
         {
             if (accommodation?.Images == null || accommodation.Images.Count == 0) return;
-
             accommodation.CurrentImageIndex = (accommodation.CurrentImageIndex + 1) % accommodation.Images.Count;
+            accommodation.UpdateVisibleImages();
             RestartTimer();
         }
 
-        public void ShowPreviousImage(Accommodation accommodation)
+        public void ShowPreviousImage(AccommodationDTO accommodation)
         {
             if (accommodation?.Images == null || accommodation.Images.Count == 0) return;
-
             accommodation.CurrentImageIndex = (accommodation.CurrentImageIndex - 1 + accommodation.Images.Count) % accommodation.Images.Count;
+            accommodation.UpdateVisibleImages();
             RestartTimer();
         }
 
@@ -90,18 +103,6 @@ namespace BookingApp.Service.OwnerService
         {
             _imageTimer.Stop();
             _imageTimer.Start();
-        }
-
-        public List<Model.OwnerModel.Image> SaveImages(IEnumerable<string> sourceFiles)
-        {
-            var images = new List<Model.OwnerModel.Image>();
-            foreach (var file in sourceFiles)
-            {
-                var image = SaveImage(file);
-                images.Add(image);
-                _imageRepository.Save(image);
-            }
-            return images;
         }
     }
 }

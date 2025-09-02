@@ -11,6 +11,7 @@ using BookingApp.Model;
 using BookingApp.Service.OwnerService;
 using BookingApp.Model.GuestModel;
 using BookingApp.Model.OwnerModel;
+using System.Linq;
 
 namespace BookingApp.ViewModels
 {
@@ -30,8 +31,9 @@ namespace BookingApp.ViewModels
                 OnPropertyChanged(nameof(SelectedReview));
             }
         }
-        public ObservableCollection<Model.OwnerModel.Image> SelectedImages { get; set; } = new ObservableCollection<Model.OwnerModel.Image>();
-        public ObservableCollection<Model.OwnerModel.Image> ImagePaths { get; set; } = new ObservableCollection<Model.OwnerModel.Image>();
+
+        public ObservableCollection<Image> SelectedImages { get; set; } = new ObservableCollection<Image>();
+        public ObservableCollection<Image> ImagePaths { get; set; } = new ObservableCollection<Image>();
         public AccommodationReservationDTO SelectedReservation { get; set; }
 
         public event PropertyChangedEventHandler PropertyChanged;
@@ -49,6 +51,7 @@ namespace BookingApp.ViewModels
                 }
             }
         }
+
         public LeaveReviewViewModel(User user, int reservationId)
         {
             SelectedReview = new OwnerReviewDTO();
@@ -65,44 +68,53 @@ namespace BookingApp.ViewModels
                 SelectedReview.HostBehaviorRating = int.TryParse(p?.ToString(), out var r) ? r : 0;
                 SelectedReview = SelectedReview;
             });
+
             LoadData(reservationId);
         }
-        private void LoadData(int _reservationId)
+
+        private void LoadData(int reservationId)
         {
-            var reservation = _reservationService.GetReservationById(_reservationId);
+            var reservation = _reservationService.GetReservationById(reservationId);
             var accommodation = _reservationService.GetAccommodatioById(reservation.AccommodationId);
 
             SelectedReservation = AccommodationReservationDTO.From(reservation, accommodation);
-            SelectedReview.ReservationId = _reservationId;
+            SelectedReview.ReservationId = reservationId;
             SelectedReview.OwnerId = accommodation.OwnerId;
         }
+
         public string ReservationDateRange =>
             SelectedReservation == null ? string.Empty :
             $"{SelectedReservation.StartDate:dd.MM.yyyy} - {SelectedReservation.EndDate:dd.MM.yyyy}";
+
         public ICommand SubmitReviewCommand => new RelayCommand<object>(_ => SubmitReview());
         public ICommand CancelCommand => new RelayCommand<object>(_ => ResetForm());
         public ICommand SelectImagesCommand => new RelayCommand<object>(_ => SelectImages());
         public ICommand SetCleanlinessRatingCommand { get; }
         public ICommand SetHostBehaviorRatingCommand { get; }
+
         private void SubmitReview()
         {
             if (SelectedReview.CleanlinessRating == 0 || SelectedReview.HostBehaviorRating == 0)
             {
-                StatusMessage = "Plase rate a Cleanliness and HostBehavior";
+                StatusMessage = "Please rate Cleanliness and HostBehavior";
                 return;
             }
-            SelectedReview.Images = new List<Model.OwnerModel.Image>(ImagePaths);
+
+            SelectedReview.Images = new List<Image>(ImagePaths);
+
             try
             {
                 _ownerReviewService.AddRating(SelectedReview);
                 StatusMessage = "Review submitted successfully ✔";
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                StatusMessage = $"Already submited review";
+                StatusMessage = "Already submitted review";
             }
+
             ResetForm();
         }
+
         public void ResetForm()
         {
             SelectedReview.CleanlinessRating = 0;
@@ -115,7 +127,7 @@ namespace BookingApp.ViewModels
 
         private void SelectImages()
         {
-            var dialog = new OpenFileDialog
+            var dialog = new Microsoft.Win32.OpenFileDialog
             {
                 Filter = "Image Files (*.png;*.jpg;*.jpeg)|*.png;*.jpg;*.jpeg",
                 Multiselect = true
@@ -123,15 +135,26 @@ namespace BookingApp.ViewModels
 
             if (dialog.ShowDialog() != true) return;
 
-            var newImages = _imageService.SaveImages(dialog.FileNames);
+          
+            var imageDTOs = _imageService.SaveImages(dialog.FileNames, SelectedReservation.Accommodation.Id);
+
+            var newImages = imageDTOs.Select(dto => new Image
+            {
+                Id = dto.Id,
+                Path = dto.Path
+            }).ToList();
 
             foreach (var img in newImages)
             {
                 ImagePaths.Add(img);
                 SelectedImages.Add(img);
             }
-            SelectedReview.Images = new List<Model.OwnerModel.Image>(ImagePaths);
+
+            SelectedReview.Images = new List<Image>(ImagePaths);
         }
+
+
+
         protected void OnPropertyChanged(string propertyName)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
