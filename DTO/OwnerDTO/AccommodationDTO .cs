@@ -14,9 +14,34 @@ public class AccommodationDTO : INotifyPropertyChanged
     public string Name { get; set; }
     public string City { get; set; }
     public string Country { get; set; }
-    public string TypeName { get; set; }
+    private LocationDTO _location = new LocationDTO();
+    public LocationDTO Location
+    {
+        get => _location;
+        set
+        {
+            if (_location != value)
+            {
+                _location = value;
+                OnPropertyChanged(nameof(Location)); 
+            }
+        }
+    }
+    private AccommodationTypeDTO _type = new AccommodationTypeDTO();
+    public AccommodationTypeDTO Type
+    {
+        get => _type;
+        set
+        {
+            if (_type != value)
+            {
+                _type = value;
+                OnPropertyChanged(nameof(Type)); 
+            }
+        }
+    }
+    public string[] ImagePaths { get; set; } = new string[0];
     public List<ImageDTO> Images { get; set; } = new List<ImageDTO>();
-
     private int _currentImageIndex;
     public int CurrentImageIndex
     {
@@ -29,10 +54,26 @@ public class AccommodationDTO : INotifyPropertyChanged
             UpdateVisibleImages();
         }
     }
-
+    private int _maxGuests;
+    public int MaxGuests
+    {
+        get => _maxGuests;
+        set { _maxGuests = value; OnPropertyChanged(nameof(MaxGuests)); }
+    }
+    private int _minDays;
+    public int MinDays
+    {
+        get => _minDays;
+        set { _minDays = value; OnPropertyChanged(nameof(MinDays)); }
+    }
+    private int _cancelDeadline;
+    public int CancelDeadline
+    {
+        get => _cancelDeadline;
+        set { _cancelDeadline = value; OnPropertyChanged(nameof(CancelDeadline)); }
+    }
     public ObservableCollection<string> VisibleImages { get; set; } = new ObservableCollection<string>();
     public ImageDTO CurrentImage => Images != null && Images.Count > 0 && CurrentImageIndex < Images.Count ? Images[CurrentImageIndex] : null;
-
     public void UpdateVisibleImages()
     {
         VisibleImages.Clear();
@@ -41,10 +82,8 @@ public class AccommodationDTO : INotifyPropertyChanged
             VisibleImages.Add(image.Path);
         }
     }
-
     public event PropertyChangedEventHandler PropertyChanged;
     protected void OnPropertyChanged(string name) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
-
     public BitmapImage CurrentBitmapImage
     {
         get

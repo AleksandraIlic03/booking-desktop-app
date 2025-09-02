@@ -22,24 +22,12 @@ namespace BookingApp.DTO.OwnerDTO
                 OnPropertyChanged(nameof(Name));
             }
         }
-
-        
         public static AccommodationTypeDTO FromModel(AccommodationType type)
         {
             return new AccommodationTypeDTO
             {
                 Id = type.Id,
                 Name = type.Name
-            };
-        }
-
-      
-        public AccommodationType ToModel()
-        {
-            return new AccommodationType
-            {
-                Id = this.Id,
-                Name = this.Name
             };
         }
 

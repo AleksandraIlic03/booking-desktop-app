@@ -1,6 +1,7 @@
 ﻿using BookingApp.DTO;
 using BookingApp.DTO.OwnerDTO;
 using BookingApp.Model;
+using BookingApp.Model.OwnerModel;
 using BookingApp.Repository.OwnerRepository;
 using BookingApp.Service.OwnerService;
 using System;
@@ -40,33 +41,36 @@ namespace BookingApp.View
                 { "Suggestions",()=>{} },
                 { "GeneratePdf",()=>{} }
             };
-
             LoadAccommodations();
             _service.Images.StartImageRotation(_accommodations);
         }
         private void LoadAccommodations()
         {
             var accommodations = accommodationRepository.GetByOwnerId(_user.Id);
-            var dtoList = accommodations.Select(a =>
-            {
-                var images = imageRepository.GetByAccommodationId(a.Id).Select(img => new ImageDTO { Id = img.Id, Path = img.Path }) .ToList();
-                var dto = new AccommodationDTO
-                {
-                    Id = a.Id,
-                    Name = a.Name,
-                    City = a.Location?.City,
-                    Country = a.Location?.Country,
-                    TypeName = a.Type?.Name,
-                    Images = images,
-                    CurrentImageIndex = 0
-                };
-                dto.UpdateVisibleImages();
-                return dto;
-            }).ToList();
+            var dtoList = accommodations.Select(ToAccommodationDTO).ToList();
             _accommodations = new ObservableCollection<AccommodationDTO>(dtoList);
             AccommodationListPanel.ItemsSource = _accommodations;
         }
-
+        private AccommodationDTO ToAccommodationDTO(Accommodation a)
+        {
+            var images = imageRepository
+                .GetByAccommodationId(a.Id)
+                .Select(img => new ImageDTO { Id = img.Id, Path = img.Path })
+                .ToList();
+            var dto = new AccommodationDTO
+            {
+                Id = a.Id,
+                Name = a.Name,
+                Location = LocationDTO.FromModel(a.Location),
+                Type = AccommodationTypeDTO.FromModel(a.Type),
+                MaxGuests = a.MaxGuests,
+                MinDays = a.MinReservationDays,
+                CancelDeadline = a.CancellationDeadLineDays,
+                Images = images
+            };
+            dto.UpdateVisibleImages();
+            return dto;
+        }
         private void DeleteAccommodation_Click(object sender, RoutedEventArgs e)
         {
             var a = (sender as Button)?.DataContext as AccommodationDTO;

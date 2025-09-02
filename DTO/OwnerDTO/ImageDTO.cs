@@ -31,28 +31,6 @@ namespace BookingApp.DTO.OwnerDTO
             set { _accommodationId = value; OnPropertyChanged(nameof(AccommodationId)); }
         }
 
-       
-        public static ImageDTO FromModel(Image image)
-        {
-            return new ImageDTO
-            {
-                Id = image.Id,
-                Path = image.Path,
-                AccommodationId = image.AccommodationId
-            };
-        }
-
-       
-        public Image ToModel()
-        {
-            return new Image
-            {
-                Id = this.Id,
-                Path = this.Path,
-                AccommodationId = this.AccommodationId
-            };
-        }
-
         public event PropertyChangedEventHandler PropertyChanged;
         protected void OnPropertyChanged(string propertyName)
         {

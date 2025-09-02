@@ -24,10 +24,5 @@ namespace BookingApp.Service.OwnerService
 
             return true;
         }
-
-        public int ParseCancelDeadline(string text)
-        {
-            return int.TryParse(text, out int days) && days >= 1 ? days : 1;
-        }
     }
 }
