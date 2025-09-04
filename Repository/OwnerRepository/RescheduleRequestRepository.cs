@@ -97,7 +97,6 @@ namespace BookingApp.Repository.OwnerRepository
             DateTime cutoffDate = DateTime.Now.AddMonths(-1);
             return GetAll().Where(r => r.RequestDate >= cutoffDate).ToList();
         }
-
         public List<RescheduleRequest> GetRequestByGuestId(int guestId)
         {
             return _requests.Where(r => r.GuestId == guestId)

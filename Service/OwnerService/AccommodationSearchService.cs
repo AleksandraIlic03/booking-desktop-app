@@ -10,23 +10,18 @@ namespace BookingApp.Service.OwnerService
     internal class AccommodationSearchService
     {
 
-        public IEnumerable<Accommodation> FilterAccommodations(IEnumerable<Accommodation> accommodations, string query)
+        public IEnumerable<AccommodationDTO> FilterAccommodations(IEnumerable<AccommodationDTO> accommodations, string query)
         {
-            if (accommodations == null) return new List<Accommodation>();
-            if (string.IsNullOrWhiteSpace(query) || query.ToLower() == "pretraži...")
-                return accommodations;
+            if (accommodations == null) return new List<AccommodationDTO>();
+            if (string.IsNullOrWhiteSpace(query) || query.ToLower() == "pretraži...") return accommodations;
 
             query = query.ToLower();
-
             return accommodations.Where(a =>
-            {
-                string name = a.Name?.ToLower() ?? "";
-                string city = a.Location?.City?.ToLower() ?? "";
-                string combined = $"{name} {city}";
-
-                return name.Contains(query) || combined.Contains(query);
-            }).ToList();
+                (a.Name?.ToLower() ?? "").Contains(query) ||
+                ($"{a.Name} {a.City}".ToLower().Contains(query))
+            ).ToList();
         }
+
 
     }
 }

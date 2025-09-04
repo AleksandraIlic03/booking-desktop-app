@@ -13,6 +13,7 @@ using System.Windows.Media;
 using ModelImage = BookingApp.Model.OwnerModel.Image;
 using BookingApp.ViewModels.OwnerViewModels;
 using BookingApp.Service.OwnerService;
+using BookingApp.DTO.OwnerDTO;
 
 namespace BookingApp.View
 {
@@ -116,18 +117,22 @@ namespace BookingApp.View
         {
             var vm = DataContext as RegisterAccommodationViewModel;
             if (vm == null) return;
-            if (!vm.Submit(NameBox.Text, CityBox.Text, CountryBox.Text,
-                           MaxGuestsBox.Text, MinDaysBox.Text, CancelDeadlineBox.Text,
-                           ApartmentRadio.IsChecked == true,
-                           HouseRadio.IsChecked == true,
-                           CabinRadio.IsChecked == true,
-                           ImagesBox.Text,
-                           out string errorMessage))
+            var dto = new AccommodationDTO
             {
-                MessageBox.Show(errorMessage, "Greška", MessageBoxButton.OK, MessageBoxImage.Warning);
-                return;
-            }
-            MessageBox.Show("Smeštaj uspešno dodat!");
+                Name = NameBox.Text,
+                City = CityBox.Text,
+                Country = CountryBox.Text,
+                MaxGuests = int.TryParse(MaxGuestsBox.Text, out int mg) ? mg : 0,
+                MinDays = int.TryParse(MinDaysBox.Text, out int md) ? md : 0,
+                CancelDeadline = int.TryParse(CancelDeadlineBox.Text, out int cd) ? cd : 1,
+                Type = new AccommodationTypeDTO
+                {
+                    Name = ApartmentRadio.IsChecked == true ? "Apartman" :
+                           HouseRadio.IsChecked == true ? "Kuća" : "Koliba"
+                },
+                ImagePaths = ImagesBox.Text.Split(',').Select(p => p.Trim()).ToArray()
+            };
+            vm.Submit(dto, out _); 
             _hostWindow.MainContent.Content = new AccommodationView(_user, _hostWindow);
         }
     }

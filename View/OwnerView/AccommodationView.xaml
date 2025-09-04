@@ -110,9 +110,9 @@
 
                         <StackPanel Orientation="Horizontal" Margin="0,3,0,0">
                             <TextBlock Text="📅 Min dana: " Foreground="White"/>
-                            <TextBlock Text="{Binding MinReservationDays}" Foreground="White" Margin="5,0,10,0"/>
+                            <TextBlock Text="{Binding MinDays}" Foreground="White" Margin="5,0,10,0"/>
                             <TextBlock Text="⏳ Otkazivanje: " Foreground="White"/>
-                            <TextBlock Text="{Binding CancellationDeadLineDays}" Foreground="White"/>
+                            <TextBlock Text="{Binding CancelDeadline}" Foreground="White"/>
                         </StackPanel>
                     </StackPanel>
                 </Border>
