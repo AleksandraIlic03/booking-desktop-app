@@ -59,45 +59,32 @@ namespace BookingApp.Service.OwnerService
         }
         public void SaveGuestRating(User owner, ReservationDTO dto)
         {
-            if (dto.Cleanliness < 1 || dto.Cleanliness > 5 ||
-                dto.RuleRespect < 1 || dto.RuleRespect > 5)
+            if (dto.Cleanliness < 1 || dto.Cleanliness > 5 || dto.RuleRespect < 1 || dto.RuleRespect > 5)
                 throw new Exception("Ocene moraju biti u rasponu 1-5.");
-            dto.Comment = string.IsNullOrWhiteSpace(dto.Comment) || dto.Comment == "Komentar"
-                            ? "" : dto.Comment.Trim();
-            var existing = _guestRatingRepo.GetAll()
-                .FirstOrDefault(gr => gr.StayId == dto.Id && gr.RaterID == owner.Id);
-            if (existing == null)
-            {
-                var rating = new GuestRating
+            dto.Comment = string.IsNullOrWhiteSpace(dto.Comment) || dto.Comment == "Komentar" ? "" : dto.Comment.Trim();
+            var rating = _guestRatingRepo.GetAll().FirstOrDefault(gr => gr.StayId == dto.Id && gr.RaterID == owner.Id)
+                ?? new GuestRating
                 {
                     RaterID = owner.Id,
                     GuestID = dto.GuestId,
                     AccommodationId = _accommodationRepo.GetIdByName(dto.AccommodationName),
-                    Cleanliness = dto.Cleanliness,
-                    RuleRespect = dto.RuleRespect,
-                    Comment = dto.Comment,
-                    RatingDate = DateTime.Now,
-                    DeadlineDate = dto.EndDate.AddDays(5),
                     StayId = dto.Id
                 };
+            rating.Cleanliness = dto.Cleanliness;
+            rating.RuleRespect = dto.RuleRespect;
+            rating.Comment = dto.Comment;
+            rating.RatingDate = DateTime.Now;
+            rating.DeadlineDate = dto.EndDate.AddDays(5);
+            if (rating.Id == 0) 
                 _guestRatingRepo.Save(rating);
-            }
             else
-            {
-                existing.Cleanliness = dto.Cleanliness;
-                existing.RuleRespect = dto.RuleRespect;
-                existing.Comment = dto.Comment;
-                existing.RatingDate = DateTime.Now;
-                existing.DeadlineDate = dto.EndDate.AddDays(5);
-                _guestRatingRepo.Update(existing);
-            }
+                _guestRatingRepo.Update(rating);
             var reservation = _reservationRepo.GetById(dto.Id);
-            if (reservation != null)
-            {
-                reservation.IsReviewedByOwner = true;
-                _reservationRepo.Update(reservation);
-            }
+            if (reservation == null) return;
+            reservation.IsReviewedByOwner = true;
+            _reservationRepo.Update(reservation);
         }
+
         private ReservationDTO MapToDTO(Reservation r)
         {
             var guest = _userRepo.GetById(r.GuestId);

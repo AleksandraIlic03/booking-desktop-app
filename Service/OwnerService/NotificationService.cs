@@ -1,14 +1,14 @@
-﻿using BookingApp.Model.OwnerModel;
-using BookingApp.Model.GuestModel;
+﻿using BookingApp.Model; // ovde ti je ReservationDTO
 using BookingApp.Repository;
 using BookingApp.Repository.GuestRepository;
+using BookingApp.Repository.OwnerRepository;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using BookingApp.Repository.OwnerRepository;
+
 namespace BookingApp.Service.OwnerService
 {
     internal class NotificationService
@@ -17,20 +17,19 @@ namespace BookingApp.Service.OwnerService
         private bool _isMouseOverToast = false;
         public event Action<string>? OnShowToast;
         public event Action? OnHideToast;
-        private readonly int _displayDurationMs = 7000; 
-        private readonly int _hoverDelayMs = 2000;     
+        private readonly int _displayDurationMs = 7000;
+        private readonly int _hoverDelayMs = 2000;
         public void SetMouseOver(bool isOver)
         {
             _isMouseOverToast = isOver;
-
             if (!isOver)
-            {           
+            {
                 _hideToastCts?.Cancel();
                 _hideToastCts = new CancellationTokenSource();
                 _ = HideToastAfterHoverDelayAsync(_hideToastCts.Token);
             }
             else
-            {           
+            {
                 _hideToastCts?.Cancel();
             }
         }
@@ -52,20 +51,21 @@ namespace BookingApp.Service.OwnerService
         private async Task HideToastAfterHoverDelayAsync(CancellationToken token)
         {
             try
-            {          
+            {
                 await Task.Delay(_hoverDelayMs, token);
                 if (!_isMouseOverToast)
                     OnHideToast?.Invoke();
             }
             catch (TaskCanceledException) { }
         }
-        public string BuildUnratedGuestsMessage(List<Reservation> ungraded)
+        public string BuildUnratedGuestsMessage(List<ReservationDTO> ungraded)
         {
             var now = DateTime.Now;
             var groupByDaysLeft = ungraded
                 .GroupBy(s => 5 - (int)(now - s.EndDate).TotalDays)
                 .OrderBy(g => g.Key)
                 .ToDictionary(g => g.Key, g => g.Count());
+
             StringBuilder sb = new StringBuilder();
             sb.AppendLine($"🔔 Broj neocenjenih gostiju: {ungraded.Count}");
             foreach (var kvp in groupByDaysLeft.Where(kvp => kvp.Key == 1 || kvp.Key == 2))
@@ -75,15 +75,25 @@ namespace BookingApp.Service.OwnerService
             }
             return sb.ToString();
         }
-        public List<Reservation> GetUnratedGuestStays(int ownerId)
+        public List<ReservationDTO> GetUnratedGuestStays(int ownerId)
         {
             var reservationRepo = new ReservationRepository();
             var guestRatingRepo = new GuestRatingRepository();
+            var userRepo = new UserRepository(); 
             var now = DateTime.Now;
-            return reservationRepo.GetGuestStaysForOwner(ownerId)
-                .Where(s => !guestRatingRepo.HasRating(s.Id))
-                .Where(s => (now - s.EndDate).TotalDays <= 5 && (now - s.EndDate).TotalDays >= 0)
+            return reservationRepo
+                .GetGuestStaysForOwner(ownerId)
+                .Where(r => !guestRatingRepo.HasRating(r.Id) &&
+                            (now - r.EndDate).TotalDays >= 0 &&
+                            (now - r.EndDate).TotalDays <= 5)
+                .Select(r => new ReservationDTO
+                {
+                    Id = r.Id,
+                    GuestName = userRepo.GetById(r.GuestId).Username, 
+                    EndDate = r.EndDate
+                })
                 .ToList();
         }
+
     }
 }

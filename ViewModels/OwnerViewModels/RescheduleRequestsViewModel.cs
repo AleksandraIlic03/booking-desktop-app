@@ -7,8 +7,8 @@ using System.ComponentModel;
 using System.Linq;
 using BookingApp.Model.GuestModel;
 using BookingApp.Repository.GuestRepository;
-using BookingApp.Service.GuestService;
 using BookingApp.Service.OwnerService;
+using BookingApp.DTO.OwnerDTO;
 
 public class RescheduleRequestsViewModel : INotifyPropertyChanged
 {
@@ -16,51 +16,58 @@ public class RescheduleRequestsViewModel : INotifyPropertyChanged
     private readonly UserRepository _userRepo;
     private readonly AccommodationRepository _accommodationRepo;
     private readonly RescheduleReservationService _reservationService;
+
     public class RescheduleRequestDisplay : INotifyPropertyChanged
     {
-        public RescheduleRequest Request { get; set; }
+        public RescheduleRequestDTO RequestDTO { get; set; }
         public string GuestName { get; set; }
         public string AccommodationName { get; set; }
-        public DateTime OldStartDate => Request?.OldStartDate ?? DateTime.MinValue;
-        public DateTime OldEndDate => Request?.OldEndDate ?? DateTime.MinValue;
-        public DateTime NewStartDate => Request?.NewStartDate ?? DateTime.MinValue;
-        public DateTime NewEndDate => Request?.NewEndDate ?? DateTime.MinValue;
+        public DateTime OldStartDate => RequestDTO?.OldStartDate ?? DateTime.MinValue;
+        public DateTime OldEndDate => RequestDTO?.OldEndDate ?? DateTime.MinValue;
+        public DateTime NewStartDate => RequestDTO?.NewStartDate ?? DateTime.MinValue;
+        public DateTime NewEndDate => RequestDTO?.NewEndDate ?? DateTime.MinValue;
+
         public string OwnerComment
         {
-            get => Request?.OwnerComment;
+            get => RequestDTO?.OwnerComment;
             set
             {
-                if (Request != null && Request.OwnerComment != value)
+                if (RequestDTO != null && RequestDTO.OwnerComment != value)
                 {
-                    Request.OwnerComment = value;
+                    RequestDTO.OwnerComment = value;
                     OnPropertyChanged(nameof(OwnerComment));
                 }
             }
         }
-        public string NewDatesStatus => Request.AreNewDatesAvailable ? "Dostupno" : "Nedostupno";
-        public System.Windows.Media.Brush NewDatesStatusColor =>Request.AreNewDatesAvailable ? System.Windows.Media.Brushes.Green : System.Windows.Media.Brushes.Red;
+
+        public string NewDatesStatus => RequestDTO.AreNewDatesAvailable ? "Dostupno" : "Nedostupno";
+        public System.Windows.Media.Brush NewDatesStatusColor => RequestDTO.AreNewDatesAvailable ? System.Windows.Media.Brushes.Green : System.Windows.Media.Brushes.Red;
+
         public event PropertyChangedEventHandler PropertyChanged;
         protected void OnPropertyChanged(string name) =>
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
     }
+
     public ObservableCollection<RescheduleRequestDisplay> RescheduleRequests { get; set; }
+
     public RescheduleRequestsViewModel()
     {
         _requestRepo = new RescheduleRequestRepository();
         _userRepo = new UserRepository();
         _accommodationRepo = new AccommodationRepository();
         _reservationService = new RescheduleReservationService(new ReservationRepository());
+
         LoadRecentRequests();
     }
+
     public void LoadRecentRequests()
     {
         var recentRequests = _requestRepo.GetRequestsFromLastMonth();
-        var displayList = recentRequests
-            .Select(MapToDisplay)
-            .ToList();
+        var displayList = recentRequests.Select(MapToDisplay).ToList();
         RescheduleRequests = new ObservableCollection<RescheduleRequestDisplay>(displayList);
         OnPropertyChanged(nameof(RescheduleRequests));
     }
+
     private RescheduleRequestDisplay MapToDisplay(RescheduleRequest req)
     {
         var guest = _userRepo.GetById(req.GuestId);
@@ -71,28 +78,32 @@ public class RescheduleRequestsViewModel : INotifyPropertyChanged
             req.NewEndDate,
             req.ReservationId
         );
+
         return new RescheduleRequestDisplay
         {
-            Request = req,
+            RequestDTO = RescheduleRequestDTO.FromModel(req),
             GuestName = guest?.Username ?? "Nepoznat gost",
             AccommodationName = accommodation?.Name ?? "Nepoznato"
         };
     }
+
     public void ApproveRequest(RescheduleRequestDisplay display)
     {
         if (display == null) return;
-        _reservationService.ApplyReschedule(display.Request);
-        _reservationService.Approve(display.Request);
-        _requestRepo.Update(display.Request);
+        _reservationService.ApplyReschedule(display.RequestDTO);
+        _reservationService.Approve(display.RequestDTO);
+        _requestRepo.Update(display.RequestDTO.ToModel());
         RescheduleRequests.Remove(display);
     }
+
     public void RejectRequest(RescheduleRequestDisplay display)
     {
         if (display == null) return;
-        _reservationService.Reject(display.Request, display.Request.OwnerComment);
-        _requestRepo.Update(display.Request);
+        _reservationService.Reject(display.RequestDTO, display.RequestDTO.OwnerComment);
+        _requestRepo.Update(display.RequestDTO.ToModel());
         RescheduleRequests.Remove(display);
     }
+
     public event PropertyChangedEventHandler PropertyChanged;
     protected void OnPropertyChanged(string name) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
 }

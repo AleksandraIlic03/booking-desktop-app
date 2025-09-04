@@ -13,6 +13,9 @@ namespace BookingApp.Model
         public DateTime EndDate { get; set; }
         public string RatingDeadlineInfo { get; set; }
         public bool IsReviewedByOwner { get; set; }
+        public int AccommodationId { get; set; }
+        public int NumberOfNights { get; set; }
+        public int NumberOfGuests { get; set; }
 
         // Za ocene i komentar koje se unose u UI
         private int _cleanliness;

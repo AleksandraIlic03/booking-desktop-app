@@ -91,16 +91,15 @@ namespace BookingApp.View
             ToastNotification.Visibility = Visibility.Collapsed;
         }
         private void CloseSidebar_Click(object sender, RoutedEventArgs e) => _sidebarService.Hide();
-        private void UpdateNeocenjeniGostiCount() => NeocenjeniGostiCountTextBlock.Text = new ReservationRepository() .GetPendingReviewsByOwner(_user.Id)  .Count(r => (DateTime.Now - r.EndDate).TotalDays is >= 0 and <= 5).ToString();
-
-        private void LoadRequestCounts()  => ZahteviPomeranjeCountTextBlock.Text = new RescheduleRequestRepository()     .GetByOwnerId(_user.Id)   .Count(r => r.Status == RequestStatus.Pending).ToString();
+        private void UpdateNeocenjeniGostiCount() => NeocenjeniGostiCountTextBlock.Text = new ReservationRepository().GetPendingReviewsByOwner(_user.Id).Count(r => (DateTime.Now - r.EndDate).TotalDays is >= 0 and <= 5).ToString();
+        private void LoadRequestCounts() => ZahteviPomeranjeCountTextBlock.Text = new RescheduleRequestRepository().GetByOwnerId(_user.Id).Count(r => r.Status == RequestStatus.Pending).ToString();
         private void ShowUnratedGuestsToast()
         {
             var ungraded = _notificationService.GetUnratedGuestStays(_user.Id);
             if (!ungraded.Any()) return;
             _ = _notificationService.ShowToastAsync(_notificationService.BuildUnratedGuestsMessage(ungraded));
         }
-        private void NeocenjeniGosti_Click(object sender, RoutedEventArgs e)=> (_hostWindow as MobileHostWindow)?.NavigateTo(new GuestRatingView(_user, _hostWindow));
-        private void ZahteviPomeranje_Click(object sender, RoutedEventArgs e)=> _hostWindow.NavigateTo(new RescheduleRequestsView(_user, _hostWindow));
+        private void NeocenjeniGosti_Click(object sender, RoutedEventArgs e) => (_hostWindow as MobileHostWindow)?.NavigateTo(new GuestRatingView(_user, _hostWindow));
+        private void ZahteviPomeranje_Click(object sender, RoutedEventArgs e) => _hostWindow.NavigateTo(new RescheduleRequestsView(_user, _hostWindow));
     }
 }
