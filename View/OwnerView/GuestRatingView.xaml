@@ -152,7 +152,7 @@
     </UserControl.Resources>
 
 
-    <Grid>
+    <Grid Background="White">
 
         <!-- HEADER -->
         <Border Height="60" VerticalAlignment="Top" Grid.Row="0" Margin="0">
