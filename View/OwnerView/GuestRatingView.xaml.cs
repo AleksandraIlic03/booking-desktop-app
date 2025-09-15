@@ -3,8 +3,10 @@ using BookingApp.Service.OwnerService;
 using BookingApp.ViewModels.OwnerViewModels;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Media;
 
 namespace BookingApp.View
@@ -19,11 +21,11 @@ namespace BookingApp.View
 
         public GuestRatingView(User user, MobileHostWindow hostWindow)
         {
-            InitializeComponent(); 
-            _user = user; 
+            InitializeComponent();
+            _user = user;
             _hostWindow = hostWindow;
-            _viewModel = new GuestRatingViewModel(_user); 
-             DataContext = _viewModel;
+            _viewModel = new GuestRatingViewModel(_user);
+            DataContext = _viewModel;
             _sidebarService = new SidebarService(SidebarMenu);
             _navigationService = new NavigationService(_user, _hostWindow);
             _navigationMap = new Dictionary<string, Action>{
@@ -84,5 +86,68 @@ namespace BookingApp.View
 
         private void ShowSuccess(string msg) => MessageBox.Show(msg);
         private void ShowError(string msg) => MessageBox.Show(msg);
+
+        //dodato
+
+
+        private void CleanlinessStar_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is ToggleButton clickedStar && clickedStar.DataContext is ReservationDTO reservation)
+            {
+                int clickedRating = int.Parse(clickedStar.Tag.ToString()!);
+
+                if (reservation.Cleanliness == clickedRating)
+                    reservation.Cleanliness = 0;
+                else
+                    reservation.Cleanliness = clickedRating;
+
+                UpdateCleanlinessStars(reservation, clickedStar.Parent as Panel);
+            }
+        }
+
+        private void UpdateCleanlinessStars(ReservationDTO reservation, Panel starsPanel)
+        {
+            int rating = reservation.Cleanliness;
+
+            foreach (ToggleButton star in starsPanel.Children)
+            {
+                int starNumber = int.Parse(star.Tag.ToString()!);
+                star.IsChecked = starNumber <= rating;
+                star.Content = starNumber <= rating ? "★" : "☆";
+                star.Foreground = starNumber <= rating ? Brushes.Gold : Brushes.Gray;
+            }
+        }
+        private void RuleRespectStar_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is ToggleButton clickedStar && clickedStar.DataContext is ReservationDTO reservation)
+            {
+                int clickedRating = int.Parse(clickedStar.Tag.ToString()!);
+
+                if (reservation.RuleRespect == clickedRating)
+                    reservation.RuleRespect = 0;
+                else
+                    reservation.RuleRespect = clickedRating;
+
+                UpdateRuleRespectStars(reservation, clickedStar.Parent as Panel);
+            }
+        }
+
+
+        private void UpdateRuleRespectStars(ReservationDTO reservation, Panel starsPanel)
+        {
+            int rating = reservation.RuleRespect;
+
+            foreach (ToggleButton star in starsPanel.Children)
+            {
+                int starNumber = int.Parse(star.Tag.ToString()!);
+                star.IsChecked = starNumber <= rating;
+                star.Content = starNumber <= rating ? "★" : "☆";
+                star.Foreground = starNumber <= rating ? Brushes.Gold : Brushes.Gray;
+            }
+
+
+
+
+        }
     }
 }
