@@ -25,6 +25,7 @@ namespace BookingApp.View
         private SidebarService _sidebarService;
         private NavigationService _navigationService;
         private readonly Dictionary<string, Action> _navigationMap;
+        private NotificationBellService _notificationServiceBell;
         public RegisterAccommodationView(User user, MobileHostWindow hostWindow, Type previousView)
         {
             InitializeComponent();
@@ -53,6 +54,18 @@ namespace BookingApp.View
                 {"Menu", () => _sidebarService.Show()},
                 {"CloseSidebar", () => _sidebarService.Hide()},
             };
+
+            _notificationServiceBell = new NotificationBellService(_user.Id);
+            _notificationServiceBell.OnTotalCountChanged += count =>
+            {
+                Dispatcher.Invoke(() =>
+                {
+                    NotificationCountText.Text = count.ToString();
+                    NotificationBadge.Visibility = count > 0 ? Visibility.Visible : Visibility.Collapsed;
+                });
+            };
+            _notificationServiceBell.Refresh();
+
         }
         private void CloseSidebar_Click(object sender, RoutedEventArgs e) => _sidebarService.Hide();
         private void NavigationButton_Click(object sender, RoutedEventArgs e)
@@ -134,6 +147,24 @@ namespace BookingApp.View
             };
             vm.Submit(dto, out _); 
             _hostWindow.MainContent.Content = new AccommodationView(_user, _hostWindow);
+        }
+        private void NotificationButton_Click(object sender, RoutedEventArgs e)
+        {
+
+            (_hostWindow as MobileHostWindow)?.NavigateTo(new NotificationsView(_user, _hostWindow));
+        }
+
+        private void UpdateNotificationBadge(int count)
+        {
+            if (count > 0)
+            {
+                NotificationBadge.Visibility = Visibility.Visible;
+                NotificationCountText.Text = count.ToString();
+            }
+            else
+            {
+                NotificationBadge.Visibility = Visibility.Collapsed;
+            }
         }
     }
 }

@@ -22,6 +22,7 @@ namespace BookingApp.View
         private ObservableCollection<AccommodationDTO> _accommodations;
         private readonly AccommodationUIService _service;
         private readonly System.Collections.Generic.Dictionary<string, Action> _navigationMap;
+        private NotificationBellService _notificationBellService;
         public AccommodationView(User user, MobileHostWindow hostWindow)
         {
             InitializeComponent();
@@ -43,6 +44,18 @@ namespace BookingApp.View
             };
             LoadAccommodations();
             _service.Images.StartImageRotation(_accommodations);
+
+            _notificationBellService = new NotificationBellService(_user.Id);
+            _notificationBellService.OnTotalCountChanged += count =>
+            {
+                Dispatcher.Invoke(() =>
+                {
+                    NotificationCountText.Text = count.ToString();
+                    NotificationBadge.Visibility = count > 0 ? Visibility.Visible : Visibility.Collapsed;
+                });
+            };
+            _notificationBellService.Refresh();
+
         }
         private void LoadAccommodations()
         {
@@ -107,5 +120,27 @@ namespace BookingApp.View
                 _navigationMap[dest].Invoke();
             }
         }
+
+
+        private void NotificationButton_Click(object sender, RoutedEventArgs e)
+        {
+
+            (_hostWindow as MobileHostWindow)?.NavigateTo(new NotificationsView(_user, _hostWindow));
+        }
+
+        private void UpdateNotificationBadge(int count)
+        {
+            if (count > 0)
+            {
+                NotificationBadge.Visibility = Visibility.Visible;
+                NotificationCountText.Text = count.ToString();
+            }
+            else
+            {
+                NotificationBadge.Visibility = Visibility.Collapsed;
+            }
+        }
+
+
     }
 }

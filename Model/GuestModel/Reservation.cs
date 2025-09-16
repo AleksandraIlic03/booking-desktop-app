@@ -29,8 +29,10 @@ namespace BookingApp.Model.GuestModel
                     return "Rok za ocenjivanje je istekao.";
                 else if (daysLeft == 0)
                     return "Danas je poslednji dan za ocenjivanje!";
+                else if (daysLeft == 1)
+                    return "Rok: 1 dan";
                 else
-                    return $"Preostalo dana za ocenjivanje: {daysLeft}";
+                    return $"Rok: {daysLeft} dana";
             }
         }
 

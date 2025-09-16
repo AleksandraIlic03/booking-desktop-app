@@ -62,7 +62,10 @@ public class RescheduleRequestsViewModel : INotifyPropertyChanged
 
     public void LoadRecentRequests()
     {
-        var recentRequests = _requestRepo.GetRequestsFromLastMonth();
+        var recentRequests = _requestRepo.GetRequestsFromLastMonth()
+                     .Where(r => r.Status == RequestStatus.Pending)
+                     .ToList();
+
         var displayList = recentRequests.Select(MapToDisplay).ToList();
         RescheduleRequests = new ObservableCollection<RescheduleRequestDisplay>(displayList);
         OnPropertyChanged(nameof(RescheduleRequests));

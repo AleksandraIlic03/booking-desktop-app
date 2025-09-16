@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+               xmlns:fa="clr-namespace:FontAwesome.WPF;assembly=FontAwesome.WPF"      
              mc:Ignorable="d"
              d:DesignHeight="750" d:DesignWidth="430">
     <UserControl.Resources>
@@ -55,22 +56,7 @@
             </Style.Triggers>
         </Style>
 
-        <!-- Stil za TextBox -->
-        <Style x:Key="InputFieldStyle" TargetType="TextBox">
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="TextBox">
-                        <Border Background="White" 
-                         BorderBrush="Gray" 
-                         BorderThickness="1" 
-                         CornerRadius="8"
-                         Padding="5">
-                            <ScrollViewer x:Name="PART_ContentHost"/>
-                        </Border>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
+      
 
 
         <DropShadowEffect x:Key="DropShadowEffect" BlurRadius="12" ShadowDepth="3" Opacity="0.3" Color="#444"/>
@@ -149,82 +135,113 @@
         </Style>
 
 
+        <!-- Efekat senke -->
+        <DropShadowEffect x:Key="ShadowEffect" BlurRadius="6" ShadowDepth="2" Opacity="0.3"/>
+
+        <!-- Stil za zvezdice -->
+        <Style x:Key="StarButtonStyle" TargetType="ToggleButton">
+            <Setter Property="FontSize" Value="30"/>
+            <!-- povećaj -->
+            <Setter Property="Foreground" Value="Gray"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Margin" Value="2"/>
+            <Setter Property="Padding" Value="0"/>
+            <!-- smanji padding -->
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <Border Background="Transparent">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsChecked" Value="True">
+                    <Setter Property="Foreground" Value="Gold"/>
+                    <Setter Property="Content" Value="★"/>
+                </Trigger>
+                <Trigger Property="IsChecked" Value="False">
+                    <Setter Property="Foreground" Value="Gray"/>
+                    <Setter Property="Content" Value="☆"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+
+
+        <!-- Stil za TextBox -->
+        <Style x:Key="InputFieldStyle" TargetType="TextBox">
+            <Setter Property="BorderBrush" Value="#CCC"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="4"/>
+            <Setter Property="Background" Value="White"/>
+          
+        </Style>
+
+
+       
     </UserControl.Resources>
 
 
     <Grid>
 
         <!-- HEADER -->
-        <Border Height="60" VerticalAlignment="Top" Grid.Row="0" Margin="0">
-            <Border.Background>
+        <Grid Height="60" VerticalAlignment="Top">
+            <Grid.Background>
                 <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
                     <GradientStop Color="#659BB9" Offset="0"/>
                     <GradientStop Color="#659BB9" Offset="1"/>
                 </LinearGradientBrush>
-            </Border.Background>
-            <Grid Margin="15,0">
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="5*"/>
-                    <RowDefinition/>
-                </Grid.RowDefinitions>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
+            </Grid.Background>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
 
-                <Button Click="NavigationButton_Click" Tag="Back"
-                        Style="{StaticResource MinimalButtonStyle}"
-                        Margin="10,20,0,0"
-                        VerticalAlignment="Top"
-                        ToolTip="Nazad"
-                        FontSize="20"
-                        Grid.Column="0">
-                    <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE72B;" />
-                </Button>
+            <Button Click="NavigationButton_Click" Tag="Back" 
+                    Style="{StaticResource MinimalButtonStyle}" Margin="10,10,0,10">
+                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE72B;" FontSize="20"/>
+            </Button>
 
-                <TextBlock x:Name="DateTextBlock"
-                           Text="Ocenjivanje gostiju i recenzije"
-                           Foreground="White" FontWeight="Bold" FontSize="16"
-                           VerticalAlignment="Top" HorizontalAlignment="Center"
-                           Grid.Column="1" Margin="0,19,0,0"/>
+            <TextBlock Grid.Column="1" Text="Ocenjivanje gostiju i recenzije" Foreground="White" FontWeight="Bold" FontSize="16" VerticalAlignment="Center" HorizontalAlignment="Center"/>
 
-                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Right" Margin="0,12,5,0">
-                    <Border Width="36" Height="36" Background="White" CornerRadius="18">
-                        <TextBlock Text="&#xE77B;" FontFamily="Segoe MDL2 Assets" FontSize="20"
+            <Button Grid.Column="2" x:Name="NotificationButton" Click="NotificationButton_Click" Margin="0,0"
+                    Width="44" Height="40" Background="Transparent" BorderThickness="0" Cursor="Hand" ToolTip="Obaveštenja">
+                <Grid>
+                    <fa:ImageAwesome Icon="Bell" Width="24" Height="24" Foreground="White"/>
+                    <Border x:Name="NotificationBadge" Background="#E89CAE" Width="18" Height="18" CornerRadius="9"
+                            HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-4,-4,0" Visibility="Collapsed">
+                        <TextBlock x:Name="NotificationCountText" Text="0" Foreground="White" FontSize="10" FontWeight="Bold"
                                    HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
-                </StackPanel>
+                </Grid>
+            </Button>
 
-                <Button Grid.Column="3"
-                        Content="✕"
-                        Click="NavigationButton_Click"
-                        Tag="Exit"
-                        Foreground="White" Background="Transparent" BorderBrush="Transparent"
-                        FontWeight="Bold" FontSize="18"
-                        VerticalAlignment="Top" Margin="0,16,10,0"
-                        Cursor="Hand"
-                        ToolTip="Izlaz iz aplikacije"
-                        Width="30"/>
-            </Grid>
-        </Border>
+            <Button Grid.Column="3" Content="✕" Click="NavigationButton_Click" Margin="20,0" Tag="Exit" Style="{StaticResource MinimalButtonStyle}" FontSize="18"/>
+        </Grid>
 
+       
         <!-- SEGMENT KONTROLA (Tabovi) -->
         <StackPanel  Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,10">
-            <Button x:Name="RatingsTabButton" Content="Ocene" Width="200" Height="20" Margin="5,-570,0,0" 
+            <Button x:Name="RatingsTabButton" Content="Ocene" Width="200" Height="30" Margin="5,-570,0,0" 
                     Click="RatingsTabButton_Click"
                     Background="#E89CAE" Foreground="White" FontWeight="Bold" />
-            <Button x:Name="ReviewsTabButton" Content="Recenzije" Width="200" Height="20" Margin="5,-570,0,0"
+            <Button x:Name="ReviewsTabButton" Content="Recenzije" Width="200" Height="30" Margin="5,-570,0,0"
                     Click="ReviewsTabButton_Click"
                     Background="Transparent" Foreground="Black" FontWeight="Normal"/>
         </StackPanel>
+        
 
         <!-- GLAVNI SADRŽAJ: Ocene i Recenzije -->
         <Grid Margin="10,130,10,0">
-            <!-- Ocene -->
+
             <Border x:Name="RatingsContent" Background="Transparent" Visibility="Visible">
-                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <ScrollViewer VerticalScrollBarVisibility="Hidden" HorizontalScrollBarVisibility="Disabled">
                     <ItemsControl ItemsSource="{Binding PendingReservations}" Margin="10,0,10,0">
                         <ItemsControl.ItemsPanel>
                             <ItemsPanelTemplate>
@@ -234,77 +251,144 @@
 
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
-                                <Border Background="#F2F2F2" CornerRadius="8" Padding="8" Margin="0,0,0,8"
-                                        BorderBrush="#CCCCCC" BorderThickness="1">
-                                    <Grid>
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="*" />
-                                            <ColumnDefinition Width="2*" />
-                                        </Grid.ColumnDefinitions>
 
-                                        <!-- Leva kolona -->
-                                        <StackPanel Grid.Column="0" Margin="0,0,10,0" VerticalAlignment="Top">
-                                            <TextBlock Text="{Binding GuestName, StringFormat=Gost: {0}}"
-                                                       FontWeight="Bold" FontSize="13" Foreground="DarkBlue" Margin="0,0,0,4"/>
-                                            <TextBlock Text="{Binding AccommodationName, StringFormat=Smeštaj: {0}}"
-                                                       FontSize="12" Margin="0,0,0,4"/>
-                                            <TextBlock Text="{Binding Year, StringFormat=Godina: {0}}" FontSize="12"/>
-                                        </StackPanel>
+                                <Border Background="#FAFAFA" BorderBrush="#CCCCCC" BorderThickness="1" Padding="12" Margin="0,0,0,12" CornerRadius="12" Effect="{StaticResource ShadowEffect}">
+                                    <Expander HorizontalContentAlignment="Stretch">
+                                        <!-- HEADER -->
+                                        <Expander.Header>
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
 
-                                        <!-- Desna kolona -->
-                                        <Grid Grid.Column="1">
-                                            <Button Width="24" Height="24" HorizontalAlignment="Right" VerticalAlignment="Top"
-                                                    Background="Transparent" BorderBrush="Transparent"
-                                                    ToolTip="Sačuvaj ocenu" Click="SaveRatingButton_Click">
-                                                <TextBlock Text="&#xE74E;" FontFamily="Segoe MDL2 Assets" FontSize="14"/>
-                                            </Button>
+                                                <!-- Leva strana: info -->
+                                                <StackPanel Grid.Column="0" Orientation="Vertical" Margin="10,0,20,0" >
+                                                    <!-- Gost -->
+                                                    <TextBlock FontSize="14" Foreground="Black"> <!-- topla, pastelna boja -->
+        <Run Text="Gost: " FontWeight="Bold"/>
+        <Run Text="{Binding GuestName}" FontWeight="Medium"/>
+                                                    </TextBlock>
 
-                                            <StackPanel Margin="0,0,0,0">
-                                                <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
-                                                    <TextBlock Text="{Binding StartDate, StringFormat=Od: {0:yyyy-MM-dd}}" FontSize="11" Margin="0,0,10,0"/>
-                                                    <TextBlock Text="{Binding EndDate, StringFormat=Do: {0:yyyy-MM-dd}}" FontSize="11"/>
+                                                    <!-- Smeštaj -->
+                                                    <TextBlock FontSize="14" Foreground="Black">
+        <Run Text="Smeštaj: " FontWeight="Bold"/>
+        <Run Text="{Binding AccommodationName}" FontWeight="SemiBold"/>
+                                                    </TextBlock>
+
+                                                    <!-- Datum -->
+                                                    <TextBlock FontSize="14" Foreground="Black" FontWeight="Normal">
+                                                    <!-- Bold tekst -->
+                                                    <Run Text="Datum: " FontWeight="Bold"/>
+
+                                                    <!-- MultiBinding za datume -->
+                                                    <Run FontWeight="Normal">
+                                                        <Run.Text>
+                                                            <MultiBinding StringFormat="{}{0:yyyy-MM-dd} do {1:yyyy-MM-dd}">
+                                                                <Binding Path="StartDate"/>
+                                                                <Binding Path="EndDate"/>
+                                                            </MultiBinding>
+                                                        </Run.Text>
+                                                    </Run>
+                                                    </TextBlock>
+
+
+                                                </StackPanel>
+                                                
+
+
+
+                                                <!-- Desna strana: rok -->
+                                                <TextBlock Grid.Column="1" Margin="0,0,0,40"
+                                               Text="{Binding RatingDeadlineInfo}"
+                                               VerticalAlignment="Center"
+                                               FontSize="14"
+                                               FontWeight="Bold"
+                                               Foreground="#E89CAE"/>
+                                               
+                                            </Grid>
+                                        </Expander.Header>
+
+                                        <!-- SADRŽAJ -->
+                                        <StackPanel Margin="0,12,0,0">
+                                            <!-- Čistoća -->
+                                            <StackPanel Orientation="Horizontal" Margin="20,4,0,0">
+                                                <TextBlock Text="Čistoća:" Width="90" FontSize="15" Margin="10,10,0,0"/>
+                                                <StackPanel Orientation="Horizontal" x:Name="CleanlinessStarsPanel">
+                                                    <ToggleButton  Content="☆" Tag="1" Click="CleanlinessStar_Click" Background="Transparent"
+            BorderBrush="Transparent" FontSize="24" Style="{StaticResource StarButtonStyle}"
+            DataContext="{Binding}"/>
+                                                    <ToggleButton  Content="☆" Tag="2" Click="CleanlinessStar_Click" Background="Transparent"
+            BorderBrush="Transparent" FontSize="24" Style="{StaticResource StarButtonStyle}"
+            DataContext="{Binding}"/>
+                                                    <ToggleButton  Content="☆" Tag="3" Click="CleanlinessStar_Click" Background="Transparent"
+            BorderBrush="Transparent" FontSize="24" Style="{StaticResource StarButtonStyle}"
+            DataContext="{Binding}"/>
+                                                    <ToggleButton  Content="☆" Tag="4" Click="CleanlinessStar_Click" Background="Transparent"
+            BorderBrush="Transparent" FontSize="24" Style="{StaticResource StarButtonStyle}"
+            DataContext="{Binding}"/>
+                                                    <ToggleButton  Content="☆" Tag="5" Click="CleanlinessStar_Click" Background="Transparent"
+            BorderBrush="Transparent" FontSize="24" Style="{StaticResource StarButtonStyle}"
+            DataContext="{Binding}"/>
                                                 </StackPanel>
 
-                                                <TextBlock Text="{Binding RatingDeadlineInfo}" FontSize="10" Foreground="Gray" Margin="0,0,0,6"/>
-
-                                                <StackPanel Orientation="Horizontal" Margin="0,0,0,2">
-                                                    <TextBlock Text="Čistoća:" Width="90" FontSize="11"/>
-                                                    <ComboBox Width="40" FontSize="11"
-                                                              SelectedIndex="{Binding CleanlinessIndex, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
-                                                        <ComboBoxItem Content="1"/>
-                                                        <ComboBoxItem Content="2"/>
-                                                        <ComboBoxItem Content="3"/>
-                                                        <ComboBoxItem Content="4"/>
-                                                        <ComboBoxItem Content="5"/>
-                                                    </ComboBox>
-                                                </StackPanel>
-
-                                                <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
-                                                    <TextBlock Text="Pravila:" Width="90" FontSize="11"/>
-                                                    <ComboBox Width="40" FontSize="11"
-                                                              SelectedIndex="{Binding RuleRespectIndex, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
-                                                        <ComboBoxItem Content="1"/>
-                                                        <ComboBoxItem Content="2"/>
-                                                        <ComboBoxItem Content="3"/>
-                                                        <ComboBoxItem Content="4"/>
-                                                        <ComboBoxItem Content="5"/>
-                                                    </ComboBox>
-                                                </StackPanel>
-
-                                                <TextBox Height="30" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"
-                                                         Foreground="{Binding CommentForeground}"
-                                                         Text="{Binding Comment, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                                         GotFocus="CommentBox_GotFocus" LostFocus="CommentBox_LostFocus"
-                                                         Style="{StaticResource InputFieldStyle}" />
                                             </StackPanel>
-                                        </Grid>
-                                    </Grid>
+
+                                            <!-- Pravila -->
+                                            <StackPanel Orientation="Horizontal" Margin="20,4,0,4">
+                                                <TextBlock Text="Pravila:" Width="90" FontSize="15"  Margin="10,10,0,0"/>
+                                                <StackPanel Orientation="Horizontal" x:Name="RuleRespectStarsPanel">
+                                                    <ToggleButton  Content="☆" Tag="1" Click="RuleRespectStar_Click" Background="Transparent"
+            BorderBrush="Transparent" FontSize="24" Style="{StaticResource StarButtonStyle}"
+            DataContext="{Binding}"/>
+                                                    <ToggleButton  Content="☆" Tag="2" Click="RuleRespectStar_Click" Background="Transparent"
+            BorderBrush="Transparent" FontSize="24" Style="{StaticResource StarButtonStyle}"
+            DataContext="{Binding}"/>
+                                                    <ToggleButton  Content="☆" Tag="3" Click="RuleRespectStar_Click" Background="Transparent"
+            BorderBrush="Transparent" FontSize="24" Style="{StaticResource StarButtonStyle}"
+            DataContext="{Binding}"/>
+                                                    <ToggleButton  Content="☆" Tag="4" Click="RuleRespectStar_Click" Background="Transparent"
+            BorderBrush="Transparent" FontSize="24" Style="{StaticResource StarButtonStyle}"
+            DataContext="{Binding}"/>
+                                                    <ToggleButton  Content="☆" Tag="5" Click="RuleRespectStar_Click" Background="Transparent"
+            BorderBrush="Transparent" FontSize="24" Style="{StaticResource StarButtonStyle}"
+            DataContext="{Binding}"/>
+                                                </StackPanel>
+
+                                            </StackPanel>
+
+                                            <!-- Komentar + dugme -->
+                                            <Grid Margin="0,8,0,0">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+
+                                                <TextBox Grid.Column="0" Height="50" TextWrapping="Wrap" AcceptsReturn="True"
+                         VerticalScrollBarVisibility="Auto"
+                         Foreground="{Binding CommentForeground}"
+                         Text="{Binding Comment, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                         Style="{StaticResource InputFieldStyle}" Margin="0,0,4,0"/>
+
+                                                <Button Grid.Column="1" Content="Oceni" Width="70" Height="28"
+        Background="#E89CAE" Foreground="White" FontWeight="Bold"
+        Click="SaveRatingButton_Click"
+        DataContext="{Binding}"/>
+
+                                            </Grid>
+                                        </StackPanel>
+                                    </Expander>
                                 </Border>
+
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
                 </ScrollViewer>
             </Border>
+
+
+
+
 
             <!-- Recenzije -->
             <Border x:Name="ReviewsContent" Background="#F9F9F9" CornerRadius="8" Padding="10" Visibility="Collapsed">
