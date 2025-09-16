@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+               xmlns:fa="clr-namespace:FontAwesome.WPF;assembly=FontAwesome.WPF"      
              mc:Ignorable="d"
              d:DesignHeight="750" d:DesignWidth="430">
     <UserControl.Resources>
@@ -188,61 +189,43 @@
     <Grid>
 
         <!-- HEADER -->
-        <Border Height="60" VerticalAlignment="Top" Grid.Row="0" Margin="0">
-            <Border.Background>
+        <Grid Height="60" VerticalAlignment="Top">
+            <Grid.Background>
                 <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
                     <GradientStop Color="#659BB9" Offset="0"/>
                     <GradientStop Color="#659BB9" Offset="1"/>
                 </LinearGradientBrush>
-            </Border.Background>
-            <Grid Margin="15,0">
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="5*"/>
-                    <RowDefinition/>
-                </Grid.RowDefinitions>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
+            </Grid.Background>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
 
-                <Button Click="NavigationButton_Click" Tag="Back"
-                        Style="{StaticResource MinimalButtonStyle}"
-                        Margin="10,20,0,0"
-                        VerticalAlignment="Top"
-                        ToolTip="Nazad"
-                        FontSize="20"
-                        Grid.Column="0">
-                    <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE72B;" />
-                </Button>
+            <Button Click="NavigationButton_Click" Tag="Back" 
+                    Style="{StaticResource MinimalButtonStyle}" Margin="10,10,0,10">
+                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE72B;" FontSize="20"/>
+            </Button>
 
-                <TextBlock x:Name="DateTextBlock"
-                           Text="Ocenjivanje gostiju i recenzije"
-                           Foreground="White" FontWeight="Bold" FontSize="16"
-                           VerticalAlignment="Top" HorizontalAlignment="Center"
-                           Grid.Column="1" Margin="0,19,0,0"/>
+            <TextBlock Grid.Column="1" Text="Ocenjivanje gostiju i recenzije" Foreground="White" FontWeight="Bold" FontSize="16" VerticalAlignment="Center" HorizontalAlignment="Center"/>
 
-                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Right" Margin="0,12,5,0">
-                    <Border Width="36" Height="36" Background="White" CornerRadius="18">
-                        <TextBlock Text="&#xE77B;" FontFamily="Segoe MDL2 Assets" FontSize="20"
+            <Button Grid.Column="2" x:Name="NotificationButton" Click="NotificationButton_Click" Margin="0,0"
+                    Width="44" Height="40" Background="Transparent" BorderThickness="0" Cursor="Hand" ToolTip="Obaveštenja">
+                <Grid>
+                    <fa:ImageAwesome Icon="Bell" Width="24" Height="24" Foreground="White"/>
+                    <Border x:Name="NotificationBadge" Background="#E89CAE" Width="18" Height="18" CornerRadius="9"
+                            HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-4,-4,0" Visibility="Collapsed">
+                        <TextBlock x:Name="NotificationCountText" Text="0" Foreground="White" FontSize="10" FontWeight="Bold"
                                    HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
-                </StackPanel>
+                </Grid>
+            </Button>
 
-                <Button Grid.Column="3"
-                        Content="✕"
-                        Click="NavigationButton_Click"
-                        Tag="Exit"
-                        Foreground="White" Background="Transparent" BorderBrush="Transparent"
-                        FontWeight="Bold" FontSize="18"
-                        VerticalAlignment="Top" Margin="0,16,10,0"
-                        Cursor="Hand"
-                        ToolTip="Izlaz iz aplikacije"
-                        Width="30"/>
-            </Grid>
-        </Border>
+            <Button Grid.Column="3" Content="✕" Click="NavigationButton_Click" Margin="20,0" Tag="Exit" Style="{StaticResource MinimalButtonStyle}" FontSize="18"/>
+        </Grid>
 
+       
         <!-- SEGMENT KONTROLA (Tabovi) -->
         <StackPanel  Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,10">
             <Button x:Name="RatingsTabButton" Content="Ocene" Width="200" Height="30" Margin="5,-570,0,0" 

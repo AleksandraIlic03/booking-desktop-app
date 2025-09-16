@@ -28,13 +28,15 @@ namespace BookingApp.View
         private SidebarService _sidebarService;
         private NavigationService _navigationService;
         private Dictionary<string, Action> _navigationMap;
+        private NotificationBellService _notificationServiceBell;
+        // UserNameTextBlock.Text = _user.Username;
         public OwnerView(User user, MobileHostWindow hostWindow)
         {
              InitializeComponent();
             _user = user;
             _hostWindow = hostWindow;
              DateTextBlock.Text = DateTime.Now.ToString("dd.MM.yyyy");
-            // UserNameTextBlock.Text = _user.Username;
+           
              WelcomeTextBlock.Text = $"Dobrodošli, {_user.Username}!";
             _guestRatingRepository = new GuestRatingRepository();
              UpdateNeocenjeniGostiCount();
@@ -75,8 +77,22 @@ namespace BookingApp.View
                 {"Exit", ()=>Application.Current.Shutdown()},
                 {"Logout", ()=>{ new SignInForm().Show(); Window.GetWindow(this)?.Close(); }},
                 {"Menu", ()=>_sidebarService.Show()},
-                {"GeneratePdf", ()=>{}}, // ovde možeš dodati logiku kasnije
+                 {"Home", ()=>_navigationService.NavigateToOwnerView()},
+                {"GeneratePdf", ()=>{}}, 
             };
+
+            _notificationServiceBell = new NotificationBellService(_user.Id);
+            _notificationServiceBell.OnTotalCountChanged += count =>
+            {
+                Dispatcher.Invoke(() =>
+                {
+                    NotificationCountText.Text = count.ToString();
+                    NotificationBadge.Visibility = count > 0 ? Visibility.Visible : Visibility.Collapsed;
+                });
+            };
+            _notificationServiceBell.Refresh();
+
+
         }
         private void NavigationButton_Click(object sender, RoutedEventArgs e)
         {
@@ -116,8 +132,8 @@ namespace BookingApp.View
 
         private void NotificationButton_Click(object sender, RoutedEventArgs e)
         {
-          
-            (_hostWindow as MobileHostWindow)?.NavigateTo(new GuestRatingView(_user, _hostWindow));
+
+            (_hostWindow as MobileHostWindow)?.NavigateTo(new NotificationsView(_user, _hostWindow));
         }
 
         private void UpdateNotificationBadge(int count)

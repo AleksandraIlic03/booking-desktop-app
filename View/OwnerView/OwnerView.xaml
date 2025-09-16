@@ -482,7 +482,7 @@
         <Border Background="#659BB9" Height="60" VerticalAlignment="Bottom" Effect="{StaticResource DropShadowEffect}">
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
                 <Button Content="🖊️ Forumi" Style="{StaticResource ActionButtonStyle}" Margin="10"/>
-                <Button x:Name="HomeButton" Content="🏠 Početna"  Style="{StaticResource ActionButtonStyle}" Margin="10"/>
+                <Button x:Name="HomeButton" Content="🏠 Početna" Tag="Home" Click="NavigationButton_Click" Style="{StaticResource ActionButtonStyle}" Margin="10"/>
                 <Button x:Name="AccommodationButton" Content="🏨 Smestaj" Tag="Accommodation" Click="NavigationButton_Click" Style="{StaticResource ActionButtonStyle}"  Margin="10"/>
                 <Button x:Name="MenuButton" Content="☰ Meni" Tag="Menu" Click="NavigationButton_Click" Style="{StaticResource ActionButtonStyle}"  Margin="10"/>
             </StackPanel>

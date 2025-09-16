@@ -4,6 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:BookingApp.View"
+              xmlns:fa="clr-namespace:FontAwesome.WPF;assembly=FontAwesome.WPF"      
              mc:Ignorable="d" 
              d:DesignHeight="750" d:DesignWidth="430">
 
@@ -128,6 +129,30 @@
             </Setter>
         </Style>
 
+        <Style x:Key="MinimalButtonStyle" TargetType="Button">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Foreground" Value="White"/>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Foreground" Value="White"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
     </UserControl.Resources>
 
     <Grid Background="White">
@@ -140,43 +165,86 @@
                     <GradientStop Color="#659BB9" Offset="1"/>
                 </LinearGradientBrush>
             </Border.Background>
+
             <Grid Margin="15,0">
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*" />
+                    <!-- Naslov BookingApp -->
+                    <ColumnDefinition Width="Auto" />
+                    <!-- Zvonce -->
+                    <ColumnDefinition Width="Auto" />
+                    <!-- Dugme X -->
                 </Grid.ColumnDefinitions>
 
-                <TextBlock Text="BookingApp" FontWeight="Bold" Foreground="White" FontSize="18" Margin="0,18,0,5"/>
+                <!-- Strelica nazad -->
+                <Button Click="NavigationButton_Click" Tag="Back"
+                Style="{StaticResource MinimalButtonStyle}"
+                Margin="0,0,70,0"
+                VerticalAlignment="Center"
+                ToolTip="Nazad"
+                FontSize="20">
+                    <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE72B;" />
+                </Button>
 
-                <TextBlock x:Name="DateTextBlock"
-                           Foreground="White" FontWeight="Bold" FontSize="16"
-                           VerticalAlignment="Center" HorizontalAlignment="Center"
-                           Grid.Column="1"/>
+                <!-- Naslov -->
+                <TextBlock Grid.Column="1"
+                   Text="Vodič kroz aplikaciju"
+                   FontWeight="Bold"
+                    Margin="0,0,80,0"
+                   Foreground="White"
+                   FontSize="18"
+                   VerticalAlignment="Center"
+                   HorizontalAlignment="Center"/>
 
-                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,15,0"
-                            MouseLeftButtonUp="UserPanel_MouseLeftButtonUp" Cursor="Hand">
-                    <TextBlock x:Name="UserNameTextBlock"
-                               Foreground="White" FontWeight="Bold" FontSize="16"
-                               VerticalAlignment="Center" Margin="0,0,10,0" TextTrimming="CharacterEllipsis" MaxWidth="120"/>
-                    <Border Width="36" Height="36" Background="White" CornerRadius="18"
-                            VerticalAlignment="Center" HorizontalAlignment="Center"
-                            Effect="{StaticResource DropShadowEffect}">
-                        <TextBlock Text="&#xE77B;" FontFamily="Segoe MDL2 Assets" FontSize="20" 
-                                   HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center"/>
-                    </Border>
-                </StackPanel>
+                <!-- Zvono -->
+                <Button Grid.Column="2" x:Name="NotificationButton"
+                Width="44" Height="40"
+                Margin="-100,0,0,0"
+                Click="NotificationButton_Click"
+                Background="Transparent"
+                BorderThickness="0"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Cursor="Hand"
+                ToolTip="Obaveštenja">
+                    <Grid>
+                        <fa:ImageAwesome Icon="Bell" Width="24" Height="24" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <Border x:Name="NotificationBadge"
+                        Background="#E89CAE"
+                        Width="18" Height="18"
+                        CornerRadius="9"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Top"
+                        Margin="0,-4,-4,0"
+                        Visibility="Collapsed">
+                            <TextBlock x:Name="NotificationCountText"
+                               Text="0"
+                               Foreground="White"
+                               FontSize="10"
+                               FontWeight="Bold"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"/>
+                        </Border>
+                    </Grid>
+                </Button>
 
-                <Button Grid.Column="3" Content="✕"
-                        Foreground="White" Background="Transparent" BorderBrush="Transparent"
-                        FontWeight="Bold" FontSize="18"
-                        VerticalAlignment="Center" Margin="0,0,10,0"
-                        Cursor="Hand" ToolTip="Izlaz iz aplikacije"
-                        Click="ExitButton_Click"
-                        Style="{StaticResource ActionButtonStyle}"/>
+                <!-- X dugme -->
+                <Button Grid.Column="3"
+                Content="✕"
+                Foreground="White"
+                Background="Transparent"
+                BorderBrush="Transparent"
+                FontWeight="Bold"
+                FontSize="18"
+                VerticalAlignment="Center"
+                Margin="0,0,10,0"
+                Cursor="Hand"
+                ToolTip="Izlaz iz aplikacije"
+                Click="ExitButton_Click"
+                Style="{StaticResource ActionButtonStyle}"/>
             </Grid>
         </Border>
+
 
         <!-- SADRŽAJ -->
         <Grid Margin="0,70,0,70">

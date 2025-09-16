@@ -18,6 +18,8 @@ namespace BookingApp.View
         private readonly SidebarService _sidebarService;
         private readonly NavigationService _navigationService;
         private readonly Dictionary<string, Action> _navigationMap;
+        private NotificationBellService _notificationBellService;
+
 
         public GuestRatingView(User user, MobileHostWindow hostWindow)
         {
@@ -26,21 +28,37 @@ namespace BookingApp.View
             _hostWindow = hostWindow;
             _viewModel = new GuestRatingViewModel(_user);
             DataContext = _viewModel;
+
             _sidebarService = new SidebarService(SidebarMenu);
             _navigationService = new NavigationService(_user, _hostWindow);
+
+           
+
             _navigationMap = new Dictionary<string, Action>{
-            {"Back",()=>_navigationService.NavigateToOwnerView()},
-            {"Home",()=>_navigationService.NavigateToOwnerView()},
-            {"Accommodation",()=>_navigationService.NavigateToAccommodationView()},
-            {"Add",()=>_navigationService.NavigateToRegisterAccommodationView()},
-            {"Help",()=>_navigationService.NavigateToHelpView()},
-            {"Requests",()=>_navigationService.NavigateToRequestsView()},
-            {"RateGuests",()=>_navigationService.NavigateToGuestRatingView()},
-            {"Exit",()=>Window.GetWindow(this)?.Close()},
-            {"Logout",()=>{new SignInForm().Show();Window.GetWindow(this)?.Close();}},
-            {"Menu",()=>_sidebarService.Show()},
-            {"GeneratePdf",()=>{}}
+        {"Back",()=>_navigationService.NavigateToOwnerView()},
+        {"Home",()=>_navigationService.NavigateToOwnerView()},
+        {"Accommodation",()=>_navigationService.NavigateToAccommodationView()},
+        {"Add",()=>_navigationService.NavigateToRegisterAccommodationView()},
+        {"Help",()=>_navigationService.NavigateToHelpView()},
+        {"Requests",()=>_navigationService.NavigateToRequestsView()},
+        {"RateGuests",()=>_navigationService.NavigateToGuestRatingView()},
+        {"Exit",()=>Window.GetWindow(this)?.Close()},
+        {"Logout",()=>{new SignInForm().Show();Window.GetWindow(this)?.Close();}},
+        {"Menu",()=>_sidebarService.Show()},
+        {"GeneratePdf",()=>{}}
         };
+
+            _notificationBellService = new NotificationBellService(_user.Id);
+            _notificationBellService.OnTotalCountChanged += count =>
+            {
+                Dispatcher.Invoke(() =>
+                {
+                    NotificationCountText.Text = count.ToString();
+                    NotificationBadge.Visibility = count > 0 ? Visibility.Visible : Visibility.Collapsed;
+                });
+            };
+            _notificationBellService.Refresh();
+
         }
 
         private void CloseSidebar_Click(object sender, RoutedEventArgs e) => _sidebarService.Hide();
@@ -80,14 +98,26 @@ namespace BookingApp.View
         }
         private void TrySaveRating(ReservationDTO res)
         {
-            try { _viewModel.SaveRating(res); ShowSuccess("Gost je uspešno ocenjen."); SwitchTab(true); }
-            catch (Exception ex) { ShowError($"Greška pri ocenjivanju gosta: {ex.Message}"); }
+            try
+            {
+                _viewModel.SaveRating(res); 
+                ShowSuccess("Gost je uspešno ocenjen.");
+                SwitchTab(true);
+
+               
+              
+            }
+            catch (Exception ex)
+            {
+                ShowError($"Greška pri ocenjivanju gosta: {ex.Message}");
+            }
         }
+
 
         private void ShowSuccess(string msg) => MessageBox.Show(msg);
         private void ShowError(string msg) => MessageBox.Show(msg);
 
-        //dodato
+      
 
 
         private void CleanlinessStar_Click(object sender, RoutedEventArgs e)
@@ -145,9 +175,29 @@ namespace BookingApp.View
                 star.Foreground = starNumber <= rating ? Brushes.Gold : Brushes.Gray;
             }
 
-
-
-
         }
+
+
+
+        private void NotificationButton_Click(object sender, RoutedEventArgs e)
+        {
+
+            (_hostWindow as MobileHostWindow)?.NavigateTo(new NotificationsView(_user, _hostWindow));
+        }
+
+        private void UpdateNotificationBadge(int count)
+        {
+            if (count > 0)
+            {
+                NotificationBadge.Visibility = Visibility.Visible;
+                NotificationCountText.Text = count.ToString();
+            }
+            else
+            {
+                NotificationBadge.Visibility = Visibility.Collapsed;
+            }
+        }
+
+
     }
 }
