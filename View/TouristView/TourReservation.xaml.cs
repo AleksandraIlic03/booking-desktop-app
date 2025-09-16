@@ -1,6 +1,6 @@
 ﻿using BookingApp.Model;
 using BookingApp.Model.GuideModel;
-using BookingApp.ViewModel;
+using BookingApp.ViewModels;
 using BookingApp.ViewModels.TouristViewModel;
 using System.Windows;
 

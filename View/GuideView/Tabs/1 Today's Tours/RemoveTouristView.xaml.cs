@@ -1,4 +1,6 @@
-﻿using BookingApp.Model.GuideModel;
+﻿using BookingApp.DTO.GuideDTO;
+using BookingApp.DTO.TouristDTO;
+using BookingApp.Model.GuideModel;
 using BookingApp.Model.TouristModel;
 using BookingApp.Repository;
 using BookingApp.Repository.GuideRepository;
@@ -21,13 +23,13 @@ namespace BookingApp.View
 {
     public partial class RemoveTouristView : Window
     {
-        public ObservableCollection<TouristInfo> TouristsInKeyPoint { get; set; }
-        private readonly TourExecution Execution;
-        private readonly KeyPoint lastChecked;
+        public ObservableCollection<TouristInfoDTO> TouristsInKeyPoint { get; set; }
+        private readonly TourExecutionDTO Execution;
+        private readonly KeyPointDTO lastChecked;
         private readonly TourExecutionRepository _executionRepository;
+        public TouristInfoDTO SelectedTourist { get; set; }
 
-        public TouristInfo SelectedTourist { get; set; }
-        public RemoveTouristView(TourExecution execution, KeyPoint keyPoint)
+        public RemoveTouristView(TourExecutionDTO execution, KeyPointDTO keyPoint)
         {
             InitializeComponent();
             DataContext = this;
@@ -35,7 +37,7 @@ namespace BookingApp.View
             Execution = execution;
             _executionRepository = new TourExecutionRepository();
 
-            TouristsInKeyPoint = new ObservableCollection<TouristInfo>(
+            TouristsInKeyPoint = new ObservableCollection<TouristInfoDTO>(
                 Execution.TouristAttendances
                     .Where(ta => ta.JoinedAt.Order == lastChecked.Order)
                     .Select(ta => ta.Tourist)
@@ -58,7 +60,7 @@ namespace BookingApp.View
             {
                 Execution.TouristAttendances.Remove(attendanceToRemove);
                 TouristsInKeyPoint.Remove(SelectedTourist);
-                _executionRepository.Save(Execution);
+                _executionRepository.Save(Execution.ToModel());
             }
             this.DialogResult = true;
             Close();

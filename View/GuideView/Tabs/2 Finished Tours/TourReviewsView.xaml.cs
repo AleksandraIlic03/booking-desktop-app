@@ -1,25 +1,15 @@
-﻿using BookingApp.Model.GuideModel;
+﻿using BookingApp.DTO.GuideDTO;
+using BookingApp.Model.GuideModel;
 using BookingApp.Model.TouristModel;
-using BookingApp.Repository.GuideRepository;
 using BookingApp.Repository.TouristRepository;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.ComponentModel;
 using System.Globalization;
-using System.Linq;
-using System.Runtime.CompilerServices;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
 using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace BookingApp.View
 {
@@ -32,8 +22,8 @@ namespace BookingApp.View
         private readonly TourReviewRepository _reviewRepository;
 
         public TourReview SelectedReview { get; set; }
-        public TourExecution SelectedExecution { get; set; }
-        public TourReviewsView(TourExecution selectedExecution)
+        public TourExecutionDTO SelectedExecution { get; set; }
+        public TourReviewsView(TourExecutionDTO selectedExecution)
         {
             InitializeComponent();
             DataContext = this;

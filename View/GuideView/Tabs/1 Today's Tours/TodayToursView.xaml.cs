@@ -1,4 +1,5 @@
-﻿using BookingApp.Model;
+﻿using BookingApp.DTO.GuideDTO;
+using BookingApp.Model;
 using BookingApp.Model.GuideModel;
 using BookingApp.Model.TouristModel;
 using BookingApp.Repository;
@@ -24,9 +25,9 @@ namespace BookingApp.View
 {
     public partial class TodayToursView : Page, INotifyPropertyChanged
     {
-        public ObservableCollection<Tour> TodayTours { get; set; } = new();
-        public Tour SelectedTour { get; set; }
-        public User LoggedInUser { get; set; }
+        public ObservableCollection<TourDTO> TodayTours { get; set; } = new();
+        public TourDTO SelectedTour { get; set; }
+        public UserDTO LoggedInUser { get; set; }
 
         private GuideHomeView _parentWindow;
 
@@ -36,7 +37,7 @@ namespace BookingApp.View
 
         public event PropertyChangedEventHandler PropertyChanged;
 
-        public TodayToursView(User user, GuideHomeView parent)
+        public TodayToursView(UserDTO user, GuideHomeView parent)
         {
             InitializeComponent();
             DataContext = this;
@@ -51,17 +52,18 @@ namespace BookingApp.View
 
         private void LoadTours()
         {
-            var userTours = _tourRepository.GetByUser(LoggedInUser).Where(t => t.StartTimes.Any(dt => dt.Date == DateTime.Today && !_executionRepository.IsFinished(t.Id, dt)));
+            var userTours = _tourRepository.GetByUser(LoggedInUser.ToUser()).Where(t => t.StartTimes.Any(dt => dt.Date == DateTime.Today && !_executionRepository.IsFinished(t.Id, dt)));
 
-            foreach (var tour in userTours)
+            var tourDTOs = userTours.Select(t =>
             {
-                tour.NextActiveStartTime = CalculateNextActiveStartTime(tour);
-            }
+                t.NextActiveStartTime = CalculateNextActiveStartTime(t);
+                return new TourDTO(t);
+            }).ToList();
 
             TodayTours.Clear();
-            foreach (var tour in userTours)
+            foreach (var tourDTO in tourDTOs)
             {
-                TodayTours.Add(tour);
+                TodayTours.Add(tourDTO);
             }
 
             OnPropertyChanged(nameof(TodayTours));
@@ -103,14 +105,15 @@ namespace BookingApp.View
 
             var startTime = FindStartTime(SelectedTour);
 
-            var tourExecution = new TourExecution(SelectedTour, startTime)
+            var tourExecution = new TourExecution(SelectedTour.ToModel(), startTime)
             {
                 Tourists = tourists
             };
-
             _executionRepository.Save(tourExecution);
-            _parentWindow.CurrentActiveExecution = tourExecution;
-            _parentWindow.SellectedTab.Content = new ActiveTourView(LoggedInUser, tourExecution, _parentWindow);
+
+            var tourExecutionDTO = new TourExecutionDTO(tourExecution);
+            _parentWindow.CurrentActiveExecution = tourExecutionDTO;
+            _parentWindow.SellectedTab.Content = new ActiveTourView(LoggedInUser, tourExecutionDTO, _parentWindow);
         }
 
         private bool IsTourSelected()
@@ -123,7 +126,7 @@ namespace BookingApp.View
             return true;
         }
 
-        private bool HasReservations(Tour tour)
+        private bool HasReservations(TourDTO tour)
         {
             var reservations = _reservationRepository.GetByTourId(tour.Id);
             if (reservations.Count == 0 || tour.NextActiveStartTime != reservations[0].ReservationDate)
@@ -143,7 +146,7 @@ namespace BookingApp.View
             }
         }
 
-        private DateTime FindStartTime(Tour tour)
+        private DateTime FindStartTime(TourDTO tour)
         {
             return tour.StartTimes.FirstOrDefault(dt => dt.Date == DateTime.Today && !_executionRepository.IsFinished(tour.Id, dt));
         }

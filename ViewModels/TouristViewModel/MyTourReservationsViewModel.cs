@@ -2,7 +2,7 @@
 using BookingApp.Model.TouristModel;
 using BookingApp.Service.TouristService;
 using BookingApp.View.TouristView;
-using BookingApp.ViewModel;
+using BookingApp.ViewModels;
 using System;
 using System.Collections.ObjectModel;
 using System.Windows;

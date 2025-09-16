@@ -1,16 +1,15 @@
-﻿using BookingApp.Model;
+﻿using BookingApp.DTO.GuideDTO;
+using BookingApp.Model;
 using BookingApp.Model.GuideModel;
 using BookingApp.Model.TouristModel;
 using BookingApp.Repository.GuideRepository;
 using BookingApp.Repository.TouristRepository;
-using BookingApp.View;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
-using System.Windows;
 
-namespace BookingApp.Services
+namespace BookingApp.Service
 {
     public class TourExecutionService
     {
@@ -90,10 +89,13 @@ namespace BookingApp.Services
             }
         }
 
-        public ObservableCollection<KeyPointCheckbox> InitializeKeyPointCheckboxes(TourExecution execution, Action<bool> onLastKeyPointChecked)
+        // 🚀 Sad vraća DTO-ove
+        public ObservableCollection<KeyPointCheckboxDTO> InitializeKeyPointCheckboxes(
+            TourExecution execution,
+            Action<bool> onLastKeyPointChecked)
         {
-            var checkboxes = new ObservableCollection<KeyPointCheckbox>(
-                execution.Tour.KeyPoints.Select(kp => new KeyPointCheckbox(kp)
+            var checkboxes = new ObservableCollection<KeyPointCheckboxDTO>(
+                execution.Tour.KeyPoints.Select(kp => new KeyPointCheckboxDTO(new KeyPointDTO(kp))
                 {
                     IsChecked = execution.VisitedKeyPoints.Any(vkp => vkp.Order == kp.Order),
                     IsEnabled = false
@@ -106,32 +108,41 @@ namespace BookingApp.Services
 
             for (int i = 0; i < checkboxes.Count; i++)
             {
-                SetupCheckbox(checkboxes[i], i, execution, checkboxes, onLastKeyPointChecked);
+                SetupCheckbox(checkboxes[i], i, execution.Id, checkboxes, onLastKeyPointChecked);
             }
 
             return checkboxes;
         }
 
-        private void SetupCheckbox(KeyPointCheckbox checkbox, int index, TourExecution execution,
-            ObservableCollection<KeyPointCheckbox> allCheckboxes, Action<bool> onLastKeyPointChecked)
+        // Radi direktno nad DTO
+        private void SetupCheckbox(
+            KeyPointCheckboxDTO checkbox,
+            int index,
+            int executionId,
+            ObservableCollection<KeyPointCheckboxDTO> allCheckboxes,
+            Action<bool> onLastKeyPointChecked)
         {
-            checkbox.OnCheckedChanged = kp =>
+            checkbox.OnCheckedChanged = kpDto =>
             {
-                if (!kp.IsChecked || execution.VisitedKeyPoints.Any(v => v.Order == kp.KeyPoint.Order))
+                if (!kpDto.IsChecked)
                     return;
 
-                execution.VisitedKeyPoints.Add(kp.KeyPoint);
+                var execution = _executionRepository.GetById(executionId);
+                var keyPoint = execution.Tour.KeyPoints.First(k => k.Order == kpDto.KeyPoint.Order);
+
+                if (execution.VisitedKeyPoints.Any(v => v.Order == keyPoint.Order))
+                    return;
+
+                execution.VisitedKeyPoints.Add(keyPoint);
                 _executionRepository.Save(execution);
 
-                checkbox.IsEnabled = false;
+                kpDto.IsEnabled = false;
 
                 if (index + 1 < allCheckboxes.Count)
                     allCheckboxes[index + 1].IsEnabled = true;
 
                 if (index == allCheckboxes.Count - 1)
-                {
                     onLastKeyPointChecked?.Invoke(false);
-                }
             };
         }
 

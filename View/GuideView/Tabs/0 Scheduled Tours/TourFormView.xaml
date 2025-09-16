@@ -24,7 +24,7 @@
                         Width="180"
                         Height="20"
                         FontSize="14"
-                        Text="{Binding Path=BasicInfo.TourName, UpdateSourceTrigger=PropertyChanged}" />
+                        Text="{Binding Tour.Name, UpdateSourceTrigger=PropertyChanged}" />
                 </StackPanel>
                 <!--  Duration  -->
                 <StackPanel Margin="50,0,0,0">
@@ -38,14 +38,14 @@
                             Width="40"
                             Height="20"
                             FontSize="14"
-                            Text="{Binding Path=Duration.DurationHours, UpdateSourceTrigger=PropertyChanged}" />
+                            Text="{Binding Tour.DurationHours, UpdateSourceTrigger=PropertyChanged}" />
                         <TextBlock VerticalAlignment="Center" Text=":" />
                         <TextBox
                             x:Name="MinuteBox"
                             Width="40"
                             Height="20"
                             FontSize="14"
-                            Text="{Binding Path=Duration.DurationMinutes, UpdateSourceTrigger=PropertyChanged}" />
+                            Text="{Binding Tour.DurationMinutes, UpdateSourceTrigger=PropertyChanged}" />
                     </StackPanel>
                 </StackPanel>
             </StackPanel>
@@ -62,7 +62,7 @@
                         Width="180"
                         Height="20"
                         FontSize="14"
-                        Text="{Binding Path=BasicInfo.City, UpdateSourceTrigger=PropertyChanged}" />
+                        Text="{Binding Tour.Location.City, UpdateSourceTrigger=PropertyChanged}" />
                 </StackPanel>
                 <!--  Country  -->
                 <StackPanel Margin="50,0,0,0">
@@ -75,9 +75,10 @@
                         Width="180"
                         Height="20"
                         FontSize="14"
-                        Text="{Binding Path=BasicInfo.Country, UpdateSourceTrigger=PropertyChanged}" />
+                        Text="{Binding Tour.Location.Country, UpdateSourceTrigger=PropertyChanged}" />
                 </StackPanel>
             </StackPanel>
+
             <!--  Description  -->
             <TextBlock
                 Height="20"
@@ -88,7 +89,7 @@
                 x:Name="DescriptionBox"
                 Height="60"
                 FontSize="14"
-                Text="{Binding Path=BasicInfo.Description, UpdateSourceTrigger=PropertyChanged}" />
+                Text="{Binding Tour.Description, UpdateSourceTrigger=PropertyChanged}" />
 
             <StackPanel Margin="0,10,0,0" Orientation="Horizontal">
                 <!--  Language  -->
@@ -103,7 +104,7 @@
                         Height="20"
                         DisplayMemberPath="EnglishName"
                         ItemsSource="{Binding Languages}"
-                        SelectedItem="{Binding Path=BasicInfo.SelectedLanguage, UpdateSourceTrigger=PropertyChanged}" />
+                        SelectedItem="{Binding Tour.Language, UpdateSourceTrigger=PropertyChanged}" />
                 </StackPanel>
                 <!--  Capacity  -->
                 <StackPanel Margin="50,0,0,0">
@@ -116,9 +117,10 @@
                         Width="180"
                         Height="20"
                         FontSize="14"
-                        Text="{Binding Path=BasicInfo.Capacity, UpdateSourceTrigger=PropertyChanged}" />
+                        Text="{Binding Tour.Capacity, UpdateSourceTrigger=PropertyChanged}" />
                 </StackPanel>
             </StackPanel>
+
             <!--  Key Points  -->
             <TextBlock
                 Height="20"
@@ -131,7 +133,7 @@
                     Width="180"
                     Height="20"
                     FontSize="14"
-                    Text="{Binding Path=KeyPointsManager.NewKeyPoint, UpdateSourceTrigger=PropertyChanged}" />
+                    Text="{Binding NewKeyPoint, UpdateSourceTrigger=PropertyChanged}" />
                 <Button
                     x:Name="btnAddKP"
                     Width="50"
@@ -145,7 +147,8 @@
                 x:Name="KeyPointBox"
                 Height="60"
                 FontSize="14"
-                ItemsSource="{Binding Path=KeyPointsManager.KeyPoints, UpdateSourceTrigger=PropertyChanged}" />
+                ItemsSource="{Binding Tour.KeyPoints, UpdateSourceTrigger=PropertyChanged}" />
+
             <!--  Start times  -->
             <TextBlock
                 Height="20"
@@ -153,16 +156,16 @@
                 FontSize="14"
                 Text="Start times:" />
             <StackPanel Orientation="Horizontal">
-                <DatePicker x:Name="DateBox" SelectedDate="{Binding Path=StartTimesManager.NewDate, UpdateSourceTrigger=PropertyChanged}" />
+                <DatePicker x:Name="DateBox" SelectedDate="{Binding NewDate, UpdateSourceTrigger=PropertyChanged}" />
                 <TextBox
                     x:Name="DateHourBox"
                     Width="40"
-                    Text="{Binding Path=StartTimesManager.NewHour, UpdateSourceTrigger=PropertyChanged}" />
+                    Text="{Binding NewHour, UpdateSourceTrigger=PropertyChanged}" />
                 <TextBlock Text=":" />
                 <TextBox
                     x:Name="DateMinuteBox"
                     Width="40"
-                    Text="{Binding Path=StartTimesManager.NewMinute, UpdateSourceTrigger=PropertyChanged}" />
+                    Text="{Binding NewMinute, UpdateSourceTrigger=PropertyChanged}" />
                 <Button
                     x:Name="btnAddDate"
                     Width="60"
@@ -175,7 +178,7 @@
                 x:Name="StartTimeBox"
                 Height="60"
                 FontSize="14"
-                ItemsSource="{Binding Path=StartTimesManager.StartTimes, UpdateSourceTrigger=PropertyChanged}">
+                ItemsSource="{Binding Tour.StartTimes, UpdateSourceTrigger=PropertyChanged}">
                 <ListBox.ItemTemplate>
                     <DataTemplate>
                         <TextBlock Text="{Binding StringFormat=dd.MM.yyyy. HH:mm}" />
@@ -195,7 +198,7 @@
                     Width="180"
                     Height="20"
                     FontSize="14"
-                    Text="{Binding Path=ImagePathsManager.NewImagePath, UpdateSourceTrigger=PropertyChanged}" />
+                    Text="{Binding NewImagePath, UpdateSourceTrigger=PropertyChanged}" />
                 <Button
                     x:Name="btnBrowseImage"
                     Width="60"
@@ -217,7 +220,7 @@
                 x:Name="ImagePathBox"
                 Height="60"
                 FontSize="14"
-                ItemsSource="{Binding Path=ImagePathsManager.ImagePaths, UpdateSourceTrigger=PropertyChanged}" />
+                ItemsSource="{Binding Tour.ImagePaths, UpdateSourceTrigger=PropertyChanged}" />
 
             <StackPanel
                 Margin="0,20,0,0"

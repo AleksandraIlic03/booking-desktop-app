@@ -1,5 +1,5 @@
-﻿using BookingApp.Model.GuideModel;
-using BookingApp.ViewModel;
+﻿using BookingApp.DTO.GuideDTO;
+using BookingApp.ViewModels;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -8,8 +8,8 @@ namespace BookingApp.View
 {
     public partial class TourFormView : Window
     {
-        private readonly TourFormViewModel _viewModel;
-        public Tour CreatedTour => _viewModel?.CreatedTour;
+        private TourFormViewModel _viewModel;
+        public TourDTO CreatedTour => _viewModel?.CreatedTour;
 
         public TourFormView(int guideId)
         {
@@ -19,7 +19,7 @@ namespace BookingApp.View
             Title = "Create new tour";
         }
 
-        public TourFormView(Tour selectedTour)
+        public TourFormView(TourDTO selectedTour)
         {
             InitializeComponent();
             _viewModel = new TourFormViewModel(selectedTour);
@@ -79,14 +79,14 @@ namespace BookingApp.View
         {
             return fieldName switch
             {
-                nameof(TourBasicInfo.TourName) => NameBox,
-                nameof(TourBasicInfo.City) => CityBox,
-                nameof(TourBasicInfo.Country) => CountryBox,
-                nameof(TourBasicInfo.Capacity) => CapacityBox,
-                nameof(TourDuration.DurationHours) => HourBox,
-                nameof(TourDuration.DurationMinutes) => MinuteBox,
-                nameof(KeyPointsManager.KeyPoints) => KeyPointBox,
-                nameof(StartTimesManager.StartTimes) => StartTimeBox,
+                "TourName" => NameBox,
+                "City" => CityBox,
+                "Country" => CountryBox,
+                "Capacity" => CapacityBox,
+                "DurationHours" => HourBox,
+                "DurationMinutes" => MinuteBox,
+                "KeyPoints" => KeyPointBox,
+                "StartTimes" => StartTimeBox,
                 _ => null
             };
         }

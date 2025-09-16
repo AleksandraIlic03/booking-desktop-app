@@ -1,4 +1,5 @@
 ﻿using BookingApp.Model;
+using BookingApp.DTO.GuideDTO;
 using BookingApp.Model.GuideModel;
 using BookingApp.Repository.GuideRepository;
 using System;
@@ -13,16 +14,16 @@ namespace BookingApp.View
 {
     public partial class ScheduledToursView : Page, INotifyPropertyChanged
     {
-        public ObservableCollection<Tour> Tours { get; set; } = new();
-        public Tour SelectedTour { get; set; }
-        public User LoggedInUser { get; set; }
+        public ObservableCollection<TourDTO> Tours { get; set; } = new();
+        public TourDTO SelectedTour { get; set; }
+        public UserDTO LoggedInUser { get; set; }
 
         private readonly TourRepository _tourRepository;
         private readonly TourExecutionRepository _executionRepository;
 
         public event PropertyChangedEventHandler PropertyChanged;
 
-        public ScheduledToursView(User user)
+        public ScheduledToursView(UserDTO user)
         {
             InitializeComponent();
             DataContext = this;
@@ -36,17 +37,18 @@ namespace BookingApp.View
 
         private void LoadTours()
         {
-            var userTours = _tourRepository.GetByUser(LoggedInUser);
+            var userTours = _tourRepository.GetByUser(LoggedInUser.ToUser());
 
-            foreach (var tour in userTours)
+            var tourDTOs = userTours.Select(t =>
             {
-                tour.NextActiveStartTime = CalculateNextActiveStartTime(tour);
-            }
+                t.NextActiveStartTime = CalculateNextActiveStartTime(t);
+                return new TourDTO(t);
+            }).ToList();
 
             Tours.Clear();
-            foreach (var tour in userTours)
+            foreach (var tourDto in tourDTOs)
             {
-                Tours.Add(tour);
+                Tours.Add(tourDto);
             }
 
             OnPropertyChanged(nameof(Tours));
