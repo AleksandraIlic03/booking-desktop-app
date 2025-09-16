@@ -17,7 +17,6 @@
             <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
-
         <Label
             Grid.Row="0"
             Margin="0,0,0,20"
@@ -25,7 +24,6 @@
             Content="Cancel Tour Appointment"
             FontSize="22"
             Style="{StaticResource BoldLabel}" />
-
         <TextBlock
             Grid.Row="1"
             Margin="0,0,0,15"
@@ -33,7 +31,6 @@
             Foreground="White"
             Text="Select an appointment to cancel (only appointments 48+ hours away can be cancelled):"
             TextWrapping="Wrap" />
-
         <ListBox
             Name="StartTimesListBox"
             Grid.Row="2"
@@ -50,18 +47,15 @@
                 </DataTemplate>
             </ListBox.ItemTemplate>
         </ListBox>
-
         <StackPanel
             Grid.Row="3"
             HorizontalAlignment="Center"
             Orientation="Horizontal">
-
             <Button
                 Click="CancelSelected_Click"
                 Content="Cancel Selected"
                 IsEnabled="{Binding HasSelectedStartTime}"
                 Style="{StaticResource StandardRedButton}" />
-
             <Button
                 Click="Close_Click"
                 Content="Close"

@@ -1,13 +1,13 @@
 ﻿using BookingApp.Model;
-using BookingApp.Model.GuideModel;
 using BookingApp.ViewModels.GuideViewModel;
 using System.Windows.Controls;
+using BookingApp.DTO.GuideDTO;
 
 namespace BookingApp.View
 {
     public partial class ActiveTourView : Page
     {
-        public ActiveTourView(User user, TourExecution execution, GuideHomeView parent)
+        public ActiveTourView(UserDTO user, TourExecutionDTO execution, GuideHomeView parent)
         {
             InitializeComponent();
             DataContext = new ActiveTourViewModel(user, execution, parent);

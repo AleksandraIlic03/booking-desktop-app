@@ -1,168 +1,201 @@
-﻿using BookingApp.Model.GuideModel;
+﻿using BookingApp.DTO.GuideDTO;
+using BookingApp.Model;
 using BookingApp.Utill;
+using BookingApp.Service;
 using System;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Globalization;
 using System.Linq;
+using Microsoft.Win32;
 
-namespace BookingApp.ViewModel
+namespace BookingApp.ViewModels
 {
     public class TourFormViewModel : INotifyPropertyChanged
     {
-        public TourService _tourService;
-        public ValidationService _validationService;
-
-        public TourBasicInfo BasicInfo { get; }
-        public TourDuration Duration { get; }
-        public KeyPointsManager KeyPointsManager { get; }
-        public StartTimesManager StartTimesManager { get; }
-        public ImagePathsManager ImagePathsManager { get; }
-
-        public Tour SelectedTour { get; set; }
-        public Tour CreatedTour { get; private set; }
-        public int GuideId { get; set; }
+        public TourDTO Tour { get; set; }
         public bool IsReadOnly { get; set; }
-
+        public TourDTO CreatedTour { get; private set; }
         public ObservableCollection<CultureInfo> Languages { get; set; }
 
+        private string _newKeyPoint;
+        public string NewKeyPoint
+        {
+            get => _newKeyPoint;
+            set { _newKeyPoint = value; OnPropertyChanged(); }
+        }
+
+        private DateTime? _newDate = DateTime.Today;
+        public DateTime? NewDate
+        {
+            get => _newDate;
+            set { _newDate = value; OnPropertyChanged(); }
+        }
+
+        private string _newHour;
+        public string NewHour
+        {
+            get => _newHour;
+            set { _newHour = value; OnPropertyChanged(); }
+        }
+
+        private string _newMinute;
+        public string NewMinute
+        {
+            get => _newMinute;
+            set { _newMinute = value; OnPropertyChanged(); }
+        }
+
+        private string _newImagePath;
+        public string NewImagePath
+        {
+            get => _newImagePath;
+            set { _newImagePath = value; OnPropertyChanged(); }
+        }
+
+        // Commands
         public RelayCommand<object> AddKeyPointCommand { get; private set; }
         public RelayCommand<object> AddStartTimeCommand { get; private set; }
         public RelayCommand<object> AddImagePathCommand { get; private set; }
+        public RelayCommand<object> BrowseImageCommand { get; private set; }
         public RelayCommand<object> SaveCommand { get; private set; }
         public RelayCommand<object> CancelCommand { get; private set; }
-        public RelayCommand<object> BrowseImageCommand { get; private set; }
 
+        // Events
         public event PropertyChangedEventHandler PropertyChanged;
         public event Action<bool> CloseRequested;
         public event Action<string, string> ValidationErrorOccurred;
 
+        private TourService _tourService;
+        private TourValidationService _validationService;
+
         public TourFormViewModel(int guideId)
         {
-            GuideId = guideId;
             IsReadOnly = false;
-
-            BasicInfo = new TourBasicInfo();
-            Duration = new TourDuration();
-            KeyPointsManager = new KeyPointsManager();
-            StartTimesManager = new StartTimesManager();
-            ImagePathsManager = new ImagePathsManager();
-
-            InitializeCommands();
-            InitializeServices();
-            LoadLanguages();
-            SetupValidation();
+            Tour = CreateEmptyTour(guideId);
+            Initialize();
         }
 
-        public TourFormViewModel(Tour selectedTour)
+        public TourFormViewModel(TourDTO selectedTour)
         {
-            SelectedTour = selectedTour;
             IsReadOnly = true;
-
-            BasicInfo = new TourBasicInfo();
-            Duration = new TourDuration();
-            KeyPointsManager = new KeyPointsManager();
-            StartTimesManager = new StartTimesManager();
-            ImagePathsManager = new ImagePathsManager();
-
-            InitializeCommands();
-            InitializeServices();
-            LoadLanguages();
-            SetupValidation();
-            PopulateFromTour(selectedTour);
+            Tour = selectedTour;
+            Initialize();
         }
 
-        private void InitializeCommands()
-        {
-            AddKeyPointCommand = new RelayCommand<object>(_ => KeyPointsManager.AddKeyPoint());
-            AddStartTimeCommand = new RelayCommand<object>(_ => StartTimesManager.AddStartTime());
-            AddImagePathCommand = new RelayCommand<object>(_ => ImagePathsManager.AddImagePath());
-            BrowseImageCommand = new RelayCommand<object>(_ => ImagePathsManager.BrowseForImage());
-            SaveCommand = new RelayCommand<object>(_ => Save());
-            CancelCommand = new RelayCommand<object>(_ => Cancel());
-
-        }
-
-        private void InitializeServices()
+        private void Initialize()
         {
             _tourService = new TourService();
-            _validationService = new ValidationService();
-            _validationService.ValidationErrorOccurred += OnValidationError;
+            _validationService = new TourValidationService();
+
+            LoadLanguages();
+            InitializeCommands();
+
+            if (!IsReadOnly)
+            {
+                SetupValidation();
+            }
+        }
+
+        private TourDTO CreateEmptyTour(int guideId)
+        {
+            return new TourDTO
+            {
+                GuideId = guideId,
+                KeyPoints = new ObservableCollection<KeyPointDTO>(),
+                StartTimes = new ObservableCollection<DateTime>(),
+                ImagePaths = new ObservableCollection<string>(),
+                Location = new Location(),
+                Language = CultureInfo.GetCultureInfo("en-US")
+            };
         }
 
         private void LoadLanguages()
         {
             Languages = new ObservableCollection<CultureInfo>(
                 CultureInfo.GetCultures(CultureTypes.SpecificCultures));
-            BasicInfo.SelectedLanguage = CultureInfo.GetCultureInfo("en-US");
         }
 
         private void SetupValidation()
         {
-            BasicInfo.PropertyChanged += (s, e) =>
-                _validationService.ValidateBasicInfo(BasicInfo, e.PropertyName);
+            _validationService.ValidationErrorOccurred += (fieldName, error) =>
+                ValidationErrorOccurred?.Invoke(fieldName, error);
 
-            Duration.PropertyChanged += (s, e) =>
-                _validationService.ValidateDuration(Duration, e.PropertyName);
+            Tour.PropertyChanged += (s, e) =>
+                _validationService.ValidateProperty(Tour, e.PropertyName);
         }
 
-        private void PopulateFromTour(Tour tour)
+        private void InitializeCommands()
         {
-            BasicInfo.TourName = tour.Name;
-            BasicInfo.City = tour.Location.City;
-            BasicInfo.Country = tour.Location.Country;
-            BasicInfo.Description = tour.Description;
-            BasicInfo.Capacity = tour.Capacity.ToString();
-            BasicInfo.SelectedLanguage = tour.Language;
+            AddKeyPointCommand = new RelayCommand<object>(_ => AddKeyPoint());
+            AddStartTimeCommand = new RelayCommand<object>(_ => AddStartTime());
+            AddImagePathCommand = new RelayCommand<object>(_ => AddImagePath());
+            BrowseImageCommand = new RelayCommand<object>(_ => BrowseImage());
+            SaveCommand = new RelayCommand<object>(_ => Save());
+            CancelCommand = new RelayCommand<object>(_ => CloseRequested?.Invoke(false));
+        }
 
-            Duration.DurationHours = tour.Duration.Hours.ToString();
-            Duration.DurationMinutes = tour.Duration.Minutes.ToString();
+        private void AddKeyPoint()
+        {
+            if (string.IsNullOrWhiteSpace(NewKeyPoint)) return;
 
-            foreach (var kp in tour.KeyPoints)
-                KeyPointsManager.KeyPoints.Add(kp);
-            foreach (var st in tour.StartTimes)
-                StartTimesManager.StartTimes.Add(st);
-            foreach (var ip in tour.ImagePaths)
-                ImagePathsManager.ImagePaths.Add(ip);
+            Tour.KeyPoints.Add(new KeyPointDTO
+            {
+                Order = Tour.KeyPoints.Count + 1,
+                Name = NewKeyPoint
+            });
+
+            NewKeyPoint = "";
+            _validationService.ValidateKeyPoints(Tour.KeyPoints.Count);
+        }
+
+        private void AddStartTime()
+        {
+            if (!NewDate.HasValue ||
+                !int.TryParse(NewHour, out int h) ||
+                !int.TryParse(NewMinute, out int m)) return;
+
+            var dateTime = NewDate.Value.Date.AddHours(h).AddMinutes(m);
+            Tour.StartTimes.Add(dateTime);
+            Tour.StartTimes = new ObservableCollection<DateTime>(Tour.StartTimes.OrderBy(x => x));
+            OnPropertyChanged(nameof(Tour.StartTimes));
+
+            _validationService.ValidateStartTimes(Tour.StartTimes.Count);
+        }
+
+        private void AddImagePath()
+        {
+            if (string.IsNullOrWhiteSpace(NewImagePath)) return;
+
+            Tour.ImagePaths.Add(NewImagePath);
+            NewImagePath = "";
+        }
+
+        private void BrowseImage()
+        {
+            var dlg = new OpenFileDialog
+            {
+                Filter = "Image Files|*.jpg;*.jpeg;*.png;*.bmp;*.gif|All Files|*.*"
+            };
+
+            if (dlg.ShowDialog() == true)
+            {
+                NewImagePath = dlg.FileName;
+            }
         }
 
         private void Save()
         {
-            if (!_validationService.ValidateAll(BasicInfo, Duration, KeyPointsManager, StartTimesManager))
-                return;
+            if (!_validationService.ValidateAllFields(Tour)) return;
 
-            var tourData = CreateTourData();
-            CreatedTour = _tourService.CreateTour(tourData);
+            var createdTour = _tourService.CreateTour(Tour);
+            CreatedTour = new TourDTO(createdTour);
             CloseRequested?.Invoke(true);
         }
 
-        private TourCreationData CreateTourData()
+        protected void OnPropertyChanged([System.Runtime.CompilerServices.CallerMemberName] string propertyName = null)
         {
-            return new TourCreationData
-            {
-                Name = BasicInfo.TourName,
-                City = BasicInfo.City,
-                Country = BasicInfo.Country,
-                Description = BasicInfo.Description,
-                Language = BasicInfo.SelectedLanguage,
-                Capacity = int.Parse(BasicInfo.Capacity),
-                DurationHours = int.Parse(Duration.DurationHours),
-                DurationMinutes = int.Parse(Duration.DurationMinutes),
-                KeyPoints = KeyPointsManager.KeyPoints.ToList(),
-                StartTimes = StartTimesManager.StartTimes.ToList(),
-                ImagePaths = ImagePathsManager.ImagePaths.ToList(),
-                GuideId = GuideId
-            };
-        }
-
-        private void Cancel()
-        {
-            CloseRequested?.Invoke(false);
-        }
-
-        private void OnValidationError(string fieldName, string errorMessage)
-        {
-            ValidationErrorOccurred?.Invoke(fieldName, errorMessage);
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
     }
 }

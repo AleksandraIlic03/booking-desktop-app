@@ -55,7 +55,7 @@ namespace BookingApp.View
                 "vlasnik" => new MobileHostWindow(user),
                 "gost" => new WebHostWindow(user),
                 "turista" => new TouristHome(user),
-                "vodic" => new GuideHomeView(user),
+                "vodic" => new GuideHomeView(new UserDTO(user)),
                 _ => null
             };
             if (window != null)

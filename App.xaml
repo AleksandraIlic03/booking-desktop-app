@@ -2,18 +2,18 @@
     x:Class="BookingApp.App"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:local="clr-namespace:BookingApp"
     xmlns:converters="clr-namespace:BookingApp.Converters"
+    xmlns:local="clr-namespace:BookingApp"
     StartupUri="View/SignInForm.xaml">
     <Application.Resources>
         <ResourceDictionary>
 
-            <converters:ImagePathToBitmapConverter x:Key="ImagePathConverter"/>
-            <converters:StarFillConverter x:Key="StarFillConverter"/>
-            <converters:NullToVisibilityConverter x:Key="NullToVisibilityConverter"/>
-            <converters:NotNullToVisibilityConverter x:Key="NotNullToVisibilityConverter"/>
-            <converters:ValueToWidthConverter x:Key="ValueToWidthConverter"/>
-            <converters:StringNullOrEmptyToVisibilityConverter x:Key="StringNullOrEmptyToVisibilityConverter"/>
+            <converters:ImagePathToBitmapConverter x:Key="ImagePathConverter" />
+            <converters:StarFillConverter x:Key="StarFillConverter" />
+            <converters:NullToVisibilityConverter x:Key="NullToVisibilityConverter" />
+            <converters:NotNullToVisibilityConverter x:Key="NotNullToVisibilityConverter" />
+            <converters:ValueToWidthConverter x:Key="ValueToWidthConverter" />
+            <converters:StringNullOrEmptyToVisibilityConverter x:Key="StringNullOrEmptyToVisibilityConverter" />
 
 
             <Style x:Key="DefaultLabel" TargetType="Label">
@@ -355,6 +355,8 @@
                     <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
                 </Grid>
             </ControlTemplate>
+
+            <converters:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
 
         </ResourceDictionary>
     </Application.Resources>

@@ -1,31 +1,23 @@
-﻿using BookingApp.Model;
+﻿using BookingApp.DTO.GuideDTO;
+using BookingApp.Model;
 using BookingApp.Model.GuideModel;
-using BookingApp.Repository;
 using BookingApp.Repository.GuideRepository;
 using BookingApp.Repository.TouristRepository;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
 
 namespace BookingApp.View
 {
     public partial class FinishedToursView : Page
     {
-        public static ObservableCollection<Tour> FinishedTours { get; set; } = new();
-        public static ObservableCollection<TourExecution> FinishedExecutions { get; set; } = new();
-        public TourExecution SelectedExecution { get; set; }
-        public User LoggedInUser { get; set; }
+        public static ObservableCollection<TourDTO> FinishedTours { get; set; } = new();
+        public static ObservableCollection<TourExecutionDTO> FinishedExecutions { get; set; } = new();
+        public TourExecutionDTO SelectedExecution { get; set; }
+        public UserDTO LoggedInUser { get; set; }
 
         private GuideHomeView _parentWindow;
 
@@ -33,7 +25,7 @@ namespace BookingApp.View
         private readonly TourExecutionRepository _executionRepository;
         private readonly TourReviewRepository _reviewRepository;
 
-        public FinishedToursView(User user, GuideHomeView parent)
+        public FinishedToursView(UserDTO user, GuideHomeView parent)
         {
             InitializeComponent();
             DataContext = this;
@@ -49,17 +41,17 @@ namespace BookingApp.View
 
         private void InitializeFinished()
         {
-            var userTours = _tourRepository.GetByUser(LoggedInUser);
+            var userTours = _tourRepository.GetByUser(LoggedInUser.ToUser());
 
             var userTourIds = userTours.Select(t => t.Id).ToHashSet();
 
-            FinishedExecutions = new ObservableCollection<TourExecution>(
+            FinishedExecutions = new ObservableCollection<TourExecutionDTO>(
                 _executionRepository
                     .GetFinished()
-                    .Where(e => userTourIds.Contains(e.Tour.Id)).OrderByDescending(e => e.TouristAttendances.Count)
+                    .Where(e => userTourIds.Contains(e.Tour.Id)).OrderByDescending(e => e.TouristAttendances.Count).Select(e => new TourExecutionDTO(e))
             );
 
-            FinishedTours = new ObservableCollection<Tour>(userTours.Where(t => FinishedExecutions.Any(e => e.Tour.Id == t.Id)));
+            FinishedTours = new ObservableCollection<TourDTO>(userTours.Where(t => FinishedExecutions.Any(e => e.Tour.Id == t.Id)).Select(t => new TourDTO(t)));
         }
 
         private void InitializeYearFilter()
@@ -94,7 +86,7 @@ namespace BookingApp.View
             return true;
         }
 
-        private bool HasReviews(TourExecution tourExecution)
+        private bool HasReviews(TourExecutionDTO tourExecution)
         {
             var reviews = _reviewRepository.GetByExecutionId(tourExecution.Id);
             if (reviews.Count == 0)
@@ -112,9 +104,9 @@ namespace BookingApp.View
 
             string selected = YearFilterComboBox.SelectedItem.ToString();
 
-            IEnumerable<TourExecution> allFinished = _executionRepository
+            IEnumerable<TourExecutionDTO> allFinished = _executionRepository
                 .GetFinished()
-                .Where(e => e.Tour.GuideId == LoggedInUser.Id);
+                .Where(e => e.Tour.GuideId == LoggedInUser.Id).Select(e => new TourExecutionDTO(e));
 
             if (selected != "All Time")
             {
@@ -124,7 +116,7 @@ namespace BookingApp.View
                 }
             }
 
-            FinishedExecutions = new ObservableCollection<TourExecution>(
+            FinishedExecutions = new ObservableCollection<TourExecutionDTO>(
                 allFinished.OrderByDescending(e => e.TouristAttendances.Count)
             );
 

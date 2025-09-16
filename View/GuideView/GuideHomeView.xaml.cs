@@ -1,6 +1,7 @@
 ﻿using BookingApp.Model;
 using BookingApp.Model.GuideModel;
 using BookingApp.Repository.GuideRepository;
+using BookingApp.DTO.GuideDTO;
 using System;
 using System.Linq;
 using System.Windows;
@@ -13,14 +14,14 @@ namespace BookingApp.View
 {
     public partial class GuideHomeView : Window
     {
-        public User LoggedInUser { get; set; }
+        public UserDTO LoggedInUser { get; set; }
 
         private readonly TourExecutionRepository _executionRepository;
         private readonly TourRepository _tourRepository;
 
-        public TourExecution CurrentActiveExecution { get; set; }
+        public TourExecutionDTO CurrentActiveExecution { get; set; }
 
-        public GuideHomeView(User user)
+        public GuideHomeView(UserDTO user)
         {
             InitializeComponent();
             SetStatusBarClock();
@@ -144,9 +145,13 @@ namespace BookingApp.View
             return new SolidColorBrush(Color.FromRgb(0, 131, 138));
         }
 
-        private TourExecution GetCurrentActiveExecution()
+        private TourExecutionDTO GetCurrentActiveExecution()
         {
-            return _executionRepository.GetAll().FirstOrDefault(ex => ex.IsActive && _tourRepository.GetById(ex.Tour.Id).GuideId == LoggedInUser.Id);
+            var execution = _executionRepository.GetAll().FirstOrDefault(ex => ex.IsActive && _tourRepository.GetById(ex.Tour.Id).GuideId == LoggedInUser.Id);
+            if (execution != null)
+                return new TourExecutionDTO(execution);
+
+            return null;
         }
 
     }

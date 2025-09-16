@@ -1,29 +1,14 @@
-﻿using BookingApp.Model;
+﻿using BookingApp.DTO.GuideDTO;
+using BookingApp.Model;
 using BookingApp.Model.GuideModel;
 using BookingApp.Repository.GuideRepository;
 using BookingApp.Repository.OwnerRepository;
 using System;
 using System.Collections.Generic;
-using System.Globalization;
+using System.Linq;
 
-namespace BookingApp.ViewModel
+namespace BookingApp.Service
 {
-    public class TourCreationData
-    {
-        public string Name { get; set; }
-        public string City { get; set; }
-        public string Country { get; set; }
-        public string Description { get; set; }
-        public CultureInfo Language { get; set; }
-        public int Capacity { get; set; }
-        public int DurationHours { get; set; }
-        public int DurationMinutes { get; set; }
-        public List<KeyPoint> KeyPoints { get; set; }
-        public List<DateTime> StartTimes { get; set; }
-        public List<string> ImagePaths { get; set; }
-        public int GuideId { get; set; }
-    }
-
     public class TourService
     {
         private readonly TourRepository _repository;
@@ -35,24 +20,9 @@ namespace BookingApp.ViewModel
             _imageRepository = new ImageRepository();
         }
 
-        public Tour CreateTour(TourCreationData data)
+        public Tour CreateTour(TourDTO tourDto)
         {
-            var duration = new TimeSpan(data.DurationHours, data.DurationMinutes, 0);
-            var location = new Location { City = data.City, Country = data.Country };
-
-            var tour = new Tour(
-                data.Name,
-                location,
-                data.Description,
-                data.Language,
-                data.Capacity,
-                new(data.KeyPoints),
-                new(data.StartTimes),
-                duration,
-                new(data.ImagePaths),
-                data.GuideId
-            );
-
+            var tour = tourDto.ToModel();
             return _repository.Save(tour);
         }
 
@@ -69,6 +39,38 @@ namespace BookingApp.ViewModel
         public List<Tour> GetToursByGuide(int guideId)
         {
             return _repository.GetAll().FindAll(t => t.GuideId == guideId);
+        }
+
+        public bool UpdateTour(TourDTO tourDto)
+        {
+            try
+            {
+                var tour = tourDto.ToModel();
+                _repository.Update(tour);
+                return true;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        public bool DeleteTour(int tourId)
+        {
+            try
+            {
+                var tour = _repository.GetById(tourId);
+                if (tour != null)
+                {
+                    _repository.Delete(tour);
+                    return true;
+                }
+                return false;
+            }
+            catch
+            {
+                return false;
+            }
         }
     }
 }

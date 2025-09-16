@@ -32,6 +32,9 @@ namespace BookingApp.Model.GuideModel
             StartTime = startTime;
             IsActive = true;
             IsFinished = false;
+            VisitedKeyPoints = new List<KeyPoint>();
+            TouristAttendances = new List<TouristAttendance>();
+            Tourists = new List<TouristInfo>();
         }
 
         public string[] ToCSV()

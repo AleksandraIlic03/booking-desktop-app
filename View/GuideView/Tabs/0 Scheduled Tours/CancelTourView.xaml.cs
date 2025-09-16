@@ -1,4 +1,4 @@
-﻿using BookingApp.Model.GuideModel;
+﻿using BookingApp.DTO.GuideDTO;
 using BookingApp.Repository.GuideRepository;
 using System;
 using System.Collections.ObjectModel;
@@ -10,8 +10,8 @@ namespace BookingApp.View
 {
     public partial class CancelTourView : Window, INotifyPropertyChanged
     {
-        private readonly Tour _tour;
-        private readonly TourRepository _repository;
+        private readonly TourDTO Tour;
+        private readonly TourRepository _tourRepository;
         private DateTime _selectedStartTime;
 
         public ObservableCollection<DateTime> CancellableStartTimes { get; set; }
@@ -31,13 +31,13 @@ namespace BookingApp.View
 
         public event PropertyChangedEventHandler PropertyChanged;
 
-        public CancelTourView(Tour tour)
+        public CancelTourView(TourDTO tour)
         {
             InitializeComponent();
             DataContext = this;
 
-            _tour = tour;
-            _repository = new TourRepository();
+            Tour = tour;
+            _tourRepository = new TourRepository();
 
             LoadCancellableStartTimes();
         }
@@ -45,7 +45,7 @@ namespace BookingApp.View
         private void LoadCancellableStartTimes()
         {
             var now = DateTime.Now;
-            var cancellableStartTimes = _tour.StartTimes
+            var cancellableStartTimes = Tour.StartTimes
                 .Where(startTime => (startTime - now).TotalHours >= 48)
                 .OrderBy(startTime => startTime)
                 .ToList();
@@ -91,7 +91,7 @@ namespace BookingApp.View
 
         private string BuildConfirmationMessage()
         {
-            bool isLastStartTime = _tour.StartTimes.Count == 1;
+            bool isLastStartTime = Tour.StartTimes.Count == 1;
 
             if (isLastStartTime)
             {
@@ -108,7 +108,7 @@ namespace BookingApp.View
         {
             try
             {
-                bool isLastStartTime = _tour.StartTimes.Count == 1;
+                bool isLastStartTime = Tour.StartTimes.Count == 1;
 
                 if (isLastStartTime)
                 {
@@ -130,14 +130,14 @@ namespace BookingApp.View
 
         private void DeleteEntireTour()
         {
-            _repository.Delete(_tour);
+            _tourRepository.Delete(Tour.ToModel());
             ShowSuccessMessage("Tour deleted successfully since it had no remaining appointments!", "Tour Deleted");
         }
 
         private void CancelSingleAppointment()
         {
-            _tour.StartTimes.Remove(SelectedStartTime);
-            _repository.Update(_tour);
+            Tour.StartTimes.Remove(SelectedStartTime);
+            _tourRepository.Update(Tour.ToModel());
             ShowSuccessMessage("Appointment cancelled successfully!", "Success");
         }
 

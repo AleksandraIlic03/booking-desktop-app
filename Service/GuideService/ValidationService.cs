@@ -1,11 +1,10 @@
-﻿using System;
+﻿using BookingApp.DTO.GuideDTO;
+using System;
 using System.Collections.Generic;
-using System.Globalization;
-using System.Linq;
 
-namespace BookingApp.ViewModel
+namespace BookingApp.Service
 {
-    public class ValidationService
+    public class TourValidationService
     {
         private readonly Dictionary<string, string> _validationErrors = new();
         public event Action<string, string> ValidationErrorOccurred;
@@ -23,72 +22,107 @@ namespace BookingApp.ViewModel
                 ValidationErrorOccurred?.Invoke(fieldName, null);
             }
         }
-        public void ValidateBasicInfo(TourBasicInfo basicInfo, string propertyName)
+
+        public void ValidateTourName(string name)
         {
-            switch (propertyName)
-            {
-                case nameof(TourBasicInfo.TourName):
-                    ValidateField(nameof(TourBasicInfo.TourName),
-                        string.IsNullOrWhiteSpace(basicInfo.TourName),
-                        "Tour name is required");
-                    break;
-                case nameof(TourBasicInfo.City):
-                    ValidateField(nameof(TourBasicInfo.City),
-                        string.IsNullOrWhiteSpace(basicInfo.City),
-                        "City is required");
-                    break;
-                case nameof(TourBasicInfo.Country):
-                    ValidateField(nameof(TourBasicInfo.Country),
-                        string.IsNullOrWhiteSpace(basicInfo.Country),
-                        "Country is required");
-                    break;
-                case nameof(TourBasicInfo.Capacity):
-                    ValidateField(nameof(TourBasicInfo.Capacity),
-                        string.IsNullOrWhiteSpace(basicInfo.Capacity) || !int.TryParse(basicInfo.Capacity, out _),
-                        "Tour capacity is required and must be a number");
-                    break;
-            }
+            ValidateField("TourName",
+                string.IsNullOrWhiteSpace(name),
+                "Tour name is required");
         }
 
-        public void ValidateDuration(TourDuration duration, string propertyName)
+        public void ValidateLocation(string city, string country)
         {
-            switch (propertyName)
-            {
-                case nameof(TourDuration.DurationHours):
-                    ValidateField(nameof(TourDuration.DurationHours),
-                        string.IsNullOrWhiteSpace(duration.DurationHours) || !int.TryParse(duration.DurationHours, out _),
-                        "Tour duration (hours) is required and must be a number");
-                    break;
-                case nameof(TourDuration.DurationMinutes):
-                    ValidateField(nameof(TourDuration.DurationMinutes),
-                        string.IsNullOrWhiteSpace(duration.DurationMinutes) || !int.TryParse(duration.DurationMinutes, out _),
-                        "Tour duration (minutes) is required and must be a number");
-                    break;
-            }
+            ValidateField("City",
+                string.IsNullOrWhiteSpace(city),
+                "City is required");
+
+            ValidateField("Country",
+                string.IsNullOrWhiteSpace(country),
+                "Country is required");
         }
 
-        public bool ValidateAll(TourBasicInfo basicInfo, TourDuration duration,
-            KeyPointsManager keyPointsManager, StartTimesManager startTimesManager)
+        public void ValidateCapacity(int capacity)
         {
-            ValidateBasicInfo(basicInfo, nameof(TourBasicInfo.TourName));
-            ValidateBasicInfo(basicInfo, nameof(TourBasicInfo.City));
-            ValidateBasicInfo(basicInfo, nameof(TourBasicInfo.Country));
-            ValidateBasicInfo(basicInfo, nameof(TourBasicInfo.Capacity));
+            ValidateField("Capacity",
+                capacity <= 0,
+                "Capacity must be greater than 0");
+        }
 
-            ValidateDuration(duration, nameof(TourDuration.DurationHours));
-            ValidateDuration(duration, nameof(TourDuration.DurationMinutes));
+        public void ValidateDuration(int hours, int minutes)
+        {
+            ValidateField("DurationHours",
+                hours < 0,
+                "Duration hours must be valid");
 
-            ValidateField(nameof(KeyPointsManager.KeyPoints),
-                keyPointsManager.KeyPoints.Count < 2,
+            ValidateField("DurationMinutes",
+                minutes < 0 || minutes >= 60,
+                "Duration minutes must be between 0 and 59");
+        }
+
+        public void ValidateKeyPoints(int keyPointsCount)
+        {
+            ValidateField("KeyPoints",
+                keyPointsCount < 2,
                 "There must be at least two key points (start and finish)");
+        }
 
-            ValidateField(nameof(StartTimesManager.StartTimes),
-                startTimesManager.StartTimes.Count < 1,
-                "There must be at least one start time of the tour");
+        public void ValidateStartTimes(int startTimesCount)
+        {
+            ValidateField("StartTimes",
+                startTimesCount < 1,
+                "There must be at least one start time");
+        }
+
+        public bool ValidateAllFields(TourDTO tour)
+        {
+            ValidateTourName(tour.Name);
+
+            ValidateLocation(
+                tour.Location?.City,
+                tour.Location?.Country);
+
+            ValidateCapacity(tour.Capacity);
+
+            ValidateDuration(
+                tour.Duration.Hours,
+                tour.Duration.Minutes);
+
+            ValidateKeyPoints(tour.KeyPoints?.Count ?? 0);
+            ValidateStartTimes(tour.StartTimes?.Count ?? 0);
 
             return !HasErrors;
         }
 
+        public void ValidateProperty(TourDTO tour, string propertyName)
+        {
+            switch (propertyName)
+            {
+                case nameof(TourDTO.Name):
+                    ValidateTourName(tour.Name);
+                    break;
+                case nameof(TourDTO.Location):
+                    ValidateLocation(tour.Location?.City, tour.Location?.Country);
+                    break;
+                case nameof(TourDTO.Capacity):
+                    ValidateCapacity(tour.Capacity);
+                    break;
+                case nameof(TourDTO.Duration):
+                    ValidateDuration(tour.Duration.Hours, tour.Duration.Minutes);
+                    break;
+            }
+        }
+
         public bool HasErrors => _validationErrors.Count > 0;
+
+        public void ClearAllErrors()
+        {
+            var errorFields = new List<string>(_validationErrors.Keys);
+            _validationErrors.Clear();
+
+            foreach (var field in errorFields)
+            {
+                ValidationErrorOccurred?.Invoke(field, null);
+            }
+        }
     }
 }
