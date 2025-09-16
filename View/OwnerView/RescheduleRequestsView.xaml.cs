@@ -25,6 +25,7 @@ namespace BookingApp.View
         private readonly SidebarService _sidebarService;
         private readonly NavigationService _navigationService;
         private readonly Dictionary<string, Action> _navigationMap;
+        private NotificationBellService _notificationServiceBell;
         public RescheduleRequestsView(User user, MobileHostWindow hostWindow)
         {
             InitializeComponent();
@@ -51,6 +52,17 @@ namespace BookingApp.View
                 {"Logout", ()=> { new SignInForm().Show(); Window.GetWindow(this)?.Close(); } },
                 {"Menu", ()=> _sidebarService.Show() }
             };
+
+            _notificationServiceBell = new NotificationBellService(_user.Id);
+            _notificationServiceBell.OnTotalCountChanged += count =>
+            {
+                Dispatcher.Invoke(() =>
+                {
+                    NotificationCountText.Text = count.ToString();
+                    NotificationBadge.Visibility = count > 0 ? Visibility.Visible : Visibility.Collapsed;
+                });
+            };
+            _notificationServiceBell.Refresh();
         }
 
         private void NavigationButton_Click(object sender, RoutedEventArgs e)
@@ -71,5 +83,25 @@ namespace BookingApp.View
         }
 
         private void CloseSidebar_Click(object sender, RoutedEventArgs e) => _sidebarService.Hide();
+
+        private void NotificationButton_Click(object sender, RoutedEventArgs e)
+        {
+
+            (_hostWindow as MobileHostWindow)?.NavigateTo(new NotificationsView(_user, _hostWindow));
+        }
+
+        private void UpdateNotificationBadge(int count)
+        {
+            if (count > 0)
+            {
+                NotificationBadge.Visibility = Visibility.Visible;
+                NotificationCountText.Text = count.ToString();
+            }
+            else
+            {
+                NotificationBadge.Visibility = Visibility.Collapsed;
+            }
+        }
+
     }
 }

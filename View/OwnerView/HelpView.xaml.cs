@@ -13,8 +13,8 @@ namespace BookingApp.View
     {
         private readonly User _user;
         private readonly MobileHostWindow _hostWindow;
-
         public List<string> Topics { get; set; }
+        private NotificationBellService _notificationBellService;
 
         public HelpView(User user, MobileHostWindow hostWindow)
         {
@@ -37,6 +37,18 @@ namespace BookingApp.View
             TopicsListBox.SelectedIndex = 0;
             RenderHelpContent(Topics[0]);
             ScrollHelpDocumentToTop();
+
+            _notificationBellService = new NotificationBellService(_user.Id);
+            _notificationBellService.OnTotalCountChanged += count =>
+            {
+                Dispatcher.Invoke(() =>
+                {
+                    NotificationCountText.Text = count.ToString();
+                    NotificationBadge.Visibility = count > 0 ? Visibility.Visible : Visibility.Collapsed;
+                });
+            };
+            _notificationBellService.Refresh();
+
         }
 
         private void RenderHelpContent(string topic)
@@ -133,5 +145,30 @@ namespace BookingApp.View
 
         private void SuggestionsButton_Click(object sender, RoutedEventArgs e) { }
         private void GeneratePdfButton_Click(object sender, RoutedEventArgs e) { }
+
+        private void NotificationButton_Click(object sender, RoutedEventArgs e)
+        {
+
+            (_hostWindow as MobileHostWindow)?.NavigateTo(new GuestRatingView(_user, _hostWindow));
+        }
+
+        private void UpdateNotificationBadge(int count)
+        {
+            if (count > 0)
+            {
+                NotificationBadge.Visibility = Visibility.Visible;
+                NotificationCountText.Text = count.ToString();
+            }
+            else
+            {
+                NotificationBadge.Visibility = Visibility.Collapsed;
+            }
+        }
+
+        private void NavigationButton_Click(object sender, RoutedEventArgs e)
+        {
+            _hostWindow.NavigateTo(new OwnerView(_user, _hostWindow));
+        }
+
     }
 }

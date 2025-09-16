@@ -28,17 +28,19 @@ namespace BookingApp.View
         private SidebarService _sidebarService;
         private NavigationService _navigationService;
         private Dictionary<string, Action> _navigationMap;
+        private NotificationBellService _notificationServiceBell;
+        // UserNameTextBlock.Text = _user.Username;
         public OwnerView(User user, MobileHostWindow hostWindow)
         {
-            InitializeComponent();
+             InitializeComponent();
             _user = user;
             _hostWindow = hostWindow;
-            DateTextBlock.Text = DateTime.Now.ToString("dd.MM.yyyy");
-            UserNameTextBlock.Text = _user.Username;
-            WelcomeTextBlock.Text = $"Dobrodošli, {_user.Username}!";
+             DateTextBlock.Text = DateTime.Now.ToString("dd.MM.yyyy");
+           
+             WelcomeTextBlock.Text = $"Dobrodošli, {_user.Username}!";
             _guestRatingRepository = new GuestRatingRepository();
-            UpdateNeocenjeniGostiCount();
-            LoadRequestCounts();
+             UpdateNeocenjeniGostiCount();
+             LoadRequestCounts();
             _notificationService = new NotificationService();
             _notificationService.OnShowToast += message =>
             {
@@ -75,8 +77,22 @@ namespace BookingApp.View
                 {"Exit", ()=>Application.Current.Shutdown()},
                 {"Logout", ()=>{ new SignInForm().Show(); Window.GetWindow(this)?.Close(); }},
                 {"Menu", ()=>_sidebarService.Show()},
-                {"GeneratePdf", ()=>{}}, // ovde možeš dodati logiku kasnije
+                 {"Home", ()=>_navigationService.NavigateToOwnerView()},
+                {"GeneratePdf", ()=>{}}, 
             };
+
+            _notificationServiceBell = new NotificationBellService(_user.Id);
+            _notificationServiceBell.OnTotalCountChanged += count =>
+            {
+                Dispatcher.Invoke(() =>
+                {
+                    NotificationCountText.Text = count.ToString();
+                    NotificationBadge.Visibility = count > 0 ? Visibility.Visible : Visibility.Collapsed;
+                });
+            };
+            _notificationServiceBell.Refresh();
+
+
         }
         private void NavigationButton_Click(object sender, RoutedEventArgs e)
         {
@@ -91,7 +107,16 @@ namespace BookingApp.View
             ToastNotification.Visibility = Visibility.Collapsed;
         }
         private void CloseSidebar_Click(object sender, RoutedEventArgs e) => _sidebarService.Hide();
-        private void UpdateNeocenjeniGostiCount() => NeocenjeniGostiCountTextBlock.Text = new ReservationRepository().GetPendingReviewsByOwner(_user.Id).Count(r => (DateTime.Now - r.EndDate).TotalDays is >= 0 and <= 5).ToString();
+        private void UpdateNeocenjeniGostiCount()
+        {
+            int count = new ReservationRepository()
+                .GetPendingReviewsByOwner(_user.Id)
+                .Count(r => (DateTime.Now - r.EndDate).TotalDays is >= 0 and <= 5);
+
+            NeocenjeniGostiCountTextBlock.Text = count.ToString();
+            UpdateNotificationBadge(count);
+        }
+
         private void LoadRequestCounts() => ZahteviPomeranjeCountTextBlock.Text = new RescheduleRequestRepository().GetByOwnerId(_user.Id).Count(r => r.Status == RequestStatus.Pending).ToString();
         private void ShowUnratedGuestsToast()
         {
@@ -101,5 +126,29 @@ namespace BookingApp.View
         }
         private void NeocenjeniGosti_Click(object sender, RoutedEventArgs e) => (_hostWindow as MobileHostWindow)?.NavigateTo(new GuestRatingView(_user, _hostWindow));
         private void ZahteviPomeranje_Click(object sender, RoutedEventArgs e) => _hostWindow.NavigateTo(new RescheduleRequestsView(_user, _hostWindow));
+
+
+        //dodato
+
+        private void NotificationButton_Click(object sender, RoutedEventArgs e)
+        {
+
+            (_hostWindow as MobileHostWindow)?.NavigateTo(new NotificationsView(_user, _hostWindow));
+        }
+
+        private void UpdateNotificationBadge(int count)
+        {
+            if (count > 0)
+            {
+                NotificationBadge.Visibility = Visibility.Visible;
+                NotificationCountText.Text = count.ToString();
+            }
+            else
+            {
+                NotificationBadge.Visibility = Visibility.Collapsed;
+            }
+        }
+
+
     }
 }

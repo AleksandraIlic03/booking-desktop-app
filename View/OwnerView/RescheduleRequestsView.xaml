@@ -4,6 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:BookingApp.View"
+             xmlns:fa="clr-namespace:FontAwesome.WPF;assembly=FontAwesome.WPF"  
              mc:Ignorable="d"
              d:DesignHeight="750" d:DesignWidth="430">
     <UserControl.Resources>
@@ -173,39 +174,64 @@
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
 
-                <Button Click="NavigationButton_Click" Tag="Back"
-                        Style="{StaticResource MinimalButtonStyle}"
-                        Margin="10,20,0,0"
+  <!-- Back dugme -->
+        <Button Click="NavigationButton_Click" Tag="Back"
+                Style="{StaticResource MinimalButtonStyle}"
+                VerticalAlignment="Center"
+                ToolTip="Nazad"
+                FontSize="20">
+            <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE72B;" />
+        </Button>
+
+        <!-- Naslov -->
+        <TextBlock Grid.Column="1"
+                   Text="Ocenjivanje gostiju i recenzije"
+                   Foreground="White" FontWeight="Bold" FontSize="16"
+                   VerticalAlignment="Center"
+                   HorizontalAlignment="Center"/>
+
+        <!-- Zvono -->
+        <Button Grid.Column="2" x:Name="NotificationButton"
+                Width="44" Height="40"
+                Click="NotificationButton_Click"
+                Background="Transparent"
+                BorderThickness="0"
+                VerticalAlignment="Center"
+                HorizontalAlignment="Center"
+                Cursor="Hand"
+                ToolTip="Obaveštenja">
+            <Grid>
+                <fa:ImageAwesome Icon="Bell" Width="24" Height="24" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                <Border x:Name="NotificationBadge"
+                        Background="#E89CAE"
+                        Width="18" Height="18"
+                        CornerRadius="9"
+                        HorizontalAlignment="Right"
                         VerticalAlignment="Top"
-                        ToolTip="Nazad"
-                        FontSize="20"
-                        Grid.Column="0">
-                    <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE72B;" />
-                </Button>
+                        Margin="0,-4,-4,0"
+                        Visibility="Collapsed">
+                    <TextBlock x:Name="NotificationCountText"
+                               Text="0"
+                               Foreground="White"
+                               FontSize="10"
+                               FontWeight="Bold"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"/>
+                </Border>
+            </Grid>
+        </Button>
 
-                <TextBlock x:Name="DateTextBlock"
-                           Text="Ocenjivanje gostiju i recenzije"
-                           Foreground="White" FontWeight="Bold" FontSize="16"
-                           VerticalAlignment="Top" HorizontalAlignment="Center"
-                           Grid.Column="1" Margin="0,19,0,0"/>
-
-                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Right" Margin="0,12,5,0">
-                    <Border Width="36" Height="36" Background="White" CornerRadius="18">
-                        <TextBlock Text="&#xE77B;" FontFamily="Segoe MDL2 Assets" FontSize="20"
-                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                    </Border>
-                </StackPanel>
-
-                <Button Grid.Column="3"
-                        Content="✕"
-                          Click="NavigationButton_Click"
-                         Tag="Exit"
-                        Foreground="White" Background="Transparent" BorderBrush="Transparent"
-                        FontWeight="Bold" FontSize="18"
-                        VerticalAlignment="Top" Margin="0,16,10,0"
-                        Cursor="Hand"
-                        ToolTip="Izlaz iz aplikacije"
-                        Width="30"/>
+        <!-- X dugme -->
+        <Button Grid.Column="3"
+                Content="✕"
+                Click="NavigationButton_Click"
+                Tag="Exit"
+                Foreground="White" Background="Transparent" BorderBrush="Transparent"
+                FontWeight="Bold" FontSize="18"
+                VerticalAlignment="Center"
+                Cursor="Hand"
+                ToolTip="Izlaz iz aplikacije"
+                Width="30"/>
             </Grid>
         </Border>
 
