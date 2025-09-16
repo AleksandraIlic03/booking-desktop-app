@@ -35,8 +35,6 @@ namespace BookingApp.View
             _user = user;
             _hostWindow = hostWindow;
             DateTextBlock.Text = DateTime.Now.ToString("dd.MM.yyyy");
-            // UserNameTextBlock.Text = _user.Username;
-            WelcomeTextBlock.Text = $"Dobrodošli, {_user.Username}!";
             _guestRatingRepository = new GuestRatingRepository();
             UpdateNeocenjeniGostiCount();
             LoadRequestCounts();

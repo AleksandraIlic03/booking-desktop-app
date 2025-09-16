@@ -205,7 +205,7 @@
         <StackPanel Margin="25,80,25,80">
 
             <!-- Tekst dobrodošlice -->
-            <TextBlock x:Name="WelcomeTextBlock" HorizontalAlignment="Center" Text="Notifikacije" FontSize="24" FontWeight="Bold" Foreground="#333333" Margin="0,0,10,10"/>
+            <TextBlock  HorizontalAlignment="Center" Text="Notifikacije" FontSize="24" FontWeight="Bold" Foreground="#333333" Margin="0,0,10,10"/>
 
             <!-- Kartice sa obaveštenjima -->
             <StackPanel Margin="25,80,25,80" VerticalAlignment="Top" HorizontalAlignment="Stretch" >
