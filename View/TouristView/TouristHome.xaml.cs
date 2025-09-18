@@ -24,11 +24,11 @@ namespace BookingApp.View
     /// </summary>
     public partial class TouristHome : Window
     {
-        public User LoggedInUser { get; set; }
+        public UserDTO LoggedInUser { get; set; }
 
         public string WelcomeText => $"Welcome, {LoggedInUser.Username}!";
 
-        public TouristHome(User user)
+        public TouristHome(UserDTO user)
         {
             Title = "Home screen";
             InitializeComponent();

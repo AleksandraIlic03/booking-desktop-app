@@ -1,6 +1,7 @@
-﻿using BookingApp.Model;
+﻿using BookingApp.DTO.GuideDTO;
+using BookingApp.DTO.TouristDTO;
+using BookingApp.Model;
 using BookingApp.Model.GuideModel;
-using BookingApp.ViewModels;
 using BookingApp.ViewModels.TouristViewModel;
 using System.Windows;
 
@@ -10,7 +11,7 @@ namespace BookingApp.View
     {
         private readonly TourReservationViewModel _vm;
 
-        public TourReservation(Tour selected)
+        public TourReservation(TourDTO selected)
         {
             InitializeComponent();
             _vm = new TourReservationViewModel(selected);

@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace BookingApp.Model.TouristModel
+namespace BookingApp.ViewModels.TouristViewModel
 {
     public class TourRatingDisplay
     {

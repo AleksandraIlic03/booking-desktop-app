@@ -11,7 +11,7 @@ namespace BookingApp.View
     {
         private readonly MyTourReservationsViewModel _viewModel;
 
-        public MyTourReservations(User user)
+        public MyTourReservations(UserDTO user)
         {
             InitializeComponent();
             _viewModel = new MyTourReservationsViewModel(user);

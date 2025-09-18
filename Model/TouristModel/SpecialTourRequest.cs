@@ -20,7 +20,7 @@ namespace BookingApp.Model.TouristModel
         public Location Destination { get; set; }
         public string Description { get; set; }
         public CultureInfo Language { get; set; }
-        List<TouristInfo> Tourists { get; set; }
+        public List<TouristInfo> Tourists { get; set; }
         public int NumberOfGuests { get; set; }
         public DateTime EarliestDate { get; set; }
         public DateTime LatestDate { get; set; }

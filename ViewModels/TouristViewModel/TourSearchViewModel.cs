@@ -1,4 +1,5 @@
-﻿using BookingApp.Model;
+﻿using BookingApp.DTO.GuideDTO;
+using BookingApp.Model;
 using BookingApp.Model.GuideModel;
 using BookingApp.Repository.GuideRepository;
 using System.Collections.ObjectModel;
@@ -13,17 +14,17 @@ namespace BookingApp.ViewModels.TouristViewModel
     public class TourSearchViewModel : INotifyPropertyChanged
     {
         private readonly TourRepository _repository;
-        public ObservableCollection<Tour> Tours { get; } = new();
-        public ObservableCollection<Tour> FilteredTours { get; } = new();
+        public ObservableCollection<TourDTO> Tours { get; } = new();
+        public ObservableCollection<TourDTO> FilteredTours { get; } = new();
 
         public ObservableCollection<CultureInfo> Languages { get; }
-        public User CurrentUser { get; }
+        public UserDTO CurrentUser { get; }
 
-        public TourSearchViewModel(User user)
+        public TourSearchViewModel(UserDTO user)
         {
             CurrentUser = user;
             _repository = new TourRepository();
-            foreach (var t in _repository.GetAll()) { Tours.Add(t); FilteredTours.Add(t); }
+            foreach (var t in _repository.GetAll()) { Tours.Add(new TourDTO(t)); FilteredTours.Add(new TourDTO(t)); }
             Languages = new ObservableCollection<CultureInfo>(
                 CultureInfo.GetCultures(CultureTypes.SpecificCultures));
         }
@@ -68,7 +69,7 @@ namespace BookingApp.ViewModels.TouristViewModel
                 (SelectedLanguage == null || SelectedLanguage.ToString() == a.Language.ToString())
             );
 
-            foreach (var tour in filtered) FilteredTours.Add(tour);
+            foreach (var tour in filtered) FilteredTours.Add(new TourDTO(tour));
         }
 
         public void Reset()
@@ -84,7 +85,7 @@ namespace BookingApp.ViewModels.TouristViewModel
             FilteredTours.Clear();
             var allTours = _repository.GetAll()
                 .Where(a => a.Location.Country.Contains(country) && a.Id != excludedTour.Id);
-            foreach (var tour in allTours) FilteredTours.Add(tour);
+            foreach (var tour in allTours) FilteredTours.Add(new TourDTO(tour));
         }
 
         public event PropertyChangedEventHandler PropertyChanged;

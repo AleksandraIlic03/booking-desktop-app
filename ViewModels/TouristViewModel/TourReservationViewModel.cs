@@ -1,4 +1,6 @@
-﻿using BookingApp.Model;
+﻿using BookingApp.DTO.GuideDTO;
+using BookingApp.DTO.TouristDTO;
+using BookingApp.Model;
 using BookingApp.Model.GuideModel;
 using BookingApp.Model.TouristModel;
 using BookingApp.Repository.TouristRepository;
@@ -16,12 +18,12 @@ namespace BookingApp.ViewModels.TouristViewModel
     {
         private readonly TourReservationRepository _repository;
 
-        public Tour SelectedTour { get; }
+        public TourDTO SelectedTour { get; }
         public ObservableCollection<DateTime> AvailableDates { get; }
-        public ObservableCollection<TouristInfo> Tourists { get; } = new();
+        public ObservableCollection<TouristInfoDTO> Tourists { get; } = new();
 
-        private TouristInfo _selectedTourist;
-        public TouristInfo SelectedTourist
+        private TouristInfoDTO _selectedTourist;
+        public TouristInfoDTO SelectedTourist
         {
             get => _selectedTourist;
             set { _selectedTourist = value; OnPropertyChanged(); }
@@ -42,7 +44,7 @@ namespace BookingApp.ViewModels.TouristViewModel
         private DateTime _selectedDate;
         public DateTime SelectedDate { get => _selectedDate; set { _selectedDate = value; OnPropertyChanged(); } }
 
-        public TourReservationViewModel(Tour selected)
+        public TourReservationViewModel(TourDTO selected)
         {
             SelectedTour = selected;
             _repository = new TourReservationRepository();
@@ -67,7 +69,7 @@ namespace BookingApp.ViewModels.TouristViewModel
             }
 
             var tourist = new TouristInfo(FirstName, LastName, PhoneNumber, Age);
-            Tourists.Add(tourist);
+            Tourists.Add(new TouristInfoDTO(tourist));
 
             FirstName = LastName = PhoneNumber = Age = string.Empty;
         }
@@ -90,7 +92,7 @@ namespace BookingApp.ViewModels.TouristViewModel
                 return false;
 
             var reservation = new Model.TourReservation(
-                SelectedTour.Id, Tourists.ToList(), SelectedDate, Tourists.Count);
+                SelectedTour.Id, Tourists.Select(t => t.ToModel()).ToList(), SelectedDate, Tourists.Count);
 
             _repository.Save(reservation);
             MessageBox.Show("Tour reserved successfully!");
@@ -113,7 +115,7 @@ namespace BookingApp.ViewModels.TouristViewModel
             if (touristCount == SelectedTour.Capacity)
             {
                 MessageBox.Show("The selected date is fully booked. Here are other tours in the area.");
-                showAlternatives?.Invoke(SelectedTour.Location.Country, SelectedTour);
+                showAlternatives?.Invoke(SelectedTour.Location.Country, SelectedTour.ToModel());
                 return false;
             }
 

@@ -20,6 +20,7 @@ using System.Runtime.CompilerServices;
 using BookingApp.Repository.TouristRepository;
 using System.IO;
 using System.Windows.Media.Imaging;
+using BookingApp.DTO.GuideDTO;
 
 namespace BookingApp.View
 {
@@ -28,7 +29,7 @@ namespace BookingApp.View
     /// </summary>
     public partial class TourRatingForm : Window, INotifyPropertyChanged
     {
-        public TourExecution SelectedTourExecution { get; set; }
+        public TourExecutionDTO SelectedTourExecution { get; set; }
 
         private TourReviewRepository _repository = new TourReviewRepository();
 
@@ -39,7 +40,7 @@ namespace BookingApp.View
 
         private Dictionary<string, int> Ratings = new Dictionary<string, int>();
 
-        public TourRatingForm(TourExecution selectedTourExecution)
+        public TourRatingForm(TourExecutionDTO selectedTourExecution)
         {
             InitializeComponent();
             DataContext = this;
@@ -102,8 +103,8 @@ namespace BookingApp.View
             }
             else
             {
-                TourReview review = new TourReview(SelectedTourExecution.Id, SelectedTourExecution.TouristAttendances.First().Tourist,
-                    SelectedTourExecution.TouristAttendances.First().JoinedAt, Ratings["Guide knowledge"],
+                TourReview review = new TourReview(SelectedTourExecution.Id, SelectedTourExecution.ToModel().TouristAttendances.First().Tourist,
+                    SelectedTourExecution.ToModel().TouristAttendances.First().JoinedAt, Ratings["Guide knowledge"],
                     Ratings["Guide language"], Ratings["Tour likeability"], comments,picturePath, true);
 
                 _repository.Save(review);
