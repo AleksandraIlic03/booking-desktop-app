@@ -1,8 +1,9 @@
-﻿using BookingApp.Model;
-using BookingApp.Model.TouristModel;
+﻿using BookingApp.DTO.GuideDTO;
+using BookingApp.Model;
 using BookingApp.Service.TouristService;
 using BookingApp.View.TouristView;
 using BookingApp.ViewModels;
+using BookingApp.ViewModels.TouristViewModel;
 using System;
 using System.Collections.ObjectModel;
 using System.Windows;
@@ -13,24 +14,24 @@ namespace BookingApp.View
     {
         private readonly TouristService _tourService;
 
-        public User LoggedInUser { get; }
+        public UserDTO LoggedInUser { get; }
         public ObservableCollection<TourReservationDisplay> ReservationsDisplay { get; set; }
         public ObservableCollection<TourRatingDisplay> PastTours { get; set; }
 
         public TourReservationDisplay SelectedReservationDisplay { get; set; }
         public TourRatingDisplay SelectedTourRating { get; set; }
 
-        public MyTourReservationsViewModel(User user)
+        public MyTourReservationsViewModel(UserDTO user)
         {
             LoggedInUser = user;
             _tourService = new TouristService();
 
             // učitavanje podataka preko servisa
             ReservationsDisplay = new ObservableCollection<TourReservationDisplay>(
-                _tourService.GetUpcomingReservations(user));
+                _tourService.GetUpcomingReservations(user.ToUser()));
 
             PastTours = new ObservableCollection<TourRatingDisplay>(
-                _tourService.GetPastTours(user));
+                _tourService.GetPastTours(user.ToUser()));
         }
 
         public void RateSelectedTour()
@@ -47,7 +48,7 @@ namespace BookingApp.View
             }
 
             var execution = _tourService.GetExecutionById(SelectedTourRating.ExecutionId);
-            TourRatingForm ratingForm = new TourRatingForm(execution);
+            TourRatingForm ratingForm = new TourRatingForm(new TourExecutionDTO(execution));
             ratingForm.ShowDialog();
         }
 

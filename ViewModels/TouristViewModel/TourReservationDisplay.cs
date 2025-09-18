@@ -1,5 +1,5 @@
 using System;
-namespace BookingApp.Model.TouristModel
+namespace BookingApp.ViewModels.TouristViewModel
 {
     public class TourReservationDisplay
     {

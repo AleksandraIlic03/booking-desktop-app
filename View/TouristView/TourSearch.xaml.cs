@@ -1,4 +1,5 @@
-﻿using BookingApp.Model;
+﻿using BookingApp.DTO.GuideDTO;
+using BookingApp.Model;
 using BookingApp.Model.GuideModel;
 using BookingApp.ViewModels;
 using BookingApp.ViewModels.TouristViewModel;
@@ -10,7 +11,7 @@ namespace BookingApp.View
     {
         private readonly TourSearchViewModel _vm;
 
-        public TourSearch(User user)
+        public TourSearch(UserDTO user)
         {
             InitializeComponent();
             _vm = new TourSearchViewModel(user);
@@ -22,7 +23,7 @@ namespace BookingApp.View
 
         private void Reserve_Click(object sender, RoutedEventArgs e)
         {
-            if (TourDisplay.SelectedItem is not Tour selectedTour)
+            if (TourDisplay.SelectedItem is not TourDTO selectedTour)
             {
                 MessageBox.Show("Please select a tour to reserve.");
                 return;

@@ -1,8 +1,9 @@
-﻿using BookingApp.Model;
+﻿using BookingApp.DTO.GuideDTO;
+using BookingApp.Model;
 using BookingApp.Model.GuideModel;
-using BookingApp.Model.TouristModel;
 using BookingApp.Repository;
 using BookingApp.Repository.GuideRepository;
+using BookingApp.ViewModels.TouristViewModel;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -26,8 +27,8 @@ namespace BookingApp.View.TouristView
     public partial class TourInfoTracker : Window
     {
         private readonly TourExecutionRepository _executionRepository = new TourExecutionRepository();
-        public ObservableCollection<KeyPoint> PastKeyPoints { get; set; } = new ObservableCollection<KeyPoint>();
-        public ObservableCollection<KeyPoint> UpcomingKeyPoints { get; set; } = new ObservableCollection<KeyPoint>();
+        public ObservableCollection<KeyPointDTO> PastKeyPoints { get; set; } = new ObservableCollection<KeyPointDTO>();
+        public ObservableCollection<KeyPointDTO> UpcomingKeyPoints { get; set; } = new ObservableCollection<KeyPointDTO>();
 
         public TourReservationDisplay SelectedTourReservation { get; set; }
 
@@ -52,13 +53,13 @@ namespace BookingApp.View.TouristView
             }
             foreach (var keyPoint in item.VisitedKeyPoints)
             {
-                PastKeyPoints.Add(keyPoint);
+                PastKeyPoints.Add(new KeyPointDTO(keyPoint));
             }
             foreach (var keyPoint in item.Tour.KeyPoints)
             {
                 if (!item.VisitedKeyPoints.Any(vkp => vkp.Order == keyPoint.Order))
                 {
-                    UpcomingKeyPoints.Add(keyPoint);
+                    UpcomingKeyPoints.Add(new KeyPointDTO(keyPoint));
                 }
             }
             return true;

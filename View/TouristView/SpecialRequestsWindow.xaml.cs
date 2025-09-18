@@ -17,6 +17,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using BookingApp.DTO.TouristDTO;
 
 namespace BookingApp.View.TouristView
 {
@@ -25,17 +26,19 @@ namespace BookingApp.View.TouristView
     /// </summary>
     public partial class SpecialRequestsWindow : Window
     {
-        public User LoggedInUser { get; set; }
-        public ObservableCollection<SpecialTourRequest> SpecialRequests { get; set; }
+        public UserDTO LoggedInUser { get; set; }
+        public ObservableCollection<SpecialTourRequestDTO> SpecialRequests { get; set; }
         private SpecialTourRequestRepository _repository = new SpecialTourRequestRepository();
-        public SpecialTourRequest SelectedRequest { get; set; }
+        public SpecialTourRequestDTO SelectedRequest { get; set; }
 
-        public SpecialRequestsWindow(User user)
+        public SpecialRequestsWindow(UserDTO user)
         {
             InitializeComponent();
             DataContext = this;
             Title = "Special Tour Requests";
-            SpecialRequests = new ObservableCollection<SpecialTourRequest>(_repository.GetAll());
+            SpecialRequests = new ObservableCollection<SpecialTourRequestDTO>(
+                _repository.GetAll().Select(r => new SpecialTourRequestDTO(r))
+            );
             UpdateRequests();
             LoggedInUser = user;
         }
@@ -56,8 +59,8 @@ namespace BookingApp.View.TouristView
         private void RequestTour_Click(object sender, RoutedEventArgs e)
         {
             SpecialRequestForm specialRequestForm = new SpecialRequestForm(LoggedInUser);
-            specialRequestForm.Show();
-            Close();
+            specialRequestForm.Owner = this;
+            specialRequestForm.ShowDialog();
         }
 
         public void UpdateRequests()
@@ -70,7 +73,7 @@ namespace BookingApp.View.TouristView
                     request.Status = Model.TouristModel.RequestStatus.Invalid;
                     _repository.Update(request);
                 }
-                SpecialRequests.Add(request);
+                SpecialRequests.Add(new SpecialTourRequestDTO(request));
             }
         }
     }

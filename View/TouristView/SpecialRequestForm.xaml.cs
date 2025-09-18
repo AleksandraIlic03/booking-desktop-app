@@ -9,7 +9,7 @@ namespace BookingApp.View.TouristView
     {
         private readonly SpecialRequestFormViewModel _viewModel;
 
-        public SpecialRequestForm(User user)
+        public SpecialRequestForm(UserDTO user)
         {
             InitializeComponent();
             Title = "Special Tour Request Form";

@@ -1,4 +1,5 @@
-﻿using BookingApp.Model;
+﻿using BookingApp.DTO.TouristDTO;
+using BookingApp.Model;
 using BookingApp.Model.TouristModel;
 using BookingApp.Repository.TouristRepository;
 using System;
@@ -14,12 +15,12 @@ namespace BookingApp.ViewModels.TouristViewModel
     public class SpecialRequestFormViewModel : INotifyPropertyChanged
     {
         private readonly SpecialTourRequestRepository _repository = new();
-        public User LoggedInUser { get; }
-        public ObservableCollection<TouristInfo> Tourists { get; } = new();
+        public UserDTO LoggedInUser { get; }
+        public ObservableCollection<TouristInfoDTO> Tourists { get; } = new();
 
         public ObservableCollection<CultureInfo> Languages { get; }
 
-        public SpecialRequestFormViewModel(User user)
+        public SpecialRequestFormViewModel(UserDTO user)
         {
             LoggedInUser = user;
             Languages = new ObservableCollection<CultureInfo>(
@@ -55,8 +56,8 @@ namespace BookingApp.ViewModels.TouristViewModel
         private string _age;
         public string Age { get => _age; set { _age = value; OnPropertyChanged(); } }
 
-        private TouristInfo _selectedTourist;
-        public TouristInfo SelectedTourist { get => _selectedTourist; set { _selectedTourist = value; OnPropertyChanged(); } }
+        private TouristInfoDTO _selectedTourist;
+        public TouristInfoDTO SelectedTourist { get => _selectedTourist; set { _selectedTourist = value; OnPropertyChanged(); } }
 
         public void AddTourist()
         {
@@ -73,7 +74,7 @@ namespace BookingApp.ViewModels.TouristViewModel
                 return;
             }
 
-            Tourists.Add(new TouristInfo(FirstName, LastName, PhoneNumber, Age));
+            Tourists.Add(new TouristInfoDTO(new TouristInfo(FirstName, LastName, PhoneNumber, Age)));
             FirstName = LastName = PhoneNumber = Age = string.Empty;
         }
 
@@ -103,7 +104,7 @@ namespace BookingApp.ViewModels.TouristViewModel
                 new Location(City, Country),
                 Description,
                 SelectedLanguage,
-                Tourists.ToList(),
+                Tourists.Select(t => t.ToModel()).ToList(),
                 EarliestDate,
                 LatestDate);
 
