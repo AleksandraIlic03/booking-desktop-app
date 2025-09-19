@@ -44,13 +44,13 @@ namespace BookingApp.View
             UpdateNeocenjeniGostiCount();
             LoadRequestCounts();
 
-            _navigationServiceNotifications = new NavigationServiceNotifications(_hostWindow); // inicijalizujemo novi service
-            _navigationServiceNotifications.NavigateTo(this); // dodajemo NotificationsView u stack
+            _navigationServiceNotifications = new NavigationServiceNotifications(_hostWindow); 
+            _navigationServiceNotifications.NavigateTo(this); 
             _navigationService = new NavigationService(_user, _hostWindow);
             _sidebarService = new SidebarService(SidebarMenu);
             _navigationMap = new Dictionary<string, Action>
             {
-                {"Back", ()=> { if (_navigationServiceNotifications.CanGoBack()) _navigationServiceNotifications.GoBack(); }}, // dugme Back ide preko stack-a
+                {"Back", ()=> { if (_navigationServiceNotifications.CanGoBack()) _navigationServiceNotifications.GoBack(); }}, 
                 {"Accommodation", ()=>_navigationService.NavigateToAccommodationView()},
                 {"Add", ()=>_navigationService.NavigateToRegisterAccommodationView()},
                 {"Help", ()=>_navigationService.NavigateToHelpView()},

@@ -100,7 +100,7 @@ namespace BookingApp.ViewModels.OwnerViewModels
             {
                 string fileName = Path.GetFileName(f);
                 string destPath = Path.Combine(destFolder, fileName);
-                try { if (!File.Exists(destPath)) File.Copy(f, destPath); } catch { /* log */ }
+                try { if (!File.Exists(destPath)) File.Copy(f, destPath); } catch { }
                 return Path.Combine(relFolder, fileName).Replace("\\", "/");
             }).ToArray();
         }

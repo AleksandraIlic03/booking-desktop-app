@@ -24,7 +24,7 @@ namespace BookingApp.Service.OwnerService
         public void NavigateTo(UserControl newView)
         {
             if (_hostWindow.MainContent.Content is UserControl currentView)
-                _navigationStack.Push(currentView); // dodajemo trenutni view u stack
+                _navigationStack.Push(currentView); 
 
             _hostWindow.MainContent.Content = newView;
         }
