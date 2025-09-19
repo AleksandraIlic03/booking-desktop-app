@@ -19,6 +19,8 @@ namespace BookingApp.Model
         public int GuestId { get; set; }
         public int OwnerId { get; set; }
         public int ReservationId { get; set; }
+        public int AccommodationId { get; set; }
+
         public int Cleanliness { get; set; }
         public int OwnerBehavior { get; set; }
         public string Comment { get; set; }
@@ -66,6 +68,7 @@ namespace BookingApp.Model
                 .ToList();
 
             ReviewDate = DateTime.Parse(values[8]);
+            AccommodationId = int.Parse(values[9]);
         }
 
 
@@ -81,7 +84,8 @@ namespace BookingApp.Model
                 OwnerBehavior.ToString(),
                 Comment ?? "",
                 string.Join(",", Images.Select(img => img.Id)),
-                ReviewDate.ToString("yyyy-MM-dd")
+                ReviewDate.ToString("yyyy-MM-dd"), 
+                AccommodationId.ToString()
             };
         }
 

@@ -30,6 +30,19 @@ namespace BookingApp.Repository
             _users = _serializer.FromCSV(FilePath);
             return _users.FirstOrDefault(u => u.Id == id);
         }
-
+        public void Update(User user)
+        {
+            var existing = _users.FirstOrDefault(r => r.Id == user.Id);
+            if (existing != null)
+            {
+                _users.Remove(existing);
+                _users.Add(user);
+                Save();
+            }
+        }
+        public void Save()
+        {
+            _serializer.ToCSV(FilePath, _users);
+        }
     }
 }

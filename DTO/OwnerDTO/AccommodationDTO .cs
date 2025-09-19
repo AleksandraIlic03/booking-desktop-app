@@ -15,6 +15,10 @@ public class AccommodationDTO : INotifyPropertyChanged
     public string Name { get; set; }
     public string City { get; set; }
     public string Country { get; set; }
+<<<<<<< HEAD
+=======
+    public double Rating { get; set; }
+>>>>>>> 2979020ba93c798ee9b8d0c5e66f79181552940e
 
     private LocationDTO _location = new LocationDTO();
     public LocationDTO Location
@@ -26,6 +30,22 @@ public class AccommodationDTO : INotifyPropertyChanged
             {
                 _location = value;
                 OnPropertyChanged(nameof(Location));
+<<<<<<< HEAD
+=======
+            }
+        }
+    }
+    private bool _isFavorite;
+    public bool IsFavorite
+    {
+        get => _isFavorite;
+        set
+        {
+            if (_isFavorite != value)
+            {
+                _isFavorite = value;
+                OnPropertyChanged(nameof(IsFavorite));
+>>>>>>> 2979020ba93c798ee9b8d0c5e66f79181552940e
             }
         }
     }
@@ -110,10 +130,28 @@ public class AccommodationDTO : INotifyPropertyChanged
             VisibleImages.Add(image.Path);
         }
     }
+<<<<<<< HEAD
+=======
+    public event PropertyChangedEventHandler PropertyChanged;
+    protected void OnPropertyChanged(string name) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
+    private BitmapImage LoadBitmapImage()
+    {
+        if (CurrentImage == null || string.IsNullOrWhiteSpace(CurrentImage.Path)) return null;
+        string path = Path.Combine(Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\..\..")), CurrentImage.Path.Replace("/", "\\"));
+        if (!File.Exists(path)) return null;
+        var bitmap = new BitmapImage();
+        bitmap.BeginInit();
+        bitmap.UriSource = new Uri(path, UriKind.Absolute);
+        bitmap.CacheOption = BitmapCacheOption.OnLoad;
+        bitmap.EndInit();
+        return bitmap;
+    }
+>>>>>>> 2979020ba93c798ee9b8d0c5e66f79181552940e
     public BitmapImage CurrentBitmapImage
     {
         get
         {
+<<<<<<< HEAD
             if (CurrentImage == null || string.IsNullOrWhiteSpace(CurrentImage.Path)) return null;
 
             string path = Path.Combine(
@@ -146,3 +184,39 @@ public class AccommodationDTO : INotifyPropertyChanged
     public event PropertyChangedEventHandler PropertyChanged;
     protected void OnPropertyChanged(string name) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
 }
+=======
+            return LoadBitmapImage();
+        }
+    }
+
+    private BitmapImage _currentBitmapImage;
+    public BitmapImage CurrentBitmapImage0
+    {
+        get
+        {
+            if (_currentBitmapImage != null) return _currentBitmapImage;
+            _currentBitmapImage = LoadBitmapImage();
+            return _currentBitmapImage;
+        }
+        set
+        {
+            _currentBitmapImage = value; OnPropertyChanged(nameof(CurrentBitmapImage0));
+        }
+    }
+    public static AccommodationDTO FromModel(Accommodation acc)
+    {
+        return new AccommodationDTO
+        {
+            Id = acc.Id,
+            Name = acc.Name,
+            CurrentBitmapImage0 = acc.CurrentBitmapImage,
+            Location = LocationDTO.FromModel(acc.Location),
+            Type = AccommodationTypeDTO.FromModel(acc.Type),
+            MaxGuests = acc.MaxGuests,
+            MinDays = acc.MinReservationDays,
+            IsFavorite = acc.IsFavorite,
+            Rating = acc.Rating
+        };
+    }
+}
+>>>>>>> 2979020ba93c798ee9b8d0c5e66f79181552940e

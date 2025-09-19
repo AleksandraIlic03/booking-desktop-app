@@ -9,7 +9,7 @@ namespace BookingApp.Model
         public string Username { get; set; }
         public string Password { get; set; }
         public string Role { get; set; }
-
+        public int? LastViewedAccommodationId { get; set; }
 
         public User() { }
 
@@ -18,11 +18,12 @@ namespace BookingApp.Model
             Username = username;
             Password = password;
             Role = role;
+            LastViewedAccommodationId = null;
         }
 
         public string[] ToCSV()
         {
-            return new string[] { Id.ToString(), Username, Password, Role };
+            return new string[] { Id.ToString(), Username, Password, Role, LastViewedAccommodationId?.ToString() ?? "null" };
         }
 
         public void FromCSV(string[] values)
@@ -31,6 +32,10 @@ namespace BookingApp.Model
             Username = values[1];
             Password = values[2];
             Role = values[3];
+            if (values.Length > 4 && values[4] != "null")
+                LastViewedAccommodationId = Convert.ToInt32(values[4]);
+            else
+                LastViewedAccommodationId = null;
         }
     }
 }

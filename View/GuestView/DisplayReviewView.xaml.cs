@@ -12,7 +12,7 @@ namespace BookingApp.View
         private DisplayReviewViewModel _viewModel;
 
         private User _user;
-
+        private WebHostWindow _hostWindow;
         public DisplayReviewView(User user, WebHostWindow hostWindow)
         {
             InitializeComponent();
@@ -20,6 +20,7 @@ namespace BookingApp.View
             _viewModel = new DisplayReviewViewModel(user);
 
             _user = user;
+            _hostWindow = hostWindow;
             UsernameTextBlock.Text = $"{_user.Username}";
 
             DataContext = _viewModel;
@@ -46,6 +47,22 @@ namespace BookingApp.View
         private void ShowAll_Click(object sender, RoutedEventArgs e)
         {
             _viewModel.ShowAll();
+        }
+
+        private void GoBack_Click(object sender, RoutedEventArgs e)
+        {
+            if (_hostWindow != null)
+            {
+                _hostWindow.GoBack();
+            }
+        }
+
+        private void GoForward_Click(object sender, RoutedEventArgs e)
+        {
+            if (_hostWindow != null)
+            {
+                _hostWindow.GoForward();
+            }
         }
 
         private void ShowPending_Click(object sender, RoutedEventArgs e)

@@ -15,6 +15,7 @@ namespace BookingApp.DTO.GuestDTO
         public int ReservationId { get; set; }
         public int CleanlinessRating { get; set; }
         public int HostBehaviorRating { get; set; }
+        public int AccommodationId { get; set; }
         public string Comment { get; set; }
         public List<Model.OwnerModel.Image> Images { get; set; } = new List<Model.OwnerModel.Image>();
         public DateTime ReviewDate { get; set; }
@@ -26,6 +27,7 @@ namespace BookingApp.DTO.GuestDTO
             return new OwnerReview
             {
                 ReservationId = this.ReservationId,
+                AccommodationId = this.AccommodationId,
                 Cleanliness = this.CleanlinessRating,
                 OwnerBehavior = this.HostBehaviorRating,
                 Comment = this.Comment,

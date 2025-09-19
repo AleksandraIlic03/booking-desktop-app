@@ -9,12 +9,16 @@ using BookingApp.Model;
 using BookingApp.Model.GuestModel;
 using System.ComponentModel;
 using BookingApp.Service.OwnerService;
+using System.Windows;
 
 namespace BookingApp.ViewModels.GuestViewModel
 {
     class DisplayReservationsViewModel : INotifyPropertyChanged
     {
         public ObservableCollection<AccommodationReservationDTO> AllReservations { get; set; } = new();
+        public ObservableCollection<AccommodationReservationDTO> PastReservations { get; set; } = new();
+        public ObservableCollection<AccommodationReservationDTO> UpcomingReservations { get; set; } = new();
+        public ObservableCollection<AccommodationReservationDTO> OngoingReservations { get; set; } = new();
 
         private AccommodationService _accommodationService = new AccommodationService();
         private ReservationService _reservationService = new ReservationService();
@@ -26,30 +30,45 @@ namespace BookingApp.ViewModels.GuestViewModel
             _user = user;
 
             LoadReservations();
-            ShowReservations();
+            ShowAll();
         }
         public void LoadReservations()
         {
-            AllReservations.Clear();
+            ClearReservations();
 
             var reservations = _reservationService.GetReservationsByGuestId(_user.Id);
             var accommodations = _accommodationService.GetAll().ToDictionary(a => a.Id);
-            foreach (var reservation in reservations)
-            {
-                if (!accommodations.TryGetValue(reservation.AccommodationId, out var accommodation)) continue;
-                _accommodationService.LoadImages(accommodation);
-                AllReservations.Add(AccommodationReservationDTO.From(reservation, accommodation));
-            }
+
+            var categorized = _reservationService.CategorizeReservationsByStatus(reservations, accommodations);
+
+            foreach (var r in categorized["Past"]) PastReservations.Add(r);
+            foreach (var r in categorized["Upcoming"]) UpcomingReservations.Add(r);
+            foreach (var r in categorized["Ongoing"]) OngoingReservations.Add(r);
+
         }
-        public void ShowReservations() // prvo prikazujemo poslednje dodatu
+
+        private void ClearReservations()
         {
-            var reservations = AllReservations.Reverse().ToList();
+            AllReservations.Clear();
+            PastReservations.Clear();
+            UpcomingReservations.Clear();
+            OngoingReservations.Clear();
+        }
+        private void ShowReservations(IEnumerable<AccommodationReservationDTO> reservations)
+        {
             AllReservations.Clear();
             foreach (var r in reservations.OrderByDescending(r => r.Id))
+            {
                 AllReservations.Add(r);
+            }
 
             OnPropertyChanged(nameof(AllReservations));
         }
+
+        public void ShowAll() => ShowReservations(UpcomingReservations.Concat(OngoingReservations).Concat(PastReservations));
+        public void ShowUpcoming() => ShowReservations(UpcomingReservations);
+        public void ShowOngoing() => ShowReservations(OngoingReservations);
+        public void ShowPast() => ShowReservations(PastReservations);
 
         public event PropertyChangedEventHandler PropertyChanged;
         protected void OnPropertyChanged(string propertyName)

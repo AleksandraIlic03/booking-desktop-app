@@ -183,7 +183,7 @@
 
         <!-- Results -->
         <ScrollViewer Grid.Row="4"
-                      Margin="20,0,30,10"
+                      Margin="20,0,30,20"
                       VerticalScrollBarVisibility="Visible"
                       HorizontalScrollBarVisibility="Disabled"
                       VerticalAlignment="Stretch"
@@ -208,14 +208,46 @@
                                 </Grid.ColumnDefinitions>
 
                                 <!-- Slika smeštaja -->
-                                <Rectangle Width="190" Height="140" RadiusX="10" RadiusY="10"
-                                Stroke="#CCC" StrokeThickness="1">
-                                    <Rectangle.Fill>
-                                        <ImageBrush ImageSource="{Binding CurrentBitmapImage}" 
-                                        Stretch="UniformToFill"/>
-                                    </Rectangle.Fill>
-                                </Rectangle>
+                                <Grid Width="190" Height="140">
+                                    <!-- Sama slika -->
+                                    <Rectangle RadiusX="10" RadiusY="10"
+        Stroke="#CCC" StrokeThickness="1">
+                                        <Rectangle.Fill>
+                                            <ImageBrush ImageSource="{Binding CurrentBitmapImage0}" 
+            Stretch="UniformToFill"/>
+                                        </Rectangle.Fill>
+                                    </Rectangle>
 
+                                    <Button Width="30" Height="30"
+        HorizontalAlignment="Right"
+        VerticalAlignment="Top"
+        Margin="5"
+        Background="Transparent"
+        BorderThickness="0"
+        Cursor="Hand"
+        Command="{Binding DataContext.AddToFavoritesCommand, 
+                  RelativeSource={RelativeSource AncestorType=UserControl}}"
+        CommandParameter="{Binding}">
+                                        <TextBlock FontSize="26" 
+           HorizontalAlignment="Center" 
+           VerticalAlignment="Center">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Text" Value="❤"/>
+                                                    <Setter Property="Foreground" Value="White"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsFavorite}" Value="True">
+                                                            <Setter Property="Text" Value="❤"/>
+                                                            <Setter Property="Foreground" Value="DarkRed"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </Button>
+
+
+                                </Grid>
 
                                 <!-- Opis -->
                                 <StackPanel Grid.Column="1" Margin="10,0,20,0" VerticalAlignment="Top">
@@ -253,7 +285,7 @@
                                     <!-- Rating gore -->
                                     <StackPanel Orientation="Horizontal" Grid.Row="0" HorizontalAlignment="Right" Margin="10,0,20,20">
                                         <TextBlock Text="★" FontSize="18" Foreground="Gold"/>
-                                        <TextBlock Text="5.0" FontSize="16" FontWeight="Bold" Margin="5,0,0,0"/>
+                                        <TextBlock Text="{Binding Rating}" FontSize="18"/>
                                     </StackPanel>
 
                                     <!-- Dugme dole -->

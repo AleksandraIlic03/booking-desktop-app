@@ -39,9 +39,36 @@ namespace BookingApp.View
             DataContext = _viewModel;
 
         }
+        private void LeaveReview_Click(object sender, RoutedEventArgs e)
+        {
+            var button = sender as Button;
+            if (button == null) return;
+
+            var reservation = button.DataContext as AccommodationReservationDTO;
+            if (reservation == null) return;
+
+            NavigationHelper.Navigate(this, host => new LeaveReviewView(_user, reservation.Id, host));
+
+        }
+        private void ShowAll_Click(object sender, RoutedEventArgs e)
+        {
+            _viewModel.ShowAll();
+        }
+        private void ShowUpcoming_Click(object sender, RoutedEventArgs e)
+        {
+            _viewModel.ShowUpcoming();
+        }
+        private void ShowOngoing_Click(object sender, RoutedEventArgs e)
+        {
+            _viewModel.ShowOngoing();
+        }
+        private void ShowPast_Click(object sender, RoutedEventArgs e)
+        {
+            _viewModel.ShowPast();
+        }
         private void Refresh_Click(object sender, RoutedEventArgs e)
         {
-            _viewModel.ShowReservations();
+            _viewModel.ShowAll();
         }
         private void Close_Click(object sender, RoutedEventArgs e) => Window.GetWindow(this)?.Close();
 
