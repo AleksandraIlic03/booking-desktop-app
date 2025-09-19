@@ -29,10 +29,15 @@ namespace BookingApp.Model.OwnerModel
             get => _isFavorite;
             set
             {
-                _isFavorite = value;
-                OnPropertyChanged(nameof(IsFavorite));
+                if (_isFavorite != value)
+                {
+                    _isFavorite = value;
+                    OnPropertyChanged(nameof(IsFavorite));
+                }
             }
         }
+        public double Rating { get; set; } = 0;
+
         private int _currentImageIndex;
         public int CurrentImageIndex
         {
@@ -80,7 +85,8 @@ namespace BookingApp.Model.OwnerModel
             MinReservationDays.ToString(),
             CancellationDeadLineDays.ToString(),
             OwnerId.ToString(),
-            IsFavorite.ToString()
+            IsFavorite.ToString(),
+            Rating.ToString()
             };
         }
         public void FromCSV(string[] values)
@@ -100,6 +106,7 @@ namespace BookingApp.Model.OwnerModel
                 IsFavorite = bool.Parse(values[9]);
             else
                 IsFavorite = false;
+            Rating = Convert.ToDouble(values[10]);
         }
         public event PropertyChangedEventHandler PropertyChanged;
         protected void OnPropertyChanged(string propertyName)

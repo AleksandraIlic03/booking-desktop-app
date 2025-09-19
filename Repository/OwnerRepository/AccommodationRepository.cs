@@ -38,6 +38,17 @@ namespace BookingApp.Repository.OwnerRepository
             _serializer.ToCSV(FilePath, _accommodations);
             return accommodation;
         }
+
+        public void Update(Accommodation accommodation)
+        {
+            var existing = _accommodations.FirstOrDefault(r => r.Id == accommodation.Id);
+            if (existing != null)
+            {
+                _accommodations.Remove(existing);
+                _accommodations.Add(accommodation);
+                _serializer.ToCSV(FilePath, _accommodations);
+            }
+        }
         public void DeleteById(int id)
         {
             _accommodations = _serializer.FromCSV(FilePath);

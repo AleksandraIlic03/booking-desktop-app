@@ -14,6 +14,8 @@ public class AccommodationDTO : INotifyPropertyChanged
     public string Name { get; set; }
     public string City { get; set; }
     public string Country { get; set; }
+    public double Rating { get; set; }
+
     private LocationDTO _location = new LocationDTO();
     public LocationDTO Location
     {
@@ -23,7 +25,20 @@ public class AccommodationDTO : INotifyPropertyChanged
             if (_location != value)
             {
                 _location = value;
-                OnPropertyChanged(nameof(Location)); 
+                OnPropertyChanged(nameof(Location));
+            }
+        }
+    }
+    private bool _isFavorite;
+    public bool IsFavorite
+    {
+        get => _isFavorite;
+        set
+        {
+            if (_isFavorite != value)
+            {
+                _isFavorite = value;
+                OnPropertyChanged(nameof(IsFavorite));
             }
         }
     }
@@ -36,7 +51,7 @@ public class AccommodationDTO : INotifyPropertyChanged
             if (_type != value)
             {
                 _type = value;
-                OnPropertyChanged(nameof(Type)); 
+                OnPropertyChanged(nameof(Type));
             }
         }
     }
@@ -84,41 +99,53 @@ public class AccommodationDTO : INotifyPropertyChanged
     }
     public event PropertyChangedEventHandler PropertyChanged;
     protected void OnPropertyChanged(string name) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
+    private BitmapImage LoadBitmapImage()
+    {
+        if (CurrentImage == null || string.IsNullOrWhiteSpace(CurrentImage.Path)) return null;
+        string path = Path.Combine(Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\..\..")), CurrentImage.Path.Replace("/", "\\"));
+        if (!File.Exists(path)) return null;
+        var bitmap = new BitmapImage();
+        bitmap.BeginInit();
+        bitmap.UriSource = new Uri(path, UriKind.Absolute);
+        bitmap.CacheOption = BitmapCacheOption.OnLoad;
+        bitmap.EndInit();
+        return bitmap;
+    }
     public BitmapImage CurrentBitmapImage
     {
         get
         {
-            if (CurrentImage == null || string.IsNullOrWhiteSpace(CurrentImage.Path)) return null;
-            string path = Path.Combine(Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\..\..")), CurrentImage.Path.Replace("/", "\\"));
-            if (!File.Exists(path)) return null;
-            var bitmap = new BitmapImage();
-            bitmap.BeginInit();
-            bitmap.UriSource = new Uri(path, UriKind.Absolute);
-            bitmap.CacheOption = BitmapCacheOption.OnLoad;
-            bitmap.EndInit();
-            return bitmap;
+            return LoadBitmapImage();
         }
     }
-    public static AccommodationDTO FromModel(Accommodation accommodation)
+
+    private BitmapImage _currentBitmapImage;
+    public BitmapImage CurrentBitmapImage0
     {
-        if (accommodation == null) return null;
-
-        var dto = new AccommodationDTO
+        get
         {
-            Id = accommodation.Id,
-            Name = accommodation.Name,
-            Location = LocationDTO.FromModel(accommodation.Location),
-            Type = AccommodationTypeDTO.FromModel(accommodation.Type),
-            Images = accommodation.Images?
-                            .Select(img => ImageDTO.FromModel(img))
-                            .ToList()
-                      ?? new List<ImageDTO>()
+            if (_currentBitmapImage != null) return _currentBitmapImage;
+            _currentBitmapImage = LoadBitmapImage();
+            return _currentBitmapImage;
+        }
+        set
+        {
+            _currentBitmapImage = value; OnPropertyChanged(nameof(CurrentBitmapImage0));
+        }
+    }
+    public static AccommodationDTO FromModel(Accommodation acc)
+    {
+        return new AccommodationDTO
+        {
+            Id = acc.Id,
+            Name = acc.Name,
+            CurrentBitmapImage0 = acc.CurrentBitmapImage,
+            Location = LocationDTO.FromModel(acc.Location),
+            Type = AccommodationTypeDTO.FromModel(acc.Type),
+            MaxGuests = acc.MaxGuests,
+            MinDays = acc.MinReservationDays,
+            IsFavorite = acc.IsFavorite,
+            Rating = acc.Rating
         };
-
-        // Postavi CurrentImageIndex na prvu sliku
-        if (dto.Images != null && dto.Images.Count > 0)
-            dto.CurrentImageIndex = 0;
-        return dto;
-
     }
 }

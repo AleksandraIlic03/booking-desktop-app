@@ -25,6 +25,8 @@
             <RowDefinition Height="Auto"/>
             <!-- Reviews Scroll -->
             <RowDefinition Height="*"/>
+            <!-- Button za report -->
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
         <!-- Title Bar -->
@@ -55,10 +57,10 @@
         <Border Grid.Row="1" Background="#EEE" BorderBrush="Gray" BorderThickness="0,0,0,1">
             <DockPanel LastChildFill="True" Margin="10,0">
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <Button Content="◀" Width="28" Height="24" Margin="0,0,5,0"/>
-                    <Button Content="▶" Width="28" Height="24" Margin="0,0,5,0"/>
+                    <Button Content="◀" Width="28" Height="24" Margin="0,0,5,0" Click="GoBack_Click"/>
+                    <Button Content="▶" Width="28" Height="24" Margin="0,0,5,0" Click="GoForward_Click"/>
                     <Button Content="🔄" Width="28" Height="24" Margin="0,0,5,0" Click="Refresh_Click"/>
-                    <TextBox Text="https://www.bookingapp.com/" 
+                    <TextBox x:Name="UrlTextBox" Text="https://www.bookingapp.com/reviews" 
                      Width="1100" Height="24" 
                      Margin="0,0,5,0" 
                      BorderBrush="#CCC" 
@@ -115,22 +117,22 @@
         </DockPanel>
 
         <!-- Filter Dugmad -->
-        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right" Margin="20,10,100,0">
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="20,10,100,0">
             <Button Content="All" Width="100" Margin="0,0,10,0" Click="ShowAll_Click"/>
             <Button Content="Pending" Width="100" Margin="0,0,10,0" Click="ShowPending_Click"/>
             <Button Content="Completed" Width="100" Margin="0,0,0,0" Click="ShowCompleted_Click"/>
         </StackPanel>
 
         <!-- Reviews Scroll -->
-        <ScrollViewer Grid.Row="5" VerticalScrollBarVisibility="Visible"  Margin="45,5,45,30" Padding="0,0,10,10">
+        <ScrollViewer Grid.Row="4" VerticalScrollBarVisibility="Visible"  Margin="45,5,45,30" Height="500" Padding="0,0,10,10">
             <ItemsControl ItemsSource="{Binding AllReviews}">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <Border Background="White" CornerRadius="12" Margin="0,10,0,0"  Padding="15" Height="200"
+                        <Border Background="White" CornerRadius="12" Margin="0,10,0,0" Padding="15" Height="200"
                                 BorderBrush="#E0E0E0" BorderThickness="1">
                             <Grid>
                                 <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="240"/>
+                                    <ColumnDefinition Width="220"/>
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
 
@@ -148,6 +150,12 @@
                                     <TextBlock HorizontalAlignment="Center" FontSize="13" Foreground="Gray">
                                         <Run Text="{Binding Accommodation.Location.City}"/>, 
                                         <Run Text="{Binding Accommodation.Location.Country}"/>
+                                    </TextBlock>
+                                    <TextBlock HorizontalAlignment="Center" FontSize="14">
+                                        <Run Text="Stay period: "/>
+                                        <Run Text="{Binding Reservation.StartDate, StringFormat={}{0:dd MMM}}"/>
+                                        <Run Text=" - "/>
+                                        <Run Text="{Binding Reservation.EndDate, StringFormat={}{0:dd MMM}}"/>
                                     </TextBlock>
                                 </StackPanel>
 
@@ -248,5 +256,27 @@
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
         </ScrollViewer>
+
+        <!-- Button za report -->
+        <StackPanel Grid.Row="5" 
+    Orientation="Horizontal"
+    HorizontalAlignment="Right" 
+    Margin="0,0,100,20">
+
+            <TextBlock Text="Click on the button to generate PDF report." 
+    Foreground="Gray"
+    FontSize="14"
+    VerticalAlignment="Center" 
+    Margin="0,0,10,0"/>
+
+            <Button Content="Generate PDF" 
+            Width="170" 
+            Height="30"
+            Command="{Binding GenerateReportCommand}"  
+            BorderThickness="0"
+            Background="CadetBlue" 
+            Foreground="White"/>
+        </StackPanel>
+
     </Grid>
 </UserControl>

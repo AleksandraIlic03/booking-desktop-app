@@ -72,7 +72,7 @@ namespace BookingApp.ViewModels.GuestViewModel
 
         private void LoadFavoriteAccommodations()
         {
-            var accommodations = _accommodationService.GetAll();
+            var accommodations = _accommodationService.GetAllRating();
             foreach (var accommodation in accommodations)
             {
                 _accommodationService.LoadImages(accommodation);

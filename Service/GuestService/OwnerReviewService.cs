@@ -43,7 +43,14 @@ namespace BookingApp.Service.GuestService
             return _reviewRepository.GetAll();
         }
 
+        public List<OwnerReview> GetReviewsByAccommodationId(int accommodationId)
+        {
+            var reviews = _reviewRepository.GetAll();
 
+            return reviews
+                .Where(r => r.AccommodationId == accommodationId)
+                .ToList();
+        }
 
 
 

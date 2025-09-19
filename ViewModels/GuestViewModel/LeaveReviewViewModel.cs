@@ -80,6 +80,7 @@ namespace BookingApp.ViewModels
             SelectedReservation = AccommodationReservationDTO.From(reservation, accommodation);
             SelectedReview.ReservationId = reservationId;
             SelectedReview.OwnerId = accommodation.OwnerId;
+            SelectedReview.AccommodationId = accommodation.Id;
         }
 
         public string ReservationDateRange =>
