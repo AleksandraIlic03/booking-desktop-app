@@ -34,7 +34,7 @@ namespace BookingApp.View
                 var hostWindow = Window.GetWindow(this) as WebHostWindow;
                 if (hostWindow != null)
                 {
-                    var displaySearch = new BookAccommodationView(selectedAccommodation, _user, hostWindow);
+                    var displaySearch = new BookAccommodationView(selectedAccommodation, _user, hostWindow, false);
                     hostWindow.NavigateTo(displaySearch);
                 }
             }

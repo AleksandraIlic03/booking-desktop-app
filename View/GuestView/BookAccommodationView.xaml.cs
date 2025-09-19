@@ -20,16 +20,16 @@ namespace BookingApp.View
         private readonly User _user;
         private readonly WebHostWindow _hostWindow;
 
-        public BookAccommodationView(Accommodation accommodation, User user, WebHostWindow hostWindow)
+        public BookAccommodationView(Accommodation accommodation, User user, WebHostWindow hostWindow, bool last)
         {
             InitializeComponent();
             _user = user;
             _hostWindow = hostWindow;
 
-            this.DataContext = new BookAccommodationViewModel(accommodation, user);
+            this.DataContext = new BookAccommodationViewModel(accommodation, user, last);
             _selectedAccommodation = accommodation;
         }
-       
+
         private void Close_Click(object sender, RoutedEventArgs e) => Window.GetWindow(this)?.Close();
         private void YourReservations_Click(object sender, RoutedEventArgs e)
         {

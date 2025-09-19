@@ -21,8 +21,10 @@
             <RowDefinition Height="Auto"/>
             <!-- Header -->
             <RowDefinition Height="Auto"/>
-            <!-- Scroll sa rezervacijama -->
+            <!-- Filter Dugmad -->
             <RowDefinition Height="Auto"/>
+            <!-- Scroll sa rezervacijama -->
+            <RowDefinition Height="*"/>
             <!-- Button za zahteve -->
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
@@ -114,13 +116,20 @@
             </StackPanel>
         </DockPanel>
 
+        <!-- Filter Dugmad -->
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="20,10,100,0">
+            <Button Content="All" Width="100" Margin="0,0,10,0" Click="ShowAll_Click"/>
+            <Button Content="Upcoming" Width="100" Margin="0,0,10,0" Click="ShowUpcoming_Click"/>
+            <Button Content="Ongoing" Width="100" Margin="0,0,10,0" Click="ShowOngoing_Click"/>
+            <Button Content="Past" Width="100" Margin="0,0,0,0" Click="ShowPast_Click"/>
+        </StackPanel>
 
         <!-- Rezervacije Content -->
-        <ScrollViewer Grid.Row="4" VerticalScrollBarVisibility="Visible" Margin="60,20,60,0" Padding="0,0,10,0" Height="520">
+        <ScrollViewer Grid.Row="4" VerticalScrollBarVisibility="Visible"  Margin="45,5,45,30" Height="500" Padding="0,0,10,10">
             <ItemsControl ItemsSource="{Binding AllReservations}">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <Border Background="White" CornerRadius="12" Margin="0,10,0,0" Padding="15" 
+                        <Border Background="White" CornerRadius="12" Margin="0,10,0,0" Padding="15" Height="200"
                         BorderBrush="#E0E0E0" BorderThickness="1" 
                         Effect="{DynamicResource DropShadowEffect}">
                             <Grid>
@@ -166,15 +175,63 @@
                                 </StackPanel>
 
                                 <!-- Right Column: Actions -->
+                                <!-- UPCOMING -->
                                 <StackPanel Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Center">
+                                    <StackPanel.Style>
+                                        <Style TargetType="StackPanel">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Status}" Value="Upcoming">
+                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </StackPanel.Style>
+
                                     <Button Content="Change Dates" IsEnabled="{Binding CanChangeDates}" 
-                                    Width="140" Height="30" Background="#FFB74D" Foreground="White" FontWeight="Bold" 
-                                    BorderThickness="0" Click="ChangeDates_Click"/>
-
+                                    Width="140" Height="30" Background="#FFB74D" Foreground="White" 
+                                    FontWeight="Bold" BorderThickness="0" Click="ChangeDates_Click"/>
                                     <Rectangle Height="90" Fill="Transparent"/>
+                                    <Button Content="Cancel Reservation" Width="140" Height="30" Background="#E57373" 
+                                    Foreground="White" FontWeight="Bold" BorderThickness="0"/>
+                                </StackPanel>
 
-                                    <Button Content="Cancel Reservation" Width="140" Height="30" Background="#E57373" Foreground="White" 
-                                    FontWeight="Bold" BorderThickness="0" />
+                                <!-- PAST -->
+                                <StackPanel Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Center">
+                                    <StackPanel.Style>
+                                        <Style TargetType="StackPanel">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Status}" Value="Past">
+                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </StackPanel.Style>
+
+                                    <Button Content="Leave Review" Width="140" Height="30" 
+                                    Background="CadetBlue" Foreground="White" FontWeight="Bold" 
+                                    BorderThickness="0" Click="LeaveReview_Click"/>
+                                </StackPanel>
+
+                                <!-- ONGOING -->
+                                <StackPanel Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Center">
+                                    <StackPanel.Style>
+                                        <Style TargetType="StackPanel">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Status}" Value="Ongoing">
+                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </StackPanel.Style>
+
+                                    <TextBlock Text="Reservation is ongoing"
+                                       Foreground="DarkGray"
+                                       FontWeight="SemiBold"
+                                       VerticalAlignment="Center"
+                                       Margin="5"/>
                                 </StackPanel>
 
 
@@ -184,10 +241,6 @@
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
         </ScrollViewer>
-
-
-
-
 
         <!-- Button za zahteve -->
         <StackPanel Grid.Row="5" 

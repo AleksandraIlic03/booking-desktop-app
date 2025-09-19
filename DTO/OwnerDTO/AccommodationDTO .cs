@@ -99,4 +99,26 @@ public class AccommodationDTO : INotifyPropertyChanged
             return bitmap;
         }
     }
+    public static AccommodationDTO FromModel(Accommodation accommodation)
+    {
+        if (accommodation == null) return null;
+
+        var dto = new AccommodationDTO
+        {
+            Id = accommodation.Id,
+            Name = accommodation.Name,
+            Location = LocationDTO.FromModel(accommodation.Location),
+            Type = AccommodationTypeDTO.FromModel(accommodation.Type),
+            Images = accommodation.Images?
+                            .Select(img => ImageDTO.FromModel(img))
+                            .ToList()
+                      ?? new List<ImageDTO>()
+        };
+
+        // Postavi CurrentImageIndex na prvu sliku
+        if (dto.Images != null && dto.Images.Count > 0)
+            dto.CurrentImageIndex = 0;
+        return dto;
+
+    }
 }

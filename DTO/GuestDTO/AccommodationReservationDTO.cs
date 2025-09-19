@@ -25,6 +25,8 @@ namespace BookingApp.DTO.GuestDTO
                 }
             }
 
+            public string Status { get; set; }
+
             public DateTime StartDate { get; set; }
             public int NumberOfNights { get; set; }
             public int NumberOfGuests { get; set; }

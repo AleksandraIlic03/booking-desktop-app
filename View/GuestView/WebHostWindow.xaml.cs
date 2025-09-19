@@ -19,6 +19,8 @@ namespace BookingApp.View
     public partial class WebHostWindow : Window
     {
         private User _guest;
+        private readonly Stack<UserControl> _backHistory = new Stack<UserControl>();
+        private readonly Stack<UserControl> _forwardHistory = new Stack<UserControl>();
 
         public WebHostWindow(User user)
         {
@@ -26,12 +28,42 @@ namespace BookingApp.View
 
             _guest = user;
 
-            MainContent.Content = new GuestView(_guest, this);
+            var initialView = new GuestView(_guest, this);
+            NavigateTo(initialView, false);
         }
 
-        public void NavigateTo(UserControl nextPage)
+        public void NavigateTo(UserControl nextPage, bool storeHistory = true)
         {
+            if (MainContent.Content != null && storeHistory)
+            {
+                _backHistory.Push((UserControl)MainContent.Content);
+                _forwardHistory.Clear();
+            }
             MainContent.Content = nextPage;
+        }
+
+        public void GoBack()
+        {
+            if (_backHistory.Count > 0)
+            {
+                var currentView = (UserControl)MainContent.Content;
+                _forwardHistory.Push(currentView);
+
+                var previousView = _backHistory.Pop();
+                MainContent.Content = previousView;
+            }
+        }
+
+        public void GoForward()
+        {
+            if (_forwardHistory.Count > 0)
+            {
+                var currentView = (UserControl)MainContent.Content;
+                _backHistory.Push(currentView);
+
+                var nextView = _forwardHistory.Pop();
+                MainContent.Content = nextView;
+            }
         }
 
     }

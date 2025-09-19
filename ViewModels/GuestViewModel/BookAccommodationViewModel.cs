@@ -2,6 +2,8 @@
 using BookingApp.Model;
 using BookingApp.Model.GuestModel;
 using BookingApp.Model.OwnerModel;
+using BookingApp.Repository.GuestRepository;
+using BookingApp.Repository;
 using BookingApp.Service.GuestService;
 using BookingApp.Utill;
 using System;
@@ -17,6 +19,8 @@ namespace BookingApp.ViewModels
         public event PropertyChangedEventHandler PropertyChanged;
         private string _errorMessage;
         private string _successMessage;
+        private readonly InProgressRepository _inProgressRepository = new InProgressRepository();
+        UserRepository _userRepository = new UserRepository();
         public AccommodationReservationDTO CurrentReservation { get; set; } = new AccommodationReservationDTO();
         public ObservableCollection<DateTime> AvailableDates { get; set; } = new ObservableCollection<DateTime>();
         public ObservableCollection<string> AvailableDateRanges { get; set; } = new ObservableCollection<string>();
@@ -36,12 +40,24 @@ namespace BookingApp.ViewModels
         public ICommand ConfirmReservationCommand { get; set; }
         public ICommand RefreshCommand { get; set; }
         public ICommand SelectAvailableDateCommand { get; }
-        public BookAccommodationViewModel(Accommodation accommodation, User user)
+        public BookAccommodationViewModel(Accommodation accommodation, User user, bool last)
         {
-            CurrentReservation.GuestId = user.Id;
+            var saved = _inProgressRepository.LoadLast(user.Id);
+            if (saved != null && saved.GuestId == user.Id && last)
+            {
+                CurrentReservation = saved;
+            }
+            else
+            {
+                CurrentReservation.GuestId = user.Id;
+                CurrentReservation.StartDate = DateTime.Today;
+                CurrentReservation.EndDate = DateTime.Today.AddDays(30);
+            }
+
             CurrentReservation.Accommodation = accommodation;
-            CurrentReservation.StartDate = DateTime.Today;
-            CurrentReservation.EndDate = DateTime.Today.AddDays(30);
+
+            user.LastViewedAccommodationId = accommodation.Id;
+            _userRepository.Update(user);
 
             CheckDatesCommand = new RelayCommand<object>(_ => CheckDates());
             ConfirmReservationCommand = new RelayCommand<object>(_ => ConfirmReservation());
@@ -49,7 +65,13 @@ namespace BookingApp.ViewModels
             SelectAvailableDateCommand = new RelayCommand<String>(date =>
             {
                 SelectDate(date);
+                SaveProgress();
             });
+        }
+        private void SaveProgress()
+        {
+            _inProgressRepository.Delete(CurrentReservation.GuestId);
+            _inProgressRepository.Add(AccommodationReservationDTO.FromDTO(CurrentReservation));
         }
         private void SelectDate(string date)
         {
@@ -99,6 +121,7 @@ namespace BookingApp.ViewModels
                     return;
                 }
             SuccessMessage = "Reservation successful!";
+            _inProgressRepository.Delete(CurrentReservation.GuestId);
         }
 
         private void Refresh()

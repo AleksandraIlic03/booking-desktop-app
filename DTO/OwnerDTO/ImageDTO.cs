@@ -36,5 +36,14 @@ namespace BookingApp.DTO.OwnerDTO
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
+
+        public static ImageDTO FromModel(Image image)
+        {
+            return new ImageDTO
+            {
+                Id = image.Id,
+                Path = image.Path,
+            };
+        }
     }
 }
