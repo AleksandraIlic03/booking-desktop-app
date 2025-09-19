@@ -533,17 +533,49 @@
                                      Margin="0,0,0,5"
                                      ToolTip="Broj dana do otkazivanja (podrazumevano 1 dan)"/>
 
-                <TextBlock Text="Putanja do slika:" FontWeight="Bold" Margin="0,0,0,2"/>
-                <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
-                    <TextBox x:Name="ImagesBox" Style="{StaticResource InputFieldStyle}" Width="250"
-                             Foreground="Gray"
-                             ToolTip="Unesite putanje do slika, odvojene zarezom"/>
-                    <Border CornerRadius="10" Background="#E89CAE" Margin="10,0,0,0" Width="100">
-                        <Button Content="📁 Izaberi" Click="SelectImages_Click"
-                                 Background="Transparent" Foreground="White" FontWeight="Bold"
-                                 BorderBrush="{x:Null}" Height="30" Padding="10,0"
-                                 Cursor="Hand" ToolTip="Izaberite slike za smeštaj"/>
+                <TextBlock Text="Slike:" FontWeight="Bold" Margin="0,10,0,4"/>
+                <!-- Preview thumbnails -->
+                <ItemsControl ItemsSource="{Binding SelectedImages}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Margin="6">
+                                <Border CornerRadius="6" BorderBrush="#DDD" BorderThickness="1" Width="120" Height="90" Background="#FFF">
+                                    <Image Stretch="UniformToFill"
+                           Source="{Binding Converter={StaticResource ImagePathConverter}}"
+                           Width="120" Height="90"/>
+                                </Border>
+
+                                <!-- mali 'x' za uklanjanje -->
+                                <Button Content="✕"
+                        Width="22" Height="22"
+                        FontSize="12"
+                        VerticalAlignment="Top" HorizontalAlignment="Right"
+                        Margin="-8,-8,0,0"
+                        Command="{Binding DataContext.RemoveImageCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                        CommandParameter="{Binding}"
+                        Background="#E74C3C" Foreground="White"/>
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <!-- Dodaj slike dugme -->
+                <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                    <Border CornerRadius="10" Background="#E89CAE" Margin="0,0,0,0" Width="120">
+                        <Button Content="📁 Dodaj slike"
+                Click="SelectImages_Click"
+                Background="Transparent" Foreground="White"
+                FontWeight="Bold"
+                BorderBrush="{x:Null}" Height="34"
+                Cursor="Hand" />
                     </Border>
+                    <TextBlock Text=" (možeš dodati više slika)" VerticalAlignment="Center" Margin="10,0,0,0" Foreground="#666"/>
                 </StackPanel>
 
                 <Border CornerRadius="20" Background="#E89CAE" Margin="0,15,0,0">
@@ -551,6 +583,7 @@
                             Click="Submit_Click"
                             Style="{StaticResource ConfirmButtonStyle}"/>
                 </Border>
+
             </StackPanel>
         </ScrollViewer>
 

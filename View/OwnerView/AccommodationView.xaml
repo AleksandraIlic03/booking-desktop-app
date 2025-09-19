@@ -9,13 +9,14 @@
                  d:DesignHeight="750" d:DesignWidth="430">
 
     <UserControl.Resources>
+        
         <DataTemplate x:Key="AccommodationCardTemplate">
             <Grid Margin="5" Height="200">
                 <Border CornerRadius="10" ClipToBounds="True">
                     <Grid>
-                        <Image Source="{Binding CurrentBitmapImage}" 
-                                   Stretch="UniformToFill" 
-                                   VerticalAlignment="Bottom" />
+                        <Image Source="{Binding CurrentBitmapImage, UpdateSourceTrigger=PropertyChanged}" 
+                       Stretch="UniformToFill" 
+                       VerticalAlignment="Bottom" />
 
                         <Button Content="❌"
                                     Width="28" Height="28" FontSize="14"
