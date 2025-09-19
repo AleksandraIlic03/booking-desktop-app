@@ -30,6 +30,11 @@ namespace BookingApp.ViewModels.GuestViewModel
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
 
         public bool HasInProgressReservation { get; set; }
+        public ICommand ScrollLeftCommand { get; }
+        public ICommand ScrollRightCommand { get; }
+
+        public event Action ScrollLeft;
+        public event Action ScrollRight;
 
         private SearchParametersDTO _searchParameters;
         public SearchParametersDTO SearchParameters
@@ -41,8 +46,8 @@ namespace BookingApp.ViewModels.GuestViewModel
                 OnPropertyChanged();
             }
         }
-        private AccommodationDTO _lastViewedAccommodation;
-        public AccommodationDTO LastViewedAccommodation
+        private AccommodationDTOGuest _lastViewedAccommodation;
+        public AccommodationDTOGuest LastViewedAccommodation
         {
             get => _lastViewedAccommodation;
             set
@@ -54,6 +59,8 @@ namespace BookingApp.ViewModels.GuestViewModel
         public ICommand ContinueInProgressCommand { get; }
         public ICommand LastViewedCommand { get; }
         public ICommand FavoriteAccommodationCommand { get; }
+        public ICommand ToggleFavoriteCommand { get; }
+
 
         public GuestViewModel(User user, WebHostWindow hostWindow)
         {
@@ -68,8 +75,26 @@ namespace BookingApp.ViewModels.GuestViewModel
             ContinueInProgressCommand = new RelayCommand<object>(_ => ContinueInProgress());
             LastViewedCommand = new RelayCommand<object>(_ => LastViewed());
             FavoriteAccommodationCommand = new RelayCommand<Accommodation>(FavoriteAccommodation);
-        }
+            ToggleFavoriteCommand = new RelayCommand<Accommodation>(ToggleFavorite);
 
+            ScrollLeftCommand = new RelayCommand<object>(_ => ScrollLeft?.Invoke());
+            ScrollRightCommand = new RelayCommand<object>(_ => ScrollRight?.Invoke());
+        }
+        private void ToggleFavorite(Accommodation accommodation)
+        {
+            if (accommodation != null)
+            {
+                accommodation.IsFavorite = !accommodation.IsFavorite;
+                _accommodationService.Update(accommodation);
+                if (accommodation.IsFavorite)
+                {
+                    if (!FavoriteAccommodations.Contains(accommodation))
+                        FavoriteAccommodations.Add(accommodation);
+                }
+                else
+                    FavoriteAccommodations.Remove(accommodation);
+            }
+        }
         private void LoadFavoriteAccommodations()
         {
             var accommodations = _accommodationService.GetAllRating();
@@ -87,7 +112,7 @@ namespace BookingApp.ViewModels.GuestViewModel
             {
                 var acc = _accommodationService.GetById(_user.LastViewedAccommodationId.Value);
                 _accommodationService.LoadImages(acc);
-                LastViewedAccommodation = AccommodationDTO.FromModel(acc);
+                LastViewedAccommodation = AccommodationDTOGuest.FromModel(acc);
             }
             else
             {
@@ -102,7 +127,6 @@ namespace BookingApp.ViewModels.GuestViewModel
             _accommodationService.LoadImages(acc);
             NavigationHelper.Navigate(_hostWindow, host => new BookAccommodationView(acc, _user, host, true));
         }
-
         private void LastViewed()
         {
             if (LastViewedAccommodation != null)

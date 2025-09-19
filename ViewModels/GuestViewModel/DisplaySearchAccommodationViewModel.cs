@@ -19,8 +19,8 @@ namespace BookingApp.ViewModels.GuestViewModel
         private readonly AccommodationService _accommodationService = new AccommodationService();
         private readonly User _user;
         public ObservableCollection<Accommodation> Accommodations = new ObservableCollection<Accommodation>();
-        private ObservableCollection<AccommodationDTO> _filteredAccommodations = new();
-        public ObservableCollection<AccommodationDTO> FilteredAccommodations
+        private ObservableCollection<AccommodationDTOGuest> _filteredAccommodations = new();
+        public ObservableCollection<AccommodationDTOGuest> FilteredAccommodations
         {
             get => _filteredAccommodations;
             set
@@ -60,7 +60,7 @@ namespace BookingApp.ViewModels.GuestViewModel
 
         private void AddToFavorites(object parameter)
         {
-            if (parameter is AccommodationDTO selectedAccommodation)
+            if (parameter is AccommodationDTOGuest selectedAccommodation)
             {
                 selectedAccommodation.IsFavorite = !selectedAccommodation.IsFavorite;
                 var acc = _accommodationService.GetById(selectedAccommodation.Id);
@@ -75,7 +75,7 @@ namespace BookingApp.ViewModels.GuestViewModel
             foreach (var accommodation in accommodations)
             {
                 _accommodationService.LoadImages(accommodation);
-                FilteredAccommodations.Add(AccommodationDTO.FromModel(accommodation));
+                FilteredAccommodations.Add(AccommodationDTOGuest.FromModel(accommodation));
                 Accommodations.Add(accommodation);
             }
             ApplySearch(LastSearchParameters);
@@ -95,7 +95,7 @@ namespace BookingApp.ViewModels.GuestViewModel
 
             FilteredAccommodations.Clear();
             foreach (var acc in filtered)
-                FilteredAccommodations.Add(AccommodationDTO.FromModel(acc));
+                FilteredAccommodations.Add(AccommodationDTOGuest.FromModel(acc));
         }
         private bool Matches<T>(Func<Accommodation, T> selector, Accommodation a, T value)
         {
