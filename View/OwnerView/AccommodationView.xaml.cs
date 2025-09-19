@@ -4,6 +4,7 @@ using BookingApp.Model;
 using BookingApp.Model.OwnerModel;
 using BookingApp.Repository.OwnerRepository;
 using BookingApp.Service.OwnerService;
+using BookingApp.ViewModels.OwnerViewModels;
 using System;
 using System.Collections.ObjectModel;
 using System.Linq;
@@ -23,10 +24,14 @@ namespace BookingApp.View
         private readonly AccommodationUIService _service;
         private readonly System.Collections.Generic.Dictionary<string, Action> _navigationMap;
         private NotificationBellService _notificationBellService;
+        private readonly ReportsViewModel _reportsViewModel;
         public AccommodationView(User user, MobileHostWindow hostWindow)
         {
             InitializeComponent();
             _user = user; _hostWindow = hostWindow;
+            _reportsViewModel = new ReportsViewModel(_user);
+            DataContext = _reportsViewModel;
+           
             _service = new AccommodationUIService(_user, _hostWindow, SidebarMenu);
             _navigationMap = new System.Collections.Generic.Dictionary<string, Action>
             {

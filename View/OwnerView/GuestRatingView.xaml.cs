@@ -19,6 +19,7 @@ namespace BookingApp.View
         private readonly NavigationService _navigationService;
         private readonly Dictionary<string, Action> _navigationMap;
         private NotificationBellService _notificationBellService;
+        private readonly ReportsViewModel _reportsViewModel;
 
 
         public GuestRatingView(User user, MobileHostWindow hostWindow)
@@ -26,6 +27,8 @@ namespace BookingApp.View
             InitializeComponent();
             _user = user;
             _hostWindow = hostWindow;
+            _reportsViewModel = new ReportsViewModel(_user);
+            DataContext = _reportsViewModel;
             _viewModel = new GuestRatingViewModel(_user);
             DataContext = _viewModel;
 

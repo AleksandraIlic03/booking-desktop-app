@@ -1,101 +1,212 @@
-﻿using BookingApp.Model.OwnerModel;
-using PdfSharpCore.Drawing;
-using PdfSharpCore.Pdf;
+﻿using BookingApp.DTO.OwnerDTO;
+using QuestPDF.Fluent;
+using QuestPDF.Helpers;
+using QuestPDF.Infrastructure;
 using System;
 using System.Collections.Generic;
-using System.IO;
-using System.Linq;
 using System.Diagnostics;
-using static System.Windows.Forms.AxHost;
-using BookingApp.DTO.OwnerDTO;
+using System.IO;
+using System.Windows;
+using Microsoft.Win32;
 
 namespace BookingApp.Service.OwnerService
 {
-    public class PdfReportGenerator
+    public static class PdfReportGeneratorQuest
     {
-        public static void CreateAverageRatingsReport(List<AccommodationAverageRatingReportItemDTO> data)
+        public static void CreateProfessionalAverageRatingsReport(List<AccommodationAverageRatingReportItemDTO> data, string ownerName)
         {
-           
-            string projectFolder = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\..\.."));
-            string reportsFolder = Path.Combine(projectFolder, "Reports");
-            if (!Directory.Exists(reportsFolder))
-                Directory.CreateDirectory(reportsFolder);
+            if (data == null || data.Count == 0)
+            {
+                MessageBox.Show("Nema ocena za vaše smeštaje.");
+                return;
+            }
 
-            string filePath = Path.Combine(reportsFolder, "IzvestajProsecneOcene.pdf");
+            // Save dialog
+            var saveDialog = new SaveFileDialog
+            {
+                Title = "Sačuvaj izveštaj",
+                FileName = "IzvestajProsecneOcene.pdf",
+                Filter = "PDF fajl (*.pdf)|*.pdf"
+            };
 
-         
+            if (saveDialog.ShowDialog() != true)
+                return;
+
+            string filePath = saveDialog.FileName;
+
             if (File.Exists(filePath))
             {
                 try { File.Delete(filePath); }
-                catch (IOException ex)
+                catch (IOException)
                 {
-                    throw new IOException("Fajl je trenutno otvoren. Zatvorite ga i pokušajte ponovo.", ex);
+                    MessageBox.Show("Fajl je trenutno otvoren. Zatvorite ga i pokušajte ponovo.", "Greška", MessageBoxButton.OK, MessageBoxImage.Error);
+                    return;
                 }
             }
 
-     
-            using (var document = new PdfDocument())
+            // Putanja do loga u Resources/Images
+            string logoPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Resources", "Images", "logo.png");
+
+            // Kreiranje PDF dokumenta
+            var report = Document.Create(container =>
             {
-                var page = document.AddPage();
-                var gfx = XGraphics.FromPdfPage(page);
-                var fontTitle = new XFont("Verdana", 16, XFontStyle.Bold);
-                var fontHeader = new XFont("Verdana", 12, XFontStyle.Bold);
-                var font = new XFont("Verdana", 12);
-
-                double y = 30;
-                gfx.DrawString("Izveštaj o prosečnim ocenama smeštaja", fontTitle, XBrushes.Black, new XPoint(30, y));
-                y += 40;
-
-               
-                double[] columnWidths = { 120, 150, 80, 60, 80, 60 };
-                string[] headers = { "Naziv smeštaja", "Lokacija", "Tip", "Čistoća", "Ponašanje", "Broj ocena" };
-
-                double x = 30;
-                for (int i = 0; i < headers.Length; i++)
+                container.Page(page =>
                 {
-                    gfx.DrawString(headers[i], fontHeader, XBrushes.Black,
-                        new XRect(x, y, columnWidths[i], 25), XStringFormats.TopLeft);
-                    x += columnWidths[i];
-                }
-                gfx.DrawLine(XPens.Black, 30, y + 20, 30 + columnWidths.Sum(), y + 20);
+                    page.Size(PageSizes.A4);
+                    page.Margin(40);
+                    page.PageColor(Colors.White);
+                    page.DefaultTextStyle(x => x.FontSize(12).FontColor(Colors.Black));
 
-                y += 25;
-                foreach (var item in data)
+                    // --- HEADER ---
+                    page.Header()
+                      .PaddingBottom(10)
+                      .Row(row =>
+                      {
+                          if (File.Exists(logoPath))
+                              row.ConstantItem(60).Image(logoPath, ImageScaling.FitArea);
+
+                          row.RelativeItem().Column(col =>
+                          {
+                              col.Item().Text("Izveštaj o prosečnim ocenama smeštaja")
+                                  .FontSize(20)
+                                  .Bold()
+                                  .FontColor(Colors.Blue.Darken1)
+                                  .AlignCenter();
+
+                              col.Item().Text($"Generisao: {ownerName}")
+                                  .FontSize(12)
+                                  .FontColor(Colors.Grey.Darken1)
+                                  .AlignCenter();
+
+                              col.Item().Text($"Datum: {DateTime.Now:dd.MM.yyyy}  Vreme: {DateTime.Now:HH:mm}")
+                                .FontSize(12)
+                                .FontColor(Colors.Grey.Darken1)
+                                .AlignCenter();
+                          });
+                      }); 
+                    // --- TABELA ---
+                    page.Content()
+                        .PaddingVertical(10)
+                        .Table(table =>
+                        {
+                            // Relative columns za fleksibilno prelamanje
+                            table.ColumnsDefinition(columns =>
+                            {
+                                columns.RelativeColumn(2); // Naziv
+                                columns.RelativeColumn(2); // Lokacija
+                                columns.RelativeColumn(1); // Tip
+                                columns.RelativeColumn(1); // Čistoća
+                                columns.RelativeColumn(1); // Ponašanje
+                                columns.RelativeColumn(1); // Broj ocena
+                            });
+
+                            // Zaglavlje tabele
+                            table.Header(header =>
+                            {
+                                string[] headers = { "Naziv smeštaja", "Lokacija", "Tip", "Čistoća", "Ponašanje", "Broj ocena" };
+                                foreach (var h in headers)
+                                    header.Cell().Background(Colors.Blue.Lighten4).Padding(3).Text(h).SemiBold();
+                            });
+
+                            // Redovi podataka sa naizmeničnim bojama
+                            // Redovi podataka sa linijom između svakog reda
+                            bool isEven = false;
+                            float rowHeight = 20f; // visina reda
+
+                            foreach (var item in data)
+                            {
+                                var bgColor = isEven ? Colors.Grey.Lighten3 : Colors.White;
+
+                                table.Cell()
+                                     .Background(bgColor)
+                                     .BorderBottom(0.7f) // linija ispod reda
+                                     .MinHeight(rowHeight)
+                                     .Padding(5)
+                                     .Text(item.AccommodationName)
+                                     .AlignCenter()
+                                     .WrapAnywhere();
+
+                                table.Cell()
+                                     .Background(bgColor)
+                                     .BorderBottom(0.7f)
+                                     .MinHeight(rowHeight)
+                                     .Padding(5)
+                                     .Text(item.Location)
+                                     .AlignCenter()
+                                     .WrapAnywhere();
+
+                                table.Cell()
+                                     .Background(bgColor)
+                                     .BorderBottom(0.7f)
+                                     .MinHeight(rowHeight)
+                                     .Padding(5)
+                                     .Text(item.Type)
+                                     .AlignCenter()
+                                     .WrapAnywhere();
+
+                                table.Cell()
+                                     .Background(bgColor)
+                                     .BorderBottom(0.7f)
+                                     .MinHeight(rowHeight)
+                                     .Padding(5)
+                                     .Text(item.AvgCleanliness.ToString("F1"))
+                                     .AlignCenter()
+                                     .WrapAnywhere();
+
+                                table.Cell()
+                                     .Background(bgColor)
+                                     .BorderBottom(0.7f)
+                                     .MinHeight(rowHeight)
+                                     .Padding(5)
+                                     .Text(item.AvgOwnerBehavior.ToString("F1"))
+                                     .AlignCenter()
+                                     .WrapAnywhere();
+
+                                table.Cell()
+                                     .Background(bgColor)
+                                     .BorderBottom(0.7f)
+                                     .MinHeight(rowHeight)
+                                     .Padding(5)
+                                     .Text(item.RatingsCount.ToString())
+                                     .AlignCenter()
+                                     .WrapAnywhere();
+
+                                isEven = !isEven;
+                            }
+
+                        });
+
+                    // --- FOOTER ---
+                    page.Footer()
+                        .AlignCenter()
+                        .Text(x => x.Span("Napomena: Izveštaj generisan automatski").FontColor(Colors.Grey.Darken2).FontSize(10));
+                });
+            });
+
+            // Generisanje PDF-a
+            report.GeneratePdf(filePath);
+
+            // Otvaranje PDF-a
+            var result = MessageBox.Show("Izveštaj je uspešno sačuvan.\nDa li želite da otvorite PDF sada?",
+                                         "Izveštaj",
+                                         MessageBoxButton.YesNo,
+                                         MessageBoxImage.Question);
+
+            if (result == MessageBoxResult.Yes)
+            {
+                try
                 {
-                    x = 30;
-                    gfx.DrawString(item.AccommodationName, font, XBrushes.Black, new XRect(x, y, columnWidths[0], 25), XStringFormats.TopLeft);
-                    x += columnWidths[0];
-                    gfx.DrawString(item.Location, font, XBrushes.Black, new XRect(x, y, columnWidths[1], 25), XStringFormats.TopLeft);
-                    x += columnWidths[1];
-                    gfx.DrawString(item.Type, font, XBrushes.Black, new XRect(x, y, columnWidths[2], 25), XStringFormats.TopLeft);
-                    x += columnWidths[2];
-                    gfx.DrawString(item.AvgCleanliness.ToString("F1"), font, XBrushes.Black, new XRect(x, y, columnWidths[3], 25), XStringFormats.TopLeft);
-                    x += columnWidths[3];
-                    gfx.DrawString(item.AvgOwnerBehavior.ToString("F1"), font, XBrushes.Black, new XRect(x, y, columnWidths[4], 25), XStringFormats.TopLeft);
-                    x += columnWidths[4];
-                    gfx.DrawString(item.RatingsCount.ToString(), font, XBrushes.Black, new XRect(x, y, columnWidths[5], 25), XStringFormats.TopLeft);
-
-                    gfx.DrawLine(XPens.Black, 30, y + 25, 30 + columnWidths.Sum(), y + 25);
-
-                    y += 25;
-
-                  
-                    if (y + 25 > page.Height)
-                    {
-                        page = document.AddPage();
-                        gfx = XGraphics.FromPdfPage(page);
-                        y = 30;
-                    }
+                    string chromePath = @"C:\Program Files\Google\Chrome\Application\chrome.exe";
+                    if (File.Exists(chromePath))
+                        Process.Start(new ProcessStartInfo(chromePath, $"\"{filePath}\"") { UseShellExecute = true });
+                    else
+                        Process.Start(new ProcessStartInfo(filePath) { UseShellExecute = true });
                 }
-
-                document.Save(filePath);
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Neuspešno otvaranje PDF-a: {ex.Message}", "Greška", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
             }
-
-            string chromePath = @"C:\Program Files\Google\Chrome\Application\chrome.exe";
-            if (File.Exists(chromePath))
-                Process.Start(new ProcessStartInfo(chromePath, $"\"{filePath}\"") { UseShellExecute = true });
-            else
-                Process.Start(new ProcessStartInfo(filePath) { UseShellExecute = true });
         }
     }
 }

@@ -41,7 +41,7 @@ namespace BookingApp.ViewModels.OwnerViewModels
                 return;
             }
 
-            PdfReportGenerator.CreateAverageRatingsReport(data);
+            PdfReportGeneratorQuest.CreateProfessionalAverageRatingsReport(data, _user.Username);
         }
 
     }

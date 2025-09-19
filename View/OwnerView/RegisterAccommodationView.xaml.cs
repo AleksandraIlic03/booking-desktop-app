@@ -27,11 +27,14 @@ namespace BookingApp.View
         private NavigationService _navigationService;
         private readonly Dictionary<string, Action> _navigationMap;
         private NotificationBellService _notificationServiceBell;
+        private readonly ReportsViewModel _reportsViewModel;
         public RegisterAccommodationView(User user, MobileHostWindow hostWindow, Type previousView)
         {
             InitializeComponent();
             _user = user;
             _hostWindow = hostWindow;
+            _reportsViewModel = new ReportsViewModel(_user);
+            DataContext = _reportsViewModel;
             _previousView = previousView;
             DataContext = new RegisterAccommodationViewModel(_user);
             _sidebarService = new SidebarService(SidebarMenu);
