@@ -225,27 +225,27 @@
             </Style.Triggers>
         </Style>
 
-   <Style TargetType="xctk:IntegerUpDown" x:Key="CustomNumericUpDownStyle">
-            <Setter Property="Background" Value="White"/>
-            <Setter Property="BorderBrush" Value="#E89CAE"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="Height" Value="40"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="{x:Type xctk:IntegerUpDown}">
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="Auto"/>
-                            </Grid.ColumnDefinitions>
+      <Style x:Key="CustomNumericUpDownStyle" TargetType="{x:Type xctk:IntegerUpDown}">
+    <Setter Property="Background" Value="White"/>
+    <Setter Property="BorderBrush" Value="#E89CAE"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="Height" Value="40"/>
+    <Setter Property="Template">
+        <Setter.Value>
+            <ControlTemplate TargetType="{x:Type xctk:IntegerUpDown}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
 
-                            <Border x:Name="PART_Content"
+                    <Border x:Name="PART_Content"
                             Grid.Column="0"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
                             Background="{TemplateBinding Background}"
                             CornerRadius="5">
-                                <TextBox x:Name="PART_TextBox"
+                        <TextBox x:Name="PART_TextBox"
                                  Text="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                  HorizontalContentAlignment="Center"
                                  VerticalContentAlignment="Center"
@@ -254,29 +254,29 @@
                                  Padding="0"
                                  FontWeight="Bold"
                                  FontSize="16"/>
-                            </Border>
+                    </Border>
 
-                            <Border Grid.Column="1"
+                    <Border Grid.Column="1"
                             BorderBrush="Transparent"
                             BorderThickness="0"
                             Background="Transparent"
                             Width="50" Height="40">
-                                <xctk:ButtonSpinner x:Name="PART_Spinner"
+                        <xctk:ButtonSpinner x:Name="PART_Spinner"
                                             VerticalAlignment="Stretch"
                                             Background="Transparent"
                                             BorderThickness="0"
                                             BorderBrush="Transparent"
                                             Width="50" Height="40"
                                             Margin="0">
-                                    <xctk:ButtonSpinner.Template>
-                                        <ControlTemplate TargetType="xctk:ButtonSpinner">
-                                            <Grid>
-                                                <Grid.RowDefinitions>
-                                                    <RowDefinition Height="*"/>
-                                                    <RowDefinition Height="*"/>
-                                                </Grid.RowDefinitions>
-
-                                                <RepeatButton x:Name="PART_IncreaseButton"
+                            <xctk:ButtonSpinner.Template>
+                                <ControlTemplate TargetType="xctk:ButtonSpinner">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="*"/>
+                                            <RowDefinition Height="*"/>
+                                        </Grid.RowDefinitions>
+                                        
+                                        <RepeatButton x:Name="PART_IncreaseButton"
                                                       Grid.Row="0"
                                                       Content="▲"
                                                       FontSize="16"
@@ -287,9 +287,36 @@
                                                       BorderBrush="Transparent"
                                                       Foreground="#659BB9"
                                                       Cursor="Hand"
-                                                      Focusable="False"/>
+                                                      Focusable="False">
+                                            <RepeatButton.Style>
+                                                <Style TargetType="RepeatButton">
+                                                    <Setter Property="Template">
+                                                        <Setter.Value>
+                                                            <ControlTemplate TargetType="RepeatButton">
+                                                                <Border Background="{TemplateBinding Background}"
+                                                                        BorderBrush="{TemplateBinding BorderBrush}"
+                                                                        BorderThickness="{TemplateBinding BorderThickness}">
+                                                                    <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                                                      VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                                                                </Border>
+                                                                <ControlTemplate.Triggers>
+                                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                                        <Setter Property="Background" Value="Transparent"/>
+                                                                        <Setter Property="Foreground" Value="#E89CAE"/>
+                                                                    </Trigger>
+                                                                    <Trigger Property="IsPressed" Value="True">
+                                                                        <Setter Property="Background" Value="Transparent"/>
+                                                                        <Setter Property="Foreground" Value="#E89CAE"/>
+                                                                    </Trigger>
+                                                                </ControlTemplate.Triggers>
+                                                            </ControlTemplate>
+                                                        </Setter.Value>
+                                                    </Setter>
+                                                </Style>
+                                            </RepeatButton.Style>
+                                        </RepeatButton>
 
-                                                <RepeatButton x:Name="PART_DecreaseButton"
+                                        <RepeatButton x:Name="PART_DecreaseButton"
                                                       Grid.Row="1"
                                                       Content="▼"
                                                       FontSize="16"
@@ -300,18 +327,44 @@
                                                       BorderBrush="Transparent"
                                                       Foreground="#659BB9"
                                                       Cursor="Hand"
-                                                      Focusable="False"/>
-                                            </Grid>
-                                        </ControlTemplate>
-                                    </xctk:ButtonSpinner.Template>
-                                </xctk:ButtonSpinner>
-                            </Border>
-                        </Grid>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-
+                                                      Focusable="False">
+                                            <RepeatButton.Style>
+                                                <Style TargetType="RepeatButton">
+                                                    <Setter Property="Template">
+                                                        <Setter.Value>
+                                                            <ControlTemplate TargetType="RepeatButton">
+                                                                <Border Background="{TemplateBinding Background}"
+                                                                        BorderBrush="{TemplateBinding BorderBrush}"
+                                                                        BorderThickness="{TemplateBinding BorderThickness}">
+                                                                    <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                                                      VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                                                                </Border>
+                                                                <ControlTemplate.Triggers>
+                                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                                        <Setter Property="Background" Value="Transparent"/>
+                                                                        <Setter Property="Foreground" Value="#E89CAE"/>
+                                                                    </Trigger>
+                                                                    <Trigger Property="IsPressed" Value="True">
+                                                                        <Setter Property="Background" Value="Transparent"/>
+                                                                        <Setter Property="Foreground" Value="#E89CAE"/>
+                                                                    </Trigger>
+                                                                </ControlTemplate.Triggers>
+                                                            </ControlTemplate>
+                                                        </Setter.Value>
+                                                    </Setter>
+                                                </Style>
+                                            </RepeatButton.Style>
+                                        </RepeatButton>
+                                    </Grid>
+                                </ControlTemplate>
+                            </xctk:ButtonSpinner.Template>
+                        </xctk:ButtonSpinner>
+                    </Border>
+                </Grid>
+            </ControlTemplate>
+        </Setter.Value>
+    </Setter>
+</Style>
     </UserControl.Resources>
     
     <Grid Background="#FFFAFA">
@@ -406,7 +459,7 @@
             </Grid>
         </Border>
 
-        <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="20,80,20,80">
+        <ScrollViewer VerticalScrollBarVisibility="Hidden" Margin="20,80,20,80">
             <StackPanel HorizontalAlignment="Center" Width="350">
                 <TextBlock Text="Naziv smeštaja:" FontWeight="Bold" Margin="0,0,0,5"/>
                 <TextBox x:Name="NameBox" Style="{StaticResource InputFieldStyle}"
