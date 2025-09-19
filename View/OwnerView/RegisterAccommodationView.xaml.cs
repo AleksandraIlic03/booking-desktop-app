@@ -14,6 +14,7 @@ using ModelImage = BookingApp.Model.OwnerModel.Image;
 using BookingApp.ViewModels.OwnerViewModels;
 using BookingApp.Service.OwnerService;
 using BookingApp.DTO.OwnerDTO;
+using System.Windows.Input;
 
 namespace BookingApp.View
 {
@@ -86,7 +87,7 @@ namespace BookingApp.View
                 _navigationService.NavigateToOwnerView();
             }
         }
-       private void TextBox_GotFocus(object sender, RoutedEventArgs e)
+        private void TextBox_GotFocus(object sender, RoutedEventArgs e)
         {
             if (sender is TextBox box && box.Foreground == Brushes.Gray)
             {
@@ -99,9 +100,6 @@ namespace BookingApp.View
             SetPlaceholderIfEmpty(NameBox, "Naziv smeštaja");
             SetPlaceholderIfEmpty(CityBox, "Grad");
             SetPlaceholderIfEmpty(CountryBox, "Država");
-            SetPlaceholderIfEmpty(MaxGuestsBox, "Max broj gostiju");
-            SetPlaceholderIfEmpty(MinDaysBox, "Min broj dana za rezervaciju");
-            SetPlaceholderIfEmpty(CancelDeadlineBox, "Broj dana do otkazivanja (default 1)");
             SetPlaceholderIfEmpty(ImagesBox, "Putanje do slika, odvojene zarezom");
         }
         private void SetPlaceholderIfEmpty(TextBox box, string placeholder)
@@ -130,22 +128,27 @@ namespace BookingApp.View
         {
             var vm = DataContext as RegisterAccommodationViewModel;
             if (vm == null) return;
+
+            var selectedType = (TypeCombo.SelectedItem as ComboBoxItem)?.Content?.ToString() ?? "Apartman";
+
+            int maxGuests = MaxGuestsBox.Value ?? 0;
+            int minDays = MinDaysBox.Value ?? 0;
+
+         
+            int cancelDeadline = CancelDeadlineBox.Value.HasValue ? CancelDeadlineBox.Value.Value : 1;
+
             var dto = new AccommodationDTO
             {
                 Name = NameBox.Text,
                 City = CityBox.Text,
                 Country = CountryBox.Text,
-                MaxGuests = int.TryParse(MaxGuestsBox.Text, out int mg) ? mg : 0,
-                MinDays = int.TryParse(MinDaysBox.Text, out int md) ? md : 0,
-                CancelDeadline = int.TryParse(CancelDeadlineBox.Text, out int cd) ? cd : 1,
-                Type = new AccommodationTypeDTO
-                {
-                    Name = ApartmentRadio.IsChecked == true ? "Apartman" :
-                           HouseRadio.IsChecked == true ? "Kuća" : "Koliba"
-                },
-                ImagePaths = ImagesBox.Text.Split(',').Select(p => p.Trim()).ToArray()
+                MaxGuests = maxGuests,
+                MinDays = minDays,
+                CancelDeadline = cancelDeadline,
+                Type = new AccommodationTypeDTO { Name = selectedType },
+                ImagePaths = ImagesBox.Text.Split(new[] { ',', ' ' }, StringSplitOptions.RemoveEmptyEntries).Select(p => p.Trim()).ToArray()
             };
-            vm.Submit(dto, out _); 
+            vm.Submit(dto, out _);
             _hostWindow.MainContent.Content = new AccommodationView(_user, _hostWindow);
         }
         private void NotificationButton_Click(object sender, RoutedEventArgs e)
@@ -165,6 +168,15 @@ namespace BookingApp.View
             {
                 NotificationBadge.Visibility = Visibility.Collapsed;
             }
+        }
+        private void NumberOnly_PreviewTextInput(object sender, TextCompositionEventArgs e)
+        {
+            e.Handled = !e.Text.All(char.IsDigit);
+        }
+
+        private void TypeCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+
         }
     }
 }
