@@ -309,6 +309,7 @@
                 <!-- Header sidebar-a sa dugmetom za zatvaranje -->
                 <Grid Margin="10" Grid.Row="0" VerticalAlignment="Center">
                     <Button Content="✕"
+                             FontSize="25" 
                     Width="50" Height="50"
                     Click="CloseSidebar_Click"
                     Background="Transparent"
@@ -325,7 +326,7 @@
 
 
 
-                    <TextBlock  Grid.Row="1"  Text="🔽 Navigacija" FontSize="16" FontWeight="Bold" Margin="0,10,0,10" Foreground="Black"/>
+                    <TextBlock  Grid.Row="1"  Text="🔽 Navigacija" FontSize="21" FontWeight="Bold" Margin="0,10,0,10" Foreground="Black"/>
 
                     <ItemsControl>
                         <ItemsControl.Resources>
@@ -361,21 +362,21 @@
                             </Style>
                         </ItemsControl.Resources>
 
-                        <Button Content="📝 Ocenjivanje gostiju" Style="{StaticResource SidebarMenuButtonStyle}"  Tag="RateGuests" Click="NavigationButton_Click"/>
-                        <Button Content="📅 Zahtevi za pomeranje" Style="{StaticResource SidebarMenuButtonStyle}" Tag="Requests" Click="NavigationButton_Click"/>
-                        <Button Content="💡 Predlozi" Style="{StaticResource SidebarMenuButtonStyle}"/>
-                        <Button Content="➕ Dodaj smeštaj" Style="{StaticResource SidebarMenuButtonStyle}" Tag="Add" Click="NavigationButton_Click"/>
-                        <Button Content="🖊️ Forumi" Style="{StaticResource SidebarMenuButtonStyle}"/>
-                        <Button Content="🏨 Smeštaji" Style="{StaticResource SidebarMenuButtonStyle}" Tag="Accommodation" Click="NavigationButton_Click"/>
-                        <Button Content="📄 Generiši izveštaj o ocenama" Style="{StaticResource SidebarMenuButtonStyle}" />
+                        <Button Content="📝 Ocenjivanje gostiju" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21" Tag="RateGuests" Click="NavigationButton_Click"/>
+                        <Button Content="📅 Zahtevi za pomeranje" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21" Tag="Requests" Click="NavigationButton_Click"/>
+                        <Button Content="💡 Predlozi" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21"/>
+                        <Button Content="➕ Dodaj smeštaj" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21" Tag="Add" Click="NavigationButton_Click"/>
+                        <Button Content="🖊️ Forumi" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21"/>
+                        <Button Content="🏨 Smeštaji" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21" Tag="Accommodation" Click="NavigationButton_Click"/>
+                        <Button Content="📄 Izveštaj o ocenama" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21" />
 
-                        <TextBlock Text="⚙️ Pomoć" FontSize="18" FontWeight="Bold" Margin="0,10,0,15" Foreground="Black"/>
+                        <TextBlock Text="⚙️ Pomoć" FontSize="21" FontWeight="Bold" Margin="0,10,0,15" Foreground="Black"/>
 
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,10,0,0">
 
                             <TextBlock Text="❓ Prikaz pomoći:" 
-                   VerticalAlignment="Center" 
-                   Margin="5,0,-60,5"
+                   VerticalAlignment="Center" FontSize="21"
+                   Margin="5,0,-60,10"
                    Style="{StaticResource SidebarMenuTextStyle}"/>
 
                             <CheckBox x:Name="TooltipSwitch"
@@ -420,7 +421,7 @@
 
                         <!-- Dugme Vodič kroz aplikaciju sa modernim stilom -->
                         <Button Content="📖 Vodič kroz aplikaciju" 
-            Click="NavigationButton_Click"  Tag="Help"
+            Click="NavigationButton_Click"  Tag="Help" FontSize="21"
             Style="{StaticResource SidebarMenuButtonStyle}" Margin="0,0,0,15"/>
 
 
@@ -428,7 +429,7 @@
 
                     </ItemsControl>
 
-                    <Button Content="🚪 Odjava" 
+                    <Button Content="🚪 Odjava"  FontSize="21"
                     Style="{StaticResource SidebarMenuButtonStyle}" 
                      Tag="Logout" Click="NavigationButton_Click"
                     VerticalAlignment="Bottom"
@@ -440,10 +441,10 @@
         <!-- Donji Action bar sa zaobljenim uglovima -->
         <Border Background="#659BB9" Height="60" VerticalAlignment="Bottom" Effect="{StaticResource DropShadowEffect}">
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
-                <Button Content="🖊️ Forumi" Style="{StaticResource ActionButtonStyle}" Margin="10"/>
+                <Button x:Name="MenuButton" Content="☰ Meni" Tag="Menu" Click="NavigationButton_Click" Style="{StaticResource ActionButtonStyle}"  Margin="10"/>
                 <Button x:Name="HomeButton" Content="🏠 Početna" Tag="Home" Click="NavigationButton_Click" Style="{StaticResource ActionButtonStyle}" Margin="10"/>
                 <Button x:Name="AccommodationButton" Content="🏨 Smestaj" Tag="Accommodation" Click="NavigationButton_Click" Style="{StaticResource ActionButtonStyle}"  Margin="10"/>
-                <Button x:Name="MenuButton" Content="☰ Meni" Tag="Menu" Click="NavigationButton_Click" Style="{StaticResource ActionButtonStyle}"  Margin="10"/>
+                <Button Content="🖊️ Forumi" Style="{StaticResource ActionButtonStyle}" Margin="10"/>
             </StackPanel>
         </Border>
 

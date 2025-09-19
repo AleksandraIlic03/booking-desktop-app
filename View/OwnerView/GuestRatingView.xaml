@@ -464,8 +464,9 @@
                 </Grid.RowDefinitions>
 
                 <!-- Header sidebar-a sa dugmetom za zatvaranje -->
-                <Grid Margin="10,-420,0,0" Grid.Row="0" VerticalAlignment="Center">
+                <Grid Margin="10,-560,10,0" Grid.Row="0" VerticalAlignment="Center">
                     <Button Content="✕"
+                            FontSize="25"
                             Width="50" Height="50"
                             Click="CloseSidebar_Click"
                             Background="Transparent"
@@ -479,7 +480,7 @@
 
                 <!-- Meni -->
                 <StackPanel Margin="10,30,0,0" VerticalAlignment="Top">
-                    <TextBlock Text="🔽 Navigacija" FontSize="16" FontWeight="Bold" Margin="0,10,0,10" Foreground="Black"/>
+                    <TextBlock Text="🔽 Navigacija" FontSize="21" FontWeight="Bold" Margin="0,10,0,10" Foreground="Black"/>
 
                     <ItemsControl>
                         <ItemsControl.Resources>
@@ -515,18 +516,18 @@
                             </Style>
                         </ItemsControl.Resources>
 
-                        <Button Content="📝 Ocenjivanje gostiju" Style="{StaticResource SidebarMenuButtonStyle}" Click="NavigationButton_Click"   Tag="RateGuests"/>
-                        <Button Content="📅 Zahtevi za pomeranje" Style="{StaticResource SidebarMenuButtonStyle}" Click="NavigationButton_Click"  Tag="Requests"/>
-                        <Button Content="💡 Predlozi" Style="{StaticResource SidebarMenuButtonStyle}" Click="NavigationButton_Click" Tag="Suggestions"/>
-                        <Button Content="➕ Dodaj smeštaj" Style="{StaticResource SidebarMenuButtonStyle}" Click="NavigationButton_Click"  Tag="Add"/>
-                        <Button Content="🖊️ Forumi" Style="{StaticResource SidebarMenuButtonStyle}"/>
-                        <Button Content="🏨 Smeštaji" Style="{StaticResource SidebarMenuButtonStyle}" Click="NavigationButton_Click"  Tag="Accommodation"/>
-                        <Button Content="📄 Generiši izveštaj o ocenama" Style="{StaticResource SidebarMenuButtonStyle}" Click="NavigationButton_Click"  Tag="GeneratePdf"/>
+                        <Button Content="📝 Ocenjivanje gostiju" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21" Click="NavigationButton_Click"   Tag="RateGuests"/>
+                        <Button Content="📅 Zahtevi za pomeranje" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21" Click="NavigationButton_Click"  Tag="Requests"/>
+                        <Button Content="💡 Predlozi" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21" Click="NavigationButton_Click" Tag="Suggestions"/>
+                        <Button Content="➕ Dodaj smeštaj" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21" Click="NavigationButton_Click"  Tag="Add"/>
+                        <Button Content="🖊️ Forumi" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21"/>
+                        <Button Content="🏨 Smeštaji" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21" Click="NavigationButton_Click"  Tag="Accommodation"/>
+                        <Button Content="📄 Izveštaj o ocenama" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21" Click="NavigationButton_Click"  Tag="GeneratePdf"/>
 
-                        <TextBlock Text="⚙️ Pomoć" FontSize="18" FontWeight="Bold" Margin="0,10,0,15" Foreground="Black"/>
+                        <TextBlock Text="⚙️ Pomoć" FontSize="21" FontWeight="Bold" Margin="0,10,0,15" Foreground="Black"/>
 
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,10,0,0">
-                            <TextBlock Text="❓ Prikaz pomoći:" VerticalAlignment="Center" Margin="5,0,-60,5"
+                            <TextBlock Text="❓ Prikaz pomoći:" VerticalAlignment="Center" Margin="5,0,-60,10" FontSize="21"
                                        Style="{StaticResource SidebarMenuTextStyle}"/>
 
                             <CheckBox x:Name="TooltipSwitch"
@@ -568,11 +569,11 @@
                             </CheckBox>
                         </StackPanel>
 
-                        <Button Content="📖 Vodič kroz aplikaciju" Click="NavigationButton_Click"  Tag="Help"
+                        <Button Content="📖 Vodič kroz aplikaciju" Click="NavigationButton_Click"  Tag="Help" FontSize="21"
                                 Style="{StaticResource SidebarMenuButtonStyle}"   Margin="0,0,0,15"/>
                     </ItemsControl>
 
-                    <Button Content="🚪 Odjava" 
+                    <Button Content="🚪 Odjava"  FontSize="21"
                     Style="{StaticResource SidebarMenuButtonStyle}" 
                     Click="NavigationButton_Click"
                              Tag="Logout"
@@ -585,12 +586,12 @@
 
           <!-- DONJI ACTION BAR -->
   <Border  Background="#659BB9" Height="60" VerticalAlignment="Bottom" Effect="{StaticResource DropShadowEffect}">
-      <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
-                <Button Content="🖊️ Forumi" Style="{StaticResource ActionButtonStyle}" Margin="10"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Button x:Name="MenuButton" Content="☰ Meni" Click="NavigationButton_Click" Tag="Menu" Style="{StaticResource ActionButtonStyle}"  Margin="10"/>
                 <Button x:Name="HomeButton" Content="🏠 Početna" Click="NavigationButton_Click" Style="{StaticResource ActionButtonStyle}"  Tag="Home" Margin="10"/>
                 <Button x:Name="AccommodationButton" Content="🏨 Smestaj" Click="NavigationButton_Click" Style="{StaticResource ActionButtonStyle}"  Tag="Accommodation"  Margin="10"/>
-                <Button x:Name="MenuButton" Content="☰ Meni" Click="NavigationButton_Click" Tag="Menu" Style="{StaticResource ActionButtonStyle}"  Margin="10"/>
-       </StackPanel>
+                <Button Content="🖊️ Forumi" Style="{StaticResource ActionButtonStyle}" Margin="10"/>
+            </StackPanel>
   </Border>
         
     </Grid>
