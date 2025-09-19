@@ -1,20 +1,24 @@
 ﻿using BookingApp.DTO.OwnerDTO;
-using BookingApp.Model.OwnerModel;
 using BookingApp.Model;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Windows.Media.Imaging;
+using BookingApp.Model.OwnerModel;
 using System;
-using System.Linq;
-using System.IO;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.IO;
+using System.Linq;
+using System.Windows.Media.Imaging;
+
 public class AccommodationDTO : INotifyPropertyChanged
 {
     public int Id { get; set; }
     public string Name { get; set; }
     public string City { get; set; }
     public string Country { get; set; }
+<<<<<<< HEAD
+=======
     public double Rating { get; set; }
+>>>>>>> 2979020ba93c798ee9b8d0c5e66f79181552940e
 
     private LocationDTO _location = new LocationDTO();
     public LocationDTO Location
@@ -26,6 +30,8 @@ public class AccommodationDTO : INotifyPropertyChanged
             {
                 _location = value;
                 OnPropertyChanged(nameof(Location));
+<<<<<<< HEAD
+=======
             }
         }
     }
@@ -39,6 +45,7 @@ public class AccommodationDTO : INotifyPropertyChanged
             {
                 _isFavorite = value;
                 OnPropertyChanged(nameof(IsFavorite));
+>>>>>>> 2979020ba93c798ee9b8d0c5e66f79181552940e
             }
         }
     }
@@ -56,17 +63,39 @@ public class AccommodationDTO : INotifyPropertyChanged
         }
     }
     public string[] ImagePaths { get; set; } = new string[0];
-    public List<ImageDTO> Images { get; set; } = new List<ImageDTO>();
-    private int _currentImageIndex;
+
+    private List<ImageDTO> _images = new List<ImageDTO>();
+    public List<ImageDTO> Images
+    {
+        get => _images;
+        set
+        {
+            if (_images != value)
+            {
+                _images = value ?? new List<ImageDTO>();
+                OnPropertyChanged(nameof(Images));
+                OnPropertyChanged(nameof(CurrentImage));
+                OnPropertyChanged(nameof(CurrentBitmapImage));
+            }
+        }
+    }
+
+    private int _currentImageIndex = 0;
     public int CurrentImageIndex
     {
         get => _currentImageIndex;
         set
         {
-            _currentImageIndex = value;
-            OnPropertyChanged(nameof(CurrentImage));
-            OnPropertyChanged(nameof(CurrentBitmapImage));
-            UpdateVisibleImages();
+            if (Images == null || !Images.Any()) return;
+            var newIndex = (value + Images.Count) % Images.Count;
+            if (_currentImageIndex != newIndex)
+            {
+                _currentImageIndex = newIndex;
+                OnPropertyChanged(nameof(CurrentImageIndex));
+                OnPropertyChanged(nameof(CurrentImage));
+                OnPropertyChanged(nameof(CurrentBitmapImage));
+                UpdateVisibleImages();
+            }
         }
     }
     private int _maxGuests;
@@ -75,12 +104,14 @@ public class AccommodationDTO : INotifyPropertyChanged
         get => _maxGuests;
         set { _maxGuests = value; OnPropertyChanged(nameof(MaxGuests)); }
     }
+
     private int _minDays;
     public int MinDays
     {
         get => _minDays;
         set { _minDays = value; OnPropertyChanged(nameof(MinDays)); }
     }
+
     private int _cancelDeadline;
     public int CancelDeadline
     {
@@ -88,7 +119,9 @@ public class AccommodationDTO : INotifyPropertyChanged
         set { _cancelDeadline = value; OnPropertyChanged(nameof(CancelDeadline)); }
     }
     public ObservableCollection<string> VisibleImages { get; set; } = new ObservableCollection<string>();
-    public ImageDTO CurrentImage => Images != null && Images.Count > 0 && CurrentImageIndex < Images.Count ? Images[CurrentImageIndex] : null;
+    public ImageDTO CurrentImage => Images != null && Images.Count > 0 && CurrentImageIndex < Images.Count
+        ? Images[CurrentImageIndex]
+        : null;
     public void UpdateVisibleImages()
     {
         VisibleImages.Clear();
@@ -97,6 +130,8 @@ public class AccommodationDTO : INotifyPropertyChanged
             VisibleImages.Add(image.Path);
         }
     }
+<<<<<<< HEAD
+=======
     public event PropertyChangedEventHandler PropertyChanged;
     protected void OnPropertyChanged(string name) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
     private BitmapImage LoadBitmapImage()
@@ -111,10 +146,45 @@ public class AccommodationDTO : INotifyPropertyChanged
         bitmap.EndInit();
         return bitmap;
     }
+>>>>>>> 2979020ba93c798ee9b8d0c5e66f79181552940e
     public BitmapImage CurrentBitmapImage
     {
         get
         {
+<<<<<<< HEAD
+            if (CurrentImage == null || string.IsNullOrWhiteSpace(CurrentImage.Path)) return null;
+
+            string path = Path.Combine(
+                Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\..\..")),
+                CurrentImage.Path.Replace("/", "\\")
+            );
+
+            if (!File.Exists(path)) return null;
+            var bitmap = new BitmapImage();
+            bitmap.BeginInit();
+            bitmap.UriSource = new Uri(path, UriKind.Absolute);
+            bitmap.CacheOption = BitmapCacheOption.OnLoad;
+            bitmap.CreateOptions = BitmapCreateOptions.IgnoreImageCache;
+            bitmap.EndInit();
+            bitmap.Freeze();
+            return bitmap;
+        }
+    }
+    public void ShowNextImage() => CurrentImageIndex++;
+    public void ShowPreviousImage() => CurrentImageIndex--;
+    public void InitializeImages()
+    {
+        if (Images == null || !Images.Any()) return;
+
+        CurrentImageIndex = 0;  
+        UpdateVisibleImages();   
+        OnPropertyChanged(nameof(CurrentImage));
+        OnPropertyChanged(nameof(CurrentBitmapImage));
+    }
+    public event PropertyChangedEventHandler PropertyChanged;
+    protected void OnPropertyChanged(string name) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
+}
+=======
             return LoadBitmapImage();
         }
     }
@@ -149,3 +219,4 @@ public class AccommodationDTO : INotifyPropertyChanged
         };
     }
 }
+>>>>>>> 2979020ba93c798ee9b8d0c5e66f79181552940e

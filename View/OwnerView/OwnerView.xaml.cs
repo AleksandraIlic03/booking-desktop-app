@@ -130,9 +130,6 @@ namespace BookingApp.View
         private void NeocenjeniGosti_Click(object sender, RoutedEventArgs e) => (_hostWindow as MobileHostWindow)?.NavigateTo(new GuestRatingView(_user, _hostWindow));
         private void ZahteviPomeranje_Click(object sender, RoutedEventArgs e) => _hostWindow.NavigateTo(new RescheduleRequestsView(_user, _hostWindow));
 
-
-        //dodato
-
         private void NotificationButton_Click(object sender, RoutedEventArgs e)
         {
 

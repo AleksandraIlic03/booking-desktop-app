@@ -6,6 +6,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using BookingApp.Service.OwnerService;
+using BookingApp.ViewModels.OwnerViewModels;
 
 namespace BookingApp.View
 {
@@ -15,12 +16,14 @@ namespace BookingApp.View
         private readonly MobileHostWindow _hostWindow;
         public List<string> Topics { get; set; }
         private NotificationBellService _notificationBellService;
-
+        private readonly ReportsViewModel _reportsViewModel;
         public HelpView(User user, MobileHostWindow hostWindow)
         {
             InitializeComponent();
             _user = user;
             _hostWindow = hostWindow;
+            _reportsViewModel = new ReportsViewModel(_user);
+            DataContext = _reportsViewModel;
 
             Topics = new List<string>
             {

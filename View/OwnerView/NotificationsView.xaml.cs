@@ -5,6 +5,7 @@ using BookingApp.Repository;
 using BookingApp.Repository.GuestRepository;
 using BookingApp.Repository.OwnerRepository;
 using BookingApp.Service.OwnerService;
+using BookingApp.ViewModels.OwnerViewModels;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -29,22 +30,27 @@ namespace BookingApp.View
         private NavigationService _navigationService;
         private Dictionary<string, Action> _navigationMap;
         private NotificationBellService _notificationServiceBell;
+        private readonly ReportsViewModel _reportsViewModel;
+        private NavigationServiceNotifications _navigationServiceNotifications;
         public NotificationsView(User user, MobileHostWindow hostWindow)
         {
             InitializeComponent();
             _user = user;
             _hostWindow = hostWindow;
+            _reportsViewModel = new ReportsViewModel(_user);
+            DataContext = _reportsViewModel;
             DateTextBlock.Text = DateTime.Now.ToString("dd.MM.yyyy");
             _guestRatingRepository = new GuestRatingRepository();
             UpdateNeocenjeniGostiCount();
             LoadRequestCounts();
-         
-          
+
+            _navigationServiceNotifications = new NavigationServiceNotifications(_hostWindow); 
+            _navigationServiceNotifications.NavigateTo(this); 
             _navigationService = new NavigationService(_user, _hostWindow);
             _sidebarService = new SidebarService(SidebarMenu);
             _navigationMap = new Dictionary<string, Action>
             {
-                {"Back", ()=>_navigationService.NavigateToOwnerView()},
+                {"Back", ()=> { if (_navigationServiceNotifications.CanGoBack()) _navigationServiceNotifications.GoBack(); }}, 
                 {"Accommodation", ()=>_navigationService.NavigateToAccommodationView()},
                 {"Add", ()=>_navigationService.NavigateToRegisterAccommodationView()},
                 {"Help", ()=>_navigationService.NavigateToHelpView()},
@@ -112,8 +118,9 @@ namespace BookingApp.View
                 NotificationBadge.Visibility = Visibility.Collapsed;
             }
         }
+    
 
-   
+
 
 
 

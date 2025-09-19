@@ -23,7 +23,7 @@ namespace  BookingApp.ViewModels.OwnerViewModels
         public ObservableCollection<string> Images { get; set; } = new ObservableCollection<string>();
         public DateTime ReviewDateProperty { get; set; }
 
-        // Prikaz zvezdica kao string ★★★☆☆
+        
         public string CleanlinessStars => GenerateStars(Cleanliness);
         public string OwnerBehaviorStars => GenerateStars(OwnerBehavior);
         private string GenerateStars(int rating)
