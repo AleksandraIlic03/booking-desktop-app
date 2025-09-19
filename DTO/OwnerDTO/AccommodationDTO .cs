@@ -15,10 +15,7 @@ public class AccommodationDTO : INotifyPropertyChanged
     public string Name { get; set; }
     public string City { get; set; }
     public string Country { get; set; }
-<<<<<<< HEAD
-=======
     public double Rating { get; set; }
->>>>>>> 2979020ba93c798ee9b8d0c5e66f79181552940e
 
     private LocationDTO _location = new LocationDTO();
     public LocationDTO Location
@@ -30,8 +27,6 @@ public class AccommodationDTO : INotifyPropertyChanged
             {
                 _location = value;
                 OnPropertyChanged(nameof(Location));
-<<<<<<< HEAD
-=======
             }
         }
     }
@@ -45,10 +40,10 @@ public class AccommodationDTO : INotifyPropertyChanged
             {
                 _isFavorite = value;
                 OnPropertyChanged(nameof(IsFavorite));
->>>>>>> 2979020ba93c798ee9b8d0c5e66f79181552940e
             }
         }
     }
+
     private AccommodationTypeDTO _type = new AccommodationTypeDTO();
     public AccommodationTypeDTO Type
     {
@@ -63,6 +58,9 @@ public class AccommodationDTO : INotifyPropertyChanged
         }
     }
     public string[] ImagePaths { get; set; } = new string[0];
+
+    public void ShowNextImage() => CurrentImageIndex++;
+    public void ShowPreviousImage() => CurrentImageIndex--;
 
     private List<ImageDTO> _images = new List<ImageDTO>();
     public List<ImageDTO> Images
@@ -79,7 +77,15 @@ public class AccommodationDTO : INotifyPropertyChanged
             }
         }
     }
+    public void InitializeImages()
+    {
+        if (Images == null || !Images.Any()) return;
 
+        CurrentImageIndex = 0;
+        UpdateVisibleImages();
+        OnPropertyChanged(nameof(CurrentImage));
+        OnPropertyChanged(nameof(CurrentBitmapImage));
+    }
     private int _currentImageIndex = 0;
     public int CurrentImageIndex
     {
@@ -130,8 +136,6 @@ public class AccommodationDTO : INotifyPropertyChanged
             VisibleImages.Add(image.Path);
         }
     }
-<<<<<<< HEAD
-=======
     public event PropertyChangedEventHandler PropertyChanged;
     protected void OnPropertyChanged(string name) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
     private BitmapImage LoadBitmapImage()
@@ -146,45 +150,10 @@ public class AccommodationDTO : INotifyPropertyChanged
         bitmap.EndInit();
         return bitmap;
     }
->>>>>>> 2979020ba93c798ee9b8d0c5e66f79181552940e
     public BitmapImage CurrentBitmapImage
     {
         get
         {
-<<<<<<< HEAD
-            if (CurrentImage == null || string.IsNullOrWhiteSpace(CurrentImage.Path)) return null;
-
-            string path = Path.Combine(
-                Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\..\..")),
-                CurrentImage.Path.Replace("/", "\\")
-            );
-
-            if (!File.Exists(path)) return null;
-            var bitmap = new BitmapImage();
-            bitmap.BeginInit();
-            bitmap.UriSource = new Uri(path, UriKind.Absolute);
-            bitmap.CacheOption = BitmapCacheOption.OnLoad;
-            bitmap.CreateOptions = BitmapCreateOptions.IgnoreImageCache;
-            bitmap.EndInit();
-            bitmap.Freeze();
-            return bitmap;
-        }
-    }
-    public void ShowNextImage() => CurrentImageIndex++;
-    public void ShowPreviousImage() => CurrentImageIndex--;
-    public void InitializeImages()
-    {
-        if (Images == null || !Images.Any()) return;
-
-        CurrentImageIndex = 0;  
-        UpdateVisibleImages();   
-        OnPropertyChanged(nameof(CurrentImage));
-        OnPropertyChanged(nameof(CurrentBitmapImage));
-    }
-    public event PropertyChangedEventHandler PropertyChanged;
-    protected void OnPropertyChanged(string name) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
-}
-=======
             return LoadBitmapImage();
         }
     }
@@ -219,4 +188,3 @@ public class AccommodationDTO : INotifyPropertyChanged
         };
     }
 }
->>>>>>> 2979020ba93c798ee9b8d0c5e66f79181552940e
