@@ -21,7 +21,7 @@ namespace BookingApp.View
     {
         private readonly User _user;
         private readonly WebHostWindow _hostWindow;
-
+        private readonly GuestViewModel _viewModel;
 
         private SearchParametersDTO _searchParameters;
         public SearchParametersDTO SearchParameters
@@ -41,7 +41,14 @@ namespace BookingApp.View
             _hostWindow = hostWindow;
             UsernameTextBlock.Text = $"{_user.Username}";
 
-            DataContext = new GuestViewModel(_user, _hostWindow);
+            _viewModel = new GuestViewModel(user, hostWindow);
+            DataContext = _viewModel;
+            if (_viewModel != null)
+            {
+                _viewModel.ScrollLeft += () => FavoritesScrollViewer.ScrollToHorizontalOffset(FavoritesScrollViewer.HorizontalOffset - 280);
+                _viewModel.ScrollRight += () => FavoritesScrollViewer.ScrollToHorizontalOffset(FavoritesScrollViewer.HorizontalOffset + 280); 
+            }
+
             SearchParameters = new SearchParametersDTO();
 
         }
@@ -61,7 +68,7 @@ namespace BookingApp.View
                 _hostWindow.GoForward();
             }
         }
-
+       
         private void Refresh_Click(object sender, RoutedEventArgs e)
         {
             SearchParameters = new SearchParametersDTO();
