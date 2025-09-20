@@ -14,6 +14,7 @@ using BookingApp.Service.GuestService.Helper;
 using BookingApp.Repository.GuestRepository;
 using BookingApp.Service.GuestService;
 using BookingApp.ViewModels.GuestViewModel;
+using System;
 
 namespace BookingApp.View
 {
@@ -50,6 +51,8 @@ namespace BookingApp.View
             }
 
             SearchParameters = new SearchParametersDTO();
+            
+            SearchParameters.AdvanceSearch = false;
 
         }
 
@@ -68,7 +71,25 @@ namespace BookingApp.View
                 _hostWindow.GoForward();
             }
         }
-       
+
+        private void ToggleButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (this.DataContext is GuestViewModel viewModel)
+            {
+                if (SearchPanel1.Visibility == Visibility.Visible)
+                {
+                    viewModel.SearchParameters.AdvanceSearch = true;
+                    SearchPanel1.Visibility = Visibility.Collapsed;
+                    SearchPanel2.Visibility = Visibility.Visible;
+                }
+                else
+                {
+                    viewModel.SearchParameters.AdvanceSearch = false;
+                    SearchPanel1.Visibility = Visibility.Visible;
+                    SearchPanel2.Visibility = Visibility.Collapsed;
+                }
+            }
+        }
         private void Refresh_Click(object sender, RoutedEventArgs e)
         {
             SearchParameters = new SearchParametersDTO();

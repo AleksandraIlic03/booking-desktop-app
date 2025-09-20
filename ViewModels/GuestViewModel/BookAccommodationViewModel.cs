@@ -24,7 +24,6 @@ namespace BookingApp.ViewModels
         public AccommodationReservationDTO CurrentReservation { get; set; } = new AccommodationReservationDTO();
         public ObservableCollection<DateTime> AvailableDates { get; set; } = new ObservableCollection<DateTime>();
         public ObservableCollection<string> AvailableDateRanges { get; set; } = new ObservableCollection<string>();
-
         public string ErrorMessage
         {
             get => _errorMessage;
@@ -44,9 +43,7 @@ namespace BookingApp.ViewModels
         {
             var saved = _inProgressRepository.LoadLast(user.Id);
             if (saved != null && saved.GuestId == user.Id && last)
-            {
                 CurrentReservation = saved;
-            }
             else
             {
                 CurrentReservation.GuestId = user.Id;
@@ -54,8 +51,7 @@ namespace BookingApp.ViewModels
                 CurrentReservation.EndDate = DateTime.Today.AddDays(30);
             }
 
-            CurrentReservation.Accommodation = accommodation;
-
+            CurrentReservation.Accommodation = AccommodationDTOGuest.FromModel(accommodation);
             user.LastViewedAccommodationId = accommodation.Id;
             _userRepository.Update(user);
 
@@ -65,6 +61,7 @@ namespace BookingApp.ViewModels
             SelectAvailableDateCommand = new RelayCommand<String>(date =>
             {
                 SelectDate(date);
+                CurrentReservation.SelectedDate = date;
                 SaveProgress();
             });
         }

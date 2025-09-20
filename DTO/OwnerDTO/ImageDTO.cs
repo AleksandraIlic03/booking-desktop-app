@@ -45,5 +45,15 @@ namespace BookingApp.DTO.OwnerDTO
                 Path = image.Path,
             };
         }
+
+        public Image ToEntity()
+        {
+            return new Image
+            {
+                Id = this.Id,
+                Path = this.Path
+            };
+        }
+
     }
 }

@@ -50,8 +50,8 @@
         <Border Grid.Row="1" Background="#EEE" BorderBrush="Gray" BorderThickness="0,0,0,1">
             <DockPanel LastChildFill="True" Margin="10,0">
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <Button Content="◀" Width="28" Height="24" Margin="0,0,5,0"/>
-                    <Button Content="▶" Width="28" Height="24" Margin="0,0,5,0"/>
+                    <Button Content="◀" Width="28" Height="24" Margin="0,0,5,0" Click="GoBack_Click"/>
+                    <Button Content="▶" Width="28" Height="24" Margin="0,0,5,0" Click="GoForward_Click"/>
                     <Button Content="🔄" Width="28" Height="24" Margin="0,0,5,0" Click="Refresh_Click"/>
                     <TextBox Text="https://www.bookingapp.com/" 
                      Width="1100" Height="24" 
@@ -246,7 +246,7 @@
                                 <TextBlock FontStyle="Italic" FontSize="13" Grid.Row="2" Grid.Column="1" Foreground="Gray" 
                            HorizontalAlignment="Right" Margin="0,5,0,0">
                                     <Run Text="Minimum stay: " />
-                                    <Run Text="{Binding NewRequest.Accommodation.MinReservationDays}" />
+                                    <Run Text="{Binding NewRequest.Accommodation.MinDays}" />
                                 </TextBlock>
                             </Grid>
                         </Border>

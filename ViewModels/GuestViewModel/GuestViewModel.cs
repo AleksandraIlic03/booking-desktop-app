@@ -72,6 +72,9 @@ namespace BookingApp.ViewModels.GuestViewModel
             LoadLastViewedAccommodation();
             CheckForInProgressReservation();
 
+            SearchParameters.StartDate = DateTime.Today;
+            SearchParameters.EndDate = DateTime.Today.AddDays(30);
+
             ContinueInProgressCommand = new RelayCommand<object>(_ => ContinueInProgress());
             LastViewedCommand = new RelayCommand<object>(_ => LastViewed());
             FavoriteAccommodationCommand = new RelayCommand<Accommodation>(FavoriteAccommodation);
@@ -125,7 +128,10 @@ namespace BookingApp.ViewModels.GuestViewModel
             var res = AccommodationReservationDTO.FromDTO(inProgressReservation);
             var acc = _accommodationService.GetById(res.AccommodationId);
             _accommodationService.LoadImages(acc);
-            NavigationHelper.Navigate(_hostWindow, host => new BookAccommodationView(acc, _user, host, true));
+            if(SearchParameters.AdvanceSearch)
+                NavigationHelper.Navigate(_hostWindow, host => new BookAnytimAnywhere(acc, _user, host, true, SearchParameters));
+            else
+                NavigationHelper.Navigate(_hostWindow, host => new BookAccommodationView(acc, _user, host, true, SearchParameters));
         }
         private void LastViewed()
         {
@@ -133,7 +139,7 @@ namespace BookingApp.ViewModels.GuestViewModel
             {
                 var acc = _accommodationService.GetById(LastViewedAccommodation.Id);
                 _accommodationService.LoadImages(acc);
-                NavigationHelper.Navigate(_hostWindow, host => new BookAccommodationView(acc, _user, host, false));
+                NavigationHelper.Navigate(_hostWindow, host => new BookAccommodationView(acc, _user, host, false, SearchParameters));
             }
         }
 
@@ -141,7 +147,7 @@ namespace BookingApp.ViewModels.GuestViewModel
         {
             var acc = _accommodationService.GetById(selectedAccommodation.Id);
             _accommodationService.LoadImages(acc);
-            NavigationHelper.Navigate(_hostWindow, host => new BookAccommodationView(acc, _user, host, false));
+            NavigationHelper.Navigate(_hostWindow, host => new BookAccommodationView(acc, _user, host, false, SearchParameters));
         }
         private void CheckForInProgressReservation()
         {

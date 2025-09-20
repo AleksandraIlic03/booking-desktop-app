@@ -24,6 +24,7 @@ namespace BookingApp.View
     public partial class DisplayReservationsView : UserControl
     {
         private DisplayReservationsViewModel _viewModel;
+        private WebHostWindow _hostWindow;
 
         private User _user;
 
@@ -34,10 +35,27 @@ namespace BookingApp.View
             _viewModel = new DisplayReservationsViewModel(user);
 
             _user = user;
+            _hostWindow = hostWindow;
+
             UsernameTextBlock.Text = $"{_user.Username}";
 
             DataContext = _viewModel;
 
+        }
+        private void GoBack_Click(object sender, RoutedEventArgs e)
+        {
+            if (_hostWindow != null)
+            {
+                _hostWindow.GoBack();
+            }
+        }
+
+        private void GoForward_Click(object sender, RoutedEventArgs e)
+        {
+            if (_hostWindow != null)
+            {
+                _hostWindow.GoForward();
+            }
         }
         private void LeaveReview_Click(object sender, RoutedEventArgs e)
         {

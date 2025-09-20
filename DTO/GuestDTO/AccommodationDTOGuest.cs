@@ -137,20 +137,25 @@ namespace BookingApp.DTO.GuestDTO
                 _currentBitmapImage = value; OnPropertyChanged(nameof(CurrentBitmapImage0));
             }
         }
+
         public static AccommodationDTOGuest FromModel(Accommodation acc)
         {
-            return new AccommodationDTOGuest
+            var dto = new AccommodationDTOGuest
             {
                 Id = acc.Id,
                 Name = acc.Name,
-                CurrentBitmapImage0 = acc.CurrentBitmapImage,
                 Location = LocationDTO.FromModel(acc.Location),
                 Type = AccommodationTypeDTO.FromModel(acc.Type),
+                CurrentBitmapImage0 = acc.CurrentBitmapImage,
                 MaxGuests = acc.MaxGuests,
                 MinDays = acc.MinReservationDays,
                 IsFavorite = acc.IsFavorite,
-                Rating = acc.Rating
+                Rating = acc.Rating,
+                Images = acc.Images?.Select(ImageDTO.FromModel).ToList() ?? new List<ImageDTO>()
+
             };
+            dto.UpdateVisibleImages();
+            return dto;
         }
     }
 }

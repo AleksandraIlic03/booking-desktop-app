@@ -53,7 +53,8 @@ namespace BookingApp.ViewModels.GuestViewModel
         private void LoadReservation(int reservationId)
         {
             NewRequest.Reservation = _reservationService.GetReservationById(reservationId);
-            NewRequest.Accommodation = _reservationService.GetAccommodatioById(NewRequest.Reservation.AccommodationId);
+            var acc = _reservationService.GetAccommodatioById(NewRequest.Reservation.AccommodationId);
+            NewRequest.Accommodation = AccommodationDTOGuest.FromModel(acc);
             NewRequest.GuestId = _user.Id;
         }
         private void SubmitRequest()
