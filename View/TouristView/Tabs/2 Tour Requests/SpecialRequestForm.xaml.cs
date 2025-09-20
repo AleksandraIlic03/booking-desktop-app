@@ -19,8 +19,6 @@ namespace BookingApp.View.TouristView
 
         private void Back_Click(object sender, RoutedEventArgs e)
         {
-            var specialRequestsWindow = new SpecialRequestsWindow(_viewModel.LoggedInUser);
-            specialRequestsWindow.Show();
             Close();
         }
 
@@ -33,8 +31,7 @@ namespace BookingApp.View.TouristView
 
         private void Notifications_Click(object sender, RoutedEventArgs e)
         {
-            var notificationWindow = new TouristNotificationWindow();
-            notificationWindow.Show();
+
         }
 
         private void AddTourist_Click(object sender, RoutedEventArgs e) => _viewModel.AddTourist();

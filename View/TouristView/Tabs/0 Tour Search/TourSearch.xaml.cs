@@ -4,10 +4,11 @@ using BookingApp.Model.GuideModel;
 using BookingApp.ViewModels;
 using BookingApp.ViewModels.TouristViewModel;
 using System.Windows;
+using System.Windows.Controls;
 
 namespace BookingApp.View
 {
-    public partial class TourSearch : Window
+    public partial class TourSearch : Page
     {
         private readonly TourSearchViewModel _vm;
 
@@ -30,7 +31,7 @@ namespace BookingApp.View
             }
 
             var reservationWindow = new TourReservation(selectedTour);
-            reservationWindow.Owner = this;
+            //reservationWindow.Owner = this;
             reservationWindow.ShowDialog();
         }
 
@@ -38,7 +39,6 @@ namespace BookingApp.View
         {
             TouristHome touristHome = new TouristHome(_vm.CurrentUser);
             touristHome.Show();
-            Close();
         }
     }
 }

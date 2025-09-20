@@ -1,12 +1,13 @@
-﻿<Window x:Class="BookingApp.View.TourSearch"
-        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:BookingApp.View"
-        xmlns:sys="clr-namespace:System;assembly=mscorlib"
-        mc:Ignorable="d"
-        Title="TourSearch" Height="450" Width="800">
+﻿<Page x:Class="BookingApp.View.TourSearch"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:local="clr-namespace:BookingApp.View"
+      xmlns:sys="clr-namespace:System;assembly=mscorlib"
+      mc:Ignorable="d"
+      Title="TourSearch">
+
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="80" />
@@ -14,6 +15,7 @@
             <RowDefinition Height="50" />
         </Grid.RowDefinitions>
 
+        <!-- Search Filters -->
         <Grid Margin="10">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="150*" />
@@ -24,64 +26,64 @@
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
 
-            <StackPanel Grid.Column="0" Margin="5,5,5,5">
+            <StackPanel Grid.Column="0" Margin="5">
                 <TextBlock Text="City" Margin="0,0,0,5" />
                 <TextBox Height="25" x:Name="CityEntryBox"
                          Text="{Binding Path=City, UpdateSourceTrigger=PropertyChanged}" />
             </StackPanel>
 
-            <StackPanel Grid.Column="1" Margin="5,5,5,5">
+            <StackPanel Grid.Column="1" Margin="5">
                 <TextBlock Text="Country" Margin="0,0,0,5" />
                 <TextBox Height="25" x:Name="CountryEntryBox"
                          Text="{Binding Path=Country, UpdateSourceTrigger=PropertyChanged}" />
             </StackPanel>
 
-            <StackPanel Grid.Column="2" Margin="5,0,5,0">
-                <TextBlock Text="Tour lenght (hh:mm)" Margin="0,5,0,5" />
+            <StackPanel Grid.Column="2" Margin="5">
+                <TextBlock Text="Tour length (hh:mm)" Margin="0,5,0,5" />
                 <UniformGrid Columns="2">
                     <TextBox Height="25" x:Name="HoursEntryBox" Text="{Binding Path=DurationHours, UpdateSourceTrigger=PropertyChanged}" />
                     <TextBox Height="25" Margin="5,0,0,0" x:Name="MinutesEntryBox" Text="{Binding Path=DurationMinutes, UpdateSourceTrigger=PropertyChanged}" />
                 </UniformGrid>
             </StackPanel>
 
-            <StackPanel Grid.Column="3" Margin="5,5,5,5">
+            <StackPanel Grid.Column="3" Margin="5">
                 <TextBlock Text="Language" Margin="0,0,0,5" />
                 <ComboBox x:Name="LanguageComboBox" ItemsSource="{Binding Languages}" SelectedItem="{Binding Path=SelectedLanguage, UpdateSourceTrigger=PropertyChanged}"
-          DisplayMemberPath="EnglishName" Height="25" />
+                          DisplayMemberPath="EnglishName" Height="25" />
             </StackPanel>
 
-            <StackPanel Grid.Column="4" Margin="5,5,5,5">
+            <StackPanel Grid.Column="4" Margin="5">
                 <TextBlock Text="Number of people" Margin="0,0,0,5" />
                 <TextBox Height="25" x:Name="CapacityEntryBox" Text="{Binding Path=Capacity, UpdateSourceTrigger=PropertyChanged}"/>
             </StackPanel>
 
             <Button Grid.Column="5" Margin="5,5,5,0" Padding="10,0"
-                VerticalAlignment="Top"
-                Content="Search" Height="20"
-                Click="Search_Click"/>
+                    VerticalAlignment="Top"
+                    Content="Search" Height="20"
+                    Click="Search_Click"/>
             <Button Grid.Column="5" Margin="5,30,5,0" Padding="10,0"
-                VerticalAlignment="Top"
-                Content="Reset" Height="20"
-                Click="Reset_Click"/>
+                    VerticalAlignment="Top"
+                    Content="Reset" Height="20"
+                    Click="Reset_Click"/>
         </Grid>
 
+        <!-- Results -->
         <DataGrid Grid.Row="1" x:Name="TourDisplay" ItemsSource="{Binding FilteredTours}"
-            IsReadOnly="True" SelectionMode="Single" 
-            AutoGenerateColumns="False" HeadersVisibility="Column" FontSize="16">
+                  IsReadOnly="True" SelectionMode="Single" 
+                  AutoGenerateColumns="False" HeadersVisibility="Column" FontSize="16">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="170"/>
                 <DataGridTextColumn Header="Location" Binding="{Binding Location}" Width="*"/>
-                <DataGridTextColumn Header="Tour lenght" Binding="{Binding Duration}" Width="150"/>
+                <DataGridTextColumn Header="Tour length" Binding="{Binding Duration}" Width="150"/>
                 <DataGridTextColumn Header="Language" Binding="{Binding Language.DisplayName}" Width="200"/>
                 <DataGridTextColumn Header="Capacity" Binding="{Binding Capacity}" Width="100"/>
             </DataGrid.Columns>
         </DataGrid>
 
-        <Button Grid.Row="2" Margin="10,10,10,10"
-                Content="Reserve Tour" Height="30" Width="120"
-                HorizontalAlignment="Center" VerticalAlignment="Top"
-                Click="Reserve_Click" 
-                />
-        <Button Grid.Row="2" Margin="140,10,10,10" Content="Home" Click="Home_Click" Width="100" HorizontalAlignment="Left"/>
+        <!-- Action Buttons -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="10,10,10,10">
+            <Button Content="Reserve Tour" Height="30" Width="120" Click="Reserve_Click"/>
+            <Button Content="Home" Width="100" Click="Home_Click"/>
+        </StackPanel>
     </Grid>
-</Window>
+</Page>

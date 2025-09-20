@@ -80,8 +80,7 @@ namespace BookingApp.View
 
         public void ShowNotifications()
         {
-            TouristNotificationWindow notifications = new TouristNotificationWindow();
-            notifications.Show();
+            
         }
     }
 }

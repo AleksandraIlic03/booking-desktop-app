@@ -34,34 +34,52 @@ namespace BookingApp.View
             InitializeComponent();
             DataContext = this;
             LoggedInUser = user;
+            SelectedTab.Navigate(new TourSearch(LoggedInUser));
+        }
+
+        private void TitleBar_MouseDown(object sender, MouseButtonEventArgs e)
+        {
+            if (e.ChangedButton == MouseButton.Left)
+                this.DragMove();
+        }
+
+        public void ButtonMinimize(object sender, RoutedEventArgs e)
+        {
+            this.WindowState = WindowState.Minimized;
+        }
+
+        public void ButtonClose(object sender, RoutedEventArgs e)
+        {
+            this.Close();
+        }
+
+        public void ButtonResize(object sender, RoutedEventArgs e)
+        {
+            this.WindowState = this.WindowState == WindowState.Maximized
+                ? WindowState.Normal
+                : WindowState.Maximized;
         }
 
         private void SearchTours_Click(object sender, RoutedEventArgs e)
         {
-            TourSearch tourSearch = new TourSearch(LoggedInUser);
-            tourSearch.Show();
-            Close();
+            SelectedTab.Navigate(new TourSearch(LoggedInUser));
         }
 
         private void TourReservations_Click(object sender, RoutedEventArgs e)
         {
-            MyTourReservations myTourReservations = new MyTourReservations(LoggedInUser);
-            myTourReservations.Show();
-            Close();
+            SelectedTab.Navigate(new MyTourReservations(LoggedInUser));
         }
 
         private void Notifications_Click(object sender, RoutedEventArgs e)
         {
-            TouristNotificationWindow notificationWindow = new TouristNotificationWindow();
-            notificationWindow.Show();
+            SelectedTab.Navigate(new TouristNotificationPage());
         }
 
         private void SpecialRequests_Click(object sender, RoutedEventArgs e)
         {
-            SpecialRequestsWindow specialRequestsWindow = new SpecialRequestsWindow(LoggedInUser);
-            specialRequestsWindow.Show();
-            Close();
+            SelectedTab.Navigate(new SpecialRequestsPage(LoggedInUser));
         }
+
 
         private void LogOut_Click(object sender, RoutedEventArgs e)
         {
