@@ -2,6 +2,7 @@
 using BookingApp.Model;
 using BookingApp.Model.GuideModel;
 using BookingApp.Repository.GuideRepository;
+using BookingApp.Utill;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Globalization;
@@ -27,6 +28,7 @@ namespace BookingApp.ViewModels.TouristViewModel
             foreach (var t in _repository.GetAll()) { Tours.Add(new TourDTO(t)); FilteredTours.Add(new TourDTO(t)); }
             Languages = new ObservableCollection<CultureInfo>(
                 CultureInfo.GetCultures(CultureTypes.SpecificCultures));
+            ViewTourCommand = new RelayCommand<TourDTO>(OpenTourDetails);
         }
 
         private CultureInfo _selectedLanguage;
@@ -42,30 +44,26 @@ namespace BookingApp.ViewModels.TouristViewModel
         private string _country;
         public string Country { get => _country; set { _country = value; OnPropertyChanged(); } }
 
-        private string _capacity;
-        public string Capacity { get => _capacity; set { _capacity = value; OnPropertyChanged(); } }
+        private int _capacity = 1;
+        public int Capacity { get => _capacity; set { _capacity = value; OnPropertyChanged(); } }
 
-        private string _durationHours;
-        public string DurationHours { get => _durationHours; set { _durationHours = value; OnPropertyChanged(); } }
+        private int _durationHours = 0;
+        public int DurationHours { get => _durationHours; set { _durationHours = value; OnPropertyChanged(); } }
 
-        private string _durationMinutes;
-        public string DurationMinutes { get => _durationMinutes; set { _durationMinutes = value; OnPropertyChanged(); } }
+        private int _durationMinutes = 0;
+        public int DurationMinutes { get => _durationMinutes; set { _durationMinutes = value; OnPropertyChanged(); } }
 
         public void Search()
         {
             FilteredTours.Clear();
             var allTours = _repository.GetAll();
 
-            int.TryParse(Capacity, out var capacityValue);
-            int.TryParse(DurationHours, out var hours);
-            int.TryParse(DurationMinutes, out var minutes);
-
             var filtered = allTours.Where(a =>
                 (string.IsNullOrEmpty(City) || a.Location.City.Contains(City, System.StringComparison.OrdinalIgnoreCase)) &&
                 (string.IsNullOrEmpty(Country) || a.Location.Country.Contains(Country, System.StringComparison.OrdinalIgnoreCase)) &&
-                (capacityValue == 0 || capacityValue <= a.Capacity) &&
-                ((hours == 0 || hours <= a.Duration.Hours) &&
-                 (minutes == 0 || minutes <= a.Duration.Minutes)) &&
+                (Capacity == 0 || Capacity <= a.Capacity) &&
+                ((DurationHours == 0 || DurationHours <= a.Duration.Hours) &&
+                 (DurationMinutes == 0 || DurationMinutes <= a.Duration.Minutes)) &&
                 (SelectedLanguage == null || SelectedLanguage.ToString() == a.Language.ToString())
             );
 
@@ -74,7 +72,8 @@ namespace BookingApp.ViewModels.TouristViewModel
 
         public void Reset()
         {
-            City = Country = Capacity = DurationHours = DurationMinutes = string.Empty;
+            City = Country = string.Empty;
+            DurationHours = DurationMinutes = Capacity = 0;
             SelectedLanguage = null;
             FilteredTours.Clear();
             foreach (var t in Tours) FilteredTours.Add(t);
@@ -87,6 +86,16 @@ namespace BookingApp.ViewModels.TouristViewModel
                 .Where(a => a.Location.Country.Contains(country) && a.Id != excludedTour.Id);
             foreach (var tour in allTours) FilteredTours.Add(new TourDTO(tour));
         }
+
+        public ICommand ViewTourCommand { get; }
+
+        private void OpenTourDetails(TourDTO tour)
+        {
+            if (tour == null) return;
+            var detailsWindow = new View.TourReservation(tour);
+            detailsWindow.ShowDialog();
+        }
+
 
         public event PropertyChangedEventHandler PropertyChanged;
         protected void OnPropertyChanged([CallerMemberName] string n = "") =>

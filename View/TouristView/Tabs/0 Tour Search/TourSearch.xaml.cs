@@ -22,19 +22,6 @@ namespace BookingApp.View
         private void Search_Click(object sender, RoutedEventArgs e) => _vm.Search();
         private void Reset_Click(object sender, RoutedEventArgs e) => _vm.Reset();
 
-        private void Reserve_Click(object sender, RoutedEventArgs e)
-        {
-            if (TourDisplay.SelectedItem is not TourDTO selectedTour)
-            {
-                MessageBox.Show("Please select a tour to reserve.");
-                return;
-            }
-
-            var reservationWindow = new TourReservation(selectedTour);
-            //reservationWindow.Owner = this;
-            reservationWindow.ShowDialog();
-        }
-
         private void Home_Click(object sender, RoutedEventArgs e)
         {
             TouristHome touristHome = new TouristHome(_vm.CurrentUser);
