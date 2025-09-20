@@ -154,7 +154,7 @@
                     Margin="0,0,10,80"
                     Style="{StaticResource DetailsButtonStyle}"
                     Width="80" Height="35"
-                    HorizontalAlignment="Right">
+                    HorizontalAlignment="Right"  Click="DetailsButton_Click">
                 <Button.RenderTransform>
                     <ScaleTransform/>
                 </Button.RenderTransform>
