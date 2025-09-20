@@ -142,6 +142,18 @@ namespace BookingApp.View
 
             (_hostWindow as MobileHostWindow)?.NavigateTo(new NotificationsView(_user, _hostWindow));
         }
+        private void DetailsButton_Click(object sender, RoutedEventArgs e)
+        {
+            // Dobavi DTO smeštaja koji je kliknut
+            var accommodation = (sender as Button)?.DataContext as AccommodationDTO;
+            if (accommodation == null) return;
+
+            // Navigiraj na detalje prosleđujući DTO
+            (_hostWindow as MobileHostWindow)?.NavigateTo(
+                new AccommodationDetailsView(_user, _hostWindow, accommodation)
+            );
+        }
+
 
     }
 }
