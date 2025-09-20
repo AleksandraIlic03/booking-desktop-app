@@ -1,4 +1,5 @@
-﻿using BookingApp.DTO.OwnerDTO;
+﻿using BookingApp.DTO.GuestDTO;
+using BookingApp.DTO.OwnerDTO;
 using BookingApp.Repository.OwnerRepository;
 using System;
 using System.Collections.Generic;
