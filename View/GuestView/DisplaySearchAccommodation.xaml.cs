@@ -12,31 +12,109 @@ using BookingApp.DTO.GuestDTO;
 using System;
 using BookingApp.ViewModels.GuestViewModel;
 using BookingApp.Service.GuestService.Helper;
+using System.ComponentModel;
+using System.Runtime.CompilerServices;
+using BookingApp.Service.OwnerService;
+using System.Diagnostics.Eventing.Reader;
+using Microsoft.VisualBasic.ApplicationServices;
 
 namespace BookingApp.View
 {
-    public partial class DisplaySearchAccommodation : UserControl
+    public partial class DisplaySearchAccommodation : UserControl, INotifyPropertyChanged
     {
-        private readonly User _user;
+        private readonly Model.User _user;
         private readonly WebHostWindow _hostWindow;
-        public DisplaySearchAccommodation(User user, WebHostWindow hostWindow, SearchParametersDTO parameters)
+        private SearchParametersDTO _lastSearchParameters;
+        public SearchParametersDTO LastSearchParameters
+        {
+            get => _lastSearchParameters;
+            set
+            {
+                _lastSearchParameters = value;
+                OnPropertyChanged(nameof(LastSearchParameters));
+            }
+        }
+        public DisplaySearchAccommodation(Model.User user, WebHostWindow hostWindow, SearchParametersDTO parameters)
         {
             InitializeComponent();
             _user = user;
+            _hostWindow = hostWindow;
             UsernameTextBlock.Text = $"{_user.Username}";
-            DataContext = new DisplaySearchAccommodationViewModel(parameters, user);
+            LastSearchParameters = parameters;
+            if(LastSearchParameters.AdvanceSearch)
+                DataContext = new SearchAnytimeAnywhereViewModel(parameters, user);
+            else
+                DataContext = new DisplaySearchAccommodationViewModel(parameters, user);
+            ToggleButton_Click();
+        }
+        private void GoBack_Click(object sender, RoutedEventArgs e)
+        {
+            if (_hostWindow != null)
+            {
+                _hostWindow.GoBack();
+            }
+        }
+        private void GoForward_Click(object sender, RoutedEventArgs e)
+        {
+            if (_hostWindow != null)
+            {
+                _hostWindow.GoForward();
+            }
         }
         private void SeeAvailability_Click(object sender, RoutedEventArgs e)
         {
+            AccommodationService accommodationService = new AccommodationService();
             Button button = sender as Button;
-            if (button?.DataContext is Accommodation selectedAccommodation)
+            if (button != null && button.Tag is AccommodationDTOGuest selectedAccommodation)
             {
                 var hostWindow = Window.GetWindow(this) as WebHostWindow;
                 if (hostWindow != null)
                 {
-                    var displaySearch = new BookAccommodationView(selectedAccommodation, _user, hostWindow, false);
-                    hostWindow.NavigateTo(displaySearch);
+                    var acc = accommodationService.GetById(selectedAccommodation.Id);
+                    accommodationService.LoadImages(acc);
+
+                    if (LastSearchParameters.AdvanceSearch)
+                    {
+                        var displaySearch = new BookAnytimAnywhere(acc, _user, hostWindow, false, LastSearchParameters);
+                        hostWindow.NavigateTo(displaySearch);
+                    }
+                    else
+                    {
+                        var displaySearch = new BookAccommodationView(acc, _user, hostWindow, false, LastSearchParameters);
+                        hostWindow.NavigateTo(displaySearch);
+                    }
                 }
+            }
+        }
+        private void ChangeSearch_Click(object sender, RoutedEventArgs e)
+        {
+            if (this.DataContext is DisplaySearchAccommodationViewModel viewModel)
+            {
+                viewModel.LastSearchParameters.AdvanceSearch = true;
+                SearchPanel1.Visibility = Visibility.Collapsed;
+                SearchPanel2.Visibility = Visibility.Visible;
+                DataContext = new SearchAnytimeAnywhereViewModel(LastSearchParameters, _user);
+
+            }
+            else if (this.DataContext is SearchAnytimeAnywhereViewModel viewModel2)
+            {
+                DataContext = new DisplaySearchAccommodationViewModel(LastSearchParameters, _user);
+                viewModel2.LastSearchParameters.AdvanceSearch = false;
+                SearchPanel1.Visibility = Visibility.Visible;
+                SearchPanel2.Visibility = Visibility.Collapsed;
+            }
+        }
+        private void ToggleButton_Click()
+        {
+            if (LastSearchParameters.AdvanceSearch)
+            {
+                SearchPanel1.Visibility = Visibility.Collapsed;
+                SearchPanel2.Visibility = Visibility.Visible;
+            }
+            else
+            { 
+                SearchPanel1.Visibility = Visibility.Visible;
+                SearchPanel2.Visibility = Visibility.Collapsed;
             }
         }
         private void Home_Click(object sender, RoutedEventArgs e)
@@ -66,5 +144,8 @@ namespace BookingApp.View
         }
         private void Close_Click(object sender, RoutedEventArgs e) => Window.GetWindow(this)?.Close();
 
+        public event PropertyChangedEventHandler PropertyChanged;
+        protected void OnPropertyChanged([CallerMemberName] string name = null) =>
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
     }
 }

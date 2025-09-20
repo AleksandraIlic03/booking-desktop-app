@@ -23,9 +23,9 @@ namespace BookingApp.Service.GuestService
             _repository.Save(request);
         }
 
-        public bool ValidateDates(Accommodation accommodation, RescheduleRequestDTO request, out string errorMessage)
+        public bool ValidateDates(AccommodationDTOGuest accommodation, RescheduleRequestDTO request, out string errorMessage)
         {
-            int minNights = accommodation.MinReservationDays;
+            int minNights = accommodation.MinDays;
             int newNights = (request.NewEndDate - request.NewStartDate).Days;
 
             if (AreDatesInPast(request))

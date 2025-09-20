@@ -1,11 +1,13 @@
 ﻿using BookingApp.Model;
-using BookingApp.Model.OwnerModel;
+using BookingApp.DTO.OwnerDTO;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Controls;
+using OpenTK.Audio.OpenAL;
+using BookingApp.View;
 
 namespace BookingApp.DTO.GuestDTO
 {
@@ -17,7 +19,7 @@ namespace BookingApp.DTO.GuestDTO
         public int HostBehaviorRating { get; set; }
         public int AccommodationId { get; set; }
         public string Comment { get; set; }
-        public List<Model.OwnerModel.Image> Images { get; set; } = new List<Model.OwnerModel.Image>();
+        public List<ImageDTO> Images { get; set; } = new List<ImageDTO>();
         public DateTime ReviewDate { get; set; }
 
         public int OwnerId { get; set; }
@@ -31,7 +33,7 @@ namespace BookingApp.DTO.GuestDTO
                 Cleanliness = this.CleanlinessRating,
                 OwnerBehavior = this.HostBehaviorRating,
                 Comment = this.Comment,
-                Images = this.Images,
+                Images = this.Images.Select(imageDto => imageDto.ToEntity()).ToList(),
                 ReviewDate = DateTime.Now,
                 GuestId = this.GuestId,
                 OwnerId = this.OwnerId

@@ -57,8 +57,8 @@
         <Border Grid.Row="1" Background="#EEE" BorderBrush="Gray" BorderThickness="0,0,0,1">
             <DockPanel LastChildFill="True" Margin="10,0">
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <Button Content="◀" Width="28" Height="24" Margin="0,0,5,0"/>
-                    <Button Content="▶" Width="28" Height="24" Margin="0,0,5,0"/>
+                    <Button Content="◀" Width="28" Height="24" Margin="0,0,5,0" Click="GoBack_Click"/>
+                    <Button Content="▶" Width="28" Height="24" Margin="0,0,5,0" Click ="GoForward_Click"/>
                     <Button Content="🔄" Click="Refresh_Click" Width="28" Height="24" Margin="0,0,5,0"/>
                     <TextBox Text="https://www.bookingapp.com/" 
                      Width="1100" Height="24" 
@@ -117,11 +117,35 @@
         </DockPanel>
 
         <!-- Filter Dugmad -->
-        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="20,10,100,0">
-            <Button Content="All" Width="100" Margin="0,0,10,0" Click="ShowAll_Click"/>
-            <Button Content="Upcoming" Width="100" Margin="0,0,10,0" Click="ShowUpcoming_Click"/>
-            <Button Content="Ongoing" Width="100" Margin="0,0,10,0" Click="ShowOngoing_Click"/>
-            <Button Content="Past" Width="100" Margin="0,0,0,0" Click="ShowPast_Click"/>
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Cursor="Hand" Margin="20,10,100,0">
+            <Button Content="All" Width="100" Margin="0,0,10,0" Click="ShowAll_Click" Cursor="Hand">
+                <Button.Resources>
+                <Style TargetType="Border">
+                    <Setter Property="CornerRadius" Value="3"/>
+                </Style>
+                </Button.Resources> 
+            </Button>
+            <Button Content="Upcoming" Width="100" Margin="0,0,10,0" Click="ShowUpcoming_Click" Cursor="Hand">
+                <Button.Resources>
+                    <Style TargetType="Border">
+                        <Setter Property="CornerRadius" Value="3"/>
+                    </Style>
+                </Button.Resources>
+            </Button>
+            <Button Content="Ongoing" Width="100" Margin="0,0,10,0" Click="ShowOngoing_Click" Cursor="Hand">
+                <Button.Resources>
+                    <Style TargetType="Border">
+                        <Setter Property="CornerRadius" Value="3"/>
+                    </Style>
+                </Button.Resources>
+            </Button>
+            <Button Content="Past" Width="100" Margin="0,0,0,0" Click="ShowPast_Click" Cursor="Hand">
+                <Button.Resources>
+                    <Style TargetType="Border">
+                        <Setter Property="CornerRadius" Value="3"/>
+                    </Style>
+                </Button.Resources>
+            </Button>
         </StackPanel>
 
         <!-- Rezervacije Content -->
@@ -190,10 +214,22 @@
 
                                     <Button Content="Change Dates" IsEnabled="{Binding CanChangeDates}" 
                                     Width="140" Height="30" Background="#FFB74D" Foreground="White" 
-                                    FontWeight="Bold" BorderThickness="0" Click="ChangeDates_Click"/>
+                                    FontWeight="Bold" BorderThickness="0" Click="ChangeDates_Click">
+                                        <Button.Resources>
+                                            <Style TargetType="Border">
+                                                <Setter Property="CornerRadius" Value="3"/>
+                                            </Style>
+                                        </Button.Resources>
+                                    </Button>
                                     <Rectangle Height="90" Fill="Transparent"/>
                                     <Button Content="Cancel Reservation" Width="140" Height="30" Background="#E57373" 
-                                    Foreground="White" FontWeight="Bold" BorderThickness="0"/>
+                                    Foreground="White" FontWeight="Bold" BorderThickness="0">
+                                        <Button.Resources>
+                                            <Style TargetType="Border">
+                                                <Setter Property="CornerRadius" Value="3"/>
+                                            </Style>
+                                        </Button.Resources>
+                                    </Button>
                                 </StackPanel>
 
                                 <!-- PAST -->
@@ -211,7 +247,13 @@
 
                                     <Button Content="Leave Review" Width="140" Height="30" 
                                     Background="CadetBlue" Foreground="White" FontWeight="Bold" 
-                                    BorderThickness="0" Click="LeaveReview_Click"/>
+                                    BorderThickness="0" Click="LeaveReview_Click">
+                                        <Button.Resources>
+                                            <Style TargetType="Border">
+                                                <Setter Property="CornerRadius" Value="3"/>
+                                            </Style>
+                                        </Button.Resources>
+                                    </Button>
                                 </StackPanel>
 
                                 <!-- ONGOING -->

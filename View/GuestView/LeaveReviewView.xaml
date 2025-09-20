@@ -51,8 +51,8 @@
         <Border Grid.Row="1" Background="#EEE" BorderBrush="Gray" BorderThickness="0,0,0,1">
             <DockPanel LastChildFill="True" Margin="10,0">
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <Button Content="◀" Width="28" Height="24" Margin="0,0,5,0"/>
-                    <Button Content="▶" Width="28" Height="24" Margin="0,0,5,0"/>
+                    <Button Content="◀" Width="28" Height="24" Margin="0,0,5,0" Click="GoBack_Click"/>
+                    <Button Content="▶" Width="28" Height="24" Margin="0,0,5,0" Click="GoForward_Click"/>
                     <Button Content="🔄" Width="28" Height="24" Margin="0,0,5,0" Click="Refresh_Click"/>
                     <TextBox Text="https://www.bookingapp.com/" 
                      Width="1100" Height="24" 
@@ -112,7 +112,7 @@
 
 
         <!-- Main content -->
-        <Border Grid.Row="2" CornerRadius="10" Height="340" Background="LightGray" Padding="20" Margin="84,115,84,30" Grid.RowSpan="2">
+        <Border Grid.Row="2" CornerRadius="10" Height="340" Background="LightGray" Padding="20" Margin="84,115,84,15" Grid.RowSpan="2">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="2*"/>
@@ -133,8 +133,8 @@
                             <ImageBrush ImageSource="{Binding SelectedReservation.Accommodation.CurrentBitmapImage}" Stretch="UniformToFill"/>
                         </Rectangle.Fill>
                     </Rectangle>
-                    <TextBlock Text="{Binding SelectedReservation.Accommodation.Name}" FontWeight="Bold" Margin="0,10,0,0"/>
-                    <TextBlock>
+                    <TextBlock Text="{Binding SelectedReservation.Accommodation.Name}" FontWeight="Bold" Margin="10,10,0,0"/>
+                    <TextBlock Margin="10,5,0,0">
                         <TextBlock.Text>
                             <MultiBinding StringFormat="{}{0}, {1}">
                                 <Binding Path="SelectedReservation.Accommodation.Location.City"/>
@@ -142,7 +142,7 @@
                             </MultiBinding>
                         </TextBlock.Text>
                     </TextBlock>
-                    <TextBlock Margin="0,10,0,0">
+                    <TextBlock Margin="10,5,0,0">
                         <TextBlock.Text>
                             <MultiBinding StringFormat="{}{0:dd.MM.yyyy} - {1:dd.MM.yyyy}">
                                 <Binding Path="SelectedReservation.StartDate"/>
@@ -229,16 +229,25 @@
 
                 <!-- Slike sa strane -->
                 <StackPanel Grid.Column="2" Margin="10,0,20,0" Grid.RowSpan="2">
-                    <!-- Manji margin -->
                     <TextBlock Text="Added Images" FontSize="14" FontWeight="Bold" Margin="0,0,0,5"/>
-                    <ScrollViewer VerticalScrollBarVisibility="Auto" Height="300">
-                        <!-- Smanjena visina -->
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" Height="250">
                         <ItemsControl ItemsSource="{Binding SelectedImages}">
-                            <!-- DataTemplate sa konverterom -->
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
-                                    <Image Width="100" Height="70" Stretch="Uniform"
-                           Source="{Binding Path, Converter={StaticResource ImagePathConverter}}"/>
+                                    <Grid>
+                                        <Image Width="100" Height="70" Stretch="Uniform"
+                               Source="{Binding Path, Converter={StaticResource ImagePathConverter}}"/>
+
+                                        <Button Content="X" 
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Top"
+                                Margin="5"
+                                Cursor="Hand"
+                                Command="{Binding DataContext.RemoveImageCommand, 
+                                          RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}}"
+                                CommandParameter="{Binding}"
+                                Style="{StaticResource RemoveButtonStyle}"/>
+                                    </Grid>
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
@@ -253,38 +262,50 @@
             <TextBlock Text="Pending reviews" FontSize="20" FontWeight="SemiBold" Margin="0,0,0,10"/>
 
             <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
-                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
-                    <!-- Item 1 -->
-                    <Border Width="200" Height="180" Background="White" CornerRadius="8" Margin="5" Padding="5" BorderBrush="Gray" BorderThickness="1">
-                        <StackPanel>
-                            <Rectangle Fill="LightGray" Height="100" Margin="0,0,0,10"/>
-                            <TextBlock Text="Accommodation: Name" FontWeight="Bold"/>
-                            <TextBlock Text="City, Country" />
-                        </StackPanel>
-                    </Border>
+                <ItemsControl ItemsSource="{Binding PendingReviews}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,10"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
 
-                    <!-- Item 2 -->
-                    <Border Width="200" Height="180" Background="White" CornerRadius="8" Margin="5" Padding="5" BorderBrush="Gray" BorderThickness="1">
-                        <StackPanel>
-                            <Rectangle Fill="LightGray" Height="100" Margin="0,0,0,10"/>
-                            <TextBlock Text="Accommodation: Name" FontWeight="Bold"/>
-                            <TextBlock Text="City, Country" />
-                        </StackPanel>
-                    </Border>
-
-                    <!-- Item 3 -->
-                    <Border Width="200" Height="180" Background="White" CornerRadius="8" Margin="5" Padding="5" BorderBrush="Gray" BorderThickness="1">
-                        <StackPanel>
-                            <Rectangle Fill="LightGray" Height="100" Margin="0,0,0,10"/>
-                            <TextBlock Text="Accommodation: Name" FontWeight="Bold"/>
-                            <TextBlock Text="City, Country" />
-                        </StackPanel>
-                    </Border>
-
-
-
-                </StackPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Button Click="Button_Click" 
+                                Padding="0" 
+                                Margin="5"
+                                BorderThickness="0"
+                                Cursor="Hand">
+                                <Button.Template>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border Background="White" CornerRadius="8" Padding="5" BorderBrush="Gray" BorderThickness="1">
+                                            <StackPanel>
+                                                <Rectangle Width="180" Height="120" RadiusX="10" RadiusY="10"
+                                       Stroke="#CCC" StrokeThickness="1">
+                                                    <Rectangle.Fill>
+                                                        <ImageBrush ImageSource="{Binding Accommodation.CurrentBitmapImage}" Stretch="UniformToFill"/>
+                                                    </Rectangle.Fill>
+                                                </Rectangle>
+                                                <TextBlock Text="{Binding Accommodation.Name}" FontSize="14" Margin="10,5,0,0" FontWeight="SemiBold"/>
+                                                <TextBlock FontSize="13" Foreground="Gray" Margin="10,0,0,0">
+                                                    <Run Text="{Binding Accommodation.Location.City}"/>, 
+                                                    <Run Text="{Binding Accommodation.Location.Country}"/>
+                                                </TextBlock>
+                                                <TextBlock FontSize="13" Foreground="Gray" Margin="10,0,0,0">
+                                                    <Run Text="{Binding Reservation.StartDate, StringFormat={}{0:dd MMM}}" FontWeight="Normal"/>
+                                                    <Run Text=" - "/>
+                                                    <Run Text="{Binding Reservation.EndDate, StringFormat={}{0:dd MMM}}" FontWeight="Normal"/>
+                                                </TextBlock>
+                                            </StackPanel>
+                                        </Border>
+                                    </ControlTemplate>
+                                </Button.Template>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
             </ScrollViewer>
+
         </StackPanel>
 
 

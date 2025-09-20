@@ -3,6 +3,8 @@ using BookingApp.Model;
 using BookingApp.Model.OwnerModel;
 using BookingApp.Service.OwnerService;
 using BookingApp.Utill;
+using BookingApp.Utill.OwnerUtill;
+using BookingApp.View;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -20,6 +22,7 @@ namespace BookingApp.ViewModels.GuestViewModel
         private readonly User _user;
         public ObservableCollection<Accommodation> Accommodations = new ObservableCollection<Accommodation>();
         private ObservableCollection<AccommodationDTOGuest> _filteredAccommodations = new();
+
         public ObservableCollection<AccommodationDTOGuest> FilteredAccommodations
         {
             get => _filteredAccommodations;
@@ -42,7 +45,6 @@ namespace BookingApp.ViewModels.GuestViewModel
         public ICommand SearchCommand { get; }
         public ICommand RefreshCommand { get; }
         public ICommand AddToFavoritesCommand { get; }
-
         public DisplaySearchAccommodationViewModel(SearchParametersDTO parameters, User user)
         {
             _user = user;
@@ -56,8 +58,8 @@ namespace BookingApp.ViewModels.GuestViewModel
             {
                 AddToFavorites(p);
             });
-        }
 
+        }
         private void AddToFavorites(object parameter)
         {
             if (parameter is AccommodationDTOGuest selectedAccommodation)

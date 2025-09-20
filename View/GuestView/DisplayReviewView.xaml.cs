@@ -26,6 +26,22 @@ namespace BookingApp.View
             DataContext = _viewModel;
 
         }
+
+        private void GoBack_Click(object sender, RoutedEventArgs e)
+        {
+            if (_hostWindow != null)
+            {
+                _hostWindow.GoBack();
+            }
+        }
+
+        private void GoForward_Click(object sender, RoutedEventArgs e)
+        {
+            if (_hostWindow != null)
+            {
+                _hostWindow.GoForward();
+            }
+        }
         private void Close_Click(object sender, RoutedEventArgs e) => Window.GetWindow(this)?.Close();
 
         private void LeaveReview_Click(object sender, RoutedEventArgs e)
@@ -47,22 +63,6 @@ namespace BookingApp.View
         private void ShowAll_Click(object sender, RoutedEventArgs e)
         {
             _viewModel.ShowAll();
-        }
-
-        private void GoBack_Click(object sender, RoutedEventArgs e)
-        {
-            if (_hostWindow != null)
-            {
-                _hostWindow.GoBack();
-            }
-        }
-
-        private void GoForward_Click(object sender, RoutedEventArgs e)
-        {
-            if (_hostWindow != null)
-            {
-                _hostWindow.GoForward();
-            }
         }
 
         private void ShowPending_Click(object sender, RoutedEventArgs e)

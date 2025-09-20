@@ -9,8 +9,8 @@ namespace BookingApp.DTO.GuestDTO
     {
         public int Id { get; set; }
 
-        private Accommodation _accommodation;
-        public Accommodation Accommodation
+        private AccommodationDTOGuest _accommodation;
+        public AccommodationDTOGuest Accommodation
         {
             get => _accommodation;
             set
@@ -31,7 +31,7 @@ namespace BookingApp.DTO.GuestDTO
             {
                 Id = rating?.Id ?? 0,
                 Reservation = reservation,
-                Accommodation = accommodation,
+                Accommodation = AccommodationDTOGuest.FromModel(accommodation),
                 Cleanliness = rating != null ? (int)rating.Cleanliness : 0,
                 RuleRespect = rating != null ? (int)rating.RuleRespect : 0,
                 Comment = rating?.Comment ?? string.Empty

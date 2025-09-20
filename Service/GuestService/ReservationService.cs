@@ -39,7 +39,7 @@ namespace BookingApp.Service.GuestService
             reservation.CanChangeDates = false;
             _reservationRepository.Update(reservation);
         }
-        public bool IsAvailable(Accommodation accommodation, DateTime startDate, int numberOfNights)
+        public bool IsAvailable(AccommodationDTOGuest accommodation, DateTime startDate, int numberOfNights)
         {
             var existingReservations = _reservationRepository.GetForAccommodation(accommodation.Id);
 
@@ -62,7 +62,7 @@ namespace BookingApp.Service.GuestService
             var searchStart = dto.StartDate;
             var searchEnd = dto.EndDate;
             int stayLength = dto.NumberOfNights;
-            if (stayLength < dto.Accommodation.MinReservationDays)
+            if (stayLength < dto.Accommodation.MinDays)
                 return availableDates;
 
             for (DateTime current = searchStart; current.AddDays(stayLength) <= searchEnd; current = current.AddDays(1))

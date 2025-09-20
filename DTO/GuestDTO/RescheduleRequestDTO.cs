@@ -35,8 +35,8 @@ namespace BookingApp.DTO.GuestDTO
             }
         }
 
-        private Accommodation _accommodation;
-        public Accommodation Accommodation
+        private AccommodationDTOGuest _accommodation;
+        public AccommodationDTOGuest Accommodation
         {
             get => _accommodation;
             set
@@ -51,7 +51,7 @@ namespace BookingApp.DTO.GuestDTO
             {
                 Id = request.RequestId,
                 GuestId = request.GuestId,
-                Accommodation = accommodation,
+                Accommodation = AccommodationDTOGuest.FromModel(accommodation),
                 NewStartDate = request.NewStartDate,
                 NewEndDate = request.NewEndDate,
                 OldStartDate = request.OldStartDate,

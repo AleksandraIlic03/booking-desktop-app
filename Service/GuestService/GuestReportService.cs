@@ -4,19 +4,23 @@ using BookingApp.Model.OwnerModel;
 using BookingApp.Repository;
 using iTextSharp.text;
 using iTextSharp.text.pdf;
+using SixLabors.ImageSharp;
 using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.IO;
 using System.Linq;
-using System.Reflection.Metadata;
 using System.Windows;
 using PdfText = iTextSharp.text;
+using SkiaSharp;
+using SkiaSharp.Views.WPF;
 using PdfWriter = iTextSharp.text.pdf.PdfWriter;
 
 namespace BookingApp.Service.GuestService
 {
-    internal class GuestReportService
+    public class GuestReportService
     {
+        ChartService chartService = new ChartService(); 
         public void GeneratePdf(User user, IEnumerable<GuestRating> completedReviews, string filePath)
         {
             using (FileStream stream = new FileStream(filePath, FileMode.Create))
@@ -50,14 +54,25 @@ namespace BookingApp.Service.GuestService
 
                 AddAccommodationAverages(pdfDoc, completedReviews);
 
+                pdfDoc.Add(new PdfText.Paragraph(" "));
+                pdfDoc.Add(new PdfText.Paragraph("Detailed Ratings Distribution", titleFont));
+                pdfDoc.Add(new PdfText.Paragraph(" "));
+
+                byte[] chartImageBytes = chartService.GenerateRatingsPieCharts(completedReviews);
+                if (chartImageBytes != null)
+                {
+                    PdfText.Image chartImage = PdfText.Image.GetInstance(chartImageBytes);
+                    chartImage.ScaleToFit(500f, 350f); 
+                    chartImage.Alignment = PdfText.Image.ALIGN_CENTER;
+                    pdfDoc.Add(chartImage);
+                }
+
                 pdfDoc.Close();
             }
 
         }
-
         private void AddAccommodationAverages(PdfText.Document pdfDoc, IEnumerable<GuestRating> reviews)
         {
-            // Grupisanje recenzija po vlasniku
             var groupedReviews = reviews.GroupBy(r => r.RaterID)
                                         .Select(group => new
                                         {
@@ -73,12 +88,10 @@ namespace BookingApp.Service.GuestService
                 return;
             }
 
-            // Kreiranje tabele sa 6 kolona
             PdfPTable table = new PdfPTable(4) { WidthPercentage = 100 };
             float[] widths = new float[] { 1.5f, 1.0f, 1.0f, 1.5f };
             table.SetWidths(widths);
 
-            // Stilizovanje zaglavlja tabele
             var headerFont = new PdfText.Font(PdfText.Font.FontFamily.HELVETICA, 12, PdfText.Font.BOLD, BaseColor.BLACK);
             table.AddCell(CreateHeaderCell("Owner", headerFont));
             table.AddCell(CreateHeaderCell("Cleanliness", headerFont));
@@ -86,7 +99,6 @@ namespace BookingApp.Service.GuestService
             table.AddCell(CreateHeaderCell("NumberOfReviws", headerFont));
 
             UserRepository repo = new UserRepository();
-            // Dodavanje redova sa podacima u tabelu
             foreach (var group in groupedReviews)
             {
                 var OwnerName = repo.GetById(group.Owner);
@@ -98,7 +110,6 @@ namespace BookingApp.Service.GuestService
 
             pdfDoc.Add(table);
         }
-
         private PdfPCell CreateHeaderCell(string text, PdfText.Font font)
         {
             PdfPCell cell = new PdfPCell(new PdfText.Phrase(text, font))
@@ -119,8 +130,5 @@ namespace BookingApp.Service.GuestService
             };
             return cell;
         }
-
-
-
     }
 }

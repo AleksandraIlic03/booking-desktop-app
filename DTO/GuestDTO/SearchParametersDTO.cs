@@ -14,5 +14,8 @@ namespace BookingApp.DTO.GuestDTO
         public string Type { get; set; }
         public int Guests { get; set; }
         public int Days { get; set; }
+        public bool AdvanceSearch { get; set; }
+        public DateTime StartDate { get; set; }
+        public DateTime EndDate { get; set; }
     }
 }

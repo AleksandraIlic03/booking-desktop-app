@@ -51,10 +51,11 @@ namespace BookingApp.Repository.GuestRepository
             var last = _reservations.LastOrDefault(r => r.GuestId == guestId);
             if (last == null) return null;
 
+            var acc = _accommodationRepository.GetById(last.AccommodationId);
             return new AccommodationReservationDTO
             {
                 GuestId = last.GuestId,
-                Accommodation = _accommodationRepository.GetById(last.AccommodationId),
+                Accommodation = AccommodationDTOGuest.FromModel(acc),
                 StartDate = last.StartDate,
                 EndDate = last.EndDate,
                 NumberOfNights = last.NumberOfNights,

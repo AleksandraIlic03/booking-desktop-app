@@ -52,6 +52,13 @@ namespace BookingApp.Repository.OwnerRepository
             _serializer.ToCSV(FilePath, _images);
         }
 
+        public void DeleteByPath(string path)
+        {
+            _images = _serializer.FromCSV(FilePath);
+            _images = _images.Where(img => img.Path != path).ToList();
+            _serializer.ToCSV(FilePath, _images);
+        }
+
 
     }
 }

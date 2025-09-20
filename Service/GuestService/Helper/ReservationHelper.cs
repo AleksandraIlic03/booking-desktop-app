@@ -20,7 +20,7 @@ namespace BookingApp.Service.GuestService
             var start = dto.StartDate;
             var end = dto.EndDate;
             int nights = dto.NumberOfNights;
-            var minDays = dto.Accommodation.MinReservationDays;
+            var minDays = dto.Accommodation.MinDays;
 
             return
                 AreDatesMinValue(start, end) ? "Select start and end date." :
@@ -38,7 +38,7 @@ namespace BookingApp.Service.GuestService
         private static bool AreNightsTooShort(int nights, int minDays) => nights < minDays;
         private static bool AreNightsTooLong(int nights, DateTime start, DateTime end) => nights > (end - start).Days;
 
-        public static bool ValidateGuests(Accommodation acc, int guests, out string error)
+        public static bool ValidateGuests(AccommodationDTOGuest acc, int guests, out string error)
         {
             error = null;
             if (guests < 1) error = "Minimum 1 guest.";
