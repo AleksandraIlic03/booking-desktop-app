@@ -62,52 +62,84 @@
 
             <Button
                 Margin="35,0,0,0"
-                Click="ShowCancelTourForm"
+                Click="CancelStartTime"
+                Content="Cancel"
+                Style="{StaticResource StandardRedButton}" />
+
+            <Button
+                Margin="35,0,0,0"
+                Click="DeleteTour"
                 Content="Cancel"
                 Style="{StaticResource StandardRedButton}" />
 
         </StackPanel>
 
-        <DataGrid
+        <ListBox
             Grid.Row="2"
-            Margin="30,20,30,30"
-            HorizontalAlignment="Stretch"
-            VerticalAlignment="Stretch"
+            Margin="20"
+            HorizontalContentAlignment="Stretch"
+            Background="Transparent"
+            BorderBrush="Transparent"
+            FocusVisualStyle="{x:Null}"
             ItemsSource="{Binding Tours}"
-            SelectedItem="{Binding Path=SelectedTour}">
-            <DataGrid.Columns>
-                <DataGridTextColumn
-                    Width="*"
-                    Binding="{Binding Name}"
-                    ElementStyle="{StaticResource DataGridTextBlockStyle}"
-                    Header="Name" />
-                <DataGridTextColumn
-                    Width="*"
-                    Binding="{Binding Location}"
-                    ElementStyle="{StaticResource DataGridTextBlockStyle}"
-                    Header="Location" />
-                <DataGridTextColumn
-                    Width="*"
-                    Binding="{Binding NextActiveStartTime, StringFormat={}{0:dd/MM/yyyy - HH:mm}}"
-                    ElementStyle="{StaticResource DataGridTextBlockStyle}"
-                    Header="First appointment" />
-                <DataGridTextColumn
-                    Width="*"
-                    Binding="{Binding Duration}"
-                    ElementStyle="{StaticResource DataGridTextBlockStyle}"
-                    Header="Duration" />
-                <DataGridTextColumn
-                    Width="*"
-                    Binding="{Binding Language.DisplayName}"
-                    ElementStyle="{StaticResource DataGridTextBlockStyle}"
-                    Header="Language" />
-                <DataGridTextColumn
-                    Width="*"
-                    Binding="{Binding Capacity}"
-                    ElementStyle="{StaticResource DataGridTextBlockStyle}"
-                    Header="Capacity" />
-            </DataGrid.Columns>
-        </DataGrid>
+            ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+            ScrollViewer.VerticalScrollBarVisibility="Auto"
+            SelectedItem="{Binding SelectedTour}">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Border
+                        Padding="10"
+                        HorizontalAlignment="Stretch"
+                        Background="#4a515b"
+                        BorderThickness="1"
+                        CornerRadius="10">
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="210" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <!--  Slika  -->
+                            <Image
+                                Grid.Column="0"
+                                Width="200"
+                                Height="150"
+                                Margin="0,0,10,0"
+                                Source="{Binding ImagePaths[0], Converter={StaticResource RelativeToAbsolutePathConverter}}"
+                                Stretch="UniformToFill" />
+
+                            <!--  Tekstualni deo  -->
+                            <StackPanel Grid.Column="1">
+
+                                <Label
+                                    HorizontalAlignment="Center"
+                                    HorizontalContentAlignment="Center"
+                                    Content="{Binding Name}"
+                                    FontSize="18"
+                                    Style="{StaticResource BoldLabel}" />
+
+                                <TextBlock Foreground="LightGray" Text="{Binding Location.City}" />
+
+                                <TextBlock Foreground="LightGray" Text="{Binding NextActiveStartTime, StringFormat='{}{0:dd/MM/yyyy - HH:mm}'}" />
+
+                                <TextBlock Foreground="LightGray" Text="{Binding Duration}" />
+
+                                <TextBlock Foreground="LightGray" Text="{Binding Language.DisplayName}" />
+
+                                <TextBlock Foreground="LightGray" Text="Capacity: " />
+
+                                <TextBlock
+                                    Margin="10,0,0,0"
+                                    Foreground="LightGray"
+                                    Text="{Binding Capacity}" />
+
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
 
     </Grid>
 </Page>

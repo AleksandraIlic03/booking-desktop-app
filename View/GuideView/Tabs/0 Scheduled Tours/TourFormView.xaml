@@ -193,12 +193,6 @@
                 FontSize="14"
                 Text="Image paths:" />
             <StackPanel Orientation="Horizontal">
-                <TextBox
-                    x:Name="NewImageBox"
-                    Width="180"
-                    Height="20"
-                    FontSize="14"
-                    Text="{Binding NewImagePath, UpdateSourceTrigger=PropertyChanged}" />
                 <Button
                     x:Name="btnBrowseImage"
                     Width="60"
@@ -207,20 +201,32 @@
                     Command="{Binding BrowseImageCommand}"
                     Content="Browse"
                     FontSize="12" />
-                <Button
-                    x:Name="btnAddImagePath"
-                    Width="50"
-                    Height="20"
-                    Margin="5,0,0,0"
-                    Command="{Binding AddImagePathCommand}"
-                    Content="Add"
-                    FontSize="12" />
             </StackPanel>
             <ListBox
                 x:Name="ImagePathBox"
-                Height="60"
-                FontSize="14"
-                ItemsSource="{Binding Tour.ImagePaths, UpdateSourceTrigger=PropertyChanged}" />
+                Height="100"
+                Background="Transparent"
+                BorderThickness="0"
+                ItemsSource="{Binding Tour.ImagePaths}"
+                ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                ScrollViewer.VerticalScrollBarVisibility="Disabled">
+                <ListBox.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Orientation="Horizontal" />
+                    </ItemsPanelTemplate>
+                </ListBox.ItemsPanel>
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <Image
+                            Width="80"
+                            Height="80"
+                            Margin="5"
+                            Source="{Binding}"
+                            Stretch="UniformToFill" />
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+
 
             <StackPanel
                 Margin="0,20,0,0"

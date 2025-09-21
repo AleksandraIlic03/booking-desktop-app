@@ -49,11 +49,9 @@ namespace BookingApp.View
             DateBox.IsEnabled = false;
             DateHourBox.IsEnabled = false;
             DateMinuteBox.IsEnabled = false;
-            NewImageBox.IsEnabled = false;
             btnAddKP.Visibility = Visibility.Collapsed;
             btnAddDate.Visibility = Visibility.Collapsed;
             btnBrowseImage.Visibility = Visibility.Collapsed;
-            btnAddImagePath.Visibility = Visibility.Collapsed;
             btnSave.Visibility = Visibility.Collapsed;
         }
 

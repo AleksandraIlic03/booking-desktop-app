@@ -14,7 +14,7 @@
             <converters:NotNullToVisibilityConverter x:Key="NotNullToVisibilityConverter" />
             <converters:ValueToWidthConverter x:Key="ValueToWidthConverter" />
             <converters:StringNullOrEmptyToVisibilityConverter x:Key="StringNullOrEmptyToVisibilityConverter" />
-
+            <converters:RelativeToAbsolutePathConverter x:Key="RelativeToAbsolutePathConverter" />
 
             <Style x:Key="DefaultLabel" TargetType="Label">
                 <Setter Property="TextElement.FontFamily" Value="Candara Light" />

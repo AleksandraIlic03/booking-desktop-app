@@ -180,7 +180,7 @@ namespace BookingApp.ViewModels
 
             if (dlg.ShowDialog() == true)
             {
-                NewImagePath = dlg.FileName;
+                Tour.ImagePaths.Add(dlg.FileName);
             }
         }
 
@@ -188,10 +188,48 @@ namespace BookingApp.ViewModels
         {
             if (!_validationService.ValidateAllFields(Tour)) return;
 
+            CopyImagesToProject();
+
             var createdTour = _tourService.CreateTour(Tour);
             CreatedTour = new TourDTO(createdTour);
             CloseRequested?.Invoke(true);
         }
+
+        private void CopyImagesToProject()
+        {
+            string projectDir = System.IO.Path.GetFullPath(
+                System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\..\..\"));
+
+            string imagesDir = System.IO.Path.Combine(projectDir, "Resources", "Images", "Tours");
+            if (!System.IO.Directory.Exists(imagesDir))
+                System.IO.Directory.CreateDirectory(imagesDir);
+
+            var newPaths = new ObservableCollection<string>();
+
+            foreach (var srcPath in Tour.ImagePaths)
+            {
+                string fileName = System.IO.Path.GetFileName(srcPath);
+                string destPath = System.IO.Path.Combine(imagesDir, fileName);
+
+                int counter = 1;
+                while (System.IO.File.Exists(destPath))
+                {
+                    string nameWithoutExt = System.IO.Path.GetFileNameWithoutExtension(fileName);
+                    string ext = System.IO.Path.GetExtension(fileName);
+                    fileName = $"{nameWithoutExt}_{counter}{ext}";
+                    destPath = System.IO.Path.Combine(imagesDir, fileName);
+                    counter++;
+                }
+
+                System.IO.File.Copy(srcPath, destPath, true);
+
+                newPaths.Add(System.IO.Path.Combine("Resources", "Images", "Tours", fileName));
+            }
+
+            Tour.ImagePaths = newPaths;
+            OnPropertyChanged(nameof(Tour.ImagePaths));
+        }
+
 
         protected void OnPropertyChanged([System.Runtime.CompilerServices.CallerMemberName] string propertyName = null)
         {
