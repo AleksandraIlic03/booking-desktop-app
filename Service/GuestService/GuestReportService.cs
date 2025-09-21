@@ -20,7 +20,7 @@ namespace BookingApp.Service.GuestService
 {
     public class GuestReportService
     {
-        ChartService chartService = new ChartService(); 
+        PieChartService chartService = new PieChartService(); 
         public void GeneratePdf(User user, IEnumerable<GuestRating> completedReviews, string filePath)
         {
             using (FileStream stream = new FileStream(filePath, FileMode.Create))

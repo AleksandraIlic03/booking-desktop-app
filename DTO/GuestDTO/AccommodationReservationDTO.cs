@@ -53,6 +53,8 @@ namespace BookingApp.DTO.GuestDTO
                 }
             }
 
+             public int Count { get; set; } = 0;
+
         public static AccommodationReservationDTO From(Reservation reservation, Accommodation accommodation)
         {
             return new AccommodationReservationDTO

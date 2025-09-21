@@ -71,7 +71,6 @@
 
     <PackageReference Include="MahApps.Metro" Version="2.4.11" />
    <PackageReference Include="iTextSharp" Version="5.5.13.3" />
-   <PackageReference Include="OxyPlot.Core" Version="2.2.0" />
    <PackageReference Include="OxyPlot.Wpf" Version="2.2.0" />
 
     <PackageReference Include="PdfSharp-MigraDoc-GDI" Version="6.2.1" />

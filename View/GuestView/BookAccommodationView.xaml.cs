@@ -17,7 +17,7 @@ namespace BookingApp.View
 {
     public partial class BookAccommodationView : UserControl
     {
-        private Accommodation _selectedAccommodation;
+        private AccommodationDTOGuest _selectedAccommodation;
         private readonly User _user;
         private readonly WebHostWindow _hostWindow;
         private readonly SearchParametersDTO LastSearch;
@@ -30,7 +30,7 @@ namespace BookingApp.View
             LastSearch = parameters;
 
             this.DataContext = new BookAccommodationViewModel(accommodation, user, last);
-            _selectedAccommodation = accommodation;
+            _selectedAccommodation = AccommodationDTOGuest.FromModel(accommodation);
         }
 
         private void LastSearch_Click(object sender, RoutedEventArgs e)

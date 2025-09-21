@@ -39,6 +39,9 @@ namespace BookingApp.ViewModels
         public ICommand ConfirmReservationCommand { get; set; }
         public ICommand RefreshCommand { get; set; }
         public ICommand SelectAvailableDateCommand { get; }
+
+        public ICommand PreviousImagesCommand { get; }
+        public ICommand NextImagesCommand { get; }
         public BookAccommodationViewModel(Accommodation accommodation, User user, bool last)
         {
             var saved = _inProgressRepository.LoadLast(user.Id);
@@ -64,6 +67,24 @@ namespace BookingApp.ViewModels
                 CurrentReservation.SelectedDate = date;
                 SaveProgress();
             });
+            PreviousImagesCommand = new RelayCommand<object>(PreviousImages);
+            NextImagesCommand = new RelayCommand<object>(NextImages);
+        }
+
+        private void PreviousImages(object parameter)
+        {
+            if (CurrentReservation.Accommodation.CurrentImageIndex > 0)
+            {
+                CurrentReservation.Accommodation.CurrentImageIndex--;
+            }
+        }
+
+        private void NextImages(object parameter)
+        {
+            if (CurrentReservation.Accommodation.CurrentImageIndex + 3 < CurrentReservation.Accommodation.Images.Count)
+            {
+                CurrentReservation.Accommodation.CurrentImageIndex++;
+            }
         }
         private void SaveProgress()
         {

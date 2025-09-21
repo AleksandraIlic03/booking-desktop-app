@@ -10,6 +10,117 @@
         <local:NullToVisibilityConverter x:Key="NullToVisibilityConverter"/>
         <local:NotNullToVisibilityConverter x:Key="NotNullToVisibilityConverter"/>
         <local:StarFillConverter x:Key="StarFillConverter"/>
+
+        <Style TargetType="RadioButton" x:Key="FilterButtonStyle">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Margin" Value="0,5"/>
+            <Setter Property="Width" Value="80"/>
+            <Setter Property="Height" Value="35"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="5">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#4CAF50"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#E0E0E0"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="MyScrollBarThumbStyle" TargetType="{x:Type Thumb}">
+            <Setter Property="SnapsToDevicePixels" Value="True" />
+            <Setter Property="OverridesDefaultStyle" Value="true" />
+            <Setter Property="IsTabStop" Value="False" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Thumb}">
+                        <Border CornerRadius="5" 
+                        Background="Gray" 
+                        Opacity="0.7"
+                        Height="{TemplateBinding Height}" 
+                        Width="{TemplateBinding Width}"/>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="MyScrollViewerStyle" TargetType="{x:Type ScrollBar}">
+            <Setter Property="SnapsToDevicePixels" Value="True" />
+            <Setter Property="OverridesDefaultStyle" Value="true" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Width" Value="8"/>
+            <Setter Property="Margin" Value="0,10,0,10"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type ScrollBar}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="0" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="0" />
+                            </Grid.RowDefinitions>
+                            <Track Name="PART_Track" Grid.Row="1" IsDirectionReversed="True">
+                                <Track.Thumb>
+                                    <Thumb Style="{StaticResource MyScrollBarThumbStyle}" />
+                                </Track.Thumb>
+                            </Track>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="{x:Type ScrollViewer}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type ScrollViewer}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="48*" />
+                                <RowDefinition Height="0*"/>
+                                <RowDefinition Height="59*"/>
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <ScrollContentPresenter Grid.Column="0" Grid.Row="0" Margin="0,0,8,0"
+                                            Content="{TemplateBinding Content}" Grid.ColumnSpan="2" Grid.RowSpan="3" />
+                            <ScrollBar Grid.Column="1" Grid.Row="0"
+                               Style="{StaticResource MyScrollViewerStyle}"
+                               HorizontalAlignment="Center"
+                               Name="PART_VerticalScrollBar"
+                               Maximum="{TemplateBinding ScrollableHeight}"
+                               ViewportSize="{TemplateBinding ViewportHeight}"
+                               Value="{TemplateBinding VerticalOffset}"
+                               Visibility="{TemplateBinding ComputedVerticalScrollBarVisibility}" Margin="0,10,0,10" Grid.RowSpan="3"/>
+                            <ScrollBar Grid.Column="0" Grid.Row="2"
+                               Style="{StaticResource MyScrollViewerStyle}"
+                               VerticalAlignment="Top"
+                               Orientation="Horizontal"
+                               Name="PART_HorizontalScrollBar"
+                               Maximum="{TemplateBinding ScrollableWidth}"
+                               ViewportSize="{TemplateBinding ViewportWidth}"
+                               Value="{TemplateBinding HorizontalOffset}"
+                               Visibility="{TemplateBinding ComputedHorizontalScrollBarVisibility}" Grid.ColumnSpan="2" Margin="0,225,0,0"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
     </UserControl.Resources>
 
     <Grid>
@@ -117,35 +228,11 @@
         </DockPanel>
 
         <!-- Filter Dugmad -->
-        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Cursor="Hand" Margin="20,10,100,0">
-            <Button Content="All" Width="100" Margin="0,0,10,0" Click="ShowAll_Click" Cursor="Hand">
-                <Button.Resources>
-                <Style TargetType="Border">
-                    <Setter Property="CornerRadius" Value="3"/>
-                </Style>
-                </Button.Resources> 
-            </Button>
-            <Button Content="Upcoming" Width="100" Margin="0,0,10,0" Click="ShowUpcoming_Click" Cursor="Hand">
-                <Button.Resources>
-                    <Style TargetType="Border">
-                        <Setter Property="CornerRadius" Value="3"/>
-                    </Style>
-                </Button.Resources>
-            </Button>
-            <Button Content="Ongoing" Width="100" Margin="0,0,10,0" Click="ShowOngoing_Click" Cursor="Hand">
-                <Button.Resources>
-                    <Style TargetType="Border">
-                        <Setter Property="CornerRadius" Value="3"/>
-                    </Style>
-                </Button.Resources>
-            </Button>
-            <Button Content="Past" Width="100" Margin="0,0,0,0" Click="ShowPast_Click" Cursor="Hand">
-                <Button.Resources>
-                    <Style TargetType="Border">
-                        <Setter Property="CornerRadius" Value="3"/>
-                    </Style>
-                </Button.Resources>
-            </Button>
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="20,10,100,0">
+            <RadioButton Content="All" IsChecked="True" GroupName="StatusFilter" Style="{StaticResource FilterButtonStyle}" Click="ShowAll_Click"/>
+            <RadioButton Content="Upcoming" GroupName="StatusFilter" Style="{StaticResource FilterButtonStyle}" Click="ShowUpcoming_Click"/>
+            <RadioButton Content="Ongoing" GroupName="StatusFilter" Style="{StaticResource FilterButtonStyle}" Click="ShowOngoing_Click"/>
+            <RadioButton Content="Past" GroupName="StatusFilter" Style="{StaticResource FilterButtonStyle}" Click="ShowPast_Click"/>
         </StackPanel>
 
         <!-- Rezervacije Content -->
@@ -153,7 +240,7 @@
             <ItemsControl ItemsSource="{Binding AllReservations}">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <Border Background="White" CornerRadius="12" Margin="0,10,0,0" Padding="15" Height="200"
+                        <Border Background="White" CornerRadius="12" Margin="0,10,10,0" Padding="15" Height="200"
                         BorderBrush="#E0E0E0" BorderThickness="1" 
                         Effect="{DynamicResource DropShadowEffect}">
                             <Grid>

@@ -15,6 +15,7 @@
             <converters:ValueToWidthConverter x:Key="ValueToWidthConverter" />
             <converters:StringNullOrEmptyToVisibilityConverter x:Key="StringNullOrEmptyToVisibilityConverter" />
 
+            
 
             <Style x:Key="DefaultLabel" TargetType="Label">
                 <Setter Property="TextElement.FontFamily" Value="Candara Light" />

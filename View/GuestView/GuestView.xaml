@@ -282,7 +282,7 @@
                                             Cursor="Hand"
                                             Command="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ItemsControl}}, Path=DataContext.FavoriteAccommodationCommand}"
                                             CommandParameter="{Binding}">
-                                        <Border BorderBrush="#DDD" BorderThickness="1" CornerRadius="12" Padding="10" Width="271" Background="#FAFAFA">
+                                        <Border BorderBrush="#DDD" BorderThickness="1" CornerRadius="12" Padding="10" Width="273.22 " Background="#FAFAFA">
                                             <Border.Effect>
                                                 <DropShadowEffect Color="Black" Opacity="0.2" BlurRadius="8"/>
                                             </Border.Effect>
