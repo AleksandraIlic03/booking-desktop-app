@@ -92,15 +92,7 @@ namespace BookingApp.View
             dto.InitializeImages();
             return dto;
         }
-        private void DeleteAccommodation_Click(object sender, RoutedEventArgs e)
-        {
-            var a = (sender as Button)?.DataContext as AccommodationDTO;
-            if (a != null)
-            {
-                accommodationRepository.DeleteById(a.Id); 
-                LoadAccommodations();
-            }
-        }
+     
         private void SearchBox_GotFocus(object sender, RoutedEventArgs e)
         {
             var b = sender as TextBox;
@@ -116,17 +108,7 @@ namespace BookingApp.View
             if (_accommodations == null) return;
             AccommodationListPanel.ItemsSource = _service.Search.FilterAccommodations(_accommodations, SearchBox.Text);
         }
-        private void PreviousImage_Click(object sender, RoutedEventArgs e)
-        {
-            if ((sender as Button)?.Tag is AccommodationDTO dto)
-                dto.ShowPreviousImage();
-        }
-
-        private void NextImage_Click(object sender, RoutedEventArgs e)
-        {
-            if ((sender as Button)?.Tag is AccommodationDTO dto)
-                dto.ShowNextImage();
-        }
+     
         private void MenuButton_Click(object sender, RoutedEventArgs e) => _service.Sidebar.Show();
         private void CloseSidebar_Click(object sender, RoutedEventArgs e) => _service.Sidebar.Hide();
         private void NavigateButton_Click(object sender, RoutedEventArgs e)
@@ -144,11 +126,10 @@ namespace BookingApp.View
         }
         private void DetailsButton_Click(object sender, RoutedEventArgs e)
         {
-            // Dobavi DTO smeštaja koji je kliknut
-            var accommodation = (sender as Button)?.DataContext as AccommodationDTO;
+              var accommodation = (sender as Button)?.DataContext as AccommodationDTO;
             if (accommodation == null) return;
 
-            // Navigiraj na detalje prosleđujući DTO
+         
             (_hostWindow as MobileHostWindow)?.NavigateTo(
                 new AccommodationDetailsView(_user, _hostWindow, accommodation)
             );
