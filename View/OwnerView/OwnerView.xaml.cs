@@ -5,6 +5,7 @@ using BookingApp.Repository;
 using BookingApp.Repository.GuestRepository;
 using BookingApp.Repository.OwnerRepository;
 using BookingApp.Service.OwnerService;
+using BookingApp.ViewModels.OwnerViewModels;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -29,15 +30,17 @@ namespace BookingApp.View
         private NavigationService _navigationService;
         private Dictionary<string, Action> _navigationMap;
         private NotificationBellService _notificationServiceBell;
-        // UserNameTextBlock.Text = _user.Username;
+        private readonly ReportsViewModel _reportsViewModel;
         public OwnerView(User user, MobileHostWindow hostWindow)
         {
-             InitializeComponent();
+            InitializeComponent();
             _user = user;
             _hostWindow = hostWindow;
-             DateTextBlock.Text = DateTime.Now.ToString("dd.MM.yyyy");
-           
-             WelcomeTextBlock.Text = $"Dobrodošli, {_user.Username}!";
+            _reportsViewModel = new ReportsViewModel(_user);
+            DataContext = _reportsViewModel;
+            DateTextBlock.Text = DateTime.Now.ToString("dd.MM.yyyy");
+             Panel.SetZIndex(SidebarMenu, 100);
+            WelcomeTextBlock.Text = $"Dobrodošli, {_user.Username}!";
             _guestRatingRepository = new GuestRatingRepository();
              UpdateNeocenjeniGostiCount();
              LoadRequestCounts();
@@ -126,9 +129,6 @@ namespace BookingApp.View
         }
         private void NeocenjeniGosti_Click(object sender, RoutedEventArgs e) => (_hostWindow as MobileHostWindow)?.NavigateTo(new GuestRatingView(_user, _hostWindow));
         private void ZahteviPomeranje_Click(object sender, RoutedEventArgs e) => _hostWindow.NavigateTo(new RescheduleRequestsView(_user, _hostWindow));
-
-
-        //dodato
 
         private void NotificationButton_Click(object sender, RoutedEventArgs e)
         {

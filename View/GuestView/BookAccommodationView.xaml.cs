@@ -1,4 +1,5 @@
-﻿using BookingApp.Model;
+﻿using BookingApp.DTO.GuestDTO;
+using BookingApp.Model;
 using BookingApp.Model.GuestModel;
 using BookingApp.Model.OwnerModel;
 using BookingApp.Service.GuestService;
@@ -16,20 +17,41 @@ namespace BookingApp.View
 {
     public partial class BookAccommodationView : UserControl
     {
-        private Accommodation _selectedAccommodation;
+        private AccommodationDTOGuest _selectedAccommodation;
         private readonly User _user;
         private readonly WebHostWindow _hostWindow;
+        private readonly SearchParametersDTO LastSearch;
 
-        public BookAccommodationView(Accommodation accommodation, User user, WebHostWindow hostWindow)
+        public BookAccommodationView(Accommodation accommodation, User user, WebHostWindow hostWindow, bool last, SearchParametersDTO parameters)
         {
             InitializeComponent();
             _user = user;
             _hostWindow = hostWindow;
+            LastSearch = parameters;
 
-            this.DataContext = new BookAccommodationViewModel(accommodation, user);
-            _selectedAccommodation = accommodation;
+            this.DataContext = new BookAccommodationViewModel(accommodation, user, last);
+            _selectedAccommodation = AccommodationDTOGuest.FromModel(accommodation);
         }
-       
+
+        private void LastSearch_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationHelper.Navigate(this, host => new DisplaySearchAccommodation(_user, host, LastSearch));
+        }
+        private void GoBack_Click(object sender, RoutedEventArgs e)
+        {
+            if (_hostWindow != null)
+            {
+                _hostWindow.GoBack();
+            }
+        }
+
+        private void GoForward_Click(object sender, RoutedEventArgs e)
+        {
+            if (_hostWindow != null)
+            {
+                _hostWindow.GoForward();
+            }
+        }
         private void Close_Click(object sender, RoutedEventArgs e) => Window.GetWindow(this)?.Close();
         private void YourReservations_Click(object sender, RoutedEventArgs e)
         {

@@ -9,12 +9,14 @@ namespace BookingApp.View
     public partial class ChangeDatesView : UserControl
     {
         private ChangeDatesViewModel _viewModel;
+        private WebHostWindow _hostWindow;
         private User _user;
         public ChangeDatesView(User user, WebHostWindow hostWindow, int reservationId)
         {
             InitializeComponent();
 
             _viewModel = new ChangeDatesViewModel(user, reservationId);
+            _hostWindow = hostWindow;
             _user = user;
 
             _viewModel.NavigateToReservations = () =>
@@ -24,6 +26,22 @@ namespace BookingApp.View
 
             UsernameTextBlock.Text = $"{_user.Username}";
             DataContext = _viewModel;
+        }
+
+        private void GoBack_Click(object sender, RoutedEventArgs e)
+        {
+            if (_hostWindow != null)
+            {
+                _hostWindow.GoBack();
+            }
+        }
+
+        private void GoForward_Click(object sender, RoutedEventArgs e)
+        {
+            if (_hostWindow != null)
+            {
+                _hostWindow.GoForward();
+            }
         }
         private void Close_Click(object sender, RoutedEventArgs e) => Window.GetWindow(this)?.Close();
         private void Reviews_Click(object sender, RoutedEventArgs e)

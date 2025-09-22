@@ -14,6 +14,7 @@ using ModelImage = BookingApp.Model.OwnerModel.Image;
 using BookingApp.ViewModels.OwnerViewModels;
 using BookingApp.Service.OwnerService;
 using BookingApp.DTO.OwnerDTO;
+using System.Windows.Input;
 
 namespace BookingApp.View
 {
@@ -26,13 +27,18 @@ namespace BookingApp.View
         private NavigationService _navigationService;
         private readonly Dictionary<string, Action> _navigationMap;
         private NotificationBellService _notificationServiceBell;
+        private readonly ReportsViewModel _reportsViewModel;
+        private readonly RegisterAccommodationViewModel _registerVm;
         public RegisterAccommodationView(User user, MobileHostWindow hostWindow, Type previousView)
         {
             InitializeComponent();
             _user = user;
             _hostWindow = hostWindow;
+            _reportsViewModel = new ReportsViewModel(_user);
+            DataContext = _reportsViewModel;
             _previousView = previousView;
-            DataContext = new RegisterAccommodationViewModel(_user);
+            _registerVm = new RegisterAccommodationViewModel(_user);
+            DataContext = _registerVm;
             _sidebarService = new SidebarService(SidebarMenu);
             _navigationService = new NavigationService(_user, _hostWindow);
             _navigationMap = new Dictionary<string, Action>
@@ -86,24 +92,6 @@ namespace BookingApp.View
                 _navigationService.NavigateToOwnerView();
             }
         }
-       private void TextBox_GotFocus(object sender, RoutedEventArgs e)
-        {
-            if (sender is TextBox box && box.Foreground == Brushes.Gray)
-            {
-                box.Text = "";
-                box.Foreground = Brushes.Black;
-            }
-        }
-        private void TextBox_LostFocus(object sender, RoutedEventArgs e)
-        {
-            SetPlaceholderIfEmpty(NameBox, "Naziv smeštaja");
-            SetPlaceholderIfEmpty(CityBox, "Grad");
-            SetPlaceholderIfEmpty(CountryBox, "Država");
-            SetPlaceholderIfEmpty(MaxGuestsBox, "Max broj gostiju");
-            SetPlaceholderIfEmpty(MinDaysBox, "Min broj dana za rezervaciju");
-            SetPlaceholderIfEmpty(CancelDeadlineBox, "Broj dana do otkazivanja (default 1)");
-            SetPlaceholderIfEmpty(ImagesBox, "Putanje do slika, odvojene zarezom");
-        }
         private void SetPlaceholderIfEmpty(TextBox box, string placeholder)
         {
             if (string.IsNullOrWhiteSpace(box.Text))
@@ -114,38 +102,39 @@ namespace BookingApp.View
         }
         private void SelectImages_Click(object sender, RoutedEventArgs e)
         {
-            OpenFileDialog dlg = new OpenFileDialog
+            var dlg = new Microsoft.Win32.OpenFileDialog
             {
                 Multiselect = true,
                 Filter = "Image files (*.png;*.jpg;*.jpeg)|*.png;*.jpg;*.jpeg"
             };
+
             if (dlg.ShowDialog() != true) return;
-            var vm = DataContext as RegisterAccommodationViewModel;
-            if (vm == null) return;
-            string[] paths = vm.CopyImagesToProject(dlg.FileNames);
-            ImagesBox.Text = string.Join(", ", paths);
-            ImagesBox.Foreground = Brushes.Black;
+            _registerVm.AddImages(dlg.FileNames);
         }
         private void Submit_Click(object sender, RoutedEventArgs e)
         {
-            var vm = DataContext as RegisterAccommodationViewModel;
+            var vm = _registerVm;
             if (vm == null) return;
+            var selectedType = (TypeCombo.SelectedItem as ComboBoxItem)?.Content?.ToString() ?? "Apartman";
+            int maxGuests = MaxGuestsBox.Value ?? 0;
+            int minDays = MinDaysBox.Value ?? 0;
+            int cancelDeadline = CancelDeadlineBox.Value.HasValue ? CancelDeadlineBox.Value.Value : 1;
             var dto = new AccommodationDTO
             {
-                Name = NameBox.Text,
-                City = CityBox.Text,
-                Country = CountryBox.Text,
-                MaxGuests = int.TryParse(MaxGuestsBox.Text, out int mg) ? mg : 0,
-                MinDays = int.TryParse(MinDaysBox.Text, out int md) ? md : 0,
-                CancelDeadline = int.TryParse(CancelDeadlineBox.Text, out int cd) ? cd : 1,
-                Type = new AccommodationTypeDTO
-                {
-                    Name = ApartmentRadio.IsChecked == true ? "Apartman" :
-                           HouseRadio.IsChecked == true ? "Kuća" : "Koliba"
-                },
-                ImagePaths = ImagesBox.Text.Split(',').Select(p => p.Trim()).ToArray()
+                Name = NameBox.Text?.Trim(),
+                City = CityBox.Text?.Trim(),
+                Country = CountryBox.Text?.Trim(),
+                MaxGuests = maxGuests,
+                MinDays = minDays,
+                CancelDeadline = cancelDeadline,
+                Type = new BookingApp.DTO.OwnerDTO.AccommodationTypeDTO { Name = selectedType }
             };
-            vm.Submit(dto, out _); 
+
+            if (!vm.Submit(dto, out string error))
+            {
+                MessageBox.Show(error, "Greška", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
             _hostWindow.MainContent.Content = new AccommodationView(_user, _hostWindow);
         }
         private void NotificationButton_Click(object sender, RoutedEventArgs e)
@@ -153,18 +142,7 @@ namespace BookingApp.View
 
             (_hostWindow as MobileHostWindow)?.NavigateTo(new NotificationsView(_user, _hostWindow));
         }
-
-        private void UpdateNotificationBadge(int count)
-        {
-            if (count > 0)
-            {
-                NotificationBadge.Visibility = Visibility.Visible;
-                NotificationCountText.Text = count.ToString();
-            }
-            else
-            {
-                NotificationBadge.Visibility = Visibility.Collapsed;
-            }
-        }
+    
+      
     }
 }

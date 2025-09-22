@@ -1,12 +1,16 @@
-﻿using BookingApp.Model;
+﻿using BookingApp.DTO.OwnerDTO;
+using BookingApp.Model;
 using BookingApp.Model.OwnerModel;
 using BookingApp.Repository;
 using BookingApp.Repository.OwnerRepository;
+using BookingApp.Service.OwnerService;
 using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
-using BookingApp.DTO.OwnerDTO;
-using BookingApp.Service.OwnerService;
+using System.Windows.Input;
+using BookingApp.Utill.OwnerUtill;
 
 namespace BookingApp.ViewModels.OwnerViewModels
 {
@@ -14,11 +18,33 @@ namespace BookingApp.ViewModels.OwnerViewModels
     {
         private readonly User _user;
         private readonly RegisterFormValidator _validator;
+
+        public ObservableCollection<string> SelectedImages { get; } = new ObservableCollection<string>();
+
+        public ICommand RemoveImageCommand { get; }
         public RegisterAccommodationViewModel(User user)
         {
             _user = user;
             _validator = new RegisterFormValidator();
+            RemoveImageCommand = new RelayCommandRegisterAccommodation<string>(RemoveImage);
         }
+        private void RemoveImage(string path)
+        {
+            if (string.IsNullOrWhiteSpace(path)) return;
+            if (SelectedImages.Contains(path))
+                SelectedImages.Remove(path);
+        }
+        public void AddImages(IEnumerable<string> files)
+        {
+            foreach (var f in files ?? Array.Empty<string>())
+            {
+                if (string.IsNullOrWhiteSpace(f)) continue;
+                var abs = Path.IsPathRooted(f) ? f : Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, f));
+                if (!SelectedImages.Contains(abs))
+                    SelectedImages.Add(abs);
+            }
+        }
+
         public bool Submit(AccommodationDTO dto, out string errorMessage)
         {
             errorMessage = string.Empty;
@@ -30,6 +56,8 @@ namespace BookingApp.ViewModels.OwnerViewModels
             dto.MaxGuests = maxGuests;
             dto.MinDays = minDays;
             dto.CancelDeadline = Math.Max(dto.CancelDeadline, 1);
+            var copiedPaths = CopyImagesToProject(SelectedImages.ToArray());
+            dto.ImagePaths = copiedPaths;
             var savedAccommodation = SaveAccommodation(dto);
             SaveImages(dto.ImagePaths, savedAccommodation.Id);
             return true;
@@ -91,18 +119,34 @@ namespace BookingApp.ViewModels.OwnerViewModels
         }
         public string[] CopyImagesToProject(string[] files)
         {
-            string projectDir = AppDomain.CurrentDomain.BaseDirectory;
+           
+            string projectDir = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\..\..\"));
             string relFolder = @"Resources\Images\";
             string destFolder = Path.Combine(projectDir, relFolder);
-            if (!Directory.Exists(destFolder)) Directory.CreateDirectory(destFolder);
+
+            if (!Directory.Exists(destFolder))
+                Directory.CreateDirectory(destFolder);
 
             return files.Select(f =>
             {
-                string fileName = Path.GetFileName(f);
-                string destPath = Path.Combine(destFolder, fileName);
-                try { if (!File.Exists(destPath)) File.Copy(f, destPath); } catch { /* log */ }
-                return Path.Combine(relFolder, fileName).Replace("\\", "/");
-            }).ToArray();
+                try
+                {
+                    string fileName = Path.GetFileName(f);
+                    string destPath = Path.Combine(destFolder, fileName);
+
+                   
+                    if (!File.Exists(destPath))
+                        File.Copy(f, destPath);
+
+                    return Path.Combine(relFolder, fileName).Replace("\\", "/");
+                }
+                catch
+                {
+                    return null; 
+                }
+            })
+            .Where(path => path != null) 
+            .ToArray();
         }
     }
 }

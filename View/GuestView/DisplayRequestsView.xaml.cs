@@ -10,16 +10,33 @@ namespace BookingApp.View
     public partial class DisplayRequestsView : UserControl
     {
         private DisplayRequestsViewModel _viewModel;
+        private WebHostWindow _hostWindow;
         private User _user;
         public DisplayRequestsView(User user, WebHostWindow hostWindow)
         {
             InitializeComponent();
 
             _viewModel = new DisplayRequestsViewModel(user);
+            _hostWindow = hostWindow;
             _user = user;
             UsernameTextBlock.Text = $"{_user.Username}";
 
             DataContext = _viewModel;
+        }
+        private void GoBack_Click(object sender, RoutedEventArgs e)
+        {
+            if (_hostWindow != null)
+            {
+                _hostWindow.GoBack();
+            }
+        }
+
+        private void GoForward_Click(object sender, RoutedEventArgs e)
+        {
+            if (_hostWindow != null)
+            {
+                _hostWindow.GoForward();
+            }
         }
         private void Close_Click(object sender, RoutedEventArgs e) => Window.GetWindow(this)?.Close();
         private void Reviews_Click(object sender, RoutedEventArgs e)

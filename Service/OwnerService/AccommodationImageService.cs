@@ -1,4 +1,5 @@
-﻿using BookingApp.DTO.OwnerDTO;
+﻿using BookingApp.DTO.GuestDTO;
+using BookingApp.DTO.OwnerDTO;
 using BookingApp.Repository.OwnerRepository;
 using System;
 using System.Collections.Generic;
@@ -38,24 +39,32 @@ namespace BookingApp.Service.OwnerService
 
             File.Copy(sourceFile, destPath, overwrite: false);
 
-            var image = new ImageDTO
+            var imageEntity = new Model.OwnerModel.Image { Path = destPath.Replace("../../../", ""), AccommodationId = accommodationId };
+            var savedImage = _imageRepository.Save(imageEntity);
+
+            var imageDto = new ImageDTO
             {
-                Path = destPath.Replace("../../../", ""),
-                AccommodationId = accommodationId
+                Id = savedImage.Id,
+                Path = savedImage.Path,
+                AccommodationId = savedImage.AccommodationId
             };
 
-            _imageRepository.Save(new Model.OwnerModel.Image { Path = image.Path, AccommodationId = accommodationId });
-            return image;
+            return imageDto;
         }
 
-        public List<ImageDTO> SaveImages(IEnumerable<string> sourceFiles, int accommodationId)
+        public List<ImageDTO> SaveImages(IEnumerable<string> sourceFiles)
         {
             var images = new List<ImageDTO>();
             foreach (var file in sourceFiles)
             {
-                images.Add(SaveImage(file, accommodationId));
+                images.Add(SaveImage(file, 0));
             }
             return images;
+        }
+
+        public void DeleteImage(string imagePath)
+        {
+            _imageRepository.DeleteByPath(imagePath);
         }
 
         public void StartImageRotation(ObservableCollection<AccommodationDTO> accommodations)

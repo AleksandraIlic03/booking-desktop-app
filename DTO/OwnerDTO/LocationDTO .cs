@@ -10,6 +10,8 @@ namespace BookingApp.DTO.OwnerDTO
 {
     public class LocationDTO
     {
+        public int Count { get; set; } = 0;
+
         private int _id;
         public int Id
         {
@@ -32,6 +34,16 @@ namespace BookingApp.DTO.OwnerDTO
         public static LocationDTO FromModel(Location location)
         {
             return new LocationDTO
+            {
+                Id = location.Id,
+                City = location.City,
+                Country = location.Country
+            };
+        }
+
+        public static Location FromDTO(LocationDTO location)
+        {
+            return new Location
             {
                 Id = location.Id,
                 City = location.City,

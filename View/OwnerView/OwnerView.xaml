@@ -60,7 +60,7 @@
                         <Border Background="{TemplateBinding Background}" 
                                 CornerRadius="20"
                                 SnapsToDevicePixels="True">
-                            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" >
                                 <ContentPresenter ContentSource="Content" HorizontalAlignment="Center" Margin="0,0,0,5" />
                                 <TextBlock x:Name="CountTextBlock" FontSize="28" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
                             </StackPanel>
@@ -213,8 +213,8 @@
             <UniformGrid Columns="2" Rows="2" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,0,0,20">
 
                 <!-- Dugme Neocenjeni gosti -->
-                <Button Background="#E89CAE" Click="NeocenjeniGosti_Click" Style="{StaticResource CardButtonStyle}">
-                    <StackPanel VerticalAlignment="Center">
+                <Button Background="#E89CAE" Click="NeocenjeniGosti_Click" Style="{StaticResource CardButtonStyle}" >
+                    <StackPanel VerticalAlignment="Center"  ToolTip="Klikuti za ocenjivanje">
                         <TextBlock Text="Neocenjeni gosti" FontWeight="Bold" Foreground="White" FontSize="14" HorizontalAlignment="Center" Margin="0,40,0,5"/>
                         <TextBlock x:Name="NeocenjeniGostiCountTextBlock" Text="0" FontSize="28" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
                     </StackPanel>
@@ -222,7 +222,7 @@
 
                 <!-- Dugme Zahtevi za pomeranje -->
                 <Button Background="#E89CAE" Click="ZahteviPomeranje_Click" Style="{StaticResource CardButtonStyle}">
-                    <StackPanel VerticalAlignment="Center">
+                    <StackPanel VerticalAlignment="Center"  ToolTip="Klikuti za prikaz zahteva">
                         <TextBlock Text="Zahtevi za pomeranje" FontWeight="Bold" Foreground="White" FontSize="14" HorizontalAlignment="Center" Margin="0,40,0,5"/>
                         <TextBlock x:Name="ZahteviPomeranjeCountTextBlock" Text="0" FontSize="28" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
                     </StackPanel>
@@ -231,7 +231,7 @@
 
                 <!-- Dugme Predlozi sistema -->
                 <Button Background="#E89CAE"  Style="{StaticResource CardButtonStyle}">
-                    <StackPanel VerticalAlignment="Center">
+                    <StackPanel VerticalAlignment="Center"  ToolTip="Klikuti za prikaz predloga">
                         <TextBlock Text="Predlozi sistema" FontWeight="Bold" Foreground="White" FontSize="14" HorizontalAlignment="Center" Margin="0,40,0,5"/>
                         <TextBlock Text="2" FontSize="28" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
                     </StackPanel>
@@ -239,7 +239,7 @@
 
                 <!-- Dugme Novi forumi -->
                 <Button Background="#E89CAE" Style="{StaticResource CardButtonStyle}">
-                    <StackPanel VerticalAlignment="Center">
+                    <StackPanel VerticalAlignment="Center"  ToolTip="Klikuti za prikaz foruma">
                         <TextBlock Text="Novi forumi" FontWeight="Bold" Foreground="White" FontSize="14" HorizontalAlignment="Center" Margin="0,40,0,5"/>
                         <TextBlock Text="1" FontSize="28" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
                     </StackPanel>
@@ -249,62 +249,8 @@
 
             <StackPanel Margin="0,20,0,40" HorizontalAlignment="Center" Width="320" >
 
-                <Button Content="📝 Ocenjivanje gostiju i recenzije"
-            FontSize="16" FontWeight="SemiBold"
-            Background="#659BB9" Foreground="White"
-            Padding="10,5"  Margin="-30,0,-30,10"
-            HorizontalAlignment="Stretch" Height="42"
-            Tag="RateGuests" Click="NavigationButton_Click"
-            Cursor="Hand"
-            Effect="{StaticResource DropShadowEffect}">
-                    <Button.Template>
-                        <ControlTemplate TargetType="Button">
-                            <Border Background="{TemplateBinding Background}" 
-                        CornerRadius="21"
-                        SnapsToDevicePixels="True">
-                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                            </Border>
-                        </ControlTemplate>
-                    </Button.Template>
-                </Button>
 
-                <Button Content="📅 Zahtevi za pomeranje i rezervacije"
-            FontSize="16" FontWeight="SemiBold"
-            Background="#659BB9" Foreground="White"
-            Padding="10,5"  Margin="-30,0,-30,10"
-            HorizontalAlignment="Stretch" Height="42"
-          Tag="Requests" Click="NavigationButton_Click"
-            Cursor="Hand"
-            Effect="{StaticResource DropShadowEffect}">
-                    <Button.Template>
-                        <ControlTemplate TargetType="Button">
-                            <Border Background="{TemplateBinding Background}" 
-                        CornerRadius="21"
-                        SnapsToDevicePixels="True">
-                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                            </Border>
-                        </ControlTemplate>
-                    </Button.Template>
-                </Button>
-
-                <Button Content="💡 Predlozi"
-            FontSize="16" FontWeight="SemiBold"
-            Background="#659BB9" Foreground="White"
-            Padding="10,5"  Margin="-30,0,-30,10"
-            HorizontalAlignment="Stretch" Height="42"
-            
-            Cursor="Hand"
-            Effect="{StaticResource DropShadowEffect}">
-                    <Button.Template>
-                        <ControlTemplate TargetType="Button">
-                            <Border Background="{TemplateBinding Background}" 
-                        CornerRadius="21"
-                        SnapsToDevicePixels="True">
-                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                            </Border>
-                        </ControlTemplate>
-                    </Button.Template>
-                </Button>
+              
 
                 <Button Content="➕ Dodaj smeštaj"
             FontSize="16" FontWeight="SemiBold"
@@ -325,12 +271,34 @@
                     </Button.Template>
                 </Button>
 
+                <Button Content="📄 Izveštaj o ocenama"
+        FontSize="16" FontWeight="SemiBold"
+        Background="#659BB9" Foreground="White"
+        Padding="10,5"  Margin="-30,0,-30,10"
+        HorizontalAlignment="Stretch" Height="42"
+        Command="{Binding GeneratePdfReportCommand}"
+        Cursor="Hand"
+        Effect="{StaticResource DropShadowEffect}">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="{TemplateBinding Background}" 
+                    CornerRadius="21"
+                    SnapsToDevicePixels="True">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+
+
+
+
             </StackPanel>
 
         </StackPanel>
 
         <!-- Sidebar meni -->
-        <Border x:Name="SidebarMenu"
+        <Border x:Name="SidebarMenu" 
         Background="White"
         Width="280"
         VerticalAlignment="Stretch"
@@ -341,7 +309,7 @@
                 <TranslateTransform X="-280"/>
             </Border.RenderTransform>
 
-            <Grid>
+            <Grid >
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="*"/>
@@ -350,6 +318,7 @@
                 <!-- Header sidebar-a sa dugmetom za zatvaranje -->
                 <Grid Margin="10" Grid.Row="0" VerticalAlignment="Center">
                     <Button Content="✕"
+                            FontSize="25" 
                     Width="50" Height="50"
                     Click="CloseSidebar_Click"
                     Background="Transparent"
@@ -362,11 +331,11 @@
                 </Grid>
 
                 <!-- Meni -->
-                <StackPanel Grid.Row="1" Margin="10,-40,0,0" VerticalAlignment="Top">
+                <StackPanel Grid.Row="1" Margin="10,-40,0,0" VerticalAlignment="Top" >
 
 
 
-                    <TextBlock  Grid.Row="1"  Text="🔽 Navigacija" FontSize="16" FontWeight="Bold" Margin="0,10,0,10" Foreground="Black"/>
+                    <TextBlock  Grid.Row="1"  Text="🔽 Navigacija" FontSize="21" FontWeight="Bold" Margin="0,10,0,10" Foreground="Black"/>
 
                     <ItemsControl>
                         <ItemsControl.Resources>
@@ -402,30 +371,31 @@
                             </Style>
                         </ItemsControl.Resources>
 
-                        <Button Content="📝 Ocenjivanje gostiju" Style="{StaticResource SidebarMenuButtonStyle}"  Tag="RateGuests" Click="NavigationButton_Click"/>
-                        <Button Content="📅 Zahtevi za pomeranje" Style="{StaticResource SidebarMenuButtonStyle}" Tag="Requests" Click="NavigationButton_Click"/>
-                        <Button Content="💡 Predlozi" Style="{StaticResource SidebarMenuButtonStyle}"/>
-                        <Button Content="➕ Dodaj smeštaj" Style="{StaticResource SidebarMenuButtonStyle}" Tag="Add" Click="NavigationButton_Click"/>
-                        <Button Content="🖊️ Forumi" Style="{StaticResource SidebarMenuButtonStyle}"/>
-                        <Button Content="🏨 Smeštaji" Style="{StaticResource SidebarMenuButtonStyle}" Tag="Accommodation" Click="NavigationButton_Click"/>
-                        <Button Content="📄 Generiši izveštaj o ocenama" Style="{StaticResource SidebarMenuButtonStyle}" />
+                        <Button Content="📝 Ocenjivanje gostiju" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21"  Tag="RateGuests" Click="NavigationButton_Click"/>
+                        <Button Content="📅 Zahtevi za pomeranje" Style="{StaticResource SidebarMenuButtonStyle}"  FontSize="21"  Tag="Requests" Click="NavigationButton_Click"/>
+                        <Button Content="💡 Predlozi" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21" />
+                        <Button Content="➕ Dodaj smeštaj" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21" Tag="Add" Click="NavigationButton_Click"/>
+                        <Button Content="🖊️ Forumi" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21" />
+                        <Button Content="🏨 Smeštaji" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21"  Tag="Accommodation" Click="NavigationButton_Click"/>
+                        <Button Content="📄 Izveštaj o ocenama" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21"  Command="{Binding GeneratePdfReportCommand}" />
 
-                        <TextBlock Text="⚙️ Pomoć" FontSize="18" FontWeight="Bold" Margin="0,10,0,15" Foreground="Black"/>
+                        <TextBlock Text="⚙️ Pomoć" FontSize="21" FontWeight="Bold" Margin="0,10,0,15" Foreground="Black" />
 
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,10,0,0">
 
                             <TextBlock Text="❓ Prikaz pomoći:" 
                    VerticalAlignment="Center" 
-                   Margin="5,0,-60,5"
+                   FontSize="21" 
+                   Margin="5,0,-60,10"
                    Style="{StaticResource SidebarMenuTextStyle}"/>
 
                             <CheckBox x:Name="TooltipSwitch"
-                  IsChecked="{Binding IsTooltipsEnabled, Mode=TwoWay}"
-                  Content="Prikaži tooltipe"
-                  Width="200" Height="35"
-                  Cursor="Hand"
-                  FontWeight="SemiBold"
-                  HorizontalAlignment="Left">
+                              IsChecked="{Binding IsTooltipsEnabled, Mode=TwoWay}"
+                              Content="Prikaži tooltipe"
+                              Width="200" Height="35"
+                              Cursor="Hand"
+                              FontWeight="SemiBold"
+                              HorizontalAlignment="Left">
                                 <CheckBox.Template>
                                     <!-- Ostavljen tvoj postojeći CheckBox template, bez izmena -->
                                     <ControlTemplate TargetType="CheckBox">
@@ -461,15 +431,15 @@
 
                         <!-- Dugme Vodič kroz aplikaciju sa modernim stilom -->
                         <Button Content="📖 Vodič kroz aplikaciju" 
-            Click="NavigationButton_Click"  Tag="Help"
+            Click="NavigationButton_Click"  Tag="Help" FontSize="21" 
             Style="{StaticResource SidebarMenuButtonStyle}" Margin="0,0,0,15"/>
 
 
        
 
                     </ItemsControl>
-                    
-                    <Button Content="🚪 Odjava" 
+
+                    <Button Content="🚪 Odjava" FontSize="21" 
                     Style="{StaticResource SidebarMenuButtonStyle}" 
                      Tag="Logout" Click="NavigationButton_Click"
                     VerticalAlignment="Bottom"
@@ -481,16 +451,16 @@
         <!-- Donji Action bar sa zaobljenim uglovima -->
         <Border Background="#659BB9" Height="60" VerticalAlignment="Bottom" Effect="{StaticResource DropShadowEffect}">
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
-                <Button Content="🖊️ Forumi" Style="{StaticResource ActionButtonStyle}" Margin="10"/>
+                <Button x:Name="MenuButton" Content="☰ Meni" Tag="Menu" Click="NavigationButton_Click" Style="{StaticResource ActionButtonStyle}"  Margin="10"/>
                 <Button x:Name="HomeButton" Content="🏠 Početna" Tag="Home" Click="NavigationButton_Click" Style="{StaticResource ActionButtonStyle}" Margin="10"/>
                 <Button x:Name="AccommodationButton" Content="🏨 Smestaj" Tag="Accommodation" Click="NavigationButton_Click" Style="{StaticResource ActionButtonStyle}"  Margin="10"/>
-                <Button x:Name="MenuButton" Content="☰ Meni" Tag="Menu" Click="NavigationButton_Click" Style="{StaticResource ActionButtonStyle}"  Margin="10"/>
+                <Button Content="🖊️ Forumi" Style="{StaticResource ActionButtonStyle}" Margin="10"/>
             </StackPanel>
         </Border>
 
 
         <!-- Toast notifikacija -->
-        <Border x:Name="ToastNotification" Background="White" CornerRadius="10"
+        <Border x:Name="ToastNotification" Background="White" CornerRadius="10" Grid.ZIndex="10"
         HorizontalAlignment="Center" VerticalAlignment="Top"
         Margin="10,50,10,0" Padding="10" Visibility="Collapsed"
         MaxWidth="1000" Effect="{StaticResource DropShadowEffect}">

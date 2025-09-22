@@ -14,8 +14,8 @@ namespace BookingApp.DTO.GuestDTO
             public int Id { get; set; }
             public int GuestId { get; set; }
 
-            private Accommodation _accommodation;
-            public Accommodation Accommodation
+            private AccommodationDTOGuest _accommodation;
+            public AccommodationDTOGuest Accommodation
             {
                 get => _accommodation;
                 set
@@ -24,6 +24,18 @@ namespace BookingApp.DTO.GuestDTO
                     OnPropertyChanged(nameof(Accommodation));
                 }
             }
+
+            private string _selectedDate;
+            public string SelectedDate
+            {
+                get => _selectedDate;
+                set
+                {
+                    _selectedDate = value;
+                    OnPropertyChanged(nameof(SelectedDate));
+                }
+            }
+            public string Status { get; set; }
 
             public DateTime StartDate { get; set; }
             public int NumberOfNights { get; set; }
@@ -41,13 +53,15 @@ namespace BookingApp.DTO.GuestDTO
                 }
             }
 
+             public int Count { get; set; } = 0;
+
         public static AccommodationReservationDTO From(Reservation reservation, Accommodation accommodation)
         {
             return new AccommodationReservationDTO
             {
                 Id = reservation.Id,
                 GuestId = reservation.GuestId,
-                Accommodation = accommodation,
+                Accommodation = AccommodationDTOGuest.FromModel(accommodation),
                 StartDate = reservation.StartDate,
                 EndDate = reservation.EndDate,
                 NumberOfGuests = reservation.NumberOfGuests,

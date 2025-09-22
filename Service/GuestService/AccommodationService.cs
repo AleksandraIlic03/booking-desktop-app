@@ -3,6 +3,7 @@ using BookingApp.Model.OwnerModel;
 using BookingApp.Repository.GuestRepository;
 using BookingApp.Repository.OwnerRepository;
 using BookingApp.Serializer;
+using BookingApp.Service.GuestService;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -15,6 +16,7 @@ namespace BookingApp.Service.OwnerService
     {
         ImageRepository _imageRepository = new ImageRepository();
         AccommodationRepository _accommodationRepository = new AccommodationRepository();
+        OwnerReviewService _ownerReviewService = new OwnerReviewService();
 
         public Accommodation LoadImages(Accommodation accommodation)
         {
@@ -32,5 +34,43 @@ namespace BookingApp.Service.OwnerService
         {
             return _accommodationRepository.GetAll().FirstOrDefault(a => a.Id == id);
         }
+
+        public void Update(Accommodation accommodation)
+        {
+            _accommodationRepository.Update(accommodation);
+        }
+
+        public void UpdateAccommodationRating(int accommodationId)
+        {
+            var reviews = _ownerReviewService.GetReviewsByAccommodationId(accommodationId);
+
+
+            if (reviews == null || !reviews.Any())
+                return;
+
+            double avg = reviews.Average(r => (r.Cleanliness + r.OwnerBehavior) / 2.0);
+
+            var accommodation = _accommodationRepository.GetById(accommodationId);
+
+            if (accommodation == null)
+                return;
+
+            accommodation.Rating = avg;
+
+            _accommodationRepository.Update(accommodation);
+        }
+
+        public List<Accommodation> GetAllRating()
+        {
+            var all = _accommodationRepository.GetAll();
+
+            foreach (var a in all)
+            {
+                UpdateAccommodationRating(a.Id);
+            }
+
+            return _accommodationRepository.GetAll(); // vrati ažuriranu listu iz baze
+        }
+
     }
 }

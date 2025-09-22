@@ -5,6 +5,7 @@ using System.Data;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
+using QuestPDF.Infrastructure;
 
 namespace BookingApp
 {
@@ -13,5 +14,14 @@ namespace BookingApp
     /// </summary>
     public partial class App : Application
     {
+
+        protected override void OnStartup(StartupEventArgs e)
+        {
+            base.OnStartup(e);
+
+            // Postavljanje besplatne QuestPDF licencije
+            QuestPDF.Settings.License = LicenseType.Community;
+        }
+
     }
 }

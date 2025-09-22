@@ -11,6 +11,10 @@ using BookingApp.Service.OwnerService;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using BookingApp.Service.GuestService.Helper;
+using BookingApp.Repository.GuestRepository;
+using BookingApp.Service.GuestService;
+using BookingApp.ViewModels.GuestViewModel;
+using System;
 
 namespace BookingApp.View
 {
@@ -18,6 +22,7 @@ namespace BookingApp.View
     {
         private readonly User _user;
         private readonly WebHostWindow _hostWindow;
+        private readonly GuestViewModel _viewModel;
 
         private SearchParametersDTO _searchParameters;
         public SearchParametersDTO SearchParameters
@@ -29,38 +34,72 @@ namespace BookingApp.View
                 OnPropertyChanged(nameof(SearchParameters));
             }
         }
-        public ObservableCollection<Accommodation> _favoriteAccommodations { get; set; }
-        private AccommodationService _accommodationService = new AccommodationService();
+
         public GuestView(User user, WebHostWindow hostWindow)
         {
             InitializeComponent();
             _user = user;
+            _hostWindow = hostWindow;
             UsernameTextBlock.Text = $"{_user.Username}";
 
-            SearchParameters = new SearchParametersDTO();
-
-            DataContext = this;
-
-            LoadFavoriteAccommodations();
-        }
-        private void LoadFavoriteAccommodations()
-        {
-            var accommodations = _accommodationService.GetAll();
-
-            foreach (var accommodation in accommodations)
+            _viewModel = new GuestViewModel(user, hostWindow);
+            DataContext = _viewModel;
+            if (_viewModel != null)
             {
-                _accommodationService.LoadImages(accommodation);
+                _viewModel.ScrollLeft += () => FavoritesScrollViewer.ScrollToHorizontalOffset(FavoritesScrollViewer.HorizontalOffset - 280);
+                _viewModel.ScrollRight += () => FavoritesScrollViewer.ScrollToHorizontalOffset(FavoritesScrollViewer.HorizontalOffset + 280); 
             }
 
-            _favoriteAccommodations = new ObservableCollection<Accommodation>(
-                accommodations.Where(a => a.IsFavorite)
-            );
+            SearchParameters = new SearchParametersDTO();
+            
+            SearchParameters.AdvanceSearch = false;
 
-            DataContext = this;
+        }
+
+        private void GoBack_Click(object sender, RoutedEventArgs e)
+        {
+            if (_hostWindow != null)
+            {
+                _hostWindow.GoBack();
+            }
+        }
+
+        private void GoForward_Click(object sender, RoutedEventArgs e)
+        {
+            if (_hostWindow != null)
+            {
+                _hostWindow.GoForward();
+            }
+        }
+
+        private void ToggleButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (this.DataContext is GuestViewModel viewModel)
+            {
+                if (SearchPanel1.Visibility == Visibility.Visible)
+                {
+                    viewModel.SearchParameters.AdvanceSearch = true;
+                    SearchPanel1.Visibility = Visibility.Collapsed;
+                    SearchPanel2.Visibility = Visibility.Visible;
+                }
+                else
+                {
+                    viewModel.SearchParameters.AdvanceSearch = false;
+                    SearchPanel1.Visibility = Visibility.Visible;
+                    SearchPanel2.Visibility = Visibility.Collapsed;
+                }
+            }
+        }
+        private void Refresh_Click(object sender, RoutedEventArgs e)
+        {
+            SearchParameters = new SearchParametersDTO();
         }
         private void Search_Click(object sender, RoutedEventArgs e)
         {
-            NavigationHelper.Navigate(this, host => new DisplaySearchAccommodation(_user, host, SearchParameters));
+            if (this.DataContext is GuestViewModel viewModel)
+            {
+                NavigationHelper.Navigate(this, host => new DisplaySearchAccommodation(_user, host, viewModel.SearchParameters));
+            }
         }
         private void Home_Click(object sender, RoutedEventArgs e)
         {
@@ -88,10 +127,7 @@ namespace BookingApp.View
             Window.GetWindow(this)?.Close();
         }
         private void Close_Click(object sender, RoutedEventArgs e) => Window.GetWindow(this)?.Close();
-        private void Refresh_Click(object sender, RoutedEventArgs e)
-        {
-            SearchParameters = new SearchParametersDTO();
-        }
+
         public event PropertyChangedEventHandler PropertyChanged;
         protected void OnPropertyChanged([CallerMemberName] string name = null) =>
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));

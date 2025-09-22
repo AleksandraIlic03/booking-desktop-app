@@ -1,14 +1,19 @@
 ﻿using BookingApp.DTO.GuestDTO;
 using BookingApp.Model;
 using BookingApp.Model.OwnerModel;
+using BookingApp.Service.GuestService;
 using BookingApp.Service.OwnerService;
 using BookingApp.Utill;
+using BookingApp.Utill.OwnerUtill;
+using BookingApp.View;
+using OxyPlot;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using System.Windows;
 using System.Windows.Input;
 
 namespace BookingApp.ViewModels.GuestViewModel
@@ -17,9 +22,29 @@ namespace BookingApp.ViewModels.GuestViewModel
     {
         private readonly AccommodationService _accommodationService = new AccommodationService();
         private readonly User _user;
-        public ObservableCollection<Accommodation> Accommodations { get; set; }
-        public ObservableCollection<Accommodation> FilteredAccommodations { get; set; }
+        public ObservableCollection<Accommodation> Accommodations = new ObservableCollection<Accommodation>();
+        private ObservableCollection<AccommodationDTOGuest> _filteredAccommodations = new();
+        private readonly ChartService _chartService = new ChartService();
 
+        private PlotModel _mostVisitedPlacesPlot;
+        public PlotModel MostVisitedPlacesPlot
+        {
+            get => _mostVisitedPlacesPlot;
+            set
+            {
+                _mostVisitedPlacesPlot = value;
+                OnPropertyChanged(nameof(MostVisitedPlacesPlot));
+            }
+        }
+        public ObservableCollection<AccommodationDTOGuest> FilteredAccommodations
+        {
+            get => _filteredAccommodations;
+            set
+            {
+                _filteredAccommodations = value;
+                OnPropertyChanged();
+            }
+        }
         private SearchParametersDTO _lastSearchParameters;
         public SearchParametersDTO LastSearchParameters
         {
@@ -32,28 +57,43 @@ namespace BookingApp.ViewModels.GuestViewModel
         }
         public ICommand SearchCommand { get; }
         public ICommand RefreshCommand { get; }
-
+        public ICommand AddToFavoritesCommand { get; }
         public DisplaySearchAccommodationViewModel(SearchParametersDTO parameters, User user)
         {
             _user = user;
             LastSearchParameters = parameters;
-            if(parameters.Type != null)
+            if (parameters.Type != null)
                 LastSearchParameters.Type = char.ToUpper(parameters.Type[0]) + parameters.Type.Substring(1);
             LoadAccommodations();
+            MostVisitedPlacesPlot = _chartService.LoadMostVisitedPlaces();
 
             SearchCommand = new RelayCommand<object>(_ => ApplySearch(LastSearchParameters));
-            RefreshCommand = new RelayCommand<object>(_ => Refresh());
+            AddToFavoritesCommand = new RelayCommand<object>(p =>
+            {
+                AddToFavorites(p);
+            });
+
         }
+        private void AddToFavorites(object parameter)
+        {
+            if (parameter is AccommodationDTOGuest selectedAccommodation)
+            {
+                selectedAccommodation.IsFavorite = !selectedAccommodation.IsFavorite;
+                var acc = _accommodationService.GetById(selectedAccommodation.Id);
+                acc.IsFavorite = !acc.IsFavorite;
+                _accommodationService.Update(acc);
+            }
+        }
+
         public void LoadAccommodations()
         {
-            var accommodations = _accommodationService.GetAll();
+            var accommodations = _accommodationService.GetAllRating();
             foreach (var accommodation in accommodations)
             {
                 _accommodationService.LoadImages(accommodation);
+                FilteredAccommodations.Add(AccommodationDTOGuest.FromModel(accommodation));
+                Accommodations.Add(accommodation);
             }
-            FilteredAccommodations = new ObservableCollection<Accommodation>(accommodations);
-            Accommodations = new ObservableCollection<Accommodation>(accommodations);
-
             ApplySearch(LastSearchParameters);
 
             OnPropertyChanged(nameof(FilteredAccommodations));
@@ -71,7 +111,7 @@ namespace BookingApp.ViewModels.GuestViewModel
 
             FilteredAccommodations.Clear();
             foreach (var acc in filtered)
-                FilteredAccommodations.Add(acc);
+                FilteredAccommodations.Add(AccommodationDTOGuest.FromModel(acc));
         }
         private bool Matches<T>(Func<Accommodation, T> selector, Accommodation a, T value)
         {

@@ -1,4 +1,4 @@
-﻿using BookingApp.Model; // ovde ti je ReservationDTO
+﻿using BookingApp.Model; 
 using BookingApp.Repository;
 using BookingApp.Repository.GuestRepository;
 using BookingApp.Repository.OwnerRepository;

@@ -4,6 +4,7 @@ using BookingApp.Model;
 using BookingApp.Model.OwnerModel;
 using BookingApp.Repository.OwnerRepository;
 using BookingApp.Service.OwnerService;
+using BookingApp.ViewModels.OwnerViewModels;
 using System;
 using System.Collections.ObjectModel;
 using System.Linq;
@@ -23,10 +24,14 @@ namespace BookingApp.View
         private readonly AccommodationUIService _service;
         private readonly System.Collections.Generic.Dictionary<string, Action> _navigationMap;
         private NotificationBellService _notificationBellService;
+        private readonly ReportsViewModel _reportsViewModel;
         public AccommodationView(User user, MobileHostWindow hostWindow)
         {
             InitializeComponent();
             _user = user; _hostWindow = hostWindow;
+            _reportsViewModel = new ReportsViewModel(_user);
+            DataContext = _reportsViewModel;
+           
             _service = new AccommodationUIService(_user, _hostWindow, SidebarMenu);
             _navigationMap = new System.Collections.Generic.Dictionary<string, Action>
             {
@@ -60,9 +65,12 @@ namespace BookingApp.View
         private void LoadAccommodations()
         {
             var accommodations = accommodationRepository.GetByOwnerId(_user.Id);
-            var dtoList = accommodations.Select(ToAccommodationDTO).ToList();
+            var dtoList = accommodations.Select(a => ToAccommodationDTO(a)).ToList();
             _accommodations = new ObservableCollection<AccommodationDTO>(dtoList);
             AccommodationListPanel.ItemsSource = _accommodations;
+            AccommodationListPanel.UpdateLayout();
+
+            _service.Images.StartImageRotation(_accommodations);
         }
         private AccommodationDTO ToAccommodationDTO(Accommodation a)
         {
@@ -81,7 +89,7 @@ namespace BookingApp.View
                 CancelDeadline = a.CancellationDeadLineDays,
                 Images = images
             };
-            dto.UpdateVisibleImages();
+            dto.InitializeImages();
             return dto;
         }
         private void DeleteAccommodation_Click(object sender, RoutedEventArgs e)
@@ -108,8 +116,17 @@ namespace BookingApp.View
             if (_accommodations == null) return;
             AccommodationListPanel.ItemsSource = _service.Search.FilterAccommodations(_accommodations, SearchBox.Text);
         }
-        private void PreviousImage_Click(object sender, RoutedEventArgs e) => _service.Images.ShowPreviousImage((sender as Button)?.Tag as AccommodationDTO);
-        private void NextImage_Click(object sender, RoutedEventArgs e) => _service.Images.ShowNextImage((sender as Button)?.Tag as AccommodationDTO);
+        private void PreviousImage_Click(object sender, RoutedEventArgs e)
+        {
+            if ((sender as Button)?.Tag is AccommodationDTO dto)
+                dto.ShowPreviousImage();
+        }
+
+        private void NextImage_Click(object sender, RoutedEventArgs e)
+        {
+            if ((sender as Button)?.Tag is AccommodationDTO dto)
+                dto.ShowNextImage();
+        }
         private void MenuButton_Click(object sender, RoutedEventArgs e) => _service.Sidebar.Show();
         private void CloseSidebar_Click(object sender, RoutedEventArgs e) => _service.Sidebar.Hide();
         private void NavigateButton_Click(object sender, RoutedEventArgs e)
@@ -120,25 +137,21 @@ namespace BookingApp.View
                 _navigationMap[dest].Invoke();
             }
         }
-
-
         private void NotificationButton_Click(object sender, RoutedEventArgs e)
         {
 
             (_hostWindow as MobileHostWindow)?.NavigateTo(new NotificationsView(_user, _hostWindow));
         }
-
-        private void UpdateNotificationBadge(int count)
+        private void DetailsButton_Click(object sender, RoutedEventArgs e)
         {
-            if (count > 0)
-            {
-                NotificationBadge.Visibility = Visibility.Visible;
-                NotificationCountText.Text = count.ToString();
-            }
-            else
-            {
-                NotificationBadge.Visibility = Visibility.Collapsed;
-            }
+            // Dobavi DTO smeštaja koji je kliknut
+            var accommodation = (sender as Button)?.DataContext as AccommodationDTO;
+            if (accommodation == null) return;
+
+            // Navigiraj na detalje prosleđujući DTO
+            (_hostWindow as MobileHostWindow)?.NavigateTo(
+                new AccommodationDetailsView(_user, _hostWindow, accommodation)
+            );
         }
 
 

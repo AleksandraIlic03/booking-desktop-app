@@ -1,6 +1,7 @@
 ﻿using BookingApp.Model;
 using BookingApp.Model.OwnerModel;
 using BookingApp.Service.OwnerService;
+using BookingApp.ViewModels.OwnerViewModels;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -26,13 +27,15 @@ namespace BookingApp.View
         private readonly NavigationService _navigationService;
         private readonly Dictionary<string, Action> _navigationMap;
         private NotificationBellService _notificationServiceBell;
+        private readonly ReportsViewModel _reportsViewModel;
         public RescheduleRequestsView(User user, MobileHostWindow hostWindow)
         {
             InitializeComponent();
 
             _user = user;
             _hostWindow = hostWindow;
-
+            _reportsViewModel = new ReportsViewModel(_user);
+            DataContext = _reportsViewModel;
             _viewModel = new RescheduleRequestsViewModel();
             DataContext = _viewModel;
 

@@ -14,6 +14,7 @@ namespace BookingApp.Service.GuestService
     {
         private readonly IReservationRepository _reservationRepository = new ReservationRepository();
         private readonly AccommodationService _accommodationService = new AccommodationService();
+        private readonly OwnerReviewRepository _reviewRepository = new OwnerReviewRepository();
         public List<Reservation> GetReservationsByGuestId(int guestId)
         {
             return _reservationRepository.GetAll().Where(r => r.GuestId == guestId).ToList();
@@ -38,7 +39,7 @@ namespace BookingApp.Service.GuestService
             reservation.CanChangeDates = false;
             _reservationRepository.Update(reservation);
         }
-        public bool IsAvailable(Accommodation accommodation, DateTime startDate, int numberOfNights)
+        public bool IsAvailable(AccommodationDTOGuest accommodation, DateTime startDate, int numberOfNights)
         {
             var existingReservations = _reservationRepository.GetForAccommodation(accommodation.Id);
 
@@ -61,7 +62,7 @@ namespace BookingApp.Service.GuestService
             var searchStart = dto.StartDate;
             var searchEnd = dto.EndDate;
             int stayLength = dto.NumberOfNights;
-            if (stayLength < dto.Accommodation.MinReservationDays)
+            if (stayLength < dto.Accommodation.MinDays)
                 return availableDates;
 
             for (DateTime current = searchStart; current.AddDays(stayLength) <= searchEnd; current = current.AddDays(1))
@@ -71,6 +72,48 @@ namespace BookingApp.Service.GuestService
             }
 
             return availableDates;
+        }
+        public Dictionary<string, List<AccommodationReservationDTO>>
+        CategorizeReservationsByStatus(IEnumerable<Reservation> reservations, Dictionary<int, Accommodation> accommodations)
+        {
+            var categorized = new Dictionary<string, List<AccommodationReservationDTO>>
+            {
+                { "Past", new List<AccommodationReservationDTO>() },
+                { "Upcoming", new List<AccommodationReservationDTO>() },
+                { "Ongoing", new List<AccommodationReservationDTO>() }
+            };
+
+            foreach (var reservation in reservations)
+            {
+                if (!accommodations.TryGetValue(reservation.AccommodationId, out var accommodation))
+                    continue;
+
+                _accommodationService.LoadImages(accommodation);
+                var dto = AccommodationReservationDTO.From(reservation, accommodation);
+
+                var status = GetReservationStatus(reservation);
+                if (status != null)
+                {
+                    dto.Status = status;
+                    categorized[status].Add(dto);
+                }
+            }
+
+            return categorized;
+        }
+
+        private string? GetReservationStatus(Reservation reservation)
+        {
+            if (reservation.EndDate < DateTime.Now && _reviewRepository.GetByReservationId(reservation.Id) == null)
+                return (DateTime.Now - reservation.EndDate).TotalDays <= 5 ? "Past" : null;
+
+            if (reservation.StartDate > DateTime.Now)
+                return "Upcoming";
+
+            if(reservation.EndDate > DateTime.Now)
+                return "Ongoing";
+
+            return null;
         }
     }
 }
