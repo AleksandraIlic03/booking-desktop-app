@@ -164,14 +164,5 @@ namespace BookingApp.View
         }
         private void NextMonths_Click(object sender, RoutedEventArgs e) => VM.NextMonths();
         private void PrevMonths_Click(object sender, RoutedEventArgs e) => VM.PrevMonths();
-
-
-      
-
-
-
-
-
-       
     }
 }

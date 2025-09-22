@@ -519,10 +519,8 @@
                         <Button Content="📝 Ocenjivanje gostiju" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21" Click="NavigationButton_Click"   Tag="RateGuests"/>
                         <Button Content="📅 Zahtevi za pomeranje" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21" Click="NavigationButton_Click"  Tag="Requests"/>
                         <Button Content="💡 Predlozi" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21" Click="NavigationButton_Click" Tag="Suggestions"/>
-                        <Button Content="➕ Dodaj smeštaj" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21" Click="NavigationButton_Click"  Tag="Add"/>
                         <Button Content="🖊️ Forumi" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21"/>
                         <Button Content="🏨 Smeštaji" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21" Click="NavigationButton_Click"  Tag="Accommodation"/>
-                        <Button Content="📄 Izveštaj o ocenama" Style="{StaticResource SidebarMenuButtonStyle}"  Command="{Binding GeneratePdfReportCommand}" FontSize="21" Click="NavigationButton_Click"  Tag="GeneratePdf"/>
 
                         <TextBlock Text="⚙️ Pomoć" FontSize="21" FontWeight="Bold" Margin="0,10,0,15" Foreground="Black"/>
 

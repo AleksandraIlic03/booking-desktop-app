@@ -13,9 +13,6 @@ namespace BookingApp.ViewModels.OwnerViewModels
     {
         public event PropertyChangedEventHandler PropertyChanged;
 
-
-
-
         public Visibility IsFilterRangeOrSingleVisible =>
     (FilterOption == "Jedna" || FilterOption == "Opseg") ? Visibility.Visible : Visibility.Collapsed;
 
@@ -30,14 +27,12 @@ namespace BookingApp.ViewModels.OwnerViewModels
         public SeriesCollection SeriesCollection { get; set; }
         public string[] Labels { get; set; }
 
-        // --- Mesečni podaci ---
         public ObservableCollection<MonthStatistics> MonthlyStats { get; set; }
         public SeriesCollection SeriesCollectionMonthly { get; set; }
         public string[] MonthLabels { get; set; }
 
-        // --- NOVO: Interaktivni 5-godišnji prikaz ---
         private int startIndex = 0;
-        public List<string> AllLabels { get; set; } // sve godine
+        public List<string> AllLabels { get; set; }
         private List<string> _displayedLabels;
         public List<string> DisplayedLabels
         {
@@ -76,7 +71,7 @@ namespace BookingApp.ViewModels.OwnerViewModels
                 {
                     _selectedYear = value;
                     OnPropertyChanged(nameof(SelectedYear));
-                    UpdateMonthlyChartForYear(_selectedYear); // automatski update grafa
+                    UpdateMonthlyChartForYear(_selectedYear);
                 }
             }
         }
@@ -97,21 +92,10 @@ namespace BookingApp.ViewModels.OwnerViewModels
             set { _filteredMonthlyStats = value; OnPropertyChanged(nameof(FilteredMonthlyStats)); }
         }
 
-        // Pozovi ovu funkciju kada se promeni SelectedYear
         private void UpdateMonthlyStatsForYear(int year)
         {
-            // Za sada, uzimamo sve mesece (dummy)
             FilteredMonthlyStats = new ObservableCollection<MonthStatistics>(MonthlyStats);
         }
-
-
-
-
-
-
-
-
-
 
 
 
@@ -124,20 +108,17 @@ namespace BookingApp.ViewModels.OwnerViewModels
                 _selectedYearText = value;
                 OnPropertyChanged(nameof(SelectedYearText));
 
-                // Automatski filtriraj predloge
                 if (int.TryParse(value, out int year))
                 {
-                    SelectedYear = year; // vežeš za svoj SelectedYear property ako ga imaš
+                    SelectedYear = year; 
                 }
 
                 FilterAvailableYears(value);
             }
         }
 
-        // Originalna lista svih godina
         public List<int> AllYears { get; set; } = new List<int> { 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024 };
 
-        // Lista koja se binduje na ComboBox
         private ObservableCollection<int> _availableYears;
         public ObservableCollection<int> AvailableYears
         {
@@ -145,7 +126,7 @@ namespace BookingApp.ViewModels.OwnerViewModels
             set { _availableYears = value; OnPropertyChanged(nameof(AvailableYears)); }
         }
 
-        public ObservableCollection<int> SuggestedYears { get; set; } // filtrirane godine
+        public ObservableCollection<int> SuggestedYears { get; set; } 
         public void FilterAvailableYears(string text)
         {
             if (string.IsNullOrEmpty(text))
@@ -161,7 +142,6 @@ namespace BookingApp.ViewModels.OwnerViewModels
 
         private void UpdateMonthlyChartForYear(int year)
         {
-            // Za sada koristiš istu dummy listu MonthlyStats, u praksi bi filtrirao po godini
             var months = MonthlyStats;
 
             SeriesCollectionMonthly[0].Values = new ChartValues<int>(months.Select(m => m.Reservations));
@@ -172,7 +152,6 @@ namespace BookingApp.ViewModels.OwnerViewModels
             OnPropertyChanged(nameof(MonthLabels));
         }
 
-        // Opseg za filtriranje
         private int? _yearFrom;
         public int? YearFrom
         {
@@ -187,7 +166,6 @@ namespace BookingApp.ViewModels.OwnerViewModels
             set { _yearTo = value; OnPropertyChanged(nameof(YearTo)); UpdateFilteredStats(); }
         }
 
-        // Lista koja se binduje u UI
         private ObservableCollection<YearStatistics> _filteredStats;
         public ObservableCollection<YearStatistics> FilteredStats
         {
@@ -195,7 +173,6 @@ namespace BookingApp.ViewModels.OwnerViewModels
             set { _filteredStats = value; OnPropertyChanged(nameof(FilteredStats)); }
         }
 
-        // Opcija prikaza: "Sve", "Jedna", "Opseg"
         private string _filterOption;
         public string FilterOption
         {
@@ -241,14 +218,12 @@ namespace BookingApp.ViewModels.OwnerViewModels
         }
 
 
-        // Originalne vrednosti za SeriesCollection
         private List<int> reservationsAll;
         private List<int> cancellationsAll;
         private List<int> reschedulingsAll;
 
         public AccommodationStatisticsViewModel()
         {
-            // --- Godišnji podaci (mock) ---
             YearlyStats = new ObservableCollection<YearStatistics>
             {
                 new YearStatistics { Year=2017, Reservations=95, Cancellations=10, Reschedulings=8 },
@@ -288,7 +263,6 @@ namespace BookingApp.ViewModels.OwnerViewModels
             OnPropertyChanged(nameof(MonthLabels));
 
 
-            // prikaži samo prvih 5 meseci odmah
             UpdateDisplayedMonths();
             MonthLabels = MonthlyStats.Select(m => m.Month).ToArray();
             reservationsAll = YearlyStats.Select(y => y.Reservations).ToList();
@@ -306,7 +280,6 @@ namespace BookingApp.ViewModels.OwnerViewModels
 
             Labels = YearlyStats.Select(y => y.Year.ToString()).ToArray();
 
-            // --- Mesečni podaci (mock) ---
             MonthlyStats = new ObservableCollection<MonthStatistics>
             {
                 new MonthStatistics { Month="Jan", Reservations=10, Cancellations=1, Reschedulings=0 },
@@ -332,7 +305,6 @@ namespace BookingApp.ViewModels.OwnerViewModels
 
             MonthLabels = MonthlyStats.Select(m => m.Month).ToArray();
 
-            // --- Inicijalizacija za 5-godišnji prikaz ---
             AllLabels = YearlyStats.Select(y => y.Year.ToString()).ToList();
             UpdateDisplayedLabels();
         }
@@ -396,18 +368,16 @@ namespace BookingApp.ViewModels.OwnerViewModels
                 _selectedMonthText = value;
                 OnPropertyChanged(nameof(SelectedMonthText));
 
-                // automatski update grafa za selektovani mesec
+              
                 if (AvailableMonths.Contains(value))
                 {
                     UpdateMonthlyChartForSelectedMonth(value);
                 }
 
-                // filtriraj predloge
                 FilterAvailableMonths(value);
             }
         }
 
-        // Lista koja se binduje na ComboBox
         private ObservableCollection<string> _availableMonthsCollection;
         public ObservableCollection<string> AvailableMonthsCollection
         {
@@ -415,7 +385,6 @@ namespace BookingApp.ViewModels.OwnerViewModels
             set { _availableMonthsCollection = value; OnPropertyChanged(nameof(AvailableMonthsCollection)); }
         }
 
-        // Filter funkcija
         public void FilterAvailableMonths(string text)
         {
             if (string.IsNullOrEmpty(text))
@@ -429,7 +398,6 @@ namespace BookingApp.ViewModels.OwnerViewModels
             }
         }
 
-        // Update grafa za selektovani mesec
         private void UpdateMonthlyChartForSelectedMonth(string month)
         {
             var monthStat = MonthlyStats.FirstOrDefault(m => m.Month == month);
@@ -447,7 +415,7 @@ namespace BookingApp.ViewModels.OwnerViewModels
 
         public void NextMonths()
         {
-            if (startMonthIndex + 4 < MonthlyStats.Count) // pomeramo po 4 meseca
+            if (startMonthIndex + 4 < MonthlyStats.Count) 
             {
                 startMonthIndex += 4;
                 UpdateDisplayedMonths();

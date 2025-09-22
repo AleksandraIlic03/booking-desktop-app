@@ -23,6 +23,9 @@ namespace BookingApp.Service.OwnerService
         public void NavigateToOwnerView() =>
             _hostWindow.MainContent.Content = new OwnerView(_user, _hostWindow);
 
+        public void NavigateToForumView() =>
+           _hostWindow.MainContent.Content = new ForumView(_user, _hostWindow);
+
         public void NavigateToAccommodationView() =>
             _hostWindow.MainContent.Content = new AccommodationView(_user, _hostWindow);
 
