@@ -21,6 +21,7 @@ namespace BookingApp.ViewModels
             set { _replyPrefix = value; OnPropertyChanged(nameof(ReplyPrefix)); }
         }
 
+
         private bool _isSelected;
         public bool IsSelected
         {
@@ -47,15 +48,21 @@ namespace BookingApp.ViewModels
                 }
             }
         }
+        public ICommand SelectGuestCommentCommand { get; }
         public ForumPageViewModel()
         {
             GuestComments = new ObservableCollection<GuestComment>
             {
-                new GuestComment { GuestName = "Petar", CommentText = "Lokacija je super!" },
-                new GuestComment { GuestName = "Ana", CommentText = "Nije bilo higijenski." },
-                new GuestComment { GuestName = "Marko", CommentText = "Gosti nisu bili tu.", NotVisited = "Nije bio na lokaciji" }
+                new GuestComment { GuestName = "Petar", CommentText = "Lokacija je super, dolazimo opet!" },
+                new GuestComment { GuestName = "Ana", CommentText = "Sve pohvale za vlasnika." },
+                new GuestComment { GuestName = "Marko", CommentText = "Nije bilo higijenski.", NotVisited = "Nije bio na lokaciji" }
             };
 
+            SelectGuestCommentCommand = new RelayCommand(obj =>
+            {
+                if (obj is GuestComment comment)
+                    SelectGuestComment(comment);
+            });
 
 
             ReportCommentCommand = new RelayCommand(obj =>

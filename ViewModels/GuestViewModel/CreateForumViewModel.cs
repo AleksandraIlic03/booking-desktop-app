@@ -111,7 +111,7 @@ namespace BookingApp.ViewModels.GuestViewModel
 
         private void RaiseCanExecuteChanged()
         {
-            (OpenForumCommand as RelayCommand)?.RaiseCanExecuteChanged();
+          //  (OpenForumCommand as RelayCommand)?.RaiseCanExecuteChanged();
         }
         private void Submit()
         {
