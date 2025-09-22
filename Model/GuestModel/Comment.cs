@@ -12,6 +12,7 @@ namespace BookingApp.Model.GuestModel
         public int GuestId { get; set; }
         public string Text { get; set; }
         public DateTime CreatedAt { get; set; }
+        public bool IsMarked { get; set; } = false;
 
         public string[] ToCSV()
         {
@@ -22,6 +23,7 @@ namespace BookingApp.Model.GuestModel
                 GuestId.ToString(),
                 Text,
                 CreatedAt.ToString("yyyy-MM-dd"),
+                IsMarked.ToString()
             };
         }
 
@@ -32,6 +34,7 @@ namespace BookingApp.Model.GuestModel
             GuestId = int.Parse(values[2]);
             Text = values[3];
             CreatedAt = DateTime.Parse(values[4]);
+            IsMarked = bool.Parse(values[5]);
         }
     }
 }

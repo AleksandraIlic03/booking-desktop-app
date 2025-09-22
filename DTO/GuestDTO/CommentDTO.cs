@@ -18,6 +18,7 @@ namespace BookingApp.DTO.GuestDTO
         public int CretorId { get; set; }
         public string Text { get; set; }
         public DateTime CreatedAt { get; set; }
+        public bool IsMarked { get; set; }
 
         public Comment FromDTO()
         {
@@ -27,7 +28,8 @@ namespace BookingApp.DTO.GuestDTO
                 ForumId = this.ForumId,
                 GuestId = this.CretorId,
                 Text = this.Text,
-                CreatedAt = this.CreatedAt
+                CreatedAt = this.CreatedAt,
+                IsMarked = this.IsMarked
             };
         }
     }

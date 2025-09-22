@@ -271,9 +271,9 @@
                                 <StackPanel Grid.Column="1" Margin="0,0,15,0" VerticalAlignment="Top">
                                     <TextBlock FontSize="14" Margin="0,0,0,3">
                                 <Run Text="Stay period: "/>
-                                <Run Text="{Binding StartDate, StringFormat={}{0:dd MMM}}" FontWeight="Bold"/>
+                                <Run Text="{Binding StartDate, StringFormat={}{0:dd MMM}}" FontWeight="SemiBold"/>
                                 <Run Text=" - "/>
-                                <Run Text="{Binding EndDate, StringFormat={}{0:dd MMM}}" FontWeight="Bold"/>
+                                <Run Text="{Binding EndDate, StringFormat={}{0:dd MMM}}" FontWeight="SemiBold"/>
                                     </TextBlock>
                                     <TextBlock FontSize="13" Margin="0,0,0,2">
                                 <Run Text="Nights: "/>

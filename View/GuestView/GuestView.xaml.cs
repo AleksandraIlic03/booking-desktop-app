@@ -90,6 +90,12 @@ namespace BookingApp.View
                 }
             }
         }
+
+        
+        private void OpenForum_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationHelper.Navigate(this, host => new DisplayForumsView(_user, host));
+        }
         private void Refresh_Click(object sender, RoutedEventArgs e)
         {
             SearchParameters = new SearchParametersDTO();

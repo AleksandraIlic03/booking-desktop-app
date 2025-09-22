@@ -86,6 +86,10 @@ namespace BookingApp.View
                 }
             }
         }
+        private void OpenForum_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationHelper.Navigate(this, host => new DisplayForumsView(_user, host));
+        }
         private void ChangeSearch_Click(object sender, RoutedEventArgs e)
         {
             if (this.DataContext is DisplaySearchAccommodationViewModel viewModel)

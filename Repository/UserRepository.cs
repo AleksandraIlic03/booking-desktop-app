@@ -1,4 +1,6 @@
 ﻿using BookingApp.Model;
+using BookingApp.Model.OwnerModel;
+using BookingApp.Repository.OwnerRepository;
 using BookingApp.Serializer;
 using System.Collections.Generic;
 using System.Linq;
@@ -7,6 +9,7 @@ namespace BookingApp.Repository
 {
     public class UserRepository
     {
+        private ImageRepository _imageRepository = new ImageRepository();
         private const string FilePath = "../../../Resources/Data/users.csv";
 
         private readonly Serializer<User> _serializer;
@@ -44,5 +47,7 @@ namespace BookingApp.Repository
         {
             _serializer.ToCSV(FilePath, _users);
         }
+
+
     }
 }

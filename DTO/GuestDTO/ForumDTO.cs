@@ -5,20 +5,42 @@ using BookingApp.Repository;
 using OpenTK.Audio.OpenAL;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
 namespace BookingApp.DTO.GuestDTO
 {
-    public class ForumDTO
+    public class ForumDTO : INotifyPropertyChanged
     {
         public int Id { get; set; }
-        public LocationDTO Location { get; set; } = new LocationDTO();
+
+        private LocationDTO _location = new LocationDTO();
+        public LocationDTO Location
+        {
+            get => _location;
+            set
+            {
+                _location = value;
+                OnPropertyChanged(nameof(Location));
+            }
+        }
+
+        private string _comment;
+        public string Comment
+        {
+            get => _comment;
+            set
+            {
+                _comment = value;
+                OnPropertyChanged(nameof(Comment));
+            }
+        }
         public User Creator { get; set; }
         public int ReplyCount { get; set; }
         public bool IsClosed { get; set; } = false;
-        public string Comment { get; set; }
+        public bool IsMarked { get; set; } = false;
         public DateTime CreateAt { get; set; }
         public List<CommentDTO> Comments { get; set; } = new List<CommentDTO>();
 
@@ -34,7 +56,8 @@ namespace BookingApp.DTO.GuestDTO
                 Creator = _userRepository.GetById(forum.CreatorId),
                 CreateAt = DateTime.Now,
                 ReplyCount = replyCount,
-                IsClosed = forum.IsClosed
+                IsClosed = forum.IsClosed,
+                IsMarked = forum.IsMarked
             };
         }
 
@@ -48,7 +71,14 @@ namespace BookingApp.DTO.GuestDTO
                 IsClosed = this.IsClosed,
                 CreatedAt = this.CreateAt,
                 Comments = this.Comments.Select(comementDTO => comementDTO.FromDTO()).ToList(),
+                IsMarked = this.IsMarked
             };
+        }
+
+        public event PropertyChangedEventHandler PropertyChanged;
+        protected void OnPropertyChanged(string propertyName)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
 
     }

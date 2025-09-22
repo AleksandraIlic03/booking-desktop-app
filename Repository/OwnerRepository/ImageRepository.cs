@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using BookingApp.Model.OwnerModel;
+using BookingApp.Model.GuestModel;
 
 namespace BookingApp.Repository.OwnerRepository
 {
@@ -36,7 +37,10 @@ namespace BookingApp.Repository.OwnerRepository
             _serializer.ToCSV(FilePath, _images);
             return image;
         }
-
+        public Image GetById(int id)
+        {
+            return _images.FirstOrDefault(r => r.Id == id);
+        }
         private int NextId()
         {
             _images = _serializer.FromCSV(FilePath);

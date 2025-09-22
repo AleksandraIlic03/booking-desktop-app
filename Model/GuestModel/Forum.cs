@@ -13,6 +13,7 @@ namespace BookingApp.Model.GuestModel
         public bool IsClosed { get; set; } = false; 
         public DateTime CreatedAt { get; set; }
         public List<Comment> Comments { get; set; } = new List<Comment>();
+        public bool IsMarked { get; set; } = false;
 
         public string[] ToCSV()
         {
@@ -24,6 +25,7 @@ namespace BookingApp.Model.GuestModel
                 IsClosed.ToString(),
                 CreatedAt.ToString("yyyy-MM-dd"),
                 string.Join(",", Comments.Select(com => com.Id)),
+                IsMarked.ToString()
             };
         }
 
@@ -39,6 +41,7 @@ namespace BookingApp.Model.GuestModel
                 .Split(',', StringSplitOptions.RemoveEmptyEntries)
                 .Select(idStr => new Comment { Id = int.Parse(idStr) })
                 .ToList();
+            IsMarked = bool.Parse(values[6]);
         }
     }
 }

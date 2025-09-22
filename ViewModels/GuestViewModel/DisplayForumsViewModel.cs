@@ -17,20 +17,25 @@ using BookingApp.Service.OwnerService;
 using BookingApp.Model.GuestModel;
 using BookingApp.Model.OwnerModel;
 using System.Windows;
+using BookingApp.Utill.OwnerUtill;
+using BookingApp.Repository.OwnerRepository;
+using OxyPlot;
+using BookingApp.View;
 
 namespace BookingApp.ViewModels.GuestViewModel
 {
-    public class OpenForumViewModel : INotifyPropertyChanged
+    public class DisplayForumsViewModel : INotifyPropertyChanged
     {
         public ICommand CreateForumCommand { get; }
 
         private User _user;
         private readonly ForumRepository _forumRepository = new ForumRepository();
         private readonly CommentRepository _commentRepository = new CommentRepository();
-        private readonly UserRepository _userRepository = new UserRepository();
+        private readonly ImageRepository _imageRepository = new ImageRepository();
         private readonly LocationRepository _locationRepository = new LocationRepository();
+        private readonly ChartService _chartService = new ChartService();
         public ObservableCollection<ForumDTO> OpenForums { get; set; } = new ObservableCollection<ForumDTO>();
-        private readonly ObservableCollection<ForumDTO> _allForums = new ObservableCollection<ForumDTO>();
+        private readonly ObservableCollection<ForumDTO> AllForums = new ObservableCollection<ForumDTO>();
 
         private ForumDTO _newForum;
         public ForumDTO NewForum
@@ -40,19 +45,47 @@ namespace BookingApp.ViewModels.GuestViewModel
             {
                 _newForum = value;
                 OnPropertyChanged(nameof(NewForum));
+                if (_newForum != null)
+                    _newForum.PropertyChanged += (s, e) => RaiseCanExecuteChanged();
             }
         }
-        public ICommand OpenForumCommand => new RelayCommand<object>(_ => Submit());
+        private PlotModel _mostPopularForumPlot;
+        public PlotModel MostPopularForumPlot
+        {
+            get => _mostPopularForumPlot;
+            set
+            {
+                _mostPopularForumPlot = value;
+                OnPropertyChanged(nameof(MostPopularForumPlot));
+            }
+        }
+        private string _statusMessage;
+        public string StatusMessage
+        {
+            get => _statusMessage;
+            set
+            {
+                if (_statusMessage != value)
+                {
+                    _statusMessage = value;
+                    OnPropertyChanged(nameof(StatusMessage));
+                }
+            }
+        }
+        public Image ProfilePhoto;
+        public ICommand OpenForumCommand { get; }
         public ICommand AddCommentCommand => new RelayCommand<object>(_ => AddComment());
 
-        public OpenForumViewModel(User user)
+        public DisplayForumsViewModel(User user)
         {
             _user = user;
             NewForum = new ForumDTO();
             OpenForums = new ObservableCollection<ForumDTO>();
-            _allForums = new ObservableCollection<ForumDTO>();
+            AllForums = new ObservableCollection<ForumDTO>();
             NewForum = new ForumDTO();
             NewForum.Creator = user;
+            OpenForumCommand = new RelayCommand(_ => Submit(), _ => CanOpenForum());
+            MostPopularForumPlot = _chartService.LoadMostPopularForums();
 
             LoadForums();
         }
@@ -81,11 +114,22 @@ namespace BookingApp.ViewModels.GuestViewModel
             foreach (var forum in forums)
             {
                 var replyCount = comments.Count(c => c.ForumId == forum.Id);
-                OpenForums.Add(ForumDTO.FromModel(forum, replyCount));
-
+                var forumDTO = ForumDTO.FromModel(forum, replyCount);
+                forumDTO.Creator.ProfilePhoto = _imageRepository.GetById(forumDTO.Creator.ProfilePhoto.Id);
+                OpenForums.Add(forumDTO);
             }
         }
+        private bool CanOpenForum()
+        {
+            return !string.IsNullOrWhiteSpace(NewForum.Location.City)
+                && !string.IsNullOrWhiteSpace(NewForum.Location.Country)
+                && !string.IsNullOrWhiteSpace(NewForum.Comment);
+        }
 
+        private void RaiseCanExecuteChanged()
+        {
+            (OpenForumCommand as RelayCommand)?.RaiseCanExecuteChanged();
+        }
         private void Submit()
         {
             if (string.IsNullOrEmpty(NewForum.Location.City) || string.IsNullOrEmpty(NewForum.Comment))
@@ -104,28 +148,21 @@ namespace BookingApp.ViewModels.GuestViewModel
             }
             else
             {
-                // If it exists, use the existing one.
                 NewForum.Location = LocationDTO.FromModel(existingLocation);
             }
 
-
-            // Set the Location on the DTO BEFORE converting to a model
-
-            // Now, convert the DTO to a model. The correct Location.Id will be used.
             var forumToSave = NewForum.FromDTO();
-            forumToSave.CreatedAt = DateTime.Now; // Set creation date in the model
+            forumToSave.CreatedAt = DateTime.Now; 
 
-            // Save the forum first to get an ID for the comment
             _forumRepository.Add(forumToSave);
 
-            // Assign the newly created forum's ID to the DTO for the comment
             NewForum.Id = forumToSave.Id;
             forumToSave.Comments.Add(AddComment());
             _forumRepository.Update(forumToSave);
 
 
-            MessageBox.Show("Forum created successfully!");
-            // You may also want to refresh the view or clear the form
+            StatusMessage = "Forum created successfully ✔";
+
             // ResetForm();
         }
 
