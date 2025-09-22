@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Controls;
 using BookingApp.ViewModels;
+using System.Windows.Input;
 using System.Windows.Media;
 
 namespace BookingApp.View
@@ -68,6 +69,29 @@ namespace BookingApp.View
 
           
         }
+
+
+
+        private void GuestCommentGrid_MouseDown(object sender, MouseButtonEventArgs e)
+        {
+            if (sender is Grid grid && grid.DataContext is GuestComment comment)
+            {
+                var vm = DataContext as ForumPageViewModel;
+                vm?.SelectGuestComment(comment);
+            }
+        }
+
+        private void OwnerCommentGrid_MouseDown(object sender, MouseButtonEventArgs e)
+        {
+            if (sender is Grid grid && grid.DataContext is OwnerComment comment)
+            {
+                var vm = DataContext as ForumPageViewModel;
+                vm?.SelectOwnerComment(comment);
+            }
+        }
+
+    
+
 
         private void CommentTextBox_GotFocus(object sender, System.Windows.RoutedEventArgs e)
         {

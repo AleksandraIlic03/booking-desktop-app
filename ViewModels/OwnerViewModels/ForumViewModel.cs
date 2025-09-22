@@ -77,7 +77,7 @@ namespace BookingApp.ViewModels
         {
             if (parameter is ForumPostItemViewModel post)
             {
-                MessageBox.Show($"Otvaranje foruma: {post.Location}");
+              
             }
         }
     }

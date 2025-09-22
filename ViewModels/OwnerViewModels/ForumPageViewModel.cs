@@ -1,5 +1,4 @@
-﻿using BookingApp.Model;
-using BookingApp.Utill; 
+﻿using BookingApp.Utill;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Windows.Input;
@@ -12,137 +11,237 @@ namespace BookingApp.ViewModels
         public ObservableCollection<OwnerComment> OwnerComments { get; set; }
         public ICommand ReportCommentCommand { get; set; }
         public ICommand PostCommentCommand { get; set; }
+        public ICommand SelectCommentCommand { get; set; }
 
+        private GuestComment _selectedComment;
+        private string _replyPrefix;
+        public string ReplyPrefix
+        {
+            get => _replyPrefix;
+            set { _replyPrefix = value; OnPropertyChanged(nameof(ReplyPrefix)); }
+        }
+
+        private bool _isSelected;
+        public bool IsSelected
+        {
+            get => _isSelected;
+            set { _isSelected = value; OnPropertyChanged(nameof(IsSelected)); }
+        }
+
+        private GuestComment _selectedGuestComment;
+        public GuestComment SelectedGuestComment
+        {
+            get => _selectedGuestComment;
+            set { _selectedGuestComment = value; OnPropertyChanged(nameof(SelectedGuestComment)); }
+        }
+        private string _newCommentText = "Unesite komentar";
+        public string NewCommentText
+        {
+            get => _newCommentText;
+            set
+            {
+                if (_newCommentText != value)
+                {
+                    _newCommentText = value;
+                    OnPropertyChanged(nameof(NewCommentText));
+                }
+            }
+        }
         public ForumPageViewModel()
         {
             GuestComments = new ObservableCollection<GuestComment>
             {
-                new GuestComment { GuestName = "Petar", CommentText = "Lokacija je super!", ReportCount = 0, NotVisited = "" },
-                new GuestComment { GuestName = "Ana", CommentText = "Nije bilo higijenski.", ReportCount = 2, NotVisited = "" },
-                new GuestComment { GuestName = "Marko", CommentText = "Gosti nisu bili tu.", ReportCount = 0, NotVisited = "Nije bio na lokaciji" }
+                new GuestComment { GuestName = "Petar", CommentText = "Lokacija je super!" },
+                new GuestComment { GuestName = "Ana", CommentText = "Nije bilo higijenski." },
+                new GuestComment { GuestName = "Marko", CommentText = "Gosti nisu bili tu.", NotVisited = "Nije bio na lokaciji" }
             };
+
+
+
+            ReportCommentCommand = new RelayCommand(obj =>
+            {
+                if (obj is GuestComment comment)
+                {
+                    if (!comment.CanReport)
+                    {
+                        System.Windows.MessageBox.Show(
+                            "Korisnik je bio na lokaciji ili ste već prijavili ovaj komentar.",
+                            "Prijava onemogućena",
+                            System.Windows.MessageBoxButton.OK,
+                            System.Windows.MessageBoxImage.Warning);
+                        return;
+                    }
+
+                    comment.ReportCount++;
+                    comment.HasReported = true;
+
+                    System.Windows.MessageBox.Show(
+                        "Uspešno ste prijavili korisnika.",
+                        "Prijava",
+                        System.Windows.MessageBoxButton.OK,
+                        System.Windows.MessageBoxImage.Information);
+                }
+            });
+
+
 
             OwnerComments = new ObservableCollection<OwnerComment>
             {
-                new OwnerComment { OwnerName = "Vlasnik1", CommentText = "Hvala na komentaru!" },
-                new OwnerComment { OwnerName = "Vlasnik2", CommentText = "Radimo na poboljšanju." }
+              
             };
 
             ReportCommentCommand = new RelayCommand(obj =>
             {
                 if (obj is GuestComment comment)
                 {
-                    comment.ReportCount++;
+                    comment.ReportCount++; 
+                    comment.HasReported = true;
+                }
+            });
+            SelectCommentCommand = new RelayCommand(obj =>
+            {
+                if (obj is GuestComment comment)
+                {
+                    _selectedComment = comment;
+                    foreach (var c in GuestComments)
+                        c.IsSelected = false;
+
+                    comment.IsSelected = true;
+                    ReplyPrefix = $"Odgovor korisniku {comment.GuestName}: ";
                 }
             });
 
             PostCommentCommand = new RelayCommand(obj =>
             {
-                string text = obj as string;
-                if (!string.IsNullOrEmpty(text) && text != "Unesite komentar")
+                string text = NewCommentText;
+
+                if (!string.IsNullOrWhiteSpace(text) && text != "Unesite komentar")
                 {
                     OwnerComments.Add(new OwnerComment
                     {
-                        OwnerName = "Trenutni korisnik",
+                        OwnerName = "Vanja",
+                        RepliedToGuestName = SelectedGuestComment?.GuestName ?? "",
                         CommentText = text
                     });
+
+                  
+                    NewCommentText = "Unesite komentar";
                 }
             });
+
+
         }
+
+
+
+        public void SelectGuestComment(GuestComment comment)
+        {
+            foreach (var c in GuestComments)
+                c.IsSelected = false;
+
+            comment.IsSelected = true;
+            _selectedComment = comment;
+
+            SelectedGuestComment = comment;
+
+            ReplyPrefix = $"Odgovor korisniku {comment.GuestName}: ";
+        }
+
+        public void SelectOwnerComment(OwnerComment comment)
+        {
+            foreach (var c in OwnerComments) c.IsSelected = false;
+            comment.IsSelected = true;
+        }
+
+
+
+
+
 
         public event PropertyChangedEventHandler PropertyChanged;
-
-        protected virtual void OnPropertyChanged(string propertyName)
-        {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
-        }
+        protected void OnPropertyChanged(string propertyName) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
     }
 
     public class GuestComment : INotifyPropertyChanged
     {
-        private string _guestName;
-        private string _commentText;
+        public string GuestName { get; set; }
+        public string CommentText { get; set; }
+
         private int _reportCount;
-        private string _notVisited;
-
-        public string GuestName
-        {
-            get => _guestName;
-            set
-            {
-                _guestName = value;
-                OnPropertyChanged(nameof(GuestName));
-            }
-        }
-
-        public string CommentText
-        {
-            get => _commentText;
-            set
-            {
-                _commentText = value;
-                OnPropertyChanged(nameof(CommentText));
-            }
-        }
-
         public int ReportCount
         {
             get => _reportCount;
             set
             {
-                _reportCount = value;
-                OnPropertyChanged(nameof(ReportCount));
+                if (_reportCount != value)
+                {
+                    _reportCount = value;
+                    OnPropertyChanged(nameof(ReportCount));
+                }
             }
         }
 
+        private string _notVisited;
         public string NotVisited
         {
             get => _notVisited;
             set
             {
-                _notVisited = value;
-                OnPropertyChanged(nameof(NotVisited));
+                if (_notVisited != value)
+                {
+                    _notVisited = value;
+                    OnPropertyChanged(nameof(NotVisited));
+                    OnPropertyChanged(nameof(CanReport));
+                }
             }
         }
 
-        public event PropertyChangedEventHandler PropertyChanged;
+        public bool CanReport => !HasReported && NotVisited == "Nije bio na lokaciji";
 
-        protected virtual void OnPropertyChanged(string propertyName)
+        private bool _hasReported;
+        public bool HasReported
         {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+            get => _hasReported;
+            set
+            {
+                if (_hasReported != value)
+                {
+                    _hasReported = value;
+                    OnPropertyChanged(nameof(HasReported));
+                    OnPropertyChanged(nameof(CanReport));
+                }
+            }
         }
+
+        private bool _isSelected;
+        public bool IsSelected
+        {
+            get => _isSelected;
+            set { _isSelected = value; OnPropertyChanged(nameof(IsSelected)); }
+        }
+
+        public event PropertyChangedEventHandler PropertyChanged;
+        protected void OnPropertyChanged(string prop) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(prop));
     }
 
     public class OwnerComment : INotifyPropertyChanged
     {
-        private string _ownerName;
-        private string _commentText;
+        public string OwnerName { get; set; } 
+        public string CommentText { get; set; }
+        public string RepliedToGuestName { get; set; } 
 
-        public string OwnerName
-        {
-            get => _ownerName;
-            set
-            {
-                _ownerName = value;
-                OnPropertyChanged(nameof(OwnerName));
-            }
-        }
+        public string DisplayText => $"Odgovorila si: {OwnerName}\n{RepliedToGuestName}\n{CommentText}";
 
-        public string CommentText
+        private bool _isSelected;
+        public bool IsSelected
         {
-            get => _commentText;
-            set
-            {
-                _commentText = value;
-                OnPropertyChanged(nameof(CommentText));
-            }
+            get => _isSelected;
+            set { _isSelected = value; OnPropertyChanged(nameof(IsSelected)); }
         }
 
         public event PropertyChangedEventHandler PropertyChanged;
-
-        protected virtual void OnPropertyChanged(string propertyName)
-        {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
-        }
+        protected void OnPropertyChanged(string prop) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(prop));
     }
+
+
 }

@@ -106,7 +106,6 @@ namespace BookingApp.View
             if (DataContext is ForumViewModel vm)
             {
                 string text = SearchBox.Text;
-                // Ako je placeholder, filtriraj sve
                 if (text == "Unesite lokaciju")
                     text = "";
                 vm.FilterByLocation(text);

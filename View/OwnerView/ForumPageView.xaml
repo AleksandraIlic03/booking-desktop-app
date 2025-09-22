@@ -10,6 +10,12 @@
 
     <UserControl.Resources>
 
+
+        <util:BoolToColorConverter x:Key="BoolToColorConverter"
+                         TrueBrush="#D0EFFF"
+                         FalseBrush="White"/>
+
+
         <!-- StringToVisibilityConverter -->
         <util:StringToVisibilityConverter x:Key="StringToVisibilityConverter"/>
 
@@ -135,6 +141,13 @@
                 </Setter.Value>
             </Setter>
         </Style>
+
+
+
+
+
+
+
     </UserControl.Resources>
 
     <Grid Background="White">
@@ -165,7 +178,7 @@
                 </Button>
 
                 <TextBlock x:Name="DateTextBlock"
-                           Text="Forum"
+                           Text="💬 Forum - Novi Sad"
                            Foreground="White" FontWeight="Bold" FontSize="16"
                            VerticalAlignment="Center" HorizontalAlignment="Center"
                            Grid.Column="1"/>
@@ -241,171 +254,186 @@
             </Grid>
         </Border>
 
-        <!-- GLAVNO SADRŽAJ FORUMA -->
-        <ScrollViewer Margin="20,80,20,80" VerticalScrollBarVisibility="Hidden">
-            <StackPanel>
-                <TextBlock Text="Forum - Novi Sad" 
-                          FontWeight="Bold" 
-                          FontSize="24" 
-                          Margin="0,0,0,20"
-                          HorizontalAlignment="Center"/>
 
-                <!-- Guest Comments Section -->
-                <TextBlock Text="💬 Komentari gostiju" 
-                          FontWeight="Bold" 
-                          FontSize="20" 
-                          Margin="0,10,0,10"/>
 
-                <ItemsControl ItemsSource="{Binding GuestComments}">
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate>
-                            <Border Background="#F8F9FA" 
-                                   CornerRadius="10" 
-                                   Padding="15" 
-                                   Margin="0,5,0,10"
-                                   BorderBrush="#E9ECEF"
-                                   BorderThickness="1">
-                                <Grid>
-                                    <Grid.RowDefinitions>
-                                        <RowDefinition Height="Auto"/>
-                                        <RowDefinition Height="Auto"/>
-                                        <RowDefinition Height="Auto"/>
-                                    </Grid.RowDefinitions>
+        <Grid Margin="20,80,20,20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <!-- Scrollable komentari -->
+                <RowDefinition Height="Auto"/>
+                <!-- Fiksni input -->
+            </Grid.RowDefinitions>
 
-                                    <StackPanel Orientation="Horizontal" Grid.Row="0">
-                                        <TextBlock Text="👤" FontSize="16" Margin="0,0,5,0"/>
-                                        <TextBlock Text="{Binding GuestName}" 
-                                                  FontWeight="Bold" 
-                                                  FontSize="16"
-                                                  Foreground="#495057"/>
+            <!-- GLAVNO SADRŽAJ FORUMA (Scrollable) -->
+            <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Hidden">
+                <StackPanel>
+
+                    <!-- Guest Comments -->
+                    <ItemsControl ItemsSource="{Binding GuestComments}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="{Binding IsSelected, Converter={StaticResource BoolToColorConverter}}" 
+                                CornerRadius="10" 
+                                Padding="15" 
+                                Margin="0,5,50,10"
+                                BorderBrush="#E9ECEF"
+                                BorderThickness="1">
+                                    <Grid MouseDown="GuestCommentGrid_MouseDown">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+
+                                        <StackPanel Orientation="Horizontal" Grid.Row="0">
+                                            <TextBlock Text="👤" FontSize="16" Margin="0,0,5,0"/>
+                                            <TextBlock Text="{Binding GuestName}" 
+                                               FontWeight="Bold" 
+                                               FontSize="16"
+                                               Foreground="#495057"/>
+                                        </StackPanel>
+
+                                        <TextBlock Text="{Binding CommentText}" 
+                                           TextWrapping="Wrap" 
+                                           Margin="0,8,0,8"
+                                           FontSize="14"
+                                           Grid.Row="1"/>
+
+                                        <StackPanel Orientation="Horizontal" Grid.Row="2">
+                                            <Button Content="⚠️ Prijavi"
+                                        Style="{StaticResource ActionButtonSmall}"
+                                        Command="{Binding DataContext.ReportCommentCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                        CommandParameter="{Binding}"
+                                        IsEnabled="{Binding CanReport}"
+                                        Margin="0,0,10,0"/>
+
+                                            <TextBlock Text="{Binding ReportCount, StringFormat='Prijave: {0}'}" 
+                                               VerticalAlignment="Center"
+                                               FontSize="12"
+                                               Foreground="#6C757D"
+                                               Margin="10,0,0,0"/>
+
+                                            <TextBlock Text="{Binding NotVisited}" 
+                                               VerticalAlignment="Center"
+                                               FontSize="12"
+                                               Foreground="#DC3545"
+                                               FontWeight="Bold"
+                                               Margin="10,0,0,0"
+                                               Visibility="{Binding NotVisited, Converter={StaticResource StringToVisibilityConverter}}"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <!-- Owner Comments -->
+                    <ItemsControl ItemsSource="{Binding OwnerComments}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="{Binding IsSelected, Converter={StaticResource BoolToColorConverter}}" 
+                    CornerRadius="10" 
+                    Padding="15" 
+                    Margin="50,5,0,10"
+                    BorderBrush="#C3E6C3"
+                    BorderThickness="1">
+                                    <StackPanel>
+
+                                        <!-- Prvi red: kome si odgovorila -->
+                                        <TextBlock FontWeight="Bold"
+                               Foreground="#495057"
+                               FontSize="14"
+                               Text="{Binding RepliedToGuestName, StringFormat='Odgovor koriniku: {0}'}"
+                               Margin="0,0,0,5"
+                               Visibility="{Binding RepliedToGuestName,
+                                                    Converter={StaticResource StringToVisibilityConverter}}"/>
+
+                                        <!-- Drugi red: ikonica + ime vlasnika -->
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="🏠" FontSize="16" Margin="0,0,5,0"/>
+                                            <TextBlock Text="{Binding OwnerName}"
+                                   FontWeight="Bold"
+                                   FontSize="16"
+                                   Foreground="#2D5016"/>
+                                        </StackPanel>
+
+                                        <!-- Treći red: komentar vlasnika -->
+                                        <TextBlock Text="{Binding CommentText}"
+                               TextWrapping="Wrap"
+                               Margin="0,5,0,0"
+                               FontSize="14"/>
                                     </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
 
-                                    <TextBlock Text="{Binding CommentText}" 
-                                              TextWrapping="Wrap" 
-                                              Margin="0,8,0,8"
-                                              FontSize="14"
-                                              Grid.Row="1"/>
 
-                                    <StackPanel Orientation="Horizontal" Grid.Row="2">
-                                        <Button Content="⚠️ Prijavi" 
-                                               Style="{StaticResource ActionButtonSmall}"
-                                               Command="{Binding DataContext.ReportCommentCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
-                                               CommandParameter="{Binding}"
-                                               Margin="0,0,10,0"/>
 
-                                        <TextBlock Text="{Binding ReportCount, StringFormat='Prijave: {0}'}" 
-                                                  VerticalAlignment="Center"
-                                                  FontSize="12"
-                                                  Foreground="#6C757D"
-                                                  Margin="10,0,0,0"/>
 
-                                        <TextBlock Text="{Binding NotVisited}" 
-                                                  VerticalAlignment="Center"
-                                                  FontSize="12"
-                                                  Foreground="#DC3545"
-                                                  FontWeight="Bold"
-                                                  Margin="10,0,0,0"
-                                                  Visibility="{Binding NotVisited, Converter={StaticResource StringToVisibilityConverter}}"/>
-                                    </StackPanel>
-                                </Grid>
-                            </Border>
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
 
-                <!-- Owner Comments Section -->
-                <TextBlock Text="🏠 Komentari vlasnika" 
-                          FontWeight="Bold" 
-                          FontSize="20" 
-                          Margin="0,30,0,10"/>
+                </StackPanel>
+            </ScrollViewer>
 
-                <ItemsControl ItemsSource="{Binding OwnerComments}">
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate>
-                            <Border Background="#E8F5E8" 
-                                   CornerRadius="10" 
-                                   Padding="15" 
-                                   Margin="0,5,0,10"
-                                   BorderBrush="#C3E6C3"
-                                   BorderThickness="1">
-                                <Grid>
-                                    <Grid.RowDefinitions>
-                                        <RowDefinition Height="Auto"/>
-                                        <RowDefinition Height="Auto"/>
-                                    </Grid.RowDefinitions>
+            <!-- Comment Input Section (Fiksirano dole) -->
+            <Border Grid.Row="1" Background="#F2F2F2" 
+            CornerRadius="10" 
+            Padding="15" 
+            Margin="-10,10,-10,50"
+            BorderBrush="#E9ECEF"
+            BorderThickness="1">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
 
-                                    <StackPanel Orientation="Horizontal" Grid.Row="0">
-                                        <TextBlock Text="🏠" FontSize="16" Margin="0,0,5,0"/>
-                                        <TextBlock Text="{Binding OwnerName}" 
-                                                  FontWeight="Bold" 
-                                                  FontSize="16"
-                                                  Foreground="#2D5016"/>
-                                    </StackPanel>
+                    <TextBlock Text="✍️ Dodajte komentar" 
+                       FontWeight="Bold" 
+                       FontSize="16" 
+                       Margin="0,0,0,10"/>
 
-                                    <TextBlock Text="{Binding CommentText}" 
-                                              TextWrapping="Wrap" 
-                                              Margin="0,8,0,0"
-                                              FontSize="14"
-                                              Grid.Row="1"/>
-                                </Grid>
-                            </Border>
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
+                    <Grid Grid.Row="1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
 
-                <!-- Comment Input Section -->
-                <Border Background="#F8F9FA" 
-                       CornerRadius="10" 
-                       Padding="15" 
-                       Margin="0,20,0,0"
-                       BorderBrush="#E9ECEF"
-                       BorderThickness="1">
-                    <Grid>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                        </Grid.RowDefinitions>
+                        <TextBox x:Name="CommentTextBox"
+         Grid.Column="0"
+         Text="{Binding NewCommentText, UpdateSourceTrigger=PropertyChanged}"
+         Foreground="Gray"
+         Background="White"
+         BorderThickness="1"
+         BorderBrush="#CED4DA"
+         Padding="10"
+         VerticalContentAlignment="Center"
+         GotFocus="CommentTextBox_GotFocus"
+         LostFocus="CommentTextBox_LostFocus"/>
 
-                        <TextBlock Text="✍️ Dodajte komentar" 
-                                  FontWeight="Bold" 
-                                  FontSize="16" 
-                                  Margin="0,0,0,10"/>
 
-                        <Grid Grid.Row="1">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="Auto"/>
-                            </Grid.ColumnDefinitions>
+                        <Button Grid.Column="1"
+                        Content="➤"
+                        FontSize="20"
+                        Background="#659BB9"
+                        Foreground="White"
+                        BorderBrush="Transparent"
+                        Margin="10,0,0,0"
+                        Padding="15,5"
+                        VerticalAlignment="Stretch"
+                        Cursor="Hand"
+                        Command="{Binding PostCommentCommand}"/>
 
-                            <TextBox x:Name="CommentTextBox"
-                                    Grid.Column="0"
-                                    Text="Unesite komentar"
-                                    Foreground="Gray"
-                                    Background="White"
-                                    BorderThickness="1"
-                                    BorderBrush="#CED4DA"
-                                    Padding="10"
-                                    VerticalContentAlignment="Center"
-                                    GotFocus="CommentTextBox_GotFocus"
-                                    LostFocus="CommentTextBox_LostFocus"/>
-
-                            <Button Grid.Column="1"
-                                   Content="➤"
-                                   FontSize="20"
-                                   Background="#659BB9"
-                                   Foreground="White"
-                                   BorderBrush="Transparent"
-                                   Margin="10,0,0,0"
-                                   Padding="15,5"
-                                   VerticalAlignment="Stretch"
-                                   Cursor="Hand"
-                                   Command="{Binding PostCommentCommand}"
-                                   CommandParameter="{Binding ElementName=CommentTextBox, Path=Text}"/>
-                        </Grid>
                     </Grid>
-                </Border>
-            </StackPanel>
-        </ScrollViewer>
+                </Grid>
+            </Border>
+        </Grid>
+
+
+
+
+
+
 
         <!-- Sidebar -->
         <Border x:Name="SidebarMenu"
