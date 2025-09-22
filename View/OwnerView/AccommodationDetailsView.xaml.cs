@@ -1,6 +1,8 @@
 ﻿using BookingApp.DTO;
 using BookingApp.Model;
 using BookingApp.Repository.OwnerRepository;
+using BookingApp.DTO;
+using BookingApp.DTO.OwnerDTO;
 using System;
 using System.Windows;
 using System.Windows.Controls;
@@ -47,7 +49,7 @@ namespace BookingApp.View
 
         private void NavigateButton_Click(object sender, RoutedEventArgs e)
         {
-            // Vrati se na listu smeštaja
+           
             _hostWindow.MainContent.Content = new AccommodationView(_user, _hostWindow);
         }
 
@@ -81,6 +83,14 @@ namespace BookingApp.View
                 MessageBox.Show($"Greška prilikom brisanja: {ex.Message}", "Greška", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
+
+        private void Statistika_Click(object sender, RoutedEventArgs e)
+        {
+            _hostWindow.MainContent.Content = new AccommodationStatisticsView(_user, _hostWindow);
+        }
+
+
+
 
     }
 }

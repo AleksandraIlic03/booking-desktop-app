@@ -338,7 +338,7 @@
 
                             <Button Width="160" Height="45" Cursor="Hand" ToolTip="Prikaži statistiku smeštaja"
             Margin="0,100,10,0" Background="#4DA6FF" BorderThickness="0"
-            Focusable="False" IsTabStop="False">
+            Focusable="False" IsTabStop="False" Click="Statistika_Click">
 
                                 <Grid ClipToBounds="True">
                                     <!-- Svetleći prsten unutar dugmeta -->

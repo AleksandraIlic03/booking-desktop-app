@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 3|Sea View|Herceg Novi|Crna Gora|Koliba|8|3|5|3|False|4.8
 4|Mountain Escape|Zlatibor|Srbija|Koliba|6|2|4|4|True|4.7
 11|Island Paradise|Hvar|Hrvatska|Kuća|12|5|7|11|False|4.9
@@ -18,3 +19,10 @@
 18|City Center Apartment|Podgorica|Crna Gora|Apartman|2|1|2|18|False|4
 5|Old Town Flat|Novi Sad|Srbija|Apartman|4|1|2|5|False|4.3
 2|Central Apartment|Beograd|Srbija|Apartman|3|1|2|2|False|4
+=======
+5|SeaView|Budva|Crna Gora|Apartman|2|2|2|1|True|5
+2|Lux|Novi Sad|Srbija|Koliba|1|1|1|1|True|5
+3|Lipa|Beograd|Srbija|Apartman|4|4|2|1|False|5
+1|Nika|Novi Sad|Srbija|Apartman|3|3|1|1|True|2
+4|Sunrise|Kopaonik|Srbija|Koliba|5|2|3|1|False|5
+>>>>>>> feat/dodavanje-statistike

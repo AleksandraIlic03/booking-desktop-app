@@ -1,0 +1,583 @@
+﻿<UserControl x:Class="BookingApp.View.ForumPageView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+            xmlns:util="clr-namespace:BookingApp.Utill"
+             xmlns:fa="clr-namespace:FontAwesome.WPF;assembly=FontAwesome.WPF"
+             mc:Ignorable="d" 
+             d:DesignHeight="750" d:DesignWidth="430">
+
+    <UserControl.Resources>
+
+
+        <util:BoolToColorConverter x:Key="BoolToColorConverter"
+                         TrueBrush="#D0EFFF"
+                         FalseBrush="White"/>
+
+
+        <!-- StringToVisibilityConverter -->
+        <util:StringToVisibilityConverter x:Key="StringToVisibilityConverter"/>
+
+        <Style x:Key="MinimalButtonStyle" TargetType="Button">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Foreground" Value="White"/>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Foreground" Value="White"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <DropShadowEffect x:Key="DropShadowEffect" BlurRadius="12" ShadowDepth="3" Opacity="0.3" Color="#444"/>
+
+        <Style x:Key="ActionButtonStyle" TargetType="Button">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="Margin" Value="10,0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Foreground" Value="#F4C6B8"/>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Foreground" Value="#C7988D"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="ActionButtonSmall" TargetType="Button">
+            <Setter Property="Background" Value="#659BB9"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Padding" Value="5,3"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="5">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#558DA8"/>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Background" Value="#4A7591"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="SidebarMenuTextStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#444"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Margin" Value="0,4,0,4"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Foreground" Value="#444"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="SidebarMenuButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#444"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Padding" Value="10 8"/>
+            <Setter Property="Margin" Value="0 4"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="8" Padding="5">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" >
+                                <TextBlock Text="{TemplateBinding Content}" />
+                            </StackPanel>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="white"/>
+                                <Setter Property="Foreground" Value="#E89CAE"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#E89CAE"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+
+
+
+
+
+
+    </UserControl.Resources>
+
+    <Grid Background="White">
+        <!-- Header -->
+        <Border Height="60" VerticalAlignment="Top">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                    <GradientStop Color="#659BB9" Offset="0"/>
+                    <GradientStop Color="#659BB9" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.Background>
+            <Grid Margin="15,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <Button Click="NavigateButton_Click"
+                        Style="{StaticResource MinimalButtonStyle}"
+                        Margin="10,0,0,0"
+                        VerticalAlignment="Center"
+                        ToolTip="Nazad"
+                        FontSize="20"
+                        Grid.Column="0" Tag="Home" >
+                    <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE72B;" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Button>
+
+                <TextBlock x:Name="DateTextBlock"
+                           Text="💬 Forum - Novi Sad"
+                           Foreground="White" FontWeight="Bold" FontSize="16"
+                           VerticalAlignment="Center" HorizontalAlignment="Center"
+                           Grid.Column="1"/>
+
+                <Grid>
+                    <Button x:Name="NotificationButton"
+                            Width="44" Height="40"
+                            Margin="-330,0"
+                            Click="NotificationButton_Click"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            Cursor="Hand"
+                            ToolTip="Obaveštenja">
+                        <Grid>
+                            <fa:ImageAwesome Icon="Bell" Width="24" Height="24" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+
+                            <Border x:Name="NotificationBadge"
+                                    Background="#E89CAE"
+                                    Width="18" Height="18"
+                                    CornerRadius="9"
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Top"
+                                    Margin="0,-4,-4,0"
+                                    Visibility="Collapsed">
+                                <TextBlock x:Name="NotificationCountText"
+                                           Text="0"
+                                           Foreground="White"
+                                           FontSize="10"
+                                           FontWeight="Bold"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"/>
+                            </Border>
+                        </Grid>
+                    </Button>
+                </Grid>
+
+                <Button Grid.Column="3"
+                        Content="✕"
+                        Foreground="White" Background="Transparent" BorderBrush="Transparent"
+                        FontWeight="Bold" FontSize="18"
+                        VerticalAlignment="Center" Margin="0,0,10,0"
+                        Cursor="Hand"
+                        ToolTip="Izlaz iz aplikacije"
+                        Click="NavigateButton_Click" HorizontalAlignment="Right" Width="15" Tag="Exit">
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="Foreground" Value="White"/>
+                            <Setter Property="Background" Value="Transparent"/>
+                            <Setter Property="BorderBrush" Value="Transparent"/>
+                            <Setter Property="FontWeight" Value="Bold"/>
+                            <Setter Property="FontSize" Value="18"/>
+                            <Setter Property="Cursor" Value="Hand"/>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="Button">
+                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Foreground" Value="#FFBB86FC"/>
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter Property="Foreground" Value="#B36A89"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+            </Grid>
+        </Border>
+
+
+
+        <Grid Margin="20,80,20,20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <!-- Scrollable komentari -->
+                <RowDefinition Height="Auto"/>
+                <!-- Fiksni input -->
+            </Grid.RowDefinitions>
+
+            <!-- GLAVNO SADRŽAJ FORUMA (Scrollable) -->
+            <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Hidden">
+                <StackPanel>
+
+                    <!-- Guest Comments -->
+                    <ItemsControl ItemsSource="{Binding GuestComments}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="{Binding IsSelected, Converter={StaticResource BoolToColorConverter}}" 
+                                CornerRadius="10" 
+                                Padding="15" 
+                                Margin="0,5,50,10"
+                                BorderBrush="#E9ECEF"
+                                BorderThickness="1">
+                                    <Grid MouseDown="GuestCommentGrid_MouseDown">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+
+                                        <StackPanel Orientation="Horizontal" Grid.Row="0">
+                                            <TextBlock Text="👤" FontSize="16" Margin="0,0,5,0"/>
+                                            <TextBlock Text="{Binding GuestName}" 
+                                               FontWeight="Bold" 
+                                               FontSize="16"
+                                               Foreground="#495057"/>
+                                        </StackPanel>
+
+                                        <TextBlock Text="{Binding CommentText}" 
+                                           TextWrapping="Wrap" 
+                                           Margin="0,8,0,8"
+                                           FontSize="14"
+                                           Grid.Row="1"/>
+
+                                        <StackPanel Orientation="Horizontal" Grid.Row="2">
+                                            <Button Content="⚠️ Prijavi"
+                                        Style="{StaticResource ActionButtonSmall}"
+                                        Command="{Binding DataContext.ReportCommentCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                        CommandParameter="{Binding}"
+                                        IsEnabled="{Binding CanReport}"
+                                        Margin="0,0,10,0"/>
+
+                                            <TextBlock Text="{Binding ReportCount, StringFormat='Prijave: {0}'}" 
+                                               VerticalAlignment="Center"
+                                               FontSize="12"
+                                               Foreground="#6C757D"
+                                               Margin="10,0,0,0"/>
+
+                                            <TextBlock Text="{Binding NotVisited}" 
+                                               VerticalAlignment="Center"
+                                               FontSize="12"
+                                               Foreground="#DC3545"
+                                               FontWeight="Bold"
+                                               Margin="10,0,0,0"
+                                               Visibility="{Binding NotVisited, Converter={StaticResource StringToVisibilityConverter}}"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <!-- Owner Comments -->
+                    <ItemsControl ItemsSource="{Binding OwnerComments}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="{Binding IsSelected, Converter={StaticResource BoolToColorConverter}}" 
+                    CornerRadius="10" 
+                    Padding="15" 
+                    Margin="50,5,0,10"
+                    BorderBrush="#C3E6C3"
+                    BorderThickness="1">
+                                    <StackPanel>
+
+                                        <!-- Prvi red: kome si odgovorila -->
+                                        <TextBlock FontWeight="Bold"
+                               Foreground="#495057"
+                               FontSize="14"
+                               Text="{Binding RepliedToGuestName, StringFormat='Odgovor koriniku: {0}'}"
+                               Margin="0,0,0,5"
+                               Visibility="{Binding RepliedToGuestName,
+                                                    Converter={StaticResource StringToVisibilityConverter}}"/>
+
+                                        <!-- Drugi red: ikonica + ime vlasnika -->
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="🏠" FontSize="16" Margin="0,0,5,0"/>
+                                            <TextBlock Text="{Binding OwnerName}"
+                                   FontWeight="Bold"
+                                   FontSize="16"
+                                   Foreground="#2D5016"/>
+                                        </StackPanel>
+
+                                        <!-- Treći red: komentar vlasnika -->
+                                        <TextBlock Text="{Binding CommentText}"
+                               TextWrapping="Wrap"
+                               Margin="0,5,0,0"
+                               FontSize="14"/>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+
+
+
+
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- Comment Input Section (Fiksirano dole) -->
+            <Border Grid.Row="1" Background="#F2F2F2" 
+            CornerRadius="10" 
+            Padding="15" 
+            Margin="-10,10,-10,50"
+            BorderBrush="#E9ECEF"
+            BorderThickness="1">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="✍️ Dodajte komentar" 
+                       FontWeight="Bold" 
+                       FontSize="16" 
+                       Margin="0,0,0,10"/>
+
+                    <Grid Grid.Row="1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBox x:Name="CommentTextBox"
+         Grid.Column="0"
+         Text="{Binding NewCommentText, UpdateSourceTrigger=PropertyChanged}"
+         Foreground="Gray"
+         Background="White"
+         BorderThickness="1"
+         BorderBrush="#CED4DA"
+         Padding="10"
+         VerticalContentAlignment="Center"
+         GotFocus="CommentTextBox_GotFocus"
+         LostFocus="CommentTextBox_LostFocus"/>
+
+
+                        <Button Grid.Column="1"
+                        Content="➤"
+                        FontSize="20"
+                        Background="#659BB9"
+                        Foreground="White"
+                        BorderBrush="Transparent"
+                        Margin="10,0,0,0"
+                        Padding="15,5"
+                        VerticalAlignment="Stretch"
+                        Cursor="Hand"
+                        Command="{Binding PostCommentCommand}"/>
+
+                    </Grid>
+                </Grid>
+            </Border>
+        </Grid>
+
+
+
+
+
+
+
+        <!-- Sidebar -->
+        <Border x:Name="SidebarMenu"
+                Background="White"
+                Width="280"
+                VerticalAlignment="Stretch"
+                HorizontalAlignment="Left"
+                Visibility="Visible"
+                Effect="{StaticResource DropShadowEffect}">
+            <Border.RenderTransform>
+                <TranslateTransform X="-280"/>
+            </Border.RenderTransform>
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <Grid Margin="10" Grid.Row="0" VerticalAlignment="Center">
+                    <Button Content="✕"
+                            FontSize="25"
+                            Width="50" Height="50"
+                            Click="CloseSidebar_Click"
+                            Background="Transparent"
+                            BorderBrush="Transparent"
+                            Foreground="#E89CAE"
+                            FontWeight="Bold"
+                            Cursor="Hand"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"/>
+                </Grid>
+
+                <StackPanel x:Name="SidebarPanel" Grid.Row="1" Margin="10,0,0,0" VerticalAlignment="Top">
+                    <TextBlock Grid.Row="1" Text="🔽 Navigacija" FontSize="21" FontWeight="Bold" Margin="0,10,0,10" Foreground="Black"/>
+                    <ItemsControl>
+                        <ItemsControl.Resources>
+                            <Style TargetType="Button" x:Key="SidebarMenuButtonStyle">
+                                <Setter Property="Background" Value="Transparent"/>
+                                <Setter Property="Foreground" Value="#444"/>
+                                <Setter Property="HorizontalContentAlignment" Value="Left"/>
+                                <Setter Property="Padding" Value="10 8"/>
+                                <Setter Property="Margin" Value="0 4"/>
+                                <Setter Property="FontSize" Value="16"/>
+                                <Setter Property="Cursor" Value="Hand"/>
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="8" Padding="5">
+                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" >
+                                                    <TextBlock Text="{TemplateBinding Content}" />
+                                                </StackPanel>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="border" Property="Background" Value="white"/>
+                                                    <Setter Property="Foreground" Value="#E89CAE"/>
+                                                </Trigger>
+                                                <Trigger Property="IsPressed" Value="True">
+                                                    <Setter TargetName="border" Property="Background" Value="#E89CAE"/>
+                                                    <Setter Property="Foreground" Value="White"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </ItemsControl.Resources>
+
+                        <Button Content="📝 Ocenjivanje gostiju" Style="{StaticResource SidebarMenuButtonStyle}"  FontSize="21" Click="NavigateButton_Click"  Tag="RateGuests"/>
+                        <Button Content="📅 Zahtevi za pomeranje" Style="{StaticResource SidebarMenuButtonStyle}"  FontSize="21" Click="NavigateButton_Click"  Tag="Requests"/>
+                        <Button Content="💡 Predlozi" Style="{StaticResource SidebarMenuButtonStyle}"  FontSize="21"  Click="NavigateButton_Click" Tag="Suggestions"/>
+                        <Button Content="🖊️ Forumi" Style="{StaticResource SidebarMenuButtonStyle}"  FontSize="21"  Tag="Forum"  Click="NavigateButton_Click"/>
+                        <Button Content="🏨 Smeštaji" Style="{StaticResource SidebarMenuButtonStyle}"  FontSize="21" Click="NavigateButton_Click"  Tag="AccommodationView"/>
+                        <TextBlock Text="⚙️ Pomoć" FontSize="21" FontWeight="Bold" Margin="0,10,0,15" Foreground="Black"/>
+
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,10,0,0">
+                            <TextBlock Text="❓ Prikaz pomoći:"
+                                       VerticalAlignment="Center"
+                                       FontSize="21"
+                                       Margin="5,0,-60,10"
+                                       Style="{StaticResource SidebarMenuTextStyle}"/>
+                            <CheckBox x:Name="TooltipSwitch"
+                                      IsChecked="{Binding IsTooltipsEnabled, Mode=TwoWay}"
+                                      Content="Prikaži tooltipe"
+                                      Width="200" Height="35"
+                                      Cursor="Hand"
+                                      FontWeight="SemiBold"
+                                      HorizontalAlignment="Left">
+                                <CheckBox.Template>
+                                    <ControlTemplate TargetType="CheckBox">
+                                        <Grid Width="60" Height="30">
+                                            <Border x:Name="SwitchBackground" CornerRadius="15" Background="#DDD"/>
+                                            <TextBlock x:Name="TextOff" Text="OFF" Foreground="Gray" FontWeight="Bold" FontSize="14"
+                                                       VerticalAlignment="Center" HorizontalAlignment="Left" Margin="30,0,0,0" />
+                                            <TextBlock x:Name="TextOn" Text="ON" Foreground="White" FontWeight="Bold" FontSize="14"
+                                                       VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,30,0" Visibility="Collapsed"/>
+                                            <Ellipse x:Name="SwitchKnob" Width="26" Height="26" Fill="White" Margin="2" HorizontalAlignment="Left"/>
+                                        </Grid>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsChecked" Value="True">
+                                                <Setter TargetName="SwitchBackground" Property="Background" Value="#E89CAE"/>
+                                                <Setter TargetName="SwitchKnob" Property="HorizontalAlignment" Value="Right"/>
+                                                <Setter TargetName="TextOff" Property="Visibility" Value="Collapsed"/>
+                                                <Setter TargetName="TextOn" Property="Visibility" Value="Visible"/>
+                                            </Trigger>
+                                            <Trigger Property="IsChecked" Value="False">
+                                                <Setter TargetName="SwitchBackground" Property="Background" Value="#DDD"/>
+                                                <Setter TargetName="SwitchKnob" Property="HorizontalAlignment" Value="Left"/>
+                                                <Setter TargetName="TextOff" Property="Visibility" Value="Visible"/>
+                                                <Setter TargetName="TextOn" Property="Visibility" Value="Collapsed"/>
+                                            </Trigger>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="SwitchBackground" Property="Background" Value="#E89CAE"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </CheckBox.Template>
+                            </CheckBox>
+                        </StackPanel>
+
+                        <Button Content="📖 Vodič kroz aplikaciju"
+                                Click="NavigateButton_Click" FontSize="21"
+                                Style="{StaticResource SidebarMenuButtonStyle}"
+                                Tag="Help" Margin="0,0,0,15"/>
+                    </ItemsControl>
+
+                    <Button Content="🚪 Odjava" FontSize="21"
+                            Style="{StaticResource SidebarMenuButtonStyle}"
+                            Click="NavigateButton_Click"
+                            VerticalAlignment="Bottom"
+                            Margin="0,30,0,10" Tag="Logout"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Bottom Navigation -->
+        <Border Background="#659BB9" Height="60" VerticalAlignment="Bottom" Effect="{StaticResource DropShadowEffect}">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Button x:Name="MenuButton" Content="☰ Meni" Click="MenuButton_Click" Style="{StaticResource ActionButtonStyle}"  Margin="10"/>
+                <Button x:Name="HomeButton" Content="🏠 Početna" Click="NavigateButton_Click" Style="{StaticResource ActionButtonStyle}"  Tag="Home" Margin="10"/>
+                <Button x:Name="AccommodationButton" Content="🏨 Smestaj" Click="NavigateButton_Click" Style="{StaticResource ActionButtonStyle}"  Tag="AccommodationView"  Margin="10"/>
+                <Button Content="🖊️ Forumi"  Tag="Forum" Click="NavigateButton_Click" Style="{StaticResource ActionButtonStyle}" Margin="10"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

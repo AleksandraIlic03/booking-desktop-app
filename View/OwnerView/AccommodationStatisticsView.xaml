@@ -1,0 +1,906 @@
+﻿<UserControl x:Class="BookingApp.View.AccommodationStatisticsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:fa="clr-namespace:FontAwesome.WPF;assembly=FontAwesome.WPF"
+             xmlns:lvc="clr-namespace:LiveCharts.Wpf;assembly=LiveCharts.Wpf"
+        xmlns:local="clr-namespace:BookingApp.Utill"
+             mc:Ignorable="d" 
+             d:DesignHeight="750" d:DesignWidth="430">
+
+    <UserControl.Resources>
+
+        <Style x:Key="MinimalButtonStyle" TargetType="Button">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Foreground" Value="White"/>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Foreground" Value="White"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+
+
+        <DropShadowEffect x:Key="DropShadowEffect" BlurRadius="12" ShadowDepth="3" Opacity="0.3" Color="#444"/>
+
+        <Style x:Key="ActionButtonStyle" TargetType="Button">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="Margin" Value="10,0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Foreground" Value="#F4C6B8"/>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Foreground" Value="#C7988D"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="SidebarMenuTextStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#444"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Margin" Value="0,4,0,4"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Foreground" Value="#444"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="SidebarMenuButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#444"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Padding" Value="10 8"/>
+            <Setter Property="Margin" Value="0 4"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="8" Padding="5">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" >
+                                <TextBlock Text="{TemplateBinding Content}" />
+                            </StackPanel>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="white"/>
+                                <Setter Property="Foreground" Value="#E89CAE"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#E89CAE"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+
+        <Style x:Key="NoHighlightButton" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="OverridesDefaultStyle" Value="True"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <ContentPresenter HorizontalAlignment="Center"
+                                      VerticalAlignment="Center"/>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+
+        <Style x:Key="NoHoverTabButtonWithBorder" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#E89CAE"/>
+            <Setter Property="FontWeight" Value="Normal"/>
+            <Setter Property="BorderBrush" Value="#E89CAE"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="4">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#F2F2F2"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+
+        <Style x:Key="NoHoverTabButton" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="Black"/>
+            <Setter Property="FontWeight" Value="Normal"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Arrow"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+
+        <local:FilterOptionToVisibilityConverter x:Key="FilterOptionToVisibilityConverter"/>
+
+
+        <Style x:Key="DetailButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#F4C6B8"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#F4C6B8"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="5"/>
+        </Style>
+
+        <DropShadowEffect x:Key="SoftShadowEffect" 
+                  ShadowDepth="2" 
+                  Direction="270" 
+                  Color="#CCCCCC" 
+                  Opacity="0.5" 
+                  BlurRadius="5"/>
+
+
+
+
+
+        <Style TargetType="ComboBox" x:Key="ModernComboBoxStyle">
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#E0E0E0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="10,0,0,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBox">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Border x:Name="Border"
+                            Grid.ColumnSpan="2"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="10"/>
+
+                            <ContentPresenter Grid.Column="0"
+                                      IsHitTestVisible="False"
+                                      Margin="{TemplateBinding Padding}"
+                                      HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                      VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                      Content="{TemplateBinding SelectionBoxItem}"
+                                      ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"/>
+
+                            <ToggleButton Grid.Column="1"
+                                  Style="{DynamicResource ComboBoxToggleButtonStyle}"
+                                  IsChecked="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                                  Focusable="False">
+                                <Path x:Name="Arrow"
+                              Data="M0,0 L4,4 L8,0"
+                              Stroke="#444"
+                              StrokeThickness="2"
+                              HorizontalAlignment="Center"
+                              VerticalAlignment="Center"/>
+                            </ToggleButton>
+
+                            <Popup x:Name="Popup"
+                           AllowsTransparency="True"
+                           IsOpen="{TemplateBinding IsDropDownOpen}"
+                           Placement="Bottom"
+                           PopupAnimation="Slide"
+                           StaysOpen="False">
+                                <Border x:Name="DropDownBorder"
+                                MinWidth="{TemplateBinding ActualWidth}"
+                                MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                                Background="White"
+                                BorderBrush="#E0E0E0"
+                                BorderThickness="1"
+                                CornerRadius="8"
+                                Effect="{StaticResource DropShadowEffect}">
+                                    <ScrollViewer Margin="4,6">
+                                        <StackPanel IsItemsHost="True"
+                                            KeyboardNavigation.DirectionalNavigation="Contained"/>
+                                    </ScrollViewer>
+                                </Border>
+                            </Popup>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="HasItems" Value="False">
+                                <Setter Property="Visibility" Value="Collapsed" TargetName="DropDownBorder"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="ComboBoxToggleButtonStyle" TargetType="ToggleButton">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <Border x:Name="ToggleButtonBorder" Background="Transparent" Padding="10">
+                            <ContentPresenter/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+
+
+
+
+    </UserControl.Resources>
+
+    <Grid Background="#FFF8F0 ">
+        
+        
+        <Border Height="60" VerticalAlignment="Top">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                    <GradientStop Color="#659BB9" Offset="0"/>
+                    <GradientStop Color="#659BB9" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.Background>
+            <Grid Margin="15,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <Button Click="NavigateButton_Click"
+                        Style="{StaticResource MinimalButtonStyle}"
+                        Margin="10,0,0,0"
+                        VerticalAlignment="Center"
+                        ToolTip="Nazad"
+                        FontSize="20"
+                        Grid.Column="0" Tag="AccommodationView" >
+                    <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE72B;" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Button>
+
+                <TextBlock x:Name="DateTextBlock"
+                           Text="Statistika"
+                           Foreground="White" FontWeight="Bold" FontSize="16"
+                           VerticalAlignment="Center" HorizontalAlignment="Center"
+                           Grid.Column="1"/>
+
+                <Grid>
+                    <Button x:Name="NotificationButton"
+                            Width="44" Height="40"
+                            Margin="-330,0"
+                            Click="NotificationButton_Click"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            Cursor="Hand"
+                            ToolTip="Obaveštenja">
+                        <Grid>
+                            <fa:ImageAwesome Icon="Bell" Width="24" Height="24" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+
+                            <Border x:Name="NotificationBadge"
+                                    Background="#E89CAE"
+                                    Width="18" Height="18"
+                                    CornerRadius="9"
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Top"
+                                    Margin="0,-4,-4,0"
+                                    Visibility="Collapsed">
+                                <TextBlock x:Name="NotificationCountText"
+                                           Text="0"
+                                           Foreground="White"
+                                           FontSize="10"
+                                           FontWeight="Bold"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"/>
+                            </Border>
+                        </Grid>
+                    </Button>
+                </Grid>
+
+                <Button Grid.Column="3"
+                        Content="✕"
+                        Foreground="White" Background="Transparent" BorderBrush="Transparent"
+                        FontWeight="Bold" FontSize="18"
+                        VerticalAlignment="Center" Margin="0,0,10,0"
+                        Cursor="Hand"
+                        ToolTip="Izlaz iz aplikacije"
+                        Click="NavigateButton_Click" HorizontalAlignment="Right" Width="15" Tag="Exit">
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="Foreground" Value="White"/>
+                            <Setter Property="Background" Value="Transparent"/>
+                            <Setter Property="BorderBrush" Value="Transparent"/>
+                            <Setter Property="FontWeight" Value="Bold"/>
+                            <Setter Property="FontSize" Value="18"/>
+                            <Setter Property="Cursor" Value="Hand"/>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="Button">
+                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Foreground" Value="#FFBB86FC"/>
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter Property="Foreground" Value="#B36A89"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+            </Grid>
+        </Border>
+
+
+
+        <!-- SEGMENT KONTROLA (Tabovi) -->
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,10">
+            <Button x:Name="YearlyStatsTabButton"
+            Content="Godišnja statistika"
+            Width="200"
+            Height="40"
+                    FontSize="20"
+            Margin="5,-570,0,0"
+            Click="YearlyStatsTabButton_Click"
+            Style="{StaticResource NoHoverTabButtonWithBorder}"
+            Background="#E89CAE"
+            Foreground="White"
+            FontWeight="Bold" />
+
+            <Button x:Name="MonthlyStatsTabButton"
+            Content="Mesečna statistika"
+            Width="200"
+            Height="40"
+             FontSize="20"
+            Margin="5,-570,0,0"
+            Click="MonthlyStatsTabButton_Click"
+            Style="{StaticResource NoHoverTabButtonWithBorder}"
+           Background="#E89CAE"
+           Foreground="White"
+           FontWeight="Bold" />
+         </StackPanel>
+
+
+        <Grid Margin="10,120,10,0">
+
+
+            <Border x:Name="YearlyStatsContent" Background="Transparent" Visibility="Visible">
+                <ScrollViewer VerticalScrollBarVisibility="Hidden" HorizontalScrollBarVisibility="Disabled" Padding="10" Margin="-20,0,-20,0">
+                    <StackPanel Orientation="Vertical" Margin="10,10,10,10">
+
+                        <!-- Info Box -->
+                        <Border Background="#659BB9" CornerRadius="8" Padding="10" Margin="10,0,10,10"
+            BorderBrush="#F4C6B8" BorderThickness="1" Effect="{StaticResource DropShadowEffect}">
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                <TextBlock Text="ℹ️" FontSize="18" Margin="5,0,5,0" Foreground="White"/>
+                                <TextBlock Text="Najviše zauzet period: 2023."
+                       FontSize="18" FontWeight="Bold"
+                       Foreground="White"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Filter Section -->
+                        <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="0,0,0,20">
+                            <TextBlock Text="Filter po godini:" HorizontalAlignment="Center" Margin="0,0,0,10"
+                   FontWeight="SemiBold" FontSize="18"/>
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Filter Option -->
+                                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="-5,0,5,0">
+                                    <TextBlock Text="Opcija:" VerticalAlignment="Center" Margin="0,0,5,0" FontSize="18"/>
+                                    <ComboBox Width="80" Height="30" 
+                                      SelectedValue="{Binding FilterOption, UpdateSourceTrigger=PropertyChanged}"
+                                     Style="{StaticResource ModernComboBoxStyle}"
+                                      SelectedValuePath="Content">
+                                        <ComboBoxItem Content="Sve"/>
+                                        <ComboBoxItem Content="Jedna"/>
+                                        <ComboBoxItem Content="Opseg"/>
+                                    </ComboBox>
+                                </StackPanel>
+
+                                <!-- Year From -->
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,15,0"
+                        Visibility="{Binding FilterOption, Converter={StaticResource FilterOptionToVisibilityConverter}, ConverterParameter=YearFrom}">
+                                    <TextBlock Text="Godina:"  FontSize="17" VerticalAlignment="Center" Margin="0,0,5,0" Foreground="#666666"/>
+                                    <Border Background="White" CornerRadius="5" Padding="5"
+                        BorderBrush="#CCCCCC" BorderThickness="1"
+                        Effect="{StaticResource SoftShadowEffect}">
+                                        <TextBox Width="60" Text="{Binding YearFrom, UpdateSourceTrigger=PropertyChanged}"
+                             Background="Transparent" BorderThickness="0"
+                             PreviewTextInput="NumberValidationTextBox"/>
+                                    </Border>
+                                </StackPanel>
+
+                                <!-- Year To -->
+                                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center"
+                        Visibility="{Binding FilterOption, Converter={StaticResource FilterOptionToVisibilityConverter}, ConverterParameter=YearTo}">
+                                    <TextBlock Text="Do:"  FontSize="17" VerticalAlignment="Center" Margin="0,0,5,0" Foreground="#666666"/>
+                                    <Border Background="White" CornerRadius="5" Padding="5"
+                        BorderBrush="#CCCCCC" BorderThickness="1"
+                        Effect="{StaticResource SoftShadowEffect}">
+                                        <TextBox Width="60" Text="{Binding YearTo, UpdateSourceTrigger=PropertyChanged}"
+                             Background="Transparent" BorderThickness="0"
+                             PreviewTextInput="NumberValidationTextBox"/>
+                                    </Border>
+                                </StackPanel>
+                            </Grid>
+                        </StackPanel>
+
+                        <!-- Chart Navigation -->
+                        <Grid Height="200" Margin="0,0,0,20">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="50"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="50"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Button Grid.Column="0" Content="&#x276E;" FontSize="30" Width="50" Height="50"
+                Click="PrevYears_Click" Foreground="DodgerBlue"
+                Style="{StaticResource NoHighlightButton}" Margin="-50,0,0,0"/>
+
+                            <Border Grid.Column="1" Background="#FFF9F9F9" CornerRadius="8" Padding="10" Margin="-40,0,-30,0">
+                                <lvc:CartesianChart x:Name="YearlyChart" Series="{Binding SeriesCollection}">
+                                    <lvc:CartesianChart.AxisX>
+                                        <lvc:Axis Title="Godine" Labels="{Binding DisplayedLabels}" />
+                                    </lvc:CartesianChart.AxisX>
+                                    <lvc:CartesianChart.AxisY>
+                                        <lvc:Axis Title="Broj" />
+                                    </lvc:CartesianChart.AxisY>
+                                </lvc:CartesianChart>
+                            </Border>
+
+                            <Button Grid.Column="2" Content="&#x276F;" FontSize="30" Width="50" Height="50"
+                Click="NextYears_Click" Foreground="DodgerBlue"
+                Style="{StaticResource NoHighlightButton}" Margin="10,0,0,0"/>
+                        </Grid>
+
+                        <!-- Stats Items -->
+                        <ItemsControl ItemsSource="{Binding FilteredStats}" Margin="0,0,0,50">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="#FFFFFF" CornerRadius="8" Padding="10" Margin="10,26,10,0" Effect="{StaticResource DropShadowEffect}">
+                                        <StackPanel>
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Grid.Column="0"
+                                       Text="{Binding Year}"
+                                       FontWeight="Bold" FontSize="20"  Foreground="#333333" VerticalAlignment="Center"/>
+                                                <Button Grid.Column="1"
+                                    Content="Detalji"
+                                    Width="50"  Height="30" Style="{StaticResource DetailButtonStyle}" />
+                                            </Grid>
+
+                                            <Grid Margin="0,8,0,0">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                </Grid.ColumnDefinitions>
+
+                                                <!-- Reservations -->
+                                                <Border Grid.Column="0" Background="#E8F5E9" CornerRadius="4" Padding="4" Margin="1">
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="Auto"/>
+                                                            <ColumnDefinition Width="*"/>
+                                                        </Grid.ColumnDefinitions>
+                                                        <TextBlock Grid.Column="0" Text="📅" FontSize="16" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,0,0,0"/>
+                                                        <StackPanel Grid.Column="1" Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,1,15,0">
+                                                            <TextBlock Text="{Binding Reservations}" FontWeight="Bold" FontSize="25" Foreground="#3CB371" HorizontalAlignment="Center"/>
+                                                            <TextBlock Text="Rezervacije" FontSize="15" Foreground="Gray" HorizontalAlignment="Right"/>
+                                                        </StackPanel>
+                                                    </Grid>
+                                                </Border>
+
+                                                <!-- Cancellations -->
+                                                <Border Grid.Column="1" Background="#FFEBEE" CornerRadius="4" Padding="4" Margin="1">
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="Auto"/>
+                                                            <ColumnDefinition Width="*"/>
+                                                        </Grid.ColumnDefinitions>
+                                                        <TextBlock Grid.Column="0" Text="❌" FontSize="16" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,0,0,0"/>
+                                                        <StackPanel Grid.Column="1" Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,1,10,0">
+                                                            <TextBlock Text="{Binding Cancellations}" FontWeight="Bold" FontSize="25" Foreground="#FF6347" HorizontalAlignment="Center"/>
+                                                            <TextBlock Text="Otkazivanja" FontSize="15" Foreground="Gray" HorizontalAlignment="Right" />
+                                                        </StackPanel>
+                                                    </Grid>
+                                                </Border>
+
+                                                <!-- Reschedulings -->
+                                                <Border Grid.Column="2" Background="#E3F2FD" CornerRadius="4" Padding="4" Margin="1">
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="Auto"/>
+                                                            <ColumnDefinition Width="*"/>
+                                                        </Grid.ColumnDefinitions>
+                                                        <TextBlock Grid.Column="0" Text="➡️" FontSize="16" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,0,0,0"/>
+                                                        <StackPanel Grid.Column="1" Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,1,15,0">
+                                                            <TextBlock Text="{Binding Reschedulings}" FontWeight="Bold" FontSize="25" Foreground="#4169E1" HorizontalAlignment="Center"/>
+                                                            <TextBlock Text="Pomeranja" FontSize="15" Foreground="Gray" HorizontalAlignment="Right"/>
+                                                        </StackPanel>
+                                                    </Grid>
+                                                </Border>
+
+                                            </Grid>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                    </StackPanel>
+
+                </ScrollViewer>
+            </Border>
+
+            
+            
+            
+         
+            <!-- Mesečna statistika -->
+            <Border x:Name="MonthlyStatsContent" Background="#F9F9F9" CornerRadius="8" Padding="10" Visibility="Collapsed">
+                <ScrollViewer VerticalScrollBarVisibility="Hidden" HorizontalScrollBarVisibility="Disabled" Padding="10" Margin="-20,0,-20,0">
+                    <StackPanel Orientation="Vertical" Margin="10,10,0,10">
+
+                        <!-- Info Box -->
+                        <Border Background="#659BB9" CornerRadius="8" Padding="10" Margin="00,-10,10,10"
+                    BorderBrush="#F4C6B8" BorderThickness="1" Effect="{StaticResource DropShadowEffect}">
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                <TextBlock Text="ℹ️" FontSize="18" Margin="5,0,5,0" Foreground="White"/>
+                                <TextBlock Text="Najviše zauzet period: Avgust" 
+                               FontSize="18" FontWeight="Bold"
+                               Foreground="White"/>
+                            </StackPanel>
+                        </Border>
+
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="10,0,0,10">
+                            <TextBlock Text="Izaberite godinu:" 
+                               VerticalAlignment="Center" 
+                               FontSize="16" 
+                               Margin="60,0,10,0"/>
+                            <ComboBox x:Name="YearComboBox"
+                          Width="100"
+                          Height="30"
+                          IsEditable="True"
+                          ItemsSource="{Binding AvailableYears}"
+                          Text="{Binding SelectedYear, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                         />
+                        </StackPanel>
+
+
+                        <!-- Chart Navigation -->
+                        <Grid Height="200" Margin="0,0,0,20">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="50"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="50"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Button Grid.Column="0" Content="&#x276E;" FontSize="30" Width="50" Height="50"
+                        Click="PrevMonths_Click" Foreground="DodgerBlue"
+                        Style="{StaticResource NoHighlightButton}" Margin="-50,0,0,0"/>
+
+                            <Border Grid.Column="1" Background="#FFF9F9F9" CornerRadius="8" Padding="10" Margin="-40,0,-30,0">
+                                <lvc:CartesianChart Series="{Binding SeriesCollectionMonthly}">
+                                    <lvc:CartesianChart.AxisX>
+                                        <lvc:Axis Title="Meseci" Labels="{Binding MonthLabels}" />
+                                    </lvc:CartesianChart.AxisX>
+                                    <lvc:CartesianChart.AxisY>
+                                        <lvc:Axis Title="Broj" />
+                                    </lvc:CartesianChart.AxisY>
+                                </lvc:CartesianChart>
+                            </Border>
+
+                            <Button Grid.Column="2" Content="&#x276F;" FontSize="30" Width="50" Height="50"
+                        Click="NextMonths_Click" Foreground="DodgerBlue"
+                        Style="{StaticResource NoHighlightButton}" Margin="10,0,0,0"/>
+                        </Grid>
+
+                        <!-- Stats Items po mesecima -->
+                        <ItemsControl ItemsSource="{Binding MonthlyStats}" Margin="0,0,0,50">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="#FFFFFF" CornerRadius="8" Padding="10" Margin="10,26,10,0" Effect="{StaticResource DropShadowEffect}">
+                                        <StackPanel>
+                                            <!-- Naziv meseca, umesto godine -->
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Grid.Column="0"
+                                   Text="{Binding Month}"
+                                   FontWeight="Bold" FontSize="20"  Foreground="#333333" VerticalAlignment="Center"/>
+                                                <!-- Ako želiš dugme Detalji po mesecu -->
+                                             
+                                            </Grid>
+
+                                            <Grid Margin="0,8,0,0">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                </Grid.ColumnDefinitions>
+
+                                                <!-- Reservations -->
+                                                <Border Grid.Column="0" Background="#E8F5E9" CornerRadius="4" Padding="4" Margin="1">
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="Auto"/>
+                                                            <ColumnDefinition Width="*"/>
+                                                        </Grid.ColumnDefinitions>
+                                                        <TextBlock Grid.Column="0" Text="📅" FontSize="16" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                                                        <StackPanel Grid.Column="1" Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,1,10,0">
+                                                            <TextBlock Text="{Binding Reservations}" FontWeight="Bold" FontSize="25" Foreground="#3CB371" HorizontalAlignment="Center"/>
+                                                            <TextBlock Text="Rezervacije" FontSize="15" Foreground="Gray" HorizontalAlignment="Right"/>
+                                                        </StackPanel>
+                                                    </Grid>
+                                                </Border>
+
+                                                <!-- Cancellations -->
+                                                <Border Grid.Column="1" Background="#FFEBEE" CornerRadius="4" Padding="4" Margin="1">
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="Auto"/>
+                                                            <ColumnDefinition Width="*"/>
+                                                        </Grid.ColumnDefinitions>
+                                                        <TextBlock Grid.Column="0" Text="❌" FontSize="16" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                                                        <StackPanel Grid.Column="1" Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,1,8,0">
+                                                            <TextBlock Text="{Binding Cancellations}" FontWeight="Bold" FontSize="25" Foreground="#FF6347" HorizontalAlignment="Center"/>
+                                                            <TextBlock Text="Otkazivanja" FontSize="15" Foreground="Gray" HorizontalAlignment="Right"/>
+                                                        </StackPanel>
+                                                    </Grid>
+                                                </Border>
+
+                                                <!-- Reschedulings -->
+                                                <Border Grid.Column="2" Background="#E3F2FD" CornerRadius="4" Padding="4" Margin="1">
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="Auto"/>
+                                                            <ColumnDefinition Width="*"/>
+                                                        </Grid.ColumnDefinitions>
+                                                        <TextBlock Grid.Column="0" Text="➡️" FontSize="16" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                                                        <StackPanel Grid.Column="1" Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,1,15,0">
+                                                            <TextBlock Text="{Binding Reschedulings}" FontWeight="Bold" FontSize="25" Foreground="#4169E1" HorizontalAlignment="Center"/>
+                                                            <TextBlock Text="Pomeranja" FontSize="15" Foreground="Gray" HorizontalAlignment="Right"/>
+                                                        </StackPanel>
+                                                    </Grid>
+                                                </Border>
+                                            </Grid>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+
+
+        </Grid>
+
+
+        <Border x:Name="SidebarMenu"
+                Background="White"
+                Width="280"
+                VerticalAlignment="Stretch"
+                HorizontalAlignment="Left"
+                Visibility="Visible"
+                Effect="{StaticResource DropShadowEffect}">
+            <Border.RenderTransform>
+                <TranslateTransform X="-280"/>
+            </Border.RenderTransform>
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <Grid Margin="10" Grid.Row="0" VerticalAlignment="Center">
+                    <Button Content="✕"
+                            FontSize="25"
+                            Width="50" Height="50"
+                            Click="CloseSidebar_Click"
+                            Background="Transparent"
+                            BorderBrush="Transparent"
+                            Foreground="#E89CAE"
+                            FontWeight="Bold"
+                            Cursor="Hand"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"/>
+                </Grid>
+
+                <StackPanel x:Name="SidebarPanel" Grid.Row="1" Margin="10,-40,0,0" VerticalAlignment="Top">
+                    <TextBlock Grid.Row="1" Text="🔽 Navigacija" FontSize="21" FontWeight="Bold" Margin="0,10,0,10" Foreground="Black"/>
+                    <ItemsControl>
+                        <ItemsControl.Resources>
+                            <Style TargetType="Button" x:Key="SidebarMenuButtonStyle">
+                                <Setter Property="Background" Value="Transparent"/>
+                                <Setter Property="Foreground" Value="#444"/>
+                                <Setter Property="HorizontalContentAlignment" Value="Left"/>
+                                <Setter Property="Padding" Value="10 8"/>
+                                <Setter Property="Margin" Value="0 4"/>
+                                <Setter Property="FontSize" Value="16"/>
+                                <Setter Property="Cursor" Value="Hand"/>
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="8" Padding="5">
+                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" >
+                                                    <TextBlock Text="{TemplateBinding Content}" />
+                                                </StackPanel>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="border" Property="Background" Value="white"/>
+                                                    <Setter Property="Foreground" Value="#E89CAE"/>
+                                                </Trigger>
+                                                <Trigger Property="IsPressed" Value="True">
+                                                    <Setter TargetName="border" Property="Background" Value="#E89CAE"/>
+                                                    <Setter Property="Foreground" Value="White"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </ItemsControl.Resources>
+
+                        <Button Content="📝 Ocenjivanje gostiju" Style="{StaticResource SidebarMenuButtonStyle}"  FontSize="21" Click="NavigateButton_Click"  Tag="RateGuests"/>
+                        <Button Content="📅 Zahtevi za pomeranje" Style="{StaticResource SidebarMenuButtonStyle}"  FontSize="21" Click="NavigateButton_Click"  Tag="Requests"/>
+                        <Button Content="💡 Predlozi" Style="{StaticResource SidebarMenuButtonStyle}"  FontSize="21"  Click="NavigateButton_Click" Tag="Suggestions"/>
+                        <Button Content="🖊️ Forumi" Style="{StaticResource SidebarMenuButtonStyle}"  FontSize="21"/>
+                        <Button Content="🏨 Smeštaji" Style="{StaticResource SidebarMenuButtonStyle}"  FontSize="21" Click="NavigateButton_Click"  Tag="AccommodationView"/>
+
+                        <TextBlock Text="⚙️ Pomoć" FontSize="21" FontWeight="Bold" Margin="0,10,0,15" Foreground="Black"/>
+
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,10,0,0">
+                            <TextBlock Text="❓ Prikaz pomoći:"
+                                       VerticalAlignment="Center"
+                                       FontSize="21"
+                                       Margin="5,0,-60,10"
+                                       Style="{StaticResource SidebarMenuTextStyle}"/>
+                            <CheckBox x:Name="TooltipSwitch"
+                                      IsChecked="{Binding IsTooltipsEnabled, Mode=TwoWay}"
+                                      Content="Prikaži tooltipe"
+                                      Width="200" Height="35"
+                                      Cursor="Hand"
+                                      FontWeight="SemiBold"
+                                      HorizontalAlignment="Left">
+                                <CheckBox.Template>
+                                    <ControlTemplate TargetType="CheckBox">
+                                        <Grid Width="60" Height="30">
+                                            <Border x:Name="SwitchBackground" CornerRadius="15" Background="#DDD"/>
+                                            <TextBlock x:Name="TextOff" Text="OFF" Foreground="Gray" FontWeight="Bold" FontSize="14"
+                                                       VerticalAlignment="Center" HorizontalAlignment="Left" Margin="30,0,0,0" />
+                                            <TextBlock x:Name="TextOn" Text="ON" Foreground="White" FontWeight="Bold" FontSize="14"
+                                                       VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,30,0" Visibility="Collapsed"/>
+                                            <Ellipse x:Name="SwitchKnob" Width="26" Height="26" Fill="White" Margin="2" HorizontalAlignment="Left"/>
+                                        </Grid>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsChecked" Value="True">
+                                                <Setter TargetName="SwitchBackground" Property="Background" Value="#E89CAE"/>
+                                                <Setter TargetName="SwitchKnob" Property="HorizontalAlignment" Value="Right"/>
+                                                <Setter TargetName="TextOff" Property="Visibility" Value="Collapsed"/>
+                                                <Setter TargetName="TextOn" Property="Visibility" Value="Visible"/>
+                                            </Trigger>
+                                            <Trigger Property="IsChecked" Value="False">
+                                                <Setter TargetName="SwitchBackground" Property="Background" Value="#DDD"/>
+                                                <Setter TargetName="SwitchKnob" Property="HorizontalAlignment" Value="Left"/>
+                                                <Setter TargetName="TextOff" Property="Visibility" Value="Visible"/>
+                                                <Setter TargetName="TextOn" Property="Visibility" Value="Collapsed"/>
+                                            </Trigger>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="SwitchBackground" Property="Background" Value="#E89CAE"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </CheckBox.Template>
+                            </CheckBox>
+                        </StackPanel>
+
+                        <Button Content="📖 Vodič kroz aplikaciju"
+                                Click="NavigateButton_Click" FontSize="21"
+                                Style="{StaticResource SidebarMenuButtonStyle}"
+                                Tag="Help" Margin="0,0,0,15"/>
+                    </ItemsControl>
+
+                    <Button Content="🚪 Odjava" FontSize="21"
+                            Style="{StaticResource SidebarMenuButtonStyle}"
+                            Click="NavigateButton_Click"
+                            VerticalAlignment="Bottom"
+                            Margin="0,30,0,10" Tag="Logout"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Border  Grid.Row="3"  Background="#659BB9" Height="60" VerticalAlignment="Bottom" Effect="{StaticResource DropShadowEffect}">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Button x:Name="MenuButton" Content="☰ Meni" Click="MenuButton_Click" Style="{StaticResource ActionButtonStyle}"  Margin="10"/>
+                <Button x:Name="HomeButton" Content="🏠 Početna" Click="NavigateButton_Click" Style="{StaticResource ActionButtonStyle}"  Tag="Home" Margin="10"/>
+                <Button x:Name="AccommodationButton" Content="🏨 Smestaj" Click="NavigateButton_Click" Style="{StaticResource ActionButtonStyle}"  Tag="AccommodationView"  Margin="10"/>
+                <Button Content="🖊️ Forumi" Style="{StaticResource ActionButtonStyle}" Margin="10"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>
