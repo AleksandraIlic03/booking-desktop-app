@@ -21,6 +21,12 @@ namespace BookingApp.View
 
         private void Search_Click(object sender, RoutedEventArgs e) => _vm.Search();
         private void Reset_Click(object sender, RoutedEventArgs e) => _vm.Reset();
+        private void TourCard_Click(object sender, RoutedEventArgs e)
+        {
+            var border = sender as Border;
+            var tour = border.DataContext as TourDTO; // ili kako se zove model
+            _vm.ViewTourCommand.Execute(tour);
+        }
 
         private void Home_Click(object sender, RoutedEventArgs e)
         {

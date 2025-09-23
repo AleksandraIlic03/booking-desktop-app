@@ -8,6 +8,34 @@
       xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
       mc:Ignorable="d"
       Title="TourSearch">
+    <Page.Resources>
+        <Style TargetType="Border" x:Key="TourCardStyle">
+            <Setter Property="Cursor" Value="Arrow"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="Gray"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="SnapsToDevicePixels" Value="True"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect ShadowDepth="0" BlurRadius="0" Opacity="0"/>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Cursor" Value="Hand"/>
+                    <Setter Property="Background" Value="#f2f2f2"/>
+                    <!-- svetlosiva -->
+                    <Setter Property="Effect">
+                        <Setter.Value>
+                            <DropShadowEffect ShadowDepth="2" BlurRadius="8" Opacity="0.4"/>
+                        </Setter.Value>
+                    </Setter>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Page.Resources>
+
 
     <Grid>
         <Grid.RowDefinitions>
@@ -15,7 +43,6 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <!-- Search Filters -->
         <Grid Margin="10">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
@@ -28,17 +55,16 @@
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
-            <!-- First row -->
             <StackPanel Grid.Row="0" Grid.Column="0" Margin="10">
                 <TextBlock Text="City" FontSize="14" Margin="0,0,0,5"/>
                 <TextBox Height="35" FontSize="14" x:Name="CityEntryBox"
-                 Text="{Binding Path=City, UpdateSourceTrigger=PropertyChanged}" />
+                 Text="{Binding Path=City, UpdateSourceTrigger=PropertyChanged}" VerticalContentAlignment="Center"/>
             </StackPanel>
 
             <StackPanel Grid.Row="0" Grid.Column="1" Margin="10">
                 <TextBlock Text="Country" FontSize="14" Margin="0,0,0,5"/>
                 <TextBox Height="35" FontSize="14" x:Name="CountryEntryBox"
-                 Text="{Binding Path=Country, UpdateSourceTrigger=PropertyChanged}" />
+                 Text="{Binding Path=Country, UpdateSourceTrigger=PropertyChanged}" VerticalContentAlignment="Center"/>
             </StackPanel>
 
             <StackPanel Grid.Row="0" Grid.Column="2" Margin="10">
@@ -54,17 +80,15 @@
                 </UniformGrid>
             </StackPanel>
 
-            <!-- Second row - centered -->
             <StackPanel Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3"
                 Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
-
-                <!-- Language - bigger -->
                 <StackPanel Width="250" Margin="10">
                     <TextBlock Text="Language" FontSize="14" Margin="0,0,0,5"/>
                     <ComboBox x:Name="LanguageComboBox" Height="40" FontSize="14" Width="230"
                       ItemsSource="{Binding Languages}"
                       SelectedItem="{Binding Path=SelectedLanguage, UpdateSourceTrigger=PropertyChanged}"
-                      DisplayMemberPath="EnglishName"/>
+                      DisplayMemberPath="EnglishName"
+                      VerticalContentAlignment="Center"/>
                 </StackPanel>
 
                 <StackPanel Width="180" Margin="10">
@@ -74,7 +98,6 @@
                 </StackPanel>
             </StackPanel>
 
-            <!-- Buttons -->
             <StackPanel Grid.Row="2" Grid.ColumnSpan="3" Orientation="Horizontal"
                 HorizontalAlignment="Center" Margin="10">
                 <Button Content="Search" Width="120" Height="40" Margin="5"
@@ -96,18 +119,12 @@
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
                         <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="8" 
-                        Margin="8" Padding="10" Background="White" Width="220" Height="150">
+                            Margin="8" Padding="10" Background="White" Width="220" Height="150"
+                            MouseLeftButtonUp="TourCard_Click" Style="{StaticResource TourCardStyle}">
                             <StackPanel>
-                                <!-- Osnovne informacije -->
                                 <TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="16"/>
                                 <TextBlock Text="{Binding Location}" FontSize="14" Foreground="Gray"/>
                                 <TextBlock Text="{Binding Language.DisplayName}" FontSize="14"/>
-
-                                <Button Content="View Details" 
-                                Margin="0,10,0,0"
-                                HorizontalAlignment="Right"
-                                Command="{Binding DataContext.ViewTourCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
-                                CommandParameter="{Binding}" />
                             </StackPanel>
                         </Border>
                     </DataTemplate>

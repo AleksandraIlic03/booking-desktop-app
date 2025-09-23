@@ -1,6 +1,7 @@
 ﻿using BookingApp.Model;
 using BookingApp.Repository;
 using BookingApp.View.TouristView;
+using BookingApp.View.TouristView.Tabs._4_Settings;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -80,6 +81,10 @@ namespace BookingApp.View
             SelectedTab.Navigate(new SpecialRequestsPage(LoggedInUser));
         }
 
+        private void Settings_Click(object sender, RoutedEventArgs e)
+        {
+            SelectedTab.Navigate(new TouristSettingsPage(LoggedInUser));
+        }
 
         private void LogOut_Click(object sender, RoutedEventArgs e)
         {

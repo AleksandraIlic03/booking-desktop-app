@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:BookingApp.View"
         mc:Ignorable="d"
-        Title="TourReservation" Height="500" Width="700">
+        Title="TourReservation" Height="500" Width="750">
     <Grid Margin="10">
         <Grid.RowDefinitions>
             <RowDefinition Height="80"/>
@@ -19,19 +19,23 @@
 
         <!-- Tour Info -->
         <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
-            <StackPanel Margin="10" Width="150">
+            <StackPanel Margin="10" Width="120">
                 <TextBlock Text="Tour Name" FontWeight="Bold"/>
                 <TextBlock Text="{Binding SelectedTour.Name}"/>
             </StackPanel>
-            <StackPanel Margin="10" Width="150">
+            <StackPanel Margin="10" Width="120">
                 <TextBlock Text="Location" FontWeight="Bold"/>
                 <TextBlock Text="{Binding SelectedTour.Location}"/>
             </StackPanel>
-            <StackPanel Margin="10" Width="150">
+            <StackPanel Margin="10" Width="120">
                 <TextBlock Text="Language" FontWeight="Bold"/>
                 <TextBlock Text="{Binding SelectedTour.Language.DisplayName}" />
             </StackPanel>
-            <StackPanel Margin="10" Width="150">
+            <StackPanel Margin="10" Width="120">
+                <TextBlock Text="Tour duration" FontWeight="Bold"/>
+                <TextBlock Text="{Binding SelectedTour.Duration}"/>
+            </StackPanel>
+            <StackPanel Margin="10" Width="120">
                 <TextBlock Text="Capacity" FontWeight="Bold"/>
                 <TextBlock Text="{Binding SelectedTour.Capacity}"/>
             </StackPanel>

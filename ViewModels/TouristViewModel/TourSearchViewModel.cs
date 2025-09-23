@@ -73,7 +73,8 @@ namespace BookingApp.ViewModels.TouristViewModel
         public void Reset()
         {
             City = Country = string.Empty;
-            DurationHours = DurationMinutes = Capacity = 0;
+            DurationHours = DurationMinutes = 0;
+            Capacity = 1;
             SelectedLanguage = null;
             FilteredTours.Clear();
             foreach (var t in Tours) FilteredTours.Add(t);
@@ -89,7 +90,7 @@ namespace BookingApp.ViewModels.TouristViewModel
 
         public ICommand ViewTourCommand { get; }
 
-        private void OpenTourDetails(TourDTO tour)
+        public void OpenTourDetails(TourDTO tour)
         {
             if (tour == null) return;
             var detailsWindow = new View.TourReservation(tour);
