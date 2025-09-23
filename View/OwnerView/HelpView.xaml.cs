@@ -111,6 +111,12 @@ namespace BookingApp.View
         private void HomeButton_Click(object sender, RoutedEventArgs e) =>
             _hostWindow.MainContent.Content = new OwnerView(_user, _hostWindow);
 
+        private void ForumButton_Click(object sender, RoutedEventArgs e) =>
+          _hostWindow.MainContent.Content = new ForumView(_user, _hostWindow);
+
+
+        
+
         private void MenuButton_Click(object sender, RoutedEventArgs e)
         {
             SidebarMenu.Visibility = Visibility.Visible;

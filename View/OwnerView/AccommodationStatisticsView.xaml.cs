@@ -16,6 +16,7 @@ using BookingApp.ViewModels.OwnerViewModels;
 using LiveCharts;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Windows.Navigation;
 
 namespace BookingApp.View
 {
@@ -66,6 +67,7 @@ namespace BookingApp.View
                 { "OwnerView",()=>_service.Navigation.NavigateToOwnerView() },
                 { "AccommodationView",()=>_service.Navigation.NavigateToAccommodationView() },
                 { "Logout",()=>{ new SignInForm().Show(); Window.GetWindow(this)?.Close(); } },
+                  {"Forum",()=>_service.Navigation.NavigateToForumView() },
                 { "Exit",()=>Window.GetWindow(this)?.Close() },
                 { "Home",()=>_hostWindow.MainContent.Content=new OwnerView(_user,_hostWindow) },
                 { "Suggestions",()=>{} },

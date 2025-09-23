@@ -52,6 +52,7 @@ namespace BookingApp.View
                 {"Requests", ()=> _navigationService.NavigateToRequestsView() },
                 {"RateGuests", ()=> _navigationService.NavigateToGuestRatingView() },
                 {"Exit", ()=> Window.GetWindow(this)?.Close() },
+                 {"Forum",()=>_navigationService.NavigateToForumView() },
                 {"Logout", ()=> { new SignInForm().Show(); Window.GetWindow(this)?.Close(); } },
                 {"Menu", ()=> _sidebarService.Show() }
             };

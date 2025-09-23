@@ -637,6 +637,7 @@
                          Background="White"
                          BorderThickness="1"
                          BorderBrush="#CED4DA"
+                                 FontSize="17"
                          Padding="10"
                          VerticalContentAlignment="Center"
                          GotFocus="CommentTextBox_GotFocus"

@@ -149,7 +149,13 @@ namespace BookingApp.View
                 NotificationBadge.Visibility = Visibility.Collapsed;
             }
         }
+        private void OpenSuggestions_Click(object sender, RoutedEventArgs e)
+        {
+            
+            _hostWindow.NavigateTo(new SuggestionsWindow(_user, _hostWindow));
 
+           
+        }
 
     }
 }
