@@ -76,12 +76,16 @@ namespace BookingApp.View
         }
         private void ApproveButton_Click(object sender, RoutedEventArgs e)
         {
+            MessageBox.Show("Zahtev je uspesno odobren.", "Informacija",
+                    MessageBoxButton.OK, MessageBoxImage.Information);
             if ((sender as Button)?.Tag is RescheduleRequestsViewModel.RescheduleRequestDisplay display)
                 _viewModel.ApproveRequest(display);
         }
 
         private void RejectButton_Click(object sender, RoutedEventArgs e)
         {
+            MessageBox.Show("Zahtev je uspesno odbijen.", "Informacija",
+                   MessageBoxButton.OK, MessageBoxImage.Information);
             if ((sender as Button)?.Tag is RescheduleRequestsViewModel.RescheduleRequestDisplay display)
                 _viewModel.RejectRequest(display);
         }
@@ -93,6 +97,11 @@ namespace BookingApp.View
 
             (_hostWindow as MobileHostWindow)?.NavigateTo(new NotificationsView(_user, _hostWindow));
         }
+
+
+    
+
+
 
         private void UpdateNotificationBadge(int count)
         {

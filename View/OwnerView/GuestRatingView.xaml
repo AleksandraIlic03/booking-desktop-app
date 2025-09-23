@@ -583,7 +583,7 @@
 
                     <Button Grid.Row="1" x:Name="GenerateReportButton" Width="240" Height="40" Background="#E89CAE"
                 Style="{StaticResource NoHoverTabButtonWithBorder}" Foreground="White" FontWeight="Bold"
-                Click="GenerateReportButton_Click" HorizontalAlignment="Center" Margin="0,20,0,70"> 
+                Click="GenerateReportButton_Click" HorizontalAlignment="Center" Margin="0,20,0,80"> 
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
                             <fa:ImageAwesome Icon="File" Foreground="White" Width="20" Height="20" Margin="10,0,5,0"/>
                             <TextBlock Text="Generisanje izvestaja" Margin="0,2,10,0" FontSize="20"/>
