@@ -230,7 +230,7 @@
 
 
                 <!-- Dugme Predlozi sistema -->
-                <Button Background="#E89CAE"  Style="{StaticResource CardButtonStyle}">
+                <Button Background="#E89CAE"  Style="{StaticResource CardButtonStyle}"  Click="OpenSuggestions_Click">
                     <StackPanel VerticalAlignment="Center"  ToolTip="Klikuti za prikaz predloga">
                         <TextBlock Text="Predlozi sistema" FontWeight="Bold" Foreground="White" FontSize="14" HorizontalAlignment="Center" Margin="0,40,0,5"/>
                         <TextBlock Text="2" FontSize="28" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>

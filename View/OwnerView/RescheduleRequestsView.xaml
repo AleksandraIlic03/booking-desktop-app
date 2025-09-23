@@ -65,7 +65,7 @@
                         <Border Background="White" 
                          BorderBrush="Gray" 
                          BorderThickness="1" 
-                      
+                         CornerRadius="8"
                          Padding="5">
                             <ScrollViewer x:Name="PART_ContentHost"/>
                         </Border>
@@ -372,7 +372,7 @@
                         <Button Content="📝 Ocenjivanje gostiju" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21" Click="NavigationButton_Click"   Tag="RateGuests"/>
                         <Button Content="📅 Zahtevi za pomeranje" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21" Click="NavigationButton_Click"  Tag="Requests"/>
                         <Button Content="💡 Predlozi" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21" Click="NavigationButton_Click" Tag="Suggestions"/>
-                        <Button Content="🖊️ Forumi" Style="{StaticResource SidebarMenuButtonStyle}" Click="NavigationButton_Click" Tag="Forum" FontSize="21"/>
+                        <Button Content="🖊️ Forumi" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21"/>
                         <Button Content="🏨 Smeštaji" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21" Click="NavigationButton_Click"  Tag="Accommodation"/>
 
                         <TextBlock Text="⚙️ Pomoć" FontSize="21" FontWeight="Bold" Margin="0,10,0,15" Foreground="Black"/>
@@ -452,7 +452,7 @@
                 <Button x:Name="MenuButton" Content="☰ Meni" Click="NavigationButton_Click" Tag="Menu" Style="{StaticResource ActionButtonStyle}"  Margin="10"/>
                 <Button x:Name="HomeButton" Content="🏠 Početna" Click="NavigationButton_Click" Style="{StaticResource ActionButtonStyle}"  Tag="Home" Margin="10"/>
                 <Button x:Name="AccommodationButton" Content="🏨 Smestaj" Click="NavigationButton_Click" Style="{StaticResource ActionButtonStyle}"  Tag="Accommodation"  Margin="10"/>
-                <Button Content="🖊️ Forumi" Style="{StaticResource ActionButtonStyle}" Click="NavigationButton_Click" Tag="Forum" Margin="10"/>
+                <Button Content="🖊️ Forumi" Style="{StaticResource ActionButtonStyle}" Margin="10"/>
             </StackPanel>
         </Border>
         

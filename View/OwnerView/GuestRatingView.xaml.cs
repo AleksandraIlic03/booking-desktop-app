@@ -73,12 +73,12 @@ namespace BookingApp.View
 
         private void SwitchTab(bool showReviews)
         {
-            // vidljivost sadržaja
+      
             RatingsContent.Visibility = showReviews ? Visibility.Collapsed : Visibility.Visible;
             ReviewsContent.Visibility = showReviews ? Visibility.Visible : Visibility.Collapsed;
 
-            // boje
-            var activeBackground = new SolidColorBrush(Color.FromRgb(232, 156, 174)); // #E89CAE
+           
+            var activeBackground = new SolidColorBrush(Color.FromRgb(232, 156, 174)); 
             var activeForeground = Brushes.White;
             var inactiveBackground = Brushes.Transparent;
             var inactiveForeground = new SolidColorBrush(Color.FromRgb(232, 156, 174));
@@ -150,16 +150,16 @@ namespace BookingApp.View
             var reservation = button.DataContext as ReservationDTO;
             if (reservation == null) return;
 
-            // resetuj podatke za ocenu
+         
             reservation.Cleanliness = 0;
             reservation.RuleRespect = 0;
             reservation.Comment = string.Empty;
 
-            // zatvori expander
+         
             var expander = FindParent<Expander>(button);
             if (expander != null) expander.IsExpanded = false;
 
-            // resetuj zvezdice vizuelno
+       
             var cleanlinessPanel = FindStarsPanel(expander, "CleanlinessStarsPanel");
             if (cleanlinessPanel != null)
                 UpdateCleanlinessStars(reservation, cleanlinessPanel);
@@ -169,7 +169,7 @@ namespace BookingApp.View
                 UpdateRuleRespectStars(reservation, ruleRespectPanel);
         }
 
-        // rekurzivni helper za nalaženje StackPanela unutar DataTemplate
+       
         private Panel FindStarsPanel(DependencyObject parent, string panelName)
         {
             if (parent == null) return null;
@@ -256,6 +256,12 @@ namespace BookingApp.View
 
         }
 
+
+
+        private void GenerateReportButton_Click(object sender, RoutedEventArgs e)
+        {
+            _reportsViewModel.GeneratePdfReportCommand.Execute(null);
+        }
 
 
         private void NotificationButton_Click(object sender, RoutedEventArgs e)

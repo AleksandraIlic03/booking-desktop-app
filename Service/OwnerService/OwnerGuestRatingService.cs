@@ -87,7 +87,7 @@ namespace BookingApp.Service.OwnerService
                 _reservationRepo.Update(reservation);
             }
 
-            // Vrati OwnerReviewViewModel za ovu recenziju
+          
             var review = _ownerReviewRepo.GetAll()
                 .FirstOrDefault(r => r.ReservationId == dto.Id && r.OwnerId == owner.Id);
 

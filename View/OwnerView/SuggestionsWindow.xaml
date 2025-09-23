@@ -177,7 +177,7 @@
                 </Button>
 
                 <TextBlock x:Name="DateTextBlock"
-                           Text="Vaši smeštaji"
+                           Text="Predlozi sistema"
                            Foreground="White" FontWeight="Bold" FontSize="16"
                            VerticalAlignment="Center" HorizontalAlignment="Center"
                            Grid.Column="1"/>
@@ -447,7 +447,7 @@
                                                     <Setter Property="Background">
                                                         <Setter.Value>
                                                             <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                                                                <GradientStop Color="#27AE60" Offset="0"/>
+                                                                <GradientStop Color="#659BB9" Offset="0"/>
                                                                 <GradientStop Color="#2ECC71" Offset="1"/>
                                                             </LinearGradientBrush>
                                                         </Setter.Value>
