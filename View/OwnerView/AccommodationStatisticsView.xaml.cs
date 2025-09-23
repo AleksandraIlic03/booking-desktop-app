@@ -70,6 +70,7 @@ namespace BookingApp.View
                   {"Forum",()=>_service.Navigation.NavigateToForumView() },
                 { "Exit",()=>Window.GetWindow(this)?.Close() },
                 { "Home",()=>_hostWindow.MainContent.Content=new OwnerView(_user,_hostWindow) },
+                { "Details",()=> _service.Navigation.NavigateAccDetails()},
                 { "Suggestions",()=>{} },
                 { "GeneratePdf",()=>{} }
             };
@@ -87,6 +88,14 @@ namespace BookingApp.View
                 });
             };
             _notificationBellService.Refresh();
+            YearlyStatsTabButton_Click(YearlyStatsTabButton, null);
+        }
+
+        private void ScrollToTopButton_Click(object sender, RoutedEventArgs e)
+        {
+            // Pretpostavljamo da je glavni ScrollViewer x:Name="MainScrollViewer"
+            MainScrollViewer.ScrollToTop();
+            MainScrollViewerr.ScrollToTop();
         }
 
         private void LoadAccommodations()
@@ -96,6 +105,8 @@ namespace BookingApp.View
             _accommodations = new ObservableCollection<AccommodationDTO>(dtoList);
             _service.Images.StartImageRotation(_accommodations);
         }
+
+     
 
         private AccommodationDTO ToAccommodationDTO(Accommodation a)
         {

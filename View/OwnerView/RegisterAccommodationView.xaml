@@ -460,11 +460,11 @@
                 </Button>
 
                 <TextBlock Grid.Column="1"
-                           x:Name="DateTextBlock"
+                           x:Name="DateTextBlock" Margin="50,0,0,0"
                            Text="Registruj novi smeštaj"
                            Foreground="White"
                            FontWeight="Bold"
-                           FontSize="16"
+                           FontSize="20"
                            VerticalAlignment="Center"
                            HorizontalAlignment="Center"/>
 

@@ -361,16 +361,16 @@
                     <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE72B;" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                 </Button>
 
-                <TextBlock x:Name="DateTextBlock"
+                <TextBlock x:Name="DateTextBlock" 
                            Text="Vaši smeštaji"
-                           Foreground="White" FontWeight="Bold" FontSize="16"
+                           Foreground="White" FontWeight="Bold" FontSize="20"
                            VerticalAlignment="Center" HorizontalAlignment="Center"
                            Grid.Column="1"/>
 
                 <Grid>
                     <Button x:Name="NotificationButton"
                             Width="44" Height="40"
-                            Margin="-330,0"
+                            Margin="-330,0,-330,0"
                             Click="NotificationButton_Click"
                             Background="Transparent"
                             BorderThickness="0"

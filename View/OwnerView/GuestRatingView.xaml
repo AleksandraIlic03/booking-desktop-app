@@ -393,7 +393,7 @@
                 <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE72B;" FontSize="20"/>
             </Button>
 
-            <TextBlock Grid.Column="1" Text="Ocenjivanje gostiju i recenzije" Margin="30,0,0,0" Foreground="White" FontWeight="Bold" FontSize="16" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+            <TextBlock Grid.Column="1" Text="Ocenjivanje i recenzije" Margin="30,0,0,0" Foreground="White" FontWeight="Bold" FontSize="20" VerticalAlignment="Center" HorizontalAlignment="Center"/>
             
             
             

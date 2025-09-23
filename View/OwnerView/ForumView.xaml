@@ -254,12 +254,12 @@
                 </Button>
 
                 <TextBlock x:Name="DateTextBlock"
-                           Text="Forum"
-                           Foreground="White" FontWeight="Bold" FontSize="16"
+                           Text="Forum"  Margin="0,0,0,0"
+                           Foreground="White" FontWeight="Bold" FontSize="20"
                            VerticalAlignment="Center" HorizontalAlignment="Center"
                            Grid.Column="1"/>
 
-                <Grid Grid.Column="2" HorizontalAlignment="Right" Margin="-330,0,0,0">
+                <Grid Grid.Column="2" HorizontalAlignment="Right" Margin="-330,0,10,0">
                     <Button x:Name="NotificationButton"
                             Width="44" Height="40"
                             Click="NotificationButton_Click"
@@ -268,9 +268,9 @@
                             Cursor="Hand"
                             ToolTip="Obaveštenja">
                         <Grid>
-                            <fa:ImageAwesome Icon="Bell" Width="24" Height="24" Foreground="White"/>
+                            <fa:ImageAwesome Icon="Bell" Width="24" Height="24" Foreground="White "/>
                             <Border x:Name="NotificationBadge"
-                                    Background="#E89CAE"
+                                    Background="#E89CAE" 
                                     Width="18" Height="18"
                                     CornerRadius="9"
                                     HorizontalAlignment="Right"

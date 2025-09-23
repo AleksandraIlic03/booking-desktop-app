@@ -287,7 +287,41 @@
         </Style>
 
 
-
+        <Style x:Key="PillButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#E89CAE" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="BackgroundBorder"
+                            Background="{TemplateBinding Background}"
+                            CornerRadius="22.5">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                          VerticalAlignment="Center"
+                                          Margin="10,0" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="BackgroundBorder" Property="Background" Value="#659BB9" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="BackgroundBorder" Property="Background" Value="#52788D" />
+                                <Setter Property="RenderTransform">
+                                    <Setter.Value>
+                                        <ScaleTransform ScaleX="0.95" ScaleY="0.95" />
+                                    </Setter.Value>
+                                </Setter>
+                                <Setter Property="RenderTransformOrigin" Value="0.5,0.5" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
 
 
     </UserControl.Resources>
@@ -431,7 +465,7 @@
 
 
             <Border x:Name="YearlyStatsContent" Background="Transparent" Visibility="Visible">
-                <ScrollViewer VerticalScrollBarVisibility="Hidden" HorizontalScrollBarVisibility="Disabled" Padding="10" Margin="-20,0,-20,0">
+                <ScrollViewer   x:Name="MainScrollViewer"  VerticalScrollBarVisibility="Hidden" HorizontalScrollBarVisibility="Disabled" Padding="10" Margin="-20,0,-20,0">
                     <StackPanel Orientation="Vertical" Margin="10,10,10,10">
 
                         <!-- Info Box -->
@@ -617,7 +651,7 @@
          
             <!-- Mesečna statistika -->
             <Border x:Name="MonthlyStatsContent" Background="#F9F9F9" CornerRadius="8" Padding="10" Visibility="Collapsed">
-                <ScrollViewer VerticalScrollBarVisibility="Hidden" HorizontalScrollBarVisibility="Disabled" Padding="10" Margin="-20,0,-20,0">
+                <ScrollViewer  x:Name="MainScrollViewerr"  VerticalScrollBarVisibility="Hidden" HorizontalScrollBarVisibility="Disabled" Padding="10" Margin="-20,0,-20,0">
                     <StackPanel Orientation="Vertical" Margin="10,10,0,10">
 
                         <!-- Info Box -->
@@ -893,6 +927,27 @@
                 </StackPanel>
             </Grid>
         </Border>
+
+
+         
+        
+        
+        
+
+        <Button x:Name="ScrollToTopButton" Content="↑ Nazad na vrh" 
+              HorizontalAlignment="Right" 
+              VerticalAlignment="Top"  Foreground="Black" FontSize="20"
+
+              Width="200"
+              Height="80"
+              Margin="0,620,130,0"
+                Click="ScrollToTopButton_Click"
+              Style="{StaticResource ActionButtonStyle}"    Effect="{StaticResource DropShadowEffect}"/>
+
+
+     
+
+
 
         <Border  Grid.Row="3"  Background="#659BB9" Height="60" VerticalAlignment="Bottom" Effect="{StaticResource DropShadowEffect}">
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">

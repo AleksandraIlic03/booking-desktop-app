@@ -176,9 +176,9 @@
                     <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE72B;" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                 </Button>
 
-                <TextBlock x:Name="DateTextBlock"
+                <TextBlock x:Name="DateTextBlock" Margin="0,0,20,0"
                            Text="Predlozi sistema"
-                           Foreground="White" FontWeight="Bold" FontSize="16"
+                           Foreground="White" FontWeight="Bold" FontSize="20"
                            VerticalAlignment="Center" HorizontalAlignment="Center"
                            Grid.Column="1"/>
 
@@ -194,7 +194,7 @@
                             Cursor="Hand"
                             ToolTip="Obaveštenja">
                         <Grid>
-                            <fa:ImageAwesome Icon="Bell" Width="24" Height="24" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            <fa:ImageAwesome Icon="Bell" Width="24" Height="24"  Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
 
                             <Border x:Name="NotificationBadge"
                                     Background="#E89CAE"

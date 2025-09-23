@@ -209,8 +209,8 @@
                 </Button>
 
                 <TextBlock x:Name="DateTextBlock"
-                           Text="💬 Forum - Novi Sad"
-                           Foreground="White" FontWeight="Bold" FontSize="16"
+                           Text="💬 Forum - Novi Sad" Margin="0,0,40,0"
+                           Foreground="White" FontWeight="Bold" FontSize="20"
                            VerticalAlignment="Center" HorizontalAlignment="Center"
                            Grid.Column="1"/>
 
