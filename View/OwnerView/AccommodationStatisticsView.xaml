@@ -256,7 +256,7 @@
                                 Background="White"
                                 BorderBrush="#E0E0E0"
                                 BorderThickness="1"
-                                CornerRadius="8"
+                          
                                 Effect="{StaticResource DropShadowEffect}">
                                     <ScrollViewer Margin="4,6">
                                         <StackPanel IsItemsHost="True"

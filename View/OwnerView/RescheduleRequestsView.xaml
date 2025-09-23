@@ -65,7 +65,7 @@
                         <Border Background="White" 
                          BorderBrush="Gray" 
                          BorderThickness="1" 
-                         CornerRadius="8"
+                      
                          Padding="5">
                             <ScrollViewer x:Name="PART_ContentHost"/>
                         </Border>

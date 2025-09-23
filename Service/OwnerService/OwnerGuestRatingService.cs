@@ -46,22 +46,20 @@ namespace BookingApp.Service.OwnerService
         }
         public List<OwnerReviewViewModel> GetReviewedReservations(User owner)
         {
-            var stays = _guestRatingRepo.GetAll()
-                .Where(gr => gr.RaterID == owner.Id)
-                .Select(gr => gr.StayId)
-                .Distinct()
-                .ToList();
-            if (!stays.Any()) return new List<OwnerReviewViewModel>();
+            
             var reviews = _ownerReviewRepo.GetAll()
-                .Where(r => stays.Contains(r.ReservationId))
+                .Where(r => r.OwnerId == owner.Id) 
                 .ToList();
+
             return reviews.Select(OwnerReviewViewModel.FromOwnerReview).ToList();
         }
-        public void SaveGuestRating(User owner, ReservationDTO dto)
+        public OwnerReviewViewModel SaveGuestRating(User owner, ReservationDTO dto)
         {
             if (dto.Cleanliness < 1 || dto.Cleanliness > 5 || dto.RuleRespect < 1 || dto.RuleRespect > 5)
                 throw new Exception("Ocene moraju biti u rasponu 1-5.");
+
             dto.Comment = string.IsNullOrWhiteSpace(dto.Comment) || dto.Comment == "Komentar" ? "" : dto.Comment.Trim();
+
             var rating = _guestRatingRepo.GetAll().FirstOrDefault(gr => gr.StayId == dto.Id && gr.RaterID == owner.Id)
                 ?? new GuestRating
                 {
@@ -70,20 +68,32 @@ namespace BookingApp.Service.OwnerService
                     AccommodationId = _accommodationRepo.GetIdByName(dto.AccommodationName),
                     StayId = dto.Id
                 };
+
             rating.Cleanliness = dto.Cleanliness;
             rating.RuleRespect = dto.RuleRespect;
             rating.Comment = dto.Comment;
             rating.RatingDate = DateTime.Now;
             rating.DeadlineDate = dto.EndDate.AddDays(5);
-            if (rating.Id == 0) 
+
+            if (rating.Id == 0)
                 _guestRatingRepo.Save(rating);
             else
                 _guestRatingRepo.Update(rating);
+
             var reservation = _reservationRepo.GetById(dto.Id);
-            if (reservation == null) return;
-            reservation.IsReviewedByOwner = true;
-            _reservationRepo.Update(reservation);
+            if (reservation != null)
+            {
+                reservation.IsReviewedByOwner = true;
+                _reservationRepo.Update(reservation);
+            }
+
+            // Vrati OwnerReviewViewModel za ovu recenziju
+            var review = _ownerReviewRepo.GetAll()
+                .FirstOrDefault(r => r.ReservationId == dto.Id && r.OwnerId == owner.Id);
+
+            return OwnerReviewViewModel.FromOwnerReview(review);
         }
+
 
         private ReservationDTO MapToDTO(Reservation r)
         {

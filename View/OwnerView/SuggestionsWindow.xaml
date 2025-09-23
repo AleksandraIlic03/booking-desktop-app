@@ -456,8 +456,8 @@
                                                         <Setter.Value>
                                                             <ControlTemplate TargetType="Button">
                                                                 <Border Background="{TemplateBinding Background}"
-                                              CornerRadius="8"
-                                              Padding="{TemplateBinding Padding}">
+                                           
+                                                                    Padding="{TemplateBinding Padding}">
                                                                     <Border.Effect>
                                                                         <DropShadowEffect Color="#40000000" BlurRadius="4" ShadowDepth="2"/>
                                                                     </Border.Effect>
@@ -695,7 +695,7 @@
                                                         <Setter.Value>
                                                             <ControlTemplate TargetType="Button">
                                                                 <Border Background="{TemplateBinding Background}"
-                                              CornerRadius="8"
+                                       
                                               Padding="{TemplateBinding Padding}">
                                                                     <Border.Effect>
                                                                         <DropShadowEffect Color="#40000000" BlurRadius="4" ShadowDepth="2"/>

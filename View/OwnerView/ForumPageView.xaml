@@ -596,11 +596,17 @@
                                                VerticalAlignment="Center"/>
                                         </StackPanel>
 
-                                        <TextBlock Text="{Binding CommentText}"
-                                           TextWrapping="Wrap"
-                                           FontSize="17"
-                                           LineHeight="20"
-                                           Foreground="#5B5B5B"/>
+                                        <Border Grid.Row="1" 
+                                        Background="#F8F9FA" 
+                                        CornerRadius="10" 
+                                        Padding="12"
+                                        Margin="0,0,0,12">
+                                                 <TextBlock Text="{Binding CommentText}"
+                                               TextWrapping="Wrap"
+                                               FontSize="14"
+                                               LineHeight="20"
+                                               Foreground="#5B5B5B"/>
+                                        </Border>
                                     </StackPanel>
                                 </Border>
                             </DataTemplate>

@@ -54,7 +54,6 @@
                     <ControlTemplate TargetType="ListBoxItem">
                         <Border x:Name="Bd"
                         Background="{TemplateBinding Background}"
-                        CornerRadius="8"
                         Padding="{TemplateBinding Padding}"
                         SnapsToDevicePixels="true">
                             <ContentPresenter HorizontalAlignment="Center"  
