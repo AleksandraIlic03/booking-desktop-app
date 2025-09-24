@@ -598,6 +598,7 @@
                         Background="Transparent"
                         BorderBrush="Transparent"
                         Cursor="Hand"
+                         Tag="Accommodation"
                         VerticalAlignment="Center"
                         FontWeight="Bold"
                         FontSize="20"
@@ -680,22 +681,29 @@
 
         <ScrollViewer VerticalScrollBarVisibility="Hidden" Margin="10,80,10,70" Background="#FDF7F5">
             <StackPanel HorizontalAlignment="Center" Width="400">
-                <TextBlock Text="Naziv smeštaja:" FontWeight="Bold" Margin="0,0,0,2"/>
+                <TextBlock Text="Naziv smeštaja:" FontWeight="Bold" Margin="0,0,0,2" FontSize="14"/>
                 <TextBox x:Name="NameBox" Style="{StaticResource InputFieldStyle}"
-                         Margin="0,0,0,5"
-                         ToolTip="Unesite naziv smeštaja"/>
+             Margin="0,0,0,2"
+             ToolTip="Unesite naziv smeštaja"
+             TextChanged="NameBox_TextChanged"/>
+                <TextBlock x:Name="NameErrorText" Foreground="Red" FontSize="12"  Margin="0,0,0,5" Visibility="Collapsed"/>
 
-                <TextBlock Text="Grad:" FontWeight="Bold" Margin="0,0,0,2"/>
+                <!-- Grad -->
+                <TextBlock Text="Grad:" FontWeight="Bold" FontSize="14" Margin="0,0,0,2"/>
                 <TextBox x:Name="CityBox" Style="{StaticResource InputFieldStyle}"
-                         Margin="0,0,0,5"
-                         ToolTip="Unesite grad"/>
+             Margin="0,0,0,2"
+             ToolTip="Unesite grad"
+             TextChanged="CityBox_TextChanged"/>
+                <TextBlock x:Name="CityErrorText" Foreground="Red" FontSize="12" Margin="0,0,0,5" Visibility="Collapsed"/>
 
-                <TextBlock Text="Država:" FontWeight="Bold" Margin="0,0,0,2"/>
+                <!-- Država -->
+                <TextBlock Text="Država:" FontSize="14" FontWeight="Bold" Margin="0,0,0,2"/>
                 <TextBox x:Name="CountryBox" Style="{StaticResource InputFieldStyle}"
-                         Margin="0,0,0,5"
-                         ToolTip="Unesite državu"/>
-
-                <TextBlock Text="Tip smeštaja:" FontWeight="Bold" Margin="0,0,0,2"/>
+             Margin="0,0,0,2"
+             ToolTip="Unesite državu"
+             TextChanged="CountryBox_TextChanged"/>
+                <TextBlock x:Name="CountryErrorText" Foreground="Red" FontSize="12" Margin="0,0,0,5" Visibility="Collapsed"/>
+                <TextBlock Text="Tip smeštaja:" FontSize="14" FontWeight="Bold" Margin="0,0,0,2"/>
                 <ComboBox x:Name="TypeCombo"
                           Style="{StaticResource ModernComboBoxStyle}"
                           Margin="0,0,0,5" FontSize="16"
@@ -705,21 +713,21 @@
                     <ComboBoxItem Content="Koliba"/>
                 </ComboBox>
 
-                <TextBlock Text="Maksimalan broj gostiju:" FontWeight="Bold" Margin="0,0,0,2"/>
+                <TextBlock Text="Maksimalan broj gostiju:" FontSize="14" FontWeight="Bold" Margin="0,0,0,2"/>
                 <xctk:IntegerUpDown x:Name="MaxGuestsBox"
                                      Style="{StaticResource CustomNumericUpDownStyle}"
                                      Minimum="1" Maximum="100" Value="1"
                                      Margin="0,0,0,5"
                                      ToolTip="Maksimalan broj gostiju" />
 
-                <TextBlock Text="Minimalan broj dana za rezervaciju:" FontWeight="Bold" Margin="0,0,0,2"/>
+                <TextBlock Text="Minimalan broj dana za rezervaciju:"  FontSize="14" FontWeight="Bold" Margin="0,0,0,2"/>
                 <xctk:IntegerUpDown x:Name="MinDaysBox"
                                      Style="{StaticResource CustomNumericUpDownStyle}"
                                      Minimum="1" Maximum="365" Value="1"
                                      Margin="0,0,0,5"
                                      ToolTip="Minimalan broj dana za rezervaciju"/>
 
-                <TextBlock Text="Rok za otkazivanje (broj dana pre rezervacije):" FontWeight="Bold" Margin="0,0,0,2"/>
+                <TextBlock Text="Rok za otkazivanje:" FontSize="14" FontWeight="Bold" Margin="0,0,0,2"/>
                 <xctk:IntegerUpDown x:Name="CancelDeadlineBox"
                                      Style="{StaticResource CustomNumericUpDownStyle}"
                                      Minimum="1" Maximum="30" Value="1"

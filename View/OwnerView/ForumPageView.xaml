@@ -181,7 +181,7 @@
 
     </UserControl.Resources>
 
-    <Grid Background="#F0F4F8">
+    <Grid Background="#FDF7F5">
         <!-- Header -->
         <Border Height="60" VerticalAlignment="Top">
             <Border.Background>
@@ -419,6 +419,7 @@
                                             Background="#659BB9"
                                             Foreground="White"
                                             Padding="10,6"
+                                             Click="ReportButton_Click"
                                             FontSize="12"
                                             FontWeight="Medium"
                                             BorderThickness="0">

@@ -227,6 +227,9 @@
 
 
     </UserControl.Resources>
+    
+    
+    
     <Grid Background="#FDF7F5">
         <Border Height="60" VerticalAlignment="Top">
             <Border.Background>
@@ -343,22 +346,24 @@
                 </Grid>
             </Border>
 
+
+
+
+
             <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Hidden" Background="#FDF7F5" Margin="0,0,0,-10">
                 <ItemsControl ItemsSource="{Binding ForumPostsView}" Margin="20,0,20,20">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
-
-
                             <Border CornerRadius="12"  Style="{StaticResource ForumCardStyle}"
-        Background="White" 
-        BorderThickness="0"
-        Margin="8">
+                        Background="White" 
+                        BorderThickness="0"
+                        Margin="8">
                                 <Border.Effect>
                                     <DropShadowEffect Color="#40000000" 
-                         Direction="270" 
-                         ShadowDepth="4" 
-                         BlurRadius="8" 
-                         Opacity="0.15"/>
+                                          Direction="270" 
+                                          ShadowDepth="4" 
+                                          BlurRadius="8" 
+                                          Opacity="0.15"/>
                                 </Border.Effect>
 
                                 <Grid Margin="20">
@@ -370,140 +375,109 @@
 
                                     <!-- Header sekcija sa statusom -->
                                     <Border Grid.Row="0" 
-                Background="{Binding StatusColor, FallbackValue=#E89CAE}"
-                CornerRadius="8,8,0,0"
-                Margin="-20,-20,-20,15"
-                Padding="20,15,20,10">
+                                Background="{Binding StatusColor, FallbackValue=#E89CAE}"
+                                CornerRadius="8,8,0,0"
+                                Margin="-20,-20,-20,15"
+                                Padding="20,15,20,10">
                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                             <fa:ImageAwesome Icon="Bolt" 
-                               Width="24" Height="24" 
-                               Foreground="White" 
-                               Margin="0,0,10,0" 
-                               VerticalAlignment="Center"/>
+                                                 Width="24" Height="24" 
+                                                 Foreground="White" 
+                                                 Margin="0,0,10,0" 
+                                                 VerticalAlignment="Center"/>
                                             <TextBlock Text="{Binding Status}"
-                          FontWeight="Bold"
-                          Foreground="White"
-                          FontSize="22"
-                          VerticalAlignment="Center"/>
+                                           FontWeight="Bold"
+                                           Foreground="White"
+                                           FontSize="22"
+                                           VerticalAlignment="Center"/>
                                         </StackPanel>
                                     </Border>
 
                                     <!-- Main content -->
-                                    <StackPanel Grid.Row="1" >
+                                    <StackPanel Grid.Row="1">
 
                                         <!-- Lokacija -->
                                         <Border Background="#F8F9FA" 
-                    CornerRadius="6" 
-                    Padding="12,8">
+                                    CornerRadius="6" 
+                                    Padding="12,8">
                                             <StackPanel Orientation="Horizontal">
                                                 <fa:ImageAwesome Icon="MapMarker" 
-                                   Width="20" Height="20" 
-                                   Foreground="#659BB9" 
-                                   VerticalAlignment="Center"/>
+                                                     Width="20" Height="20" 
+                                                     Foreground="#659BB9" 
+                                                     VerticalAlignment="Center"/>
                                                 <TextBlock Text="{Binding Location}"
-                              Foreground="#495057"
-                              FontSize="15"
-                              FontWeight="Medium"
-                              Margin="10,0,0,0"
-                              VerticalAlignment="Center"/>
+                                               Foreground="#495057"
+                                               FontSize="15"
+                                               FontWeight="Medium"
+                                               Margin="10,0,0,0"
+                                               VerticalAlignment="Center"/>
                                             </StackPanel>
                                         </Border>
 
                                         <!-- Komentari sa statistikama -->
                                         <Border Background="#F8F9FA" 
-                    CornerRadius="6" 
-                    Padding="12,10">
+                                    CornerRadius="6" 
+                                    Padding="12,10">
                                             <Grid>
                                                 <Grid.ColumnDefinitions>
                                                     <ColumnDefinition Width="Auto"/>
                                                     <ColumnDefinition Width="*"/>
-                                                    <ColumnDefinition Width="Auto"/>
                                                 </Grid.ColumnDefinitions>
 
                                                 <fa:ImageAwesome Grid.Column="0"
-                                   Icon="Comments" 
-                                   Width="20" Height="20" 
-                                   Foreground="#659BB9" 
-                                   VerticalAlignment="Center" 
-                                   Margin="0,0,12,0"/>
+                                                     Icon="Comments" 
+                                                     Width="20" Height="20" 
+                                                     Foreground="#659BB9" 
+                                                     VerticalAlignment="Center" 
+                                                     Margin="0,0,12,0"/>
 
-                                                <StackPanel Grid.Column="1" Orientation="Horizontal">
-                                                    <Border Background="#659BB9" 
-                                CornerRadius="12" 
-                                Padding="8,4">
-                                                        <StackPanel Orientation="Horizontal">
-                                                            <TextBlock Text="Vlasnika:" 
-                                          Foreground="White" 
-                                          FontSize="12" 
-                                          FontWeight="Medium"/>
-                                                            <TextBlock Text="{Binding OwnerComments}" 
-                                          Foreground="White" 
-                                          FontWeight="Bold" 
-                                          FontSize="12"
-                                          Margin="4,0,0,0"/>
-                                                        </StackPanel>
-                                                    </Border>
-
-                                                    <Border Background="#28A745" 
-                                CornerRadius="12" 
-                                Padding="8,4"
-                                Margin="8,0,0,0">
-                                                        <StackPanel Orientation="Horizontal">
-                                                            <TextBlock Text="Gostiju:" 
-                                          Foreground="White" 
-                                          FontSize="12" 
-                                          FontWeight="Medium"/>
-                                                            <TextBlock Text="{Binding GuestComments}" 
-                                          Foreground="White" 
-                                          FontWeight="Bold" 
-                                          FontSize="12"
-                                          Margin="4,0,0,0"/>
-                                                        </StackPanel>
-                                                    </Border>
-                                                </StackPanel>
+                                                <TextBlock Grid.Column="1"
+                                               Text="{Binding CommentsInfo}" 
+                                               Foreground="#495057"
+                                               FontSize="14"
+                                               FontWeight="Medium"/>
                                             </Grid>
                                         </Border>
 
                                         <!-- Notifikacija -->
                                         <Border Background="#E3F2FD" 
-                    CornerRadius="6"  Style="{StaticResource ForumCardStyle}"
-                    Padding="12,8"
-                    Visibility="{Binding CanOwnerComment, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    CornerRadius="6"
+                                    Padding="12,8"
+                                    Visibility="{Binding CanOwnerComment, Converter={StaticResource BoolToVisibilityConverter}}">
                                             <StackPanel Orientation="Horizontal">
                                                 <fa:ImageAwesome Icon="Bell" 
-                                   Width="18" Height="18" 
-                                   Foreground="#1976D2" 
-                                   VerticalAlignment="Center" 
-                                   Margin="0,0,8,0"/>
-                                                <TextBlock Text="Možete ostaviti komentar."
-                              Foreground="#1976D2"
-                              FontSize="14"
-                              FontWeight="Medium"/>
+                                                     Width="18" Height="18" 
+                                                     Foreground="#1976D2" 
+                                                     VerticalAlignment="Center" 
+                                                     Margin="0,0,8,0"/>
+                                                <TextBlock Text="{Binding CommentText}"
+                                               Foreground="#1976D2"
+                                               FontSize="14"
+                                               FontWeight="Medium"/>
                                             </StackPanel>
                                         </Border>
                                     </StackPanel>
 
                                     <!-- Action button -->
                                     <Button Grid.Row="2"
-                Content="OTVORI FORUM"
-                Height="45"
-                Margin="0,20,0,0"
-                HorizontalAlignment="Stretch"
-                Background="#659BB9"
-                Foreground="White"
-                FontWeight="Bold"
-                FontSize="16"
-                BorderThickness="0"
-              
-                Command="{Binding DataContext.OpenForumCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
-                CommandParameter="{Binding}"
-                Click="OpenForumButton_Click">
+                                Content="OTVORI FORUM"
+                                Height="45"
+                                Margin="0,20,0,0"
+                                HorizontalAlignment="Stretch"
+                                Background="#659BB9"
+                                Foreground="White"
+                                FontWeight="Bold"
+                                FontSize="16"
+                                              Click="OpenForumButton_Click"
+                                BorderThickness="0"
+                                Command="{Binding DataContext.OpenForumCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                CommandParameter="{Binding}">
                                         <Button.Effect>
                                             <DropShadowEffect Color="#659BB9" 
-                                 Direction="270" 
-                                 ShadowDepth="2" 
-                                 BlurRadius="4" 
-                                 Opacity="0.3"/>
+                                                  Direction="270" 
+                                                  ShadowDepth="2" 
+                                                  BlurRadius="4" 
+                                                  Opacity="0.3"/>
                                         </Button.Effect>
                                         <Button.Style>
                                             <Style TargetType="Button">
@@ -518,12 +492,11 @@
                                     </Button>
                                 </Grid>
                             </Border>
-
-
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
             </ScrollViewer>
+
 
 
 

@@ -55,7 +55,11 @@ namespace BookingApp.ViewModels
             {
                 new GuestComment { GuestName = "Petar", CommentText = "Lokacija je super, dolazimo opet!" },
                 new GuestComment { GuestName = "Ana", CommentText = "Sve pohvale za vlasnika." },
-                new GuestComment { GuestName = "Marko", CommentText = "Nije bilo higijenski.", NotVisited = "Nije bio na lokaciji" }
+                new GuestComment { GuestName = "Marko", CommentText = "Nije bilo higijenski.", NotVisited = "Nije bio na lokaciji" },
+
+                new GuestComment { GuestName = "Stanko", CommentText = "Sve korektno!" },
+                new GuestComment { GuestName = "Vukasin", CommentText = "Sve pohvale." },
+                new GuestComment { GuestName = "Mirko", CommentText = "Nije bilo parkinga nigde.", NotVisited = "Nije bio na lokaciji" }
             };
 
             SelectGuestCommentCommand = new RelayCommand(obj =>
@@ -135,6 +139,8 @@ namespace BookingApp.ViewModels
                     NewCommentText = "Unesite komentar";
                 }
             });
+
+
 
 
         }

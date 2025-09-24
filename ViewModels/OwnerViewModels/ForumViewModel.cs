@@ -53,6 +53,26 @@ namespace BookingApp.ViewModels
                 GuestComments = 5,
                 CommentText = "Omogucen samo pregled"
             });
+
+
+
+            ForumPosts.Add(new ForumPostItemViewModel
+            {
+                Status = "KORISTAN",
+                Location = "LESKOVAC",
+                OwnerComments = 5,
+                GuestComments = 10,
+                CommentText = "Možete ostaviti komentar."
+            });
+
+            ForumPosts.Add(new ForumPostItemViewModel
+            {
+                Status = "",
+                Location = "PANCEVO",
+                OwnerComments = 2,
+                GuestComments = 14,
+                CommentText = "Omogucen samo pregled"
+            });
         }
 
         public void FilterByLocation(string searchText)

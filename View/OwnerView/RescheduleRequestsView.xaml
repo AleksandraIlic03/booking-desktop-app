@@ -409,7 +409,7 @@
                     <!-- Status badge -->
                     <Border Grid.Column="1" Style="{StaticResource StatusBadge}" 
                             Padding="6,3" CornerRadius="12">
-                        <TextBlock Text="{Binding NewDatesStatus}" FontWeight="SemiBold" Height="30" Width="115" 
+                        <TextBlock Text="{Binding NewDatesStatus}" FontWeight="SemiBold" Height="30" Width="113" 
                                    Foreground="White" FontSize="18"  Margin="10,0,-10,0"/>
                     </Border>
                 </Grid>

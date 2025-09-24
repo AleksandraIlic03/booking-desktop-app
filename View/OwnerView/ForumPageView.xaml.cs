@@ -71,7 +71,10 @@ namespace BookingApp.View
           
         }
 
-
+        private void ReportButton_Click(object sender, RoutedEventArgs e)
+        {
+            MessageBox.Show("Komentar uspešno prijavljen!", "Uspeh", MessageBoxButton.OK, MessageBoxImage.Information);
+        }
 
         private void GuestCommentGrid_MouseDown(object sender, MouseButtonEventArgs e)
         {
