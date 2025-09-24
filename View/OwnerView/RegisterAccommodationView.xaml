@@ -5,6 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
                xmlns:fa="clr-namespace:FontAwesome.WPF;assembly=FontAwesome.WPF"   
              xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
+             xmlns:local="clr-namespace:BookingApp"
              mc:Ignorable="d"
              d:DesignHeight="750" d:DesignWidth="430">
 
@@ -420,6 +421,15 @@
         </Style>
 
         <Style x:Key="AnimatedButtonStylee" TargetType="Button">
+            <Style.Resources>
+                <DropShadowEffect x:Key="ButtonDropShadowEffect"
+                          Color="#000000"
+                          Direction="315"
+                          ShadowDepth="3"
+                          BlurRadius="6"
+                          Opacity="0.15"/>
+            </Style.Resources>
+
             <Setter Property="Background" Value="#E89CAE"/>
             <Setter Property="Foreground" Value="White"/>
             <Setter Property="FontWeight" Value="Bold"/>
@@ -441,7 +451,8 @@
                                 <Setter TargetName="border" Property="Background" Value="#F2A8B9"/>
                                 <Setter TargetName="border" Property="Effect">
                                     <Setter.Value>
-                                        <DropShadowEffect BlurRadius="12" ShadowDepth="4" Opacity="0.25"/>
+                                        <DropShadowEffect BlurRadius="12" ShadowDepth="4" Opacity="0.25"
+                                                  Color="#000000" Direction="315"/>
                                     </Setter.Value>
                                 </Setter>
                                 <Trigger.EnterActions>
@@ -465,7 +476,8 @@
                                 <Setter TargetName="border" Property="Background" Value="#D88C9E"/>
                                 <Setter Property="Effect">
                                     <Setter.Value>
-                                        <DropShadowEffect BlurRadius="5" ShadowDepth="1" Opacity="0.1"/>
+                                        <DropShadowEffect BlurRadius="5" ShadowDepth="1" Opacity="0.1"
+                                                  Color="#000000" Direction="315"/>
                                     </Setter.Value>
                                 </Setter>
                             </Trigger>
@@ -647,12 +659,11 @@
                         FontSize="18"
                         VerticalAlignment="Center"
                         Cursor="Hand"
-                        ToolTip="Izlaz iz aplikacije"
+                         ToolTipService.IsEnabled="{x:Static local:App.AreTooltipsEnabled}"
+                ToolTip="Zatvori sidebar"
                         Width="30"/>
             </Grid>
         </Border>
-
-
 
 
 
@@ -877,6 +888,8 @@
                             Foreground="#E89CAE"
                             FontWeight="Bold"
                             Cursor="Hand"
+                             ToolTipService.IsEnabled="{x:Static local:App.AreTooltipsEnabled}" 
+                             ToolTip="Ukloni ovu sliku"
                             HorizontalAlignment="Right"
                             VerticalAlignment="Center"/>
                 </Grid>
@@ -980,10 +993,10 @@
 
         <Border Background="#659BB9" Height="60" VerticalAlignment="Bottom" Effect="{StaticResource DropShadowEffect}">
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
-                <Button x:Name="MenuButton" Content="☰ Meni" Click="NavigationButton_Click" Tag="Menu" Style="{StaticResource ActionButtonStyle}" Margin="10"/>
-                <Button x:Name="HomeButton" Content="🏠 Početna" Click="NavigationButton_Click" Style="{StaticResource ActionButtonStyle}" Tag="Home" Margin="10"/>
-                <Button x:Name="AccommodationButton" Content="🏨 Smestaj"  Click="NavigationButton_Click" Style="{StaticResource ActionButtonStyle}" Tag="Accommodation" Margin="10"/>
-                <Button Content="🖊️ Forumi" Style="{StaticResource ActionButtonStyle}" Margin="10"/>
+                <Button x:Name="MenuButton"  FontSize="18" Content="☰ Meni" Click="NavigationButton_Click" Tag="Menu" Style="{StaticResource ActionButtonStyle}" Margin="10"/>
+                <Button x:Name="HomeButton"  FontSize="18" Content="🏠 Početna" Click="NavigationButton_Click" Style="{StaticResource ActionButtonStyle}" Tag="Home" Margin="10"/>
+                <Button x:Name="AccommodationButton" FontSize="18" Content="🏨 Smestaj"  Click="NavigationButton_Click" Style="{StaticResource ActionButtonStyle}" Tag="Accommodation" Margin="10"/>
+                <Button Content="🖊️ Forumi"  FontSize="18" Style="{StaticResource ActionButtonStyle}" Margin="10"/>
             </StackPanel>
         </Border>
 

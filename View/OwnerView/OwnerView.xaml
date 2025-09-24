@@ -466,169 +466,199 @@ d:DesignHeight="750" d:DesignWidth="430">
 
 
 
-                <StackPanel Grid.Row="2" Width="450" Margin="0,0,0,10" >
+                <Border Background="White"
+        CornerRadius="16"
+        BorderThickness="0"
+        Width="450"
+        Margin="0,0,0,10">
+                    <Border.Effect>
+                        <DropShadowEffect Color="#40000000" 
+                         Direction="270" 
+                         ShadowDepth="6" 
+                         BlurRadius="12" 
+                         Opacity="0.15"/>
+                    </Border.Effect>
 
-                        <TextBlock Text="🏆 Top 3 preporučene lokacije za otvaranje"
-                   FontSize="17" FontWeight="Bold" Foreground="#333"
-                   HorizontalAlignment="Center" Margin="0,20,0,10"/>
+                    <StackPanel Margin="24">
+                        <!-- Header -->
+                        <Border 
+                CornerRadius="12"
+                Padding="16,12"
+                Margin="-4,-24,10,20">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Color="#E89CAE" Offset="0"/>
+                                    <GradientStop Color="#D687A3" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                <TextBlock Text="🏆" FontSize="24" Margin="0,0,8,0"/>
+                                <TextBlock Text="Top 3 moguće lokacije za otvaranje"
+                          FontSize="18" 
+                          FontWeight="Bold" 
+                          Foreground="White"
+                          TextAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
 
-                        <ItemsControl>
-                            <ItemsControl.Items>
+                      
+                        <StackPanel  Margin="0,0,15,0">
 
-                            <Border Background="#F0F4F8"
-                        CornerRadius="12"
-                        BorderBrush="#E0E0E0"
-                        BorderThickness="1"
-                        Padding="15"
-                        Width="340"
-                        Margin="0,6,0,6"
-                        HorizontalAlignment="Center">
-                                    <Border.Style>
-                                        <Style TargetType="Border">
-                                            <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
-                                            <Setter Property="RenderTransform">
-                                                <Setter.Value>
-                                                    <ScaleTransform ScaleX="1" ScaleY="1"/>
-                                                </Setter.Value>
-                                            </Setter>
-                                            <Setter Property="Effect" Value="{x:Null}"/>
-                                            <Style.Triggers>
-                                                <Trigger Property="IsMouseOver" Value="True">
-                                                    <Setter Property="Effect">
-                                                        <Setter.Value>
-                                                            <DropShadowEffect Color="#E89CAE" ShadowDepth="0" Direction="0" BlurRadius="15" Opacity="0.7"/>
-                                                        </Setter.Value>
-                                                    </Setter>
-                                                    <Setter Property="RenderTransform">
-                                                        <Setter.Value>
-                                                            <ScaleTransform ScaleX="1.03" ScaleY="1.03"/>
-                                                        </Setter.Value>
-                                                    </Setter>
-                                                    <Setter Property="Cursor" Value="Hand"/>
-                                                </Trigger>
-                                            </Style.Triggers>
-                                        </Style>
-                                    </Border.Style>
-                                    <StackPanel>
+                           
+                            <Border Background="#F8FDF9"
+                    CornerRadius="12"
+                    BorderBrush="#E8F5E8" Margin="0,0,0,10"
+                    BorderThickness="2" 
+                    Padding="16">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+
+                                   
+                                    <Border Grid.Column="0" 
+                            Background="#28A745"
+                            Width="36" Height="36"
+                            CornerRadius="18"
+                            Margin="0,0,16,0">
+                                        <TextBlock Text="1"
+                                  FontSize="18"
+                                  FontWeight="Bold"
+                                  Foreground="White"
+                                  HorizontalAlignment="Center"
+                                  VerticalAlignment="Center"/>
+                                    </Border>
+
+                                    <StackPanel Grid.Column="1">
                                         <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
-                                            <TextBlock Text="📍" FontSize="16" Margin="0,0,6,0"/>
-                                            <TextBlock Text="Kneza Miloša 54" FontWeight="Bold" FontSize="16" Foreground="#333" VerticalAlignment="Center"/>
+                                            <TextBlock Text="📍" FontSize="16" Margin="0,0,8,0"/>
+                                            <TextBlock Text="Kneza Miloša 54" 
+                                      FontWeight="Bold" 
+                                      FontSize="16" 
+                                      Foreground="#2D5016"/>
                                         </StackPanel>
-                                        <TextBlock Text="Rezervacije: 154" FontSize="14" Foreground="#666" Margin="0,4,0,0"/>
-                                        <TextBlock Text="Popunjenost: 78%" FontSize="14" Foreground="#666" Margin="0,4,0,0"/>
+                                        <StackPanel Orientation="Horizontal"  Margin="0,0,0,8">
+                                            <TextBlock Text="Rezervacije: 154 ->" FontSize="14" Foreground="#6B7280"/>
+                                            <TextBlock Text="Popunjenost: 90%" FontSize="14" Foreground="#6B7280"/>
+                                        </StackPanel>
                                         <TextBlock Text="Visoka potražnja, odlično za početak!"
-                                   FontSize="14"
-                                   Foreground="#E89CAE"
-                                   FontWeight="SemiBold"
-                                   TextWrapping="Wrap"
-                                   Margin="0,8,0,0"/>
+                                  FontSize="14"
+                                  Foreground="#28A745"
+                                  FontWeight="SemiBold"/>
                                     </StackPanel>
-                                </Border>
 
-                            <Border Background="#F0F4F8"
-                        CornerRadius="12"
-                        BorderBrush="#E0E0E0"
-                        BorderThickness="1"
-                        Padding="15"
-                        Width="340"
-                        Margin="0,6,0,6"
-                        HorizontalAlignment="Center">
-                                    <Border.Style>
-                                        <Style TargetType="Border">
-                                            <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
-                                            <Setter Property="RenderTransform">
-                                                <Setter.Value>
-                                                    <ScaleTransform ScaleX="1" ScaleY="1"/>
-                                                </Setter.Value>
-                                            </Setter>
-                                            <Setter Property="Effect" Value="{x:Null}"/>
-                                            <Style.Triggers>
-                                                <Trigger Property="IsMouseOver" Value="True">
-                                                    <Setter Property="Effect">
-                                                        <Setter.Value>
-                                                            <DropShadowEffect Color="#E89CAE" ShadowDepth="0" Direction="0" BlurRadius="15" Opacity="0.7"/>
-                                                        </Setter.Value>
-                                                    </Setter>
-                                                    <Setter Property="RenderTransform">
-                                                        <Setter.Value>
-                                                            <ScaleTransform ScaleX="1.03" ScaleY="1.03"/>
-                                                        </Setter.Value>
-                                                    </Setter>
-                                                    <Setter Property="Cursor" Value="Hand"/>
-                                                </Trigger>
-                                            </Style.Triggers>
-                                        </Style>
-                                    </Border.Style>
-                                    <StackPanel>
+                                    <TextBlock Grid.Column="2"
+                              Text="🥇"
+                              FontSize="24"
+                              VerticalAlignment="Top"/>
+                                </Grid>
+                            </Border>
+
+                            <Border Background="#FFF9E6"
+                    CornerRadius="12"
+                    BorderBrush="#FFF3CD" Margin="0,0,0,10"
+                    BorderThickness="2"
+                    Padding="16">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <Border Grid.Column="0"
+                            Background="#FFC107"
+                            Width="36" Height="36"
+                            CornerRadius="18"
+                            Margin="0,0,16,0">
+                                        <TextBlock Text="2"
+                                  FontSize="18"
+                                  FontWeight="Bold"
+                                  Foreground="White"
+                                  HorizontalAlignment="Center"
+                                  VerticalAlignment="Center"/>
+                                    </Border>
+
+                                    <StackPanel Grid.Column="1">
                                         <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
-                                            <TextBlock Text="📍" FontSize="16" Margin="0,0,6,0"/>
-                                            <TextBlock Text="Bulevar oslobođenja 121" FontWeight="Bold" FontSize="16" Foreground="#333" VerticalAlignment="Center"/>
+                                            <TextBlock Text="📍" FontSize="16" Margin="0,0,8,0"/>
+                                            <TextBlock Text="Bulevar oslobođenja 121" 
+                                      FontWeight="Bold" 
+                                      FontSize="16" 
+                                      Foreground="#7C6914"/>
                                         </StackPanel>
-                                        <TextBlock Text="Rezervacije: 102" FontSize="14" Foreground="#666" Margin="0,4,0,0"/>
-                                        <TextBlock Text="Popunjenost: 55%" FontSize="14" Foreground="#666" Margin="0,4,0,0"/>
-                                        <TextBlock Text="Umerena potražnja, idealno za balans."
-                                   FontSize="14"
-                                   Foreground="#E89CAE"
-                                   FontWeight="SemiBold"
-                                   TextWrapping="Wrap"
-                                   Margin="0,8,0,0"/>
-                                    </StackPanel>
-                                </Border>
-
-                            <Border Background="#F0F4F8"
-                        CornerRadius="12"
-                        BorderBrush="#E0E0E0"
-                        BorderThickness="1"
-                        Padding="15"
-                        Width="340"
-                        Margin="0,6,0,6"
-                        HorizontalAlignment="Center">
-                                    <Border.Style>
-                                        <Style TargetType="Border">
-                                            <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
-                                            <Setter Property="RenderTransform">
-                                                <Setter.Value>
-                                                    <ScaleTransform ScaleX="1" ScaleY="1"/>
-                                                </Setter.Value>
-                                            </Setter>
-                                            <Setter Property="Effect" Value="{x:Null}"/>
-                                            <Style.Triggers>
-                                                <Trigger Property="IsMouseOver" Value="True">
-                                                    <Setter Property="Effect">
-                                                        <Setter.Value>
-                                                            <DropShadowEffect Color="#E89CAE" ShadowDepth="0" Direction="0" BlurRadius="15" Opacity="0.7"/>
-                                                        </Setter.Value>
-                                                    </Setter>
-                                                    <Setter Property="RenderTransform">
-                                                        <Setter.Value>
-                                                            <ScaleTransform ScaleX="1.03" ScaleY="1.03"/>
-                                                        </Setter.Value>
-                                                    </Setter>
-                                                    <Setter Property="Cursor" Value="Hand"/>
-                                                </Trigger>
-                                            </Style.Triggers>
-                                        </Style>
-                                    </Border.Style>
-                                    <StackPanel>
                                         <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
-                                            <TextBlock Text="📍" FontSize="16" Margin="0,0,6,0"/>
-                                            <TextBlock Text="Cara Dušana 22" FontWeight="Bold" FontSize="16" Foreground="#333" VerticalAlignment="Center"/>
+                                            <TextBlock Text="Rezervacije: 102 ->" FontSize="14" Foreground="#6B7280"/>
+                                            <TextBlock Text="Popunjenost: 81%" FontSize="14" Foreground="#6B7280"/>
                                         </StackPanel>
-                                        <TextBlock Text="Rezervacije: 45" FontSize="14" Foreground="#666" Margin="0,4,0,0"/>
-                                        <TextBlock Text="Popunjenost: 21%" FontSize="14" Foreground="#666" Margin="0,4,0,0"/>
-                                        <TextBlock Text="Niža potražnja, idealno za novu publiku."
-                                   FontSize="14"
-                                   Foreground="#E89CAE"
-                                   FontWeight="SemiBold"
-                                   TextWrapping="Wrap"
-                                   Margin="0,8,0,0"/>
+                                        <TextBlock Text="Umerena potražnja."
+                                  FontSize="14"
+                                  Foreground="#FFC107"
+                                  FontWeight="SemiBold"/>
                                     </StackPanel>
-                                </Border>
 
-                            </ItemsControl.Items>
-                        </ItemsControl>
+                                    <TextBlock Grid.Column="2"
+                              Text="🥈"
+                              FontSize="24"
+                              VerticalAlignment="Top"/>
+                                </Grid>
+                            </Border>
+
+                            <Border Background="#FFF5F5"
+                    CornerRadius="12"
+                    BorderBrush="#FECACA"  Margin="0,0,0,10"
+                    BorderThickness="2"
+                    Padding="16"> 
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <Border Grid.Column="0"
+                            Background="#EF4444"
+                            Width="36" Height="36"
+                            CornerRadius="18"
+                            Margin="0,0,16,0">
+                                        <TextBlock Text="3"
+                                  FontSize="18"
+                                  FontWeight="Bold"
+                                  Foreground="White"
+                                  HorizontalAlignment="Center"
+                                  VerticalAlignment="Center"/>
+                                    </Border>
+
+                                    <StackPanel Grid.Column="1">
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                            <TextBlock Text="📍" FontSize="16" Margin="0,0,8,0"/>
+                                            <TextBlock Text="Cara Dušana 22" 
+                                      FontWeight="Bold" 
+                                      FontSize="16" 
+                                      Foreground="#7F1D1D"/>
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal"  Margin="0,0,0,8">
+                                            <TextBlock Text="Rezervacije: 75 ->" FontSize="14" Foreground="#6B7280"/>
+                                            <TextBlock Text="Popunjenost: 21%" FontSize="14" Foreground="#6B7280"/>
+                                        </StackPanel>
+                                        <TextBlock Text="Idealna lokacija za nove goste."
+                                  FontSize="14"
+                                  Foreground="#EF4444"
+                                  FontWeight="SemiBold"/>
+                                    </StackPanel>
+
+                                    <TextBlock Grid.Column="2"
+                              Text="🥉"
+                              FontSize="24"
+                              VerticalAlignment="Top"/>
+                                </Grid>
+                            </Border>
+
+                        </StackPanel>
                     </StackPanel>
-            
+                </Border>
 
 
 

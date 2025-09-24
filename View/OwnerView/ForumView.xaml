@@ -8,115 +8,115 @@
              mc:Ignorable="d" 
             
              d:DesignHeight="750" d:DesignWidth="430">
-   
-        <UserControl.Resources>
+
+    <UserControl.Resources>
 
 
 
 
 
 
-            <Style x:Key="MinimalButtonStyle" TargetType="Button">
-                <Setter Property="Foreground" Value="White"/>
-                <Setter Property="Background" Value="Transparent"/>
-                <Setter Property="BorderBrush" Value="Transparent"/>
-                <Setter Property="FontWeight" Value="Bold"/>
-                <Setter Property="FontSize" Value="18"/>
-                <Setter Property="Cursor" Value="Hand"/>
-                <Setter Property="Template">
-                    <Setter.Value>
-                        <ControlTemplate TargetType="Button">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                        </ControlTemplate>
-                    </Setter.Value>
-                </Setter>
-                <Style.Triggers>
-                    <Trigger Property="IsMouseOver" Value="True">
-                        <Setter Property="Foreground" Value="White"/>
-                    </Trigger>
-                    <Trigger Property="IsPressed" Value="True">
-                        <Setter Property="Foreground" Value="White"/>
-                    </Trigger>
-                </Style.Triggers>
-            </Style>
+        <Style x:Key="MinimalButtonStyle" TargetType="Button">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Foreground" Value="White"/>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Foreground" Value="White"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
 
 
 
-            <DropShadowEffect x:Key="DropShadowEffect" BlurRadius="12" ShadowDepth="3" Opacity="0.3" Color="#444"/>
+        <DropShadowEffect x:Key="DropShadowEffect" BlurRadius="12" ShadowDepth="3" Opacity="0.3" Color="#444"/>
 
-            <Style x:Key="ActionButtonStyle" TargetType="Button">
-                <Setter Property="Foreground" Value="White"/>
-                <Setter Property="Background" Value="Transparent"/>
-                <Setter Property="BorderBrush" Value="Transparent"/>
-                <Setter Property="FontWeight" Value="Bold"/>
-                <Setter Property="FontSize" Value="16"/>
-                <Setter Property="Cursor" Value="Hand"/>
-                <Setter Property="Padding" Value="10,5"/>
-                <Setter Property="Margin" Value="10,0"/>
-                <Setter Property="Template">
-                    <Setter.Value>
-                        <ControlTemplate TargetType="Button">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                        </ControlTemplate>
-                    </Setter.Value>
-                </Setter>
-                <Style.Triggers>
-                    <Trigger Property="IsMouseOver" Value="True">
-                        <Setter Property="Foreground" Value="#F4C6B8"/>
-                    </Trigger>
-                    <Trigger Property="IsPressed" Value="True">
-                        <Setter Property="Foreground" Value="#C7988D"/>
-                    </Trigger>
-                </Style.Triggers>
-            </Style>
+        <Style x:Key="ActionButtonStyle" TargetType="Button">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="Margin" Value="10,0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Foreground" Value="#F4C6B8"/>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Foreground" Value="#C7988D"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
 
-            <Style x:Key="SidebarMenuTextStyle" TargetType="TextBlock">
-                <Setter Property="Foreground" Value="#444"/>
-                <Setter Property="FontWeight" Value="SemiBold"/>
-                <Setter Property="FontSize" Value="16"/>
-                <Setter Property="Margin" Value="0,4,0,4"/>
-                <Setter Property="Cursor" Value="Hand"/>
-                <Style.Triggers>
-                    <Trigger Property="IsMouseOver" Value="True">
-                        <Setter Property="Foreground" Value="#444"/>
-                    </Trigger>
-                </Style.Triggers>
-            </Style>
+        <Style x:Key="SidebarMenuTextStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#444"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Margin" Value="0,4,0,4"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Foreground" Value="#444"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
 
-            <Style x:Key="SidebarMenuButtonStyle" TargetType="Button">
-                <Setter Property="Background" Value="Transparent"/>
-                <Setter Property="Foreground" Value="#444"/>
-                <Setter Property="HorizontalContentAlignment" Value="Left"/>
-                <Setter Property="Padding" Value="10 8"/>
-                <Setter Property="Margin" Value="0 4"/>
-                <Setter Property="FontSize" Value="16"/>
-                <Setter Property="Cursor" Value="Hand"/>
-                <Setter Property="Template">
-                    <Setter.Value>
-                        <ControlTemplate TargetType="Button">
-                            <Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="8" Padding="5">
-                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" >
-                                    <TextBlock Text="{TemplateBinding Content}" />
-                                </StackPanel>
-                            </Border>
-                            <ControlTemplate.Triggers>
-                                <Trigger Property="IsMouseOver" Value="True">
-                                    <Setter TargetName="border" Property="Background" Value="white"/>
-                                    <Setter Property="Foreground" Value="#E89CAE"/>
-                                </Trigger>
-                                <Trigger Property="IsPressed" Value="True">
-                                    <Setter TargetName="border" Property="Background" Value="#E89CAE"/>
-                                    <Setter Property="Foreground" Value="White"/>
-                                </Trigger>
-                            </ControlTemplate.Triggers>
-                        </ControlTemplate>
-                    </Setter.Value>
-                </Setter>
-            </Style>
+        <Style x:Key="SidebarMenuButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#444"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Padding" Value="10 8"/>
+            <Setter Property="Margin" Value="0 4"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="8" Padding="5">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" >
+                                <TextBlock Text="{TemplateBinding Content}" />
+                            </StackPanel>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="white"/>
+                                <Setter Property="Foreground" Value="#E89CAE"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#E89CAE"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
 
 
 
-      
+
 
 
         <Style x:Key="ForumCardStyle" TargetType="Border">
@@ -227,7 +227,7 @@
 
 
     </UserControl.Resources>
-    <Grid Background="White">
+    <Grid Background="#FDF7F5">
         <Border Height="60" VerticalAlignment="Top">
             <Border.Background>
                 <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
@@ -259,7 +259,7 @@
                            VerticalAlignment="Center" HorizontalAlignment="Center"
                            Grid.Column="1"/>
 
-                <Grid Grid.Column="2" HorizontalAlignment="Right" Margin="-330,0,0,0">
+                <Grid Grid.Column="2" HorizontalAlignment="Right" Margin="-340,0,20,0">
                     <Button x:Name="NotificationButton"
                             Width="44" Height="40"
                             Click="NotificationButton_Click"
@@ -292,7 +292,7 @@
                 <Button Grid.Column="3"
                         Content="✕"
                         Style="{StaticResource MinimalButtonStyle}"
-                        Foreground="#E89CAE"
+                        Foreground="White"
                         VerticalAlignment="Center"
                         Margin="0,0,10,0"
                         Width="15"
@@ -301,9 +301,9 @@
                         Tag="Exit"/>
             </Grid>
         </Border>
-        
-        
-        
+
+
+
 
         <Grid Background="White" Margin="0,60,0,70">
             <Grid.RowDefinitions>
@@ -343,59 +343,183 @@
                 </Grid>
             </Border>
 
-            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Hidden" Margin="0,0,0,10">
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Hidden" Background="#FDF7F5" Margin="0,0,0,-10">
                 <ItemsControl ItemsSource="{Binding ForumPostsView}" Margin="20,0,20,20">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                            <Border Style="{StaticResource ForumCardStyle}">
-                                <Grid>
+
+
+                            <Border CornerRadius="12"  Style="{StaticResource ForumCardStyle}"
+        Background="White" 
+        BorderThickness="0"
+        Margin="8">
+                                <Border.Effect>
+                                    <DropShadowEffect Color="#40000000" 
+                         Direction="270" 
+                         ShadowDepth="4" 
+                         BlurRadius="8" 
+                         Opacity="0.15"/>
+                                </Border.Effect>
+
+                                <Grid Margin="20">
                                     <Grid.RowDefinitions>
                                         <RowDefinition Height="Auto"/>
                                         <RowDefinition Height="*"/>
+                                        <RowDefinition Height="Auto"/>
                                     </Grid.RowDefinitions>
 
-                                    <StackPanel Grid.Row="0" Margin="0,0,0,15">
-                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,10">
-                                            <fa:ImageAwesome Icon="Bolt" Width="20" Height="20" Foreground="#E89CAE" Margin="0,0,5,0" VerticalAlignment="Center"/>
+                                    <!-- Header sekcija sa statusom -->
+                                    <Border Grid.Row="0" 
+                Background="{Binding StatusColor, FallbackValue=#E89CAE}"
+                CornerRadius="8,8,0,0"
+                Margin="-20,-20,-20,15"
+                Padding="20,15,20,10">
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <fa:ImageAwesome Icon="Bolt" 
+                               Width="24" Height="24" 
+                               Foreground="White" 
+                               Margin="0,0,10,0" 
+                               VerticalAlignment="Center"/>
                                             <TextBlock Text="{Binding Status}"
-                                               FontWeight="Bold"
-                                               Foreground="#E89CAE"
-                                               FontSize="20"
-                                               VerticalAlignment="Center"/>
+                          FontWeight="Bold"
+                          Foreground="White"
+                          FontSize="22"
+                          VerticalAlignment="Center"/>
                                         </StackPanel>
-                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
-                                            <fa:ImageAwesome Icon="MapMarker" Width="18" Height="18" Foreground="#659BB9" VerticalAlignment="Center"/>
-                                            <TextBlock Text="{Binding Location}"
-                                               Foreground="#333"
-                                               FontSize="14"
-                                               Margin="5,0,0,0"/>
-                                        </StackPanel>
-                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
-                                            <fa:ImageAwesome Icon="Comments" Width="18" Height="18" Foreground="#659BB9" VerticalAlignment="Center" Margin="0,0,5,0"/>
-                                            <TextBlock Text="Vlasnika:" Foreground="#333" FontWeight="SemiBold" FontSize="14" VerticalAlignment="Center"/>
-                                            <TextBlock Text="{Binding OwnerComments}" Foreground="#659BB9" FontWeight="Bold" FontSize="14" Margin="5,0,15,0" VerticalAlignment="Center"/>
-                                            <TextBlock Text="Gostiju:" Foreground="#333" FontWeight="SemiBold" FontSize="14" VerticalAlignment="Center"/>
-                                            <TextBlock Text="{Binding GuestComments}" Foreground="#659BB9" FontWeight="Bold" FontSize="14" Margin="5,0,0,0" VerticalAlignment="Center"/>
-                                        </StackPanel>
-                                        <StackPanel Orientation="Horizontal" Visibility="{Binding CanOwnerComment, Converter={StaticResource BoolToVisibilityConverter}}" Margin="0,0,0,10">
-                                            <fa:ImageAwesome Icon="Bell" Width="18" Height="18" Foreground="#659BB9" VerticalAlignment="Center" Margin="0,0,5,0"/>
-                                            <TextBlock Text="Možete ostaviti komentar."
-                                               Foreground="#659BB9"
-                                               FontSize="14"
-                                               FontStyle="Normal"/>
-                                        </StackPanel>
+                                    </Border>
+
+                                    <!-- Main content -->
+                                    <StackPanel Grid.Row="1" >
+
+                                        <!-- Lokacija -->
+                                        <Border Background="#F8F9FA" 
+                    CornerRadius="6" 
+                    Padding="12,8">
+                                            <StackPanel Orientation="Horizontal">
+                                                <fa:ImageAwesome Icon="MapMarker" 
+                                   Width="20" Height="20" 
+                                   Foreground="#659BB9" 
+                                   VerticalAlignment="Center"/>
+                                                <TextBlock Text="{Binding Location}"
+                              Foreground="#495057"
+                              FontSize="15"
+                              FontWeight="Medium"
+                              Margin="10,0,0,0"
+                              VerticalAlignment="Center"/>
+                                            </StackPanel>
+                                        </Border>
+
+                                        <!-- Komentari sa statistikama -->
+                                        <Border Background="#F8F9FA" 
+                    CornerRadius="6" 
+                    Padding="12,10">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+
+                                                <fa:ImageAwesome Grid.Column="0"
+                                   Icon="Comments" 
+                                   Width="20" Height="20" 
+                                   Foreground="#659BB9" 
+                                   VerticalAlignment="Center" 
+                                   Margin="0,0,12,0"/>
+
+                                                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                                    <Border Background="#659BB9" 
+                                CornerRadius="12" 
+                                Padding="8,4">
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <TextBlock Text="Vlasnika:" 
+                                          Foreground="White" 
+                                          FontSize="12" 
+                                          FontWeight="Medium"/>
+                                                            <TextBlock Text="{Binding OwnerComments}" 
+                                          Foreground="White" 
+                                          FontWeight="Bold" 
+                                          FontSize="12"
+                                          Margin="4,0,0,0"/>
+                                                        </StackPanel>
+                                                    </Border>
+
+                                                    <Border Background="#28A745" 
+                                CornerRadius="12" 
+                                Padding="8,4"
+                                Margin="8,0,0,0">
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <TextBlock Text="Gostiju:" 
+                                          Foreground="White" 
+                                          FontSize="12" 
+                                          FontWeight="Medium"/>
+                                                            <TextBlock Text="{Binding GuestComments}" 
+                                          Foreground="White" 
+                                          FontWeight="Bold" 
+                                          FontSize="12"
+                                          Margin="4,0,0,0"/>
+                                                        </StackPanel>
+                                                    </Border>
+                                                </StackPanel>
+                                            </Grid>
+                                        </Border>
+
+                                        <!-- Notifikacija -->
+                                        <Border Background="#E3F2FD" 
+                    CornerRadius="6"  Style="{StaticResource ForumCardStyle}"
+                    Padding="12,8"
+                    Visibility="{Binding CanOwnerComment, Converter={StaticResource BoolToVisibilityConverter}}">
+                                            <StackPanel Orientation="Horizontal">
+                                                <fa:ImageAwesome Icon="Bell" 
+                                   Width="18" Height="18" 
+                                   Foreground="#1976D2" 
+                                   VerticalAlignment="Center" 
+                                   Margin="0,0,8,0"/>
+                                                <TextBlock Text="Možete ostaviti komentar."
+                              Foreground="#1976D2"
+                              FontSize="14"
+                              FontWeight="Medium"/>
+                                            </StackPanel>
+                                        </Border>
                                     </StackPanel>
 
-                                    <Button Grid.Row="1"
-                                    Content="OTVORI FORUM"
-                                    Width="200"
-                                    HorizontalAlignment="Center"
-                                    VerticalAlignment="Bottom"
-                                    Style="{StaticResource OpenForumButtonStyle}"
-                                    Command="{Binding DataContext.OpenForumCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
-                                    CommandParameter="{Binding}"  Click="OpenForumButton_Click"/>
+                                    <!-- Action button -->
+                                    <Button Grid.Row="2"
+                Content="OTVORI FORUM"
+                Height="45"
+                Margin="0,20,0,0"
+                HorizontalAlignment="Stretch"
+                Background="#659BB9"
+                Foreground="White"
+                FontWeight="Bold"
+                FontSize="16"
+                BorderThickness="0"
+              
+                Command="{Binding DataContext.OpenForumCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                CommandParameter="{Binding}"
+                Click="OpenForumButton_Click">
+                                        <Button.Effect>
+                                            <DropShadowEffect Color="#659BB9" 
+                                 Direction="270" 
+                                 ShadowDepth="2" 
+                                 BlurRadius="4" 
+                                 Opacity="0.3"/>
+                                        </Button.Effect>
+                                        <Button.Style>
+                                            <Style TargetType="Button">
+                                                <Setter Property="Background" Value="#659BB9"/>
+                                                <Style.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter Property="Background" Value="#5A8AA3"/>
+                                                    </Trigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Button.Style>
+                                    </Button>
                                 </Grid>
                             </Border>
+
+
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
@@ -407,7 +531,7 @@
         </Grid>
 
         <Border x:Name="SidebarMenu"
-                Background="White"
+                Background="#F0F4F8"
                 Width="280"
                 VerticalAlignment="Stretch"
                 HorizontalAlignment="Left"
@@ -435,7 +559,7 @@
                             VerticalAlignment="Center"/>
                 </Grid>
                 <StackPanel x:Name="SidebarPanel" Grid.Row="1" Margin="10,-40,0,0" VerticalAlignment="Top">
-                    <TextBlock Text="🔽 Navigacija" FontSize="21" FontWeight="Bold" Margin="0,10,0,10" Foreground="Black"/>
+                    <TextBlock Text="🔽 Navigacija" FontSize="22" FontWeight="Bold" Margin="0,10,0,10" Foreground="#659BB9"/>
                     <ItemsControl>
                         <Button Content="📝 Ocenjivanje gostiju" Style="{StaticResource SidebarMenuButtonStyle}"  FontSize="21" Click="NavigateButton_Click"  Tag="RateGuests"/>
                         <Button Content="📅 Zahtevi za pomeranje" Style="{StaticResource SidebarMenuButtonStyle}"  FontSize="21" Click="NavigateButton_Click"  Tag="Requests"/>
@@ -443,7 +567,7 @@
                         <Button Content="🖊️ Forumi" Style="{StaticResource SidebarMenuButtonStyle}"  FontSize="21"/>
                         <Button Content="🏨 Smeštaji" Style="{StaticResource SidebarMenuButtonStyle}"  FontSize="21" Click="NavigateButton_Click"  Tag="AccommodationView"/>
                     </ItemsControl>
-                    <TextBlock Text="⚙️ Pomoć" FontSize="21" FontWeight="Bold" Margin="0,10,0,15" Foreground="Black"/>
+                    <TextBlock Text="⚙️ Pomoć" FontSize="22" FontWeight="Bold" Margin="0,10,0,15" Foreground="#659BB9"/>
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,10,0,0">
                         <TextBlock Text="❓ Prikaz pomoći:"
                                    VerticalAlignment="Center"

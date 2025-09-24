@@ -47,6 +47,7 @@ namespace BookingApp.View
                 { "AccommodationView", () => _navigationService.NavigateToAccommodationView() },
                 { "Add", () => _navigationService.NavigateToRegisterAccommodationView() },
                 { "Help", () => _navigationService.NavigateToHelpView() },
+                  { "OwnerView",()=>_navigationService.NavigateToOwnerView() },
                 { "Requests", () => _navigationService.NavigateToRequestsView() },
                 { "RateGuests", () => _navigationService.NavigateToGuestRatingView() },
                    { "SuggestionsWindow",()=>_navigationService.NavigateToSuggestionView()},

@@ -181,7 +181,7 @@
 
     </UserControl.Resources>
 
-    <Grid Background="White">
+    <Grid Background="#F0F4F8">
         <!-- Header -->
         <Border Height="60" VerticalAlignment="Top">
             <Border.Background>

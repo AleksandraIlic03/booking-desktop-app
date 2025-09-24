@@ -53,7 +53,7 @@ namespace BookingApp.View
                 { "Logout", () => { new SignInForm().Show(); Window.GetWindow(this)?.Close(); } },
                    { "SuggestionsWindow",()=>_navigationService.NavigateToSuggestionView()},
                 { "Menu", () => _sidebarService.Show() },
-                {"Forum",()=> _navigationService.NavigateToForumView()},
+                {"Forum",()=> _navigationService.NavigateToOwnerView()},
                 { "GeneratePdf", () => {} }
             };
 

@@ -191,7 +191,7 @@
                 <Grid>
                     <Button x:Name="NotificationButton"
             Width="44" Height="40"
-            Margin="-320,0"
+            Margin="-330,0"
           
             Background="Transparent"
             BorderThickness="0"

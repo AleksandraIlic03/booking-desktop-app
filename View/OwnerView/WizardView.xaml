@@ -108,8 +108,8 @@
                 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" >
                     <TextBlock Text="👋 Zdravo!" FontSize="28" FontWeight="Bold" Foreground="#333" TextAlignment="Center" Margin="0,0,0,10"/>
                     <TextBlock Text="Dobrodošla u BookingApp — tvoj vodič za jednostavno upravljanje smeštajem!" 
-                               FontSize="16" TextWrapping="Wrap" Foreground="#444" TextAlignment="Center" Margin="0,0,0,20"/>
-                    <Button Content="Nastavi" Width="150" Height="45" Click="Next_Click" Style="{StaticResource RoundedButtonStyle}"/>
+                               FontSize="19" TextWrapping="Wrap" Foreground="#444" TextAlignment="Center" Margin="0,0,0,20"/>
+                    <Button Content="Nastavi" Width="150" FontSize="20" Height="45" Click="Next_Click" Style="{StaticResource RoundedButtonStyle}"/>
                 </StackPanel>
             </Grid>
 
@@ -209,11 +209,11 @@
         </Grid>
 
         <!-- Skip button -->
-        <Button Content="Preskoči uvod" Width="160" Height="40"
+        <Button Content="Preskoči uvod" Width="160" Height="40" 
                 HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,30"
                 Background="Transparent" Foreground="#555" BorderBrush="Transparent"
                 Cursor="Hand" Click="Skip_Click" Opacity="0.9"
-                FontWeight="SemiBold" FontSize="16" Padding="10,5">
+                FontWeight="SemiBold" FontSize="25" Padding="10,5">
             <Button.Style>
                 <Style TargetType="Button" BasedOn="{StaticResource RoundedButtonStyle}">
                     <Setter Property="Background" Value="Transparent"/>
