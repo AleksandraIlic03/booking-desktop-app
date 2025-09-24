@@ -41,20 +41,10 @@ namespace BookingApp.View.TouristView
             LoggedInUser = user;
         }
 
-        private void Home_Click(object sender, RoutedEventArgs e)
-        {
-            TouristHome touristHome = new TouristHome(LoggedInUser);
-            touristHome.Show();
-        }
-
-        private void Notifications_Click(object sender, RoutedEventArgs e)
-        {
-
-        }
-
         private void RequestTour_Click(object sender, RoutedEventArgs e)
         {
             SpecialRequestForm specialRequestForm = new SpecialRequestForm(LoggedInUser);
+            specialRequestForm.Owner = Window.GetWindow(this);
             specialRequestForm.ShowDialog();
         }
 

@@ -29,7 +29,9 @@ namespace BookingApp.View.TouristView
             InitializeComponent();
             this.DataContext = this;
             _repository = new TouristNotificationRepository();
-            Notifications = new ObservableCollection<TouristNotification> (_repository.GetAll());
+            Notifications = new ObservableCollection<TouristNotification>(
+                _repository.GetAll().AsEnumerable().Reverse()
+            );
         }
     }
 }

@@ -27,11 +27,5 @@ namespace BookingApp.View
             var tour = border.DataContext as TourDTO; // ili kako se zove model
             _vm.ViewTourCommand.Execute(tour);
         }
-
-        private void Home_Click(object sender, RoutedEventArgs e)
-        {
-            TouristHome touristHome = new TouristHome(_vm.CurrentUser);
-            touristHome.Show();
-        }
     }
 }

@@ -26,7 +26,6 @@ namespace BookingApp.View
             LoggedInUser = user;
             _tourService = new TouristService();
 
-            // učitavanje podataka preko servisa
             ReservationsDisplay = new ObservableCollection<TourReservationDisplay>(
                 _tourService.GetUpcomingReservations(user.ToUser()));
 
@@ -49,6 +48,7 @@ namespace BookingApp.View
 
             var execution = _tourService.GetExecutionById(SelectedTourRating.ExecutionId);
             TourRatingForm ratingForm = new TourRatingForm(new TourExecutionDTO(execution));
+            ratingForm.Owner = Application.Current.MainWindow;
             ratingForm.ShowDialog();
         }
 
@@ -63,24 +63,13 @@ namespace BookingApp.View
             try
             {
                 TourInfoTracker tracker = new TourInfoTracker(SelectedReservationDisplay);
-                tracker.Show();
+                tracker.Owner = Application.Current.MainWindow;
+                tracker.ShowDialog();
             }
             catch (InvalidOperationException ex)
             {
                 MessageBox.Show(ex.Message, "Error", MessageBoxButton.OK);
             }
-        }
-
-
-        public void GoHome()
-        {
-            TouristHome home = new TouristHome(LoggedInUser);
-            home.Show();
-        }
-
-        public void ShowNotifications()
-        {
-            
         }
     }
 }

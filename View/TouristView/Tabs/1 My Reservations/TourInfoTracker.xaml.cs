@@ -30,6 +30,8 @@ namespace BookingApp.View.TouristView
         public ObservableCollection<KeyPointDTO> PastKeyPoints { get; set; } = new ObservableCollection<KeyPointDTO>();
         public ObservableCollection<KeyPointDTO> UpcomingKeyPoints { get; set; } = new ObservableCollection<KeyPointDTO>();
 
+        public TourDTO SelectedTour { get; set; }
+
         public TourReservationDisplay SelectedTourReservation { get; set; }
 
         public TourInfoTracker(TourReservationDisplay tour)
@@ -37,6 +39,13 @@ namespace BookingApp.View.TouristView
             InitializeComponent();
             DataContext = this;
             SelectedTourReservation = tour;
+            TourExecutionDTO? execution = _executionRepository.GetAll()
+                .Select(te => new TourExecutionDTO(te))
+                .FirstOrDefault(te => te.Id == SelectedTourReservation.ExecutionId);
+            if (execution != null)
+            {
+                SelectedTour = new TourDTO(execution.Tour.ToModel());
+            }
             if (!LoadKeyPoints())
             {
                 throw new InvalidOperationException("Tour hasn't started yet");

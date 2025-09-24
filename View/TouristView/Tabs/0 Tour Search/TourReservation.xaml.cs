@@ -24,16 +24,16 @@ namespace BookingApp.View
 
         private void ReserveTour_Click(object sender, RoutedEventArgs e)
         {
-            /*bool reserved = _vm.ReserveTour((country, excludedTour) =>
+            bool reserved = _vm.ReserveTour((country, excludedTour) =>
             {
-                if (Owner is TourSearch parentWindow && parentWindow.DataContext is TourSearchViewModel vm)
+                if (Owner is TouristHome parentWindow && parentWindow.DataContext is TourSearchViewModel vm)
                 {
                     vm.SearchAltTours(country, excludedTour);
                     Close();
                 }
             });
 
-            if (reserved)*/
+            if (reserved)
                 Close();
         }
     }

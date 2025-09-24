@@ -8,6 +8,7 @@ using System.ComponentModel;
 using System.Globalization;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using System.Windows;
 using System.Windows.Input;
 
 namespace BookingApp.ViewModels.TouristViewModel
@@ -94,6 +95,7 @@ namespace BookingApp.ViewModels.TouristViewModel
         {
             if (tour == null) return;
             var detailsWindow = new View.TourReservation(tour);
+            detailsWindow.Owner = Application.Current.MainWindow;
             detailsWindow.ShowDialog();
         }
 

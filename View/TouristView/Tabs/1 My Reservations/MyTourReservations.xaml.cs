@@ -24,14 +24,5 @@ namespace BookingApp.View
 
         private void View_Click(object sender, RoutedEventArgs e)
             => _viewModel.ViewSelectedReservation();
-
-
-        private void Home_Click(object sender, RoutedEventArgs e)
-        {
-            _viewModel.GoHome();
-        }
-
-        private void Notifications_Click(object sender, RoutedEventArgs e)
-            => _viewModel.ShowNotifications();
     }
 }

@@ -5,9 +5,46 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:BookingApp.View.TouristView"
         mc:Ignorable="d"
-        Title="TourInfoTracker" Height="450" Width="400">
+        Title="TourInfoTracker" Height="450" Width="750"
+        WindowStartupLocation="CenterOwner">
 
     <StackPanel Margin="10">
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+            <StackPanel Margin="10" Width="120">
+                <TextBlock Text="Tour Name" FontWeight="Bold"/>
+                <TextBlock Text="{Binding SelectedTour.Name}"/>
+            </StackPanel>
+            <StackPanel Margin="10" Width="120">
+                <TextBlock Text="Location" FontWeight="Bold"/>
+                <TextBlock Text="{Binding SelectedTour.Location}"/>
+            </StackPanel>
+            <StackPanel Margin="10" Width="120">
+                <TextBlock Text="Language" FontWeight="Bold"/>
+                <TextBlock Text="{Binding SelectedTour.Language.DisplayName}" />
+            </StackPanel>
+            <StackPanel Margin="10" Width="120">
+                <TextBlock Text="Tour duration" FontWeight="Bold"/>
+                <TextBlock Text="{Binding SelectedTour.Duration}"/>
+            </StackPanel>
+            <StackPanel Margin="10" Width="120">
+                <TextBlock Text="Capacity" FontWeight="Bold"/>
+                <TextBlock Text="{Binding SelectedTour.Capacity}"/>
+            </StackPanel>
+        </StackPanel>
+
+        <!-- Description and Key Points -->
+        <Grid Grid.Row="1" Margin="0,0,0,10" Grid.RowSpan="3">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <GroupBox Header="Description" Margin="5">
+                <ScrollViewer>
+                    <TextBlock TextWrapping="Wrap" Text="{Binding SelectedTour.Description}" Margin="5"/>
+                </ScrollViewer>
+            </GroupBox>
+            
+        </Grid>
         <TextBlock Text="Past key points:" FontWeight="Bold" Margin="10"/>
         <DataGrid x:Name="PastKeyPointsGrid" AutoGenerateColumns="False" ItemsSource="{Binding PastKeyPoints}" Height="100" CanUserAddRows="False" Width="208">
             <DataGrid.Columns>

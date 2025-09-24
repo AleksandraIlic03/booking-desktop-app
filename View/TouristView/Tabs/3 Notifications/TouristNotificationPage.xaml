@@ -7,7 +7,7 @@
       mc:Ignorable="d"
       Title="Notifications">
 
-    <Grid Margin="10">
+    <Grid Margin="10,10,0,0">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>

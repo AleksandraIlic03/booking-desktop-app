@@ -111,18 +111,34 @@
                     <!-- WelcomeText -->
                     <RowDefinition Height="*"/>
                     <!-- Frame -->
+                    <RowDefinition Height="1"/>
+                    <!-- Separator -->
                     <RowDefinition Height="25"/>
                     <!-- Footer/Date -->
                 </Grid.RowDefinitions>
 
-                <TextBlock Grid.Row="0" Text="{Binding WelcomeText}" FontSize="30" FontWeight="Bold"
-                           HorizontalAlignment="Center" Margin="0,20,0,20"/>
+                <TextBlock Grid.Row="0"
+               Text="{Binding WelcomeText}" 
+               FontSize="30" FontWeight="Bold"
+               HorizontalAlignment="Center"
+               Margin="0,20,0,20"/>
 
-                <Frame Grid.Row="1" x:Name="SelectedTab" NavigationUIVisibility="Hidden"/>
+                <Frame Grid.Row="1"
+           x:Name="SelectedTab"
+           NavigationUIVisibility="Hidden"/>
 
-                <Label Grid.Row="2" Name="dateAndTime" HorizontalAlignment="Right" VerticalAlignment="Center"
-                       Content="16:14 │ 12/07/2025" FontSize="12"/>
+                <!-- Separator -->
+                <Border Grid.Row="2" Background="Gray" Height="1" />
+
+                <!-- Footer -->
+                <Label Grid.Row="3"
+           Name="dateAndTime"
+           HorizontalAlignment="Right"
+           VerticalAlignment="Center"
+           Content="16:14 │ 12/07/2025"
+           FontSize="12"/>
             </Grid>
+
         </Grid>
     </Grid>
 </Window>
