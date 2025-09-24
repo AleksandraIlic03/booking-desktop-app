@@ -9,6 +9,7 @@ using BookingApp.Service.OwnerService;
 using System.Collections.ObjectModel;
 using System.Collections.Generic;
 using System.Windows.Media;
+using System.Windows.Navigation;
 
 namespace BookingApp.View
 {
@@ -44,6 +45,7 @@ namespace BookingApp.View
                 { "Requests",()=>_service.Navigation.NavigateToRequestsView() },
                 { "RateGuests",()=>_service.Navigation.NavigateToGuestRatingView() },
                 { "RegisterAccommodation",()=>_service.Navigation.NavigateToRegisterAccommodationView() },
+                   { "SuggestionsWindow",()=>_service.Navigation.NavigateToSuggestionView()},
                 { "OwnerView",()=>_service.Navigation.NavigateToOwnerView() },
                 { "AccommodationView",()=>_service.Navigation.NavigateToAccommodationView() },
                 { "Logout",()=>{ new SignInForm().Show(); Window.GetWindow(this)?.Close(); } },

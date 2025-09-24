@@ -1,5 +1,7 @@
-﻿using System.Collections.ObjectModel;
+﻿using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.Linq;
 
 namespace BookingApp.ViewModels
 {
@@ -52,6 +54,8 @@ namespace BookingApp.ViewModels
     {
         public ObservableCollection<LocationSuggestion> OpenSuggestions { get; set; }
         public ObservableCollection<LocationSuggestion> CloseSuggestions { get; set; }
+
+        public IEnumerable<LocationSuggestion> Top3OpenSuggestions => OpenSuggestions.Take(3);
         public SuggestionsWindowViewModel()
         {
             OpenSuggestions = new ObservableCollection<LocationSuggestion>

@@ -29,7 +29,7 @@ namespace BookingApp.ViewModels
         {
             ForumPosts.Add(new ForumPostItemViewModel
             {
-                Status = "VEOMA KORISTAN",
+                Status = "",
                 Location = "BEOGRAD",
                 OwnerComments = 12,
                 GuestComments = 22,
@@ -47,7 +47,7 @@ namespace BookingApp.ViewModels
 
             ForumPosts.Add(new ForumPostItemViewModel
             {
-                Status = "NOVO",
+                Status = "",
                 Location = "KOPAONIK",
                 OwnerComments = 2,
                 GuestComments = 5,

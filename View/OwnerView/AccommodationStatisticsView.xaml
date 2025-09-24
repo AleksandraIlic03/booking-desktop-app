@@ -650,7 +650,7 @@
             
          
             <!-- Mesečna statistika -->
-            <Border x:Name="MonthlyStatsContent" Background="#F9F9F9" CornerRadius="8" Padding="10" Visibility="Collapsed">
+            <Border x:Name="MonthlyStatsContent" Background="#FDF7F5" CornerRadius="8" Padding="10" Visibility="Collapsed">
                 <ScrollViewer  x:Name="MainScrollViewerr"  VerticalScrollBarVisibility="Hidden" HorizontalScrollBarVisibility="Disabled" Padding="10" Margin="-20,0,-20,0">
                     <StackPanel Orientation="Vertical" Margin="10,10,0,10">
 
@@ -794,7 +794,7 @@
 
 
         <Border x:Name="SidebarMenu"
-                Background="White"
+                Background="#F0F4F8"
                 Width="280"
                 VerticalAlignment="Stretch"
                 HorizontalAlignment="Left"
@@ -825,7 +825,7 @@
                 </Grid>
 
                 <StackPanel x:Name="SidebarPanel" Grid.Row="1" Margin="10,-40,0,0" VerticalAlignment="Top">
-                    <TextBlock Grid.Row="1" Text="🔽 Navigacija" FontSize="21" FontWeight="Bold" Margin="0,10,0,10" Foreground="Black"/>
+                    <TextBlock Grid.Row="1" Text="🔽 Navigacija" FontSize="22" FontWeight="Bold" Margin="0,10,0,10" Foreground="#659BB9"/>
                     <ItemsControl>
                         <ItemsControl.Resources>
                             <Style TargetType="Button" x:Key="SidebarMenuButtonStyle">
@@ -862,11 +862,12 @@
 
                         <Button Content="📝 Ocenjivanje gostiju" Style="{StaticResource SidebarMenuButtonStyle}"  FontSize="21" Click="NavigateButton_Click"  Tag="RateGuests"/>
                         <Button Content="📅 Zahtevi za pomeranje" Style="{StaticResource SidebarMenuButtonStyle}"  FontSize="21" Click="NavigateButton_Click"  Tag="Requests"/>
-                        <Button Content="💡 Predlozi" Style="{StaticResource SidebarMenuButtonStyle}"  FontSize="21"  Click="NavigateButton_Click" Tag="Suggestions"/>
                         <Button Content="🖊️ Forumi" Style="{StaticResource SidebarMenuButtonStyle}"  Click="NavigateButton_Click" Tag="Forum" FontSize="21"/>
                         <Button Content="🏨 Smeštaji" Style="{StaticResource SidebarMenuButtonStyle}"  FontSize="21" Click="NavigateButton_Click"  Tag="AccommodationView"/>
+                        <Button Content="📈 Predlog sistema" Style="{StaticResource SidebarMenuButtonStyle}"  FontSize="21" Click="NavigateButton_Click"  Tag="SuggestionsWindow"/>
 
-                        <TextBlock Text="⚙️ Pomoć" FontSize="21" FontWeight="Bold" Margin="0,10,0,15" Foreground="Black"/>
+
+                        <TextBlock Text="⚙️ Pomoć" FontSize="22" FontWeight="Bold" Margin="0,10,0,15" Foreground="#659BB9"/>
 
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,10,0,0">
                             <TextBlock Text="❓ Prikaz pomoći:"

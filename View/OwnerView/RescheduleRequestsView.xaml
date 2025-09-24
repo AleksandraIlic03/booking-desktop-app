@@ -363,8 +363,8 @@
 
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <Border BorderBrush="#659BB9" BorderThickness="1" CornerRadius="8"
-                Margin="0,0,0,10" Padding="15" Background="#B3CFE5       "
+                        <Border BorderBrush="#E89CAE" BorderThickness="8" CornerRadius="8"
+                Margin="0,0,0,10" Padding="15" Background="#FDF7F5       "
                 MinWidth="250" Style="{StaticResource AnimatedBorder}">
                             <Border.Effect>
                                 <DropShadowEffect Color="Gray" Direction="270" ShadowDepth="3"
@@ -405,25 +405,25 @@
                                     </StackPanel>
 
                                     <Border Grid.Column="1" Style="{StaticResource StatusBadge}">
-                                        <TextBlock Text="{Binding NewDatesStatus}" FontWeight="Bold"
-               Foreground="White" FontSize="18" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                                        <TextBlock Text="{Binding NewDatesStatus}" FontWeight="Normal"
+               Foreground="White" FontSize="17" VerticalAlignment="Center" HorizontalAlignment="Center"/>
                                     </Border>
                                 </Grid>
 
-                                <Border Background="#F8F9FA" CornerRadius="6" Padding="10" Margin="0,8,0,8">
+                                <Border Background="#F0F4F8" CornerRadius="6" Padding="10" Margin="0,8,0,8">
                                     <StackPanel>
                                         <StackPanel Orientation="Horizontal" Margin="70,0,0,6">
                                             <TextBlock Text="&#xE787;" FontFamily="Segoe MDL2 Assets" 
-                                       Foreground="#FF6B6B" FontSize="18" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                       Foreground="#FF6B6B" FontSize="19" VerticalAlignment="Center" Margin="0,0,6,0"/>
                                             <TextBlock Text="Stari:" FontWeight="Bold" Foreground="#FF6B6B"
-                                       VerticalAlignment="Center" Margin="0,0,5,0" FontSize="20"/>
+                                       VerticalAlignment="Center" Margin="0,0,5,0" FontSize="19"/>
                                             <Border Background="#FFE5E5" CornerRadius="4" Padding="4,2">
                                                 <StackPanel Orientation="Horizontal" Margin="0,0,0,0">
                                                     <TextBlock Text="{Binding OldStartDate, StringFormat={}{0:dd.MM}}"
-                                               FontWeight="Bold" Foreground="#FF6B6B" FontSize="20"/>
+                                               FontWeight="Bold" Foreground="#FF6B6B" FontSize="19"/>
                                                     <TextBlock Text="–" FontWeight="Bold" Margin="2,0" Foreground="#FF6B6B" FontSize="20"/>
                                                     <TextBlock Text="{Binding OldEndDate, StringFormat={}{0:dd.MM}}"
-                                               FontWeight="Bold" Foreground="#FF6B6B" FontSize="20"/>
+                                               FontWeight="Bold" Foreground="#FF6B6B" FontSize="19"/>
                                                 </StackPanel>
                                             </Border>
                                         </StackPanel>
@@ -465,7 +465,7 @@
                             Background="#4CAF50" Foreground="White" Tag="{Binding}"
                             Margin="0,0,10,0" Style="{StaticResource AnimatedButton}"/>
                                     <Button Content="Odbij" Width="80" Click="RejectButton_Click"
-                            Background="#FF6B6B" Foreground="White" Tag="{Binding}"
+                            Background="#E89CAE" Foreground="White" Tag="{Binding}"
                             Style="{StaticResource AnimatedButton}"/>
                                 </StackPanel>
                             </StackPanel>
@@ -478,7 +478,7 @@
 
         <!-- Sidebar meni -->
         <Border x:Name="SidebarMenu"
-        Background="White"
+        Background="#F0F4F8"
         Width="280"
         Height="690"
         VerticalAlignment="Top"
@@ -517,7 +517,7 @@
 
 
 
-                    <TextBlock  Text="🔽 Navigacija" FontSize="21" FontWeight="Bold" Margin="0,80,0,10" Foreground="Black"/>
+                    <TextBlock  Text="🔽 Navigacija" FontSize="22" FontWeight="Bold" Margin="0,80,0,10" Foreground="#659BB9"/>
 
                     <ItemsControl>
                         <ItemsControl.Resources>
@@ -555,11 +555,11 @@
 
                         <Button Content="📝 Ocenjivanje gostiju" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21" Click="NavigationButton_Click"   Tag="RateGuests"/>
                         <Button Content="📅 Zahtevi za pomeranje" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21" Click="NavigationButton_Click"  Tag="Requests"/>
-                        <Button Content="💡 Predlozi" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21" Click="NavigationButton_Click" Tag="Suggestions"/>
-                        <Button Content="🖊️ Forumi" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21"/>
+                        <Button Content="🖊️ Forumi" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21" Click="NavigationButton_Click"  Tag="Accommodation"/>
                         <Button Content="🏨 Smeštaji" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21" Click="NavigationButton_Click"  Tag="Accommodation"/>
+                        <Button Content="📈 Predlog sistema" Style="{StaticResource SidebarMenuButtonStyle}"  FontSize="21" Click="NavigationButton_Click"  Tag="SuggestionsWindow"/>
 
-                        <TextBlock Text="⚙️ Pomoć" FontSize="21" FontWeight="Bold" Margin="0,10,0,15" Foreground="Black"/>
+                        <TextBlock Text="⚙️ Pomoć" FontSize="22" FontWeight="Bold" Margin="0,10,0,15" Foreground="#659BB9"/>
 
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,10,0,0">
 

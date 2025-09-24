@@ -329,7 +329,7 @@
 
         <!-- Sidebar meni -->
         <Border x:Name="SidebarMenu"
-        Background="White"
+        Background="#F0F4F8"
         Width="280"
         VerticalAlignment="Stretch"
         HorizontalAlignment="Left"
@@ -365,7 +365,7 @@
 
 
 
-                    <TextBlock  Grid.Row="1"  Text="🔽 Navigacija" FontSize="21" FontWeight="Bold" Margin="0,10,0,10" Foreground="Black"/>
+                    <TextBlock  Grid.Row="1"  Text="🔽 Navigacija" FontSize="22" FontWeight="Bold" Margin="0,10,0,10" Foreground="#659BB9"/>
 
                     <ItemsControl>
                         <ItemsControl.Resources>
@@ -403,11 +403,12 @@
 
                         <Button Content="📝 Ocenjivanje gostiju" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21" Tag="RateGuests" Click="NavigationButton_Click"/>
                         <Button Content="📅 Zahtevi za pomeranje" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21" Tag="Requests" Click="NavigationButton_Click"/>
-                        <Button Content="💡 Predlozi" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21"/>
                         <Button Content="🖊️ Forumi" Style="{StaticResource SidebarMenuButtonStyle}" Click="NavigationButton_Click" Tag="Forum" FontSize="21"/>
                         <Button Content="🏨 Smeštaji" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21" Tag="Accommodation" Click="NavigationButton_Click"/>
+                        <Button Content="📈 Predlog sistema" Style="{StaticResource SidebarMenuButtonStyle}"  FontSize="21" Click="NavigationButton_Click"  Tag="SuggestionsWindow"/>
 
-                        <TextBlock Text="⚙️ Pomoć" FontSize="21" FontWeight="Bold" Margin="0,10,0,15" Foreground="Black"/>
+
+                        <TextBlock Text="⚙️ Pomoć" FontSize="22" FontWeight="Bold" Margin="0,10,0,15" Foreground="#659BB9"/>
 
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,10,0,0">
 

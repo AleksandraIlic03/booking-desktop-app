@@ -150,7 +150,7 @@
 
     </UserControl.Resources>
 
-    <Grid Background="White">
+    <Grid Background="#FDF7F5">
         <Border Height="60" VerticalAlignment="Top">
             <Border.Background>
                 <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
@@ -300,7 +300,7 @@
 
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
-                                <Border Background="White" 
+                                <Border Background="#FFFF " 
                                 CornerRadius="15" 
                                 Padding="20" 
                                 Margin="5" 
@@ -349,12 +349,12 @@
                                         <StackPanel Grid.Column="0">
                                             <!-- Naziv lokacije sa gradijentom -->
                                             <TextBlock Text="{Binding LocationName}" 
-                             FontWeight="Bold" 
-                             FontSize="20" 
+                             FontWeight="Normal" 
+                             FontSize="18" 
                              Margin="0,0,0,8"
-                             Foreground="#2C3E50">
+                             Foreground="#E89CAE">
                                                 <TextBlock.Effect>
-                                                    <DropShadowEffect Color="#80000000" BlurRadius="2" ShadowDepth="1"/>
+                                                    <DropShadowEffect Color="#E89CAE" BlurRadius="1" ShadowDepth="1"/>
                                                 </TextBlock.Effect>
                                             </TextBlock>
 
@@ -439,7 +439,7 @@
                                       FontSize="14"
                                       BorderThickness="0"
                                       Cursor="Hand"
-                                      MinWidth="120"  Click="OtvoriSmestaj_Click" >
+                                      MinWidth="100"  Click="OtvoriSmestaj_Click" >
 
                                             <!-- Dinamički stil dugmeta -->
                                             <Button.Style>
@@ -448,7 +448,7 @@
                                                         <Setter.Value>
                                                             <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
                                                                 <GradientStop Color="#659BB9" Offset="0"/>
-                                                                <GradientStop Color="#2ECC71" Offset="1"/>
+                                                                <GradientStop Color="#E89CAE" Offset="1"/>
                                                             </LinearGradientBrush>
                                                         </Setter.Value>
                                                     </Setter>
@@ -503,8 +503,8 @@
                                                             <Setter Property="Background">
                                                                 <Setter.Value>
                                                                     <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                                                                        <GradientStop Color="#E74C3C" Offset="0"/>
-                                                                        <GradientStop Color="#C0392B" Offset="1"/>
+                                                                        <GradientStop Color="#E89CAE" Offset="0"/>
+                                                                        <GradientStop Color="#659BB9" Offset="1"/>
                                                                     </LinearGradientBrush>
                                                                 </Setter.Value>
                                                             </Setter>
@@ -535,11 +535,9 @@
 
 
 
-
-
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
-                                <Border Background="White" 
+                                <Border Background="#FFFF " 
                                 CornerRadius="15" 
                                 Padding="20" 
                                 Margin="5" 
@@ -588,12 +586,12 @@
                                         <StackPanel Grid.Column="0">
                                             <!-- Naziv lokacije sa gradijentom -->
                                             <TextBlock Text="{Binding LocationName}" 
-                             FontWeight="Bold" 
-                             FontSize="20" 
+                             FontWeight="Normal" 
+                             FontSize="18" 
                              Margin="0,0,0,8"
-                             Foreground="#2C3E50">
+                             Foreground="#E89CAE">
                                                 <TextBlock.Effect>
-                                                    <DropShadowEffect Color="#80000000" BlurRadius="2" ShadowDepth="1"/>
+                                                    <DropShadowEffect Color="#E89CAE" BlurRadius="1" ShadowDepth="1"/>
                                                 </TextBlock.Effect>
                                             </TextBlock>
 
@@ -637,14 +635,14 @@
 
                                             <!-- Progress bar za zauzetost -->
                                             <Border Background="#ECF0F1" 
-                          Height="6" 
-                          CornerRadius="3" 
-                          Margin="0,5,0,10">
+                                                  Height="6" 
+                                                  CornerRadius="3" 
+                                                  Margin="0,5,0,10">
                                                 <Border Background="#3498DB" 
-                              Height="6" 
-                              CornerRadius="3"
-                              HorizontalAlignment="Left"
-                              Width="{Binding OccupancyPercentage}"/>
+                                                  Height="6" 
+                                                  CornerRadius="3"
+                                                  HorizontalAlignment="Left"
+                                                  Width="{Binding OccupancyPercentage}"/>
                                             </Border>
 
                                             <!-- Suggestion tekst sa pulsiranjem -->
@@ -669,16 +667,16 @@
 
                                         <!-- Akcijski dugmad sa animacijom -->
                                         <Button Grid.Column="1" 
-                      Content="{Binding SuggestionText}" 
-                      Margin="15,-5,0,0" 
-                      VerticalAlignment="Center" 
-                      Padding="16,10"
-                      Foreground="White" 
-                      FontWeight="Bold" 
-                      FontSize="14"
-                      BorderThickness="0"
-                      Cursor="Hand"
-                      MinWidth="120"  Click="ZatvoriSmestaj_Click">
+                                      Content="{Binding SuggestionText}" 
+                                      Margin="15,-5,0,0" 
+                                      VerticalAlignment="Center" 
+                                      Padding="16,10"
+                                      Foreground="White" 
+                                      FontWeight="Bold" 
+                                      FontSize="14"
+                                      BorderThickness="0"
+                                      Cursor="Hand"
+                                      MinWidth="100"  Click="OtvoriSmestaj_Click" >
 
                                             <!-- Dinamički stil dugmeta -->
                                             <Button.Style>
@@ -686,8 +684,8 @@
                                                     <Setter Property="Background">
                                                         <Setter.Value>
                                                             <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                                                                <GradientStop Color="#27AE60" Offset="0"/>
-                                                                <GradientStop Color="#2ECC71" Offset="1"/>
+                                                                <GradientStop Color="#659BB9" Offset="0"/>
+                                                                <GradientStop Color="#E89CAE" Offset="1"/>
                                                             </LinearGradientBrush>
                                                         </Setter.Value>
                                                     </Setter>
@@ -695,8 +693,8 @@
                                                         <Setter.Value>
                                                             <ControlTemplate TargetType="Button">
                                                                 <Border Background="{TemplateBinding Background}"
-                                       
-                                              Padding="{TemplateBinding Padding}">
+                                           
+                                                                    Padding="{TemplateBinding Padding}">
                                                                     <Border.Effect>
                                                                         <DropShadowEffect Color="#40000000" BlurRadius="4" ShadowDepth="2"/>
                                                                     </Border.Effect>
@@ -742,8 +740,8 @@
                                                             <Setter Property="Background">
                                                                 <Setter.Value>
                                                                     <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                                                                        <GradientStop Color="#E74C3C" Offset="0"/>
-                                                                        <GradientStop Color="#C0392B" Offset="1"/>
+                                                                        <GradientStop Color="#E89CAE" Offset="0"/>
+                                                                        <GradientStop Color="#659BB9" Offset="1"/>
                                                                     </LinearGradientBrush>
                                                                 </Setter.Value>
                                                             </Setter>
@@ -772,7 +770,7 @@
 
 
         <Border x:Name="SidebarMenu"
-                Background="White"
+                Background="#F0F4F8"
                 Width="280"
                 VerticalAlignment="Stretch"
                 HorizontalAlignment="Left"
@@ -803,7 +801,7 @@
                 </Grid>
 
                 <StackPanel x:Name="SidebarPanel" Grid.Row="1" Margin="10,-40,0,0" VerticalAlignment="Top">
-                    <TextBlock Grid.Row="1" Text="🔽 Navigacija" FontSize="21" FontWeight="Bold" Margin="0,10,0,10" Foreground="Black"/>
+                    <TextBlock Grid.Row="1" Text="🔽 Navigacija" FontSize="22" FontWeight="Bold" Margin="0,10,0,10" Foreground="#659BB9"/>
                     <ItemsControl>
                         <ItemsControl.Resources>
                             <Style TargetType="Button" x:Key="SidebarMenuButtonStyle">
@@ -844,7 +842,7 @@
                         <Button Content="🖊️ Forumi" Style="{StaticResource SidebarMenuButtonStyle}"  Click="NavigateButton_Click" Tag="Forum" FontSize="21"/>
                         <Button Content="🏨 Smeštaji" Style="{StaticResource SidebarMenuButtonStyle}"  FontSize="21" Click="NavigateButton_Click"  Tag="AccommodationView"/>
 
-                        <TextBlock Text="⚙️ Pomoć" FontSize="21" FontWeight="Bold" Margin="0,10,0,15" Foreground="Black"/>
+                        <TextBlock Text="⚙️ Pomoć" FontSize="22" FontWeight="Bold" Margin="0,10,0,15" Foreground="#659BB9"/>
 
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,10,0,0">
                             <TextBlock Text="❓ Prikaz pomoći:"
