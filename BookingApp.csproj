@@ -27,6 +27,7 @@
     <None Remove="Resources\Images\noviSad.jpg" />
     <None Remove="Resources\Images\star.png" />
     <None Remove="Resources\Images\view.png" />
+    <None Remove="Videos\Step1.mp4" />
   </ItemGroup>
 
   <ItemGroup>
@@ -93,5 +94,9 @@
     <None Update="Resources\Data\tour_reservations.csv">
       <Generator>MSBuild:Compile</Generator>
     </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Videos\" />
   </ItemGroup>
 </Project>

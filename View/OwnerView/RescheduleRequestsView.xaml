@@ -361,117 +361,125 @@
                     </Style>
                 </ItemsControl.Resources>
 
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate>
-                        <Border BorderBrush="#E89CAE" BorderThickness="8" CornerRadius="8"
-                Margin="0,0,0,10" Padding="15" Background="#FDF7F5       "
-                MinWidth="250" Style="{StaticResource AnimatedBorder}">
-                            <Border.Effect>
-                                <DropShadowEffect Color="Gray" Direction="270" ShadowDepth="3"
-                                  BlurRadius="8" Opacity="0.2"/>
-                            </Border.Effect>
+              <ItemsControl.ItemTemplate>
+    <DataTemplate>
+        <Border BorderBrush="#E89CAE" BorderThickness="3" CornerRadius="8"
+                Margin="0,0,0,8" Padding="10" Background="#FDF7F5"
+                MinWidth="200" Style="{StaticResource AnimatedBorder}">
+            <Border.Effect>
+                <DropShadowEffect Color="Gray" Direction="270" ShadowDepth="2"
+                                  BlurRadius="6" Opacity="0.15"/>
+            </Border.Effect>
 
-                            <StackPanel>
-                                <Border Height="2" CornerRadius="1" Margin="-15,-15,-15,10">
-                                    <Border.Background>
-                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                                            <GradientStop Color="{Binding NewDatesStatusColor}" Offset="0"/>
-                                            <GradientStop Color="Transparent" Offset="1"/>
-                                        </LinearGradientBrush>
-                                    </Border.Background>
-                                </Border>
+            <StackPanel>
+                <!-- Status indicator bar -->
+                <Border Height="2" CornerRadius="1" Margin="-10,-10,-10,8">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                            <GradientStop Color="{Binding NewDatesStatusColor}" Offset="0"/>
+                            <GradientStop Color="Transparent" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+                </Border>
 
-                                <Grid Margin="0,0,0,10">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="Auto" />
-                                    </Grid.ColumnDefinitions>
+                <!-- Header info -->
+                <Grid Margin="0,0,0,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
 
-                                    <StackPanel Grid.Column="0">
-                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,3">
-                                            <TextBlock Text="&#xE77B;" FontFamily="Segoe MDL2 Assets"
-                                       Foreground="#666" FontSize="18" VerticalAlignment="Center" Margin="0,0,5,0"/>
-                                            <TextBlock Text="Gost:"    Foreground="#666" FontSize="18" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                    <StackPanel Grid.Column="0">
+                        <!-- Guest name -->
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,2">
+                            <TextBlock Text="👤" FontSize="18" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                                            <TextBlock Text="Gost:" FontSize="18" VerticalAlignment="Center" Margin="0,0,4,0"/>
                                             <TextBlock Text="{Binding GuestName}" FontWeight="Bold" FontSize="18"
                                        Foreground="#333"/>
-                                        </StackPanel>
-                                        <StackPanel Orientation="Horizontal">
-                                            <TextBlock Text="&#xE80F;" FontFamily="Segoe MDL2 Assets"
-                                       Foreground="#666" FontSize="18" VerticalAlignment="Center" Margin="0,0,5,0"/>
-                                            <TextBlock Text="Smeštaj:"    Foreground="#666" FontSize="18" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                        </StackPanel>
+                        <!-- Accommodation -->
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="🏠" FontSize="18" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                                            <TextBlock Text="Smeštaj:" FontSize="18" VerticalAlignment="Center" Margin="0,0,4,0"/>
                                             <TextBlock Text="{Binding AccommodationName}" FontWeight="SemiBold"
-                                       Foreground="#333" FontSize="18"/>
-                                        </StackPanel>
-                                    </StackPanel>
+                                       Foreground="#666" FontSize="18"/>
+                        </StackPanel>
+                    </StackPanel>
 
-                                    <Border Grid.Column="1" Style="{StaticResource StatusBadge}">
-                                        <TextBlock Text="{Binding NewDatesStatus}" FontWeight="Normal"
-               Foreground="White" FontSize="17" VerticalAlignment="Center" HorizontalAlignment="Center"/>
-                                    </Border>
-                                </Grid>
+                    <!-- Status badge -->
+                    <Border Grid.Column="1" Style="{StaticResource StatusBadge}" 
+                            Padding="6,3" CornerRadius="12">
+                        <TextBlock Text="{Binding NewDatesStatus}" FontWeight="SemiBold" Height="30" Width="115" 
+                                   Foreground="White" FontSize="18"  Margin="10,0,-10,0"/>
+                    </Border>
+                </Grid>
 
-                                <Border Background="#F0F4F8" CornerRadius="6" Padding="10" Margin="0,8,0,8">
-                                    <StackPanel>
-                                        <StackPanel Orientation="Horizontal" Margin="70,0,0,6">
-                                            <TextBlock Text="&#xE787;" FontFamily="Segoe MDL2 Assets" 
-                                       Foreground="#FF6B6B" FontSize="19" VerticalAlignment="Center" Margin="0,0,6,0"/>
-                                            <TextBlock Text="Stari:" FontWeight="Bold" Foreground="#FF6B6B"
-                                       VerticalAlignment="Center" Margin="0,0,5,0" FontSize="19"/>
-                                            <Border Background="#FFE5E5" CornerRadius="4" Padding="4,2">
-                                                <StackPanel Orientation="Horizontal" Margin="0,0,0,0">
-                                                    <TextBlock Text="{Binding OldStartDate, StringFormat={}{0:dd.MM}}"
-                                               FontWeight="Bold" Foreground="#FF6B6B" FontSize="19"/>
-                                                    <TextBlock Text="–" FontWeight="Bold" Margin="2,0" Foreground="#FF6B6B" FontSize="20"/>
-                                                    <TextBlock Text="{Binding OldEndDate, StringFormat={}{0:dd.MM}}"
-                                               FontWeight="Bold" Foreground="#FF6B6B" FontSize="19"/>
-                                                </StackPanel>
-                                            </Border>
-                                        </StackPanel>
-
-                                        <StackPanel Orientation="Horizontal" Margin="70,0,0,6">
-                                            <TextBlock Text="&#xE787;" FontFamily="Segoe MDL2 Assets"
-                                       Foreground="#4CAF50" FontSize="18" VerticalAlignment="Center" Margin="0,0,6,0"/>
-                                            <TextBlock Text="Novi:" FontWeight="Bold" FontSize="20" Foreground="#4CAF50"
-                                       VerticalAlignment="Center" Margin="0,0,5,0"/>
-                                            <Border Background="#E8F5E8" CornerRadius="4" Padding="4,2">
-                                                <StackPanel Orientation="Horizontal">
-                                                    <TextBlock Text="{Binding NewStartDate, StringFormat={}{0:dd.MM}}"
-                                               FontWeight="Bold" Foreground="#4CAF50" FontSize="20"/>
-                                                    <TextBlock Text="–" FontWeight="Bold" Margin="2,0" Foreground="#4CAF50" FontSize="20"/>
-                                                    <TextBlock Text="{Binding NewEndDate, StringFormat={}{0:dd.MM}}"
-                                               FontWeight="Bold" Foreground="#4CAF50" FontSize="20"/>
-                                                </StackPanel>
-                                            </Border>
-                                        </StackPanel>
-                                    </StackPanel>
-                                </Border>
-
-                                <Border Background="#F8F9FA" CornerRadius="6" Padding="8" Margin="0,0,0,10">
-                                    <StackPanel>
-                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,3">
-                                            <TextBlock Text="&#xE70F;" FontFamily="Segoe MDL2 Assets"
-                                       Foreground="#666" FontSize="14" VerticalAlignment="Center" Margin="0,0,3,0"/>
-                                            <TextBlock Text="Vaš komentar:" FontWeight="SemiBold" Foreground="#666" FontSize="17"/>
-                                        </StackPanel>
-                                        <TextBox Text="{Binding OwnerComment, Mode=TwoWay}" Height="40"
-                                 TextWrapping="Wrap" AcceptsReturn="True"
-                                 BorderThickness="1" BorderBrush="#DDD" Padding="5"
-                                 Background="White" FontSize="17"/>
-                                    </StackPanel>
-                                </Border>
-
-                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                                    <Button Content="Odobri"  Height="40" Click="ApproveButton_Click"
-                            Background="#4CAF50" Foreground="White" Tag="{Binding}"
-                            Margin="0,0,10,0" Style="{StaticResource AnimatedButton}"/>
-                                    <Button Content="Odbij" Width="80" Click="RejectButton_Click"
-                            Background="#E89CAE" Foreground="White" Tag="{Binding}"
-                            Style="{StaticResource AnimatedButton}"/>
+                <!-- Date comparison -->
+                <Border Background="#F0F4F8" CornerRadius="6" Padding="8" Margin="0,0,0,8">
+                    <StackPanel>
+                        <!-- Old dates -->
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                            <TextBlock Text="❌" FontSize="18" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                            <TextBlock Text="Stari datum:" FontWeight="SemiBold" Foreground="#FF6B6B"
+                                       VerticalAlignment="Center" Margin="0,0,4,0" FontSize="18"/>
+                            <Border Background="#FFE5E5" CornerRadius="3" Padding="4,2">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding OldStartDate, StringFormat={}{0:dd.MM}}"
+                                               FontWeight="Bold" Foreground="#FF6B6B" FontSize="18"/>
+                                    <TextBlock Text="–" FontWeight="Bold" Margin="2,0" Foreground="#FF6B6B" FontSize="18"/>
+                                    <TextBlock Text="{Binding OldEndDate, StringFormat={}{0:dd.MM}}"
+                                               FontWeight="Bold" Foreground="#FF6B6B" FontSize="18"/>
                                 </StackPanel>
-                            </StackPanel>
-                        </Border>
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
+                            </Border>
+                        </StackPanel>
+
+                        <!-- New dates -->
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                            <TextBlock Text="✅" FontSize="18" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                                            <TextBlock Text="Novi datum:" FontWeight="SemiBold" FontSize="18" Foreground="#4CAF50"
+                                       VerticalAlignment="Center" Margin="0,0,4,0"/>
+                            <Border Background="#E8F5E8" CornerRadius="3" Padding="4,2">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding NewStartDate, StringFormat={}{0:dd.MM}}"
+                                               FontWeight="Bold" Foreground="#4CAF50" FontSize="18"/>
+                                    <TextBlock Text="–" FontWeight="Bold" Margin="2,0" Foreground="#4CAF50" FontSize="18"/>
+                                    <TextBlock Text="{Binding NewEndDate, StringFormat={}{0:dd.MM}}"
+                                               FontWeight="Bold" Foreground="#4CAF50" FontSize="18"/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Comment section -->
+                <Border Background="#F8F9FA" CornerRadius="6" Padding="6" Margin="0,0,0,8">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,3">
+                            <TextBlock Text="💬" FontSize="18" VerticalAlignment="Center" Margin="0,0,3,0"/>
+                            <TextBlock Text="Komentar:" FontWeight="SemiBold" Foreground="#666" FontSize="17"/>
+                        </StackPanel>
+                        <TextBox Text="{Binding OwnerComment, Mode=TwoWay}" Height="50"
+                                 TextWrapping="Wrap" 
+                                 BorderThickness="1" BorderBrush="#DDD" Padding="4"
+                                 Background="White" FontSize="18"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Action buttons -->
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                    <Button Content="✓ ✗ Odbij" Height="32" Width="90" Click="ApproveButton_Click"
+                            Background="#E89CAE" Foreground="White" Tag="{Binding}"
+                            Margin="0,0,8,0" Style="{StaticResource AnimatedButton}"
+                            FontSize="12" FontWeight="SemiBold"/>
+                                    <Button Content="✓ Odobri" Width="90" Height="32" Click="RejectButton_Click"
+                            Background="#4CAF50" Foreground="White" Tag="{Binding}"
+                            Style="{StaticResource AnimatedButton}"
+                            FontSize="12" FontWeight="SemiBold"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </DataTemplate>
+</ItemsControl.ItemTemplate>
             </ItemsControl>
         </ScrollViewer>
 
@@ -555,7 +563,7 @@
 
                         <Button Content="📝 Ocenjivanje gostiju" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21" Click="NavigationButton_Click"   Tag="RateGuests"/>
                         <Button Content="📅 Zahtevi za pomeranje" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21" Click="NavigationButton_Click"  Tag="Requests"/>
-                        <Button Content="🖊️ Forumi" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21" Click="NavigationButton_Click"  Tag="Accommodation"/>
+                        <Button Content="🖊️ Forumi" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21" Click="NavigationButton_Click"  Tag="Forum"/>
                         <Button Content="🏨 Smeštaji" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21" Click="NavigationButton_Click"  Tag="Accommodation"/>
                         <Button Content="📈 Predlog sistema" Style="{StaticResource SidebarMenuButtonStyle}"  FontSize="21" Click="NavigationButton_Click"  Tag="SuggestionsWindow"/>
 
@@ -633,10 +641,10 @@
         <!-- DONJI ACTION BAR --> 
         <Border Background="#659BB9"  Height="61" VerticalAlignment="Bottom" Effect="{StaticResource DropShadowEffect}">
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
-                <Button x:Name="MenuButton" Content="☰ Meni" Click="NavigationButton_Click" Tag="Menu" Style="{StaticResource ActionButtonStyle}"  Margin="10"/>
-                <Button x:Name="HomeButton" Content="🏠 Početna" Click="NavigationButton_Click" Style="{StaticResource ActionButtonStyle}"  Tag="Home" Margin="10"/>
-                <Button x:Name="AccommodationButton" Content="🏨 Smestaj" Click="NavigationButton_Click" Style="{StaticResource ActionButtonStyle}"  Tag="Accommodation"  Margin="10"/>
-                <Button Content="🖊️ Forumi" Style="{StaticResource ActionButtonStyle}" Margin="10"/>
+                <Button x:Name="MenuButton" FontSize="18" Content="☰ Meni" Tag="Menu" Click="NavigationButton_Click" Style="{StaticResource ActionButtonStyle}" Margin="10"/>
+                <Button x:Name="HomeButton" FontSize="18" Content="🏠 Početna" Tag="Home" Click="NavigationButton_Click" Style="{StaticResource ActionButtonStyle}" Margin="10"/>
+                <Button x:Name="AccommodationButton" FontSize="18" Content="🏨 Smestaj" Tag="Accommodation" Click="NavigationButton_Click" Style="{StaticResource ActionButtonStyle}" Margin="10"/>
+                <Button Content="🖊️ Forumi" FontSize="18" Tag="Forum" Click="NavigationButton_Click" Style="{StaticResource ActionButtonStyle}" Margin="10"/>
             </StackPanel>
         </Border>
         

@@ -42,8 +42,6 @@ d:DesignHeight="750" d:DesignWidth="430">
                 </Trigger>
             </Style.Triggers>
         </Style>
-
-        <!-- Stil za velika dugmad u karticama sa zaobljenim uglovima -->
         <Style x:Key="CardButtonStyle" TargetType="Button">
             <Setter Property="Foreground" Value="White"/>
             <Setter Property="FontWeight" Value="Bold"/>
@@ -56,21 +54,19 @@ d:DesignHeight="750" d:DesignWidth="430">
             <Setter Property="BorderThickness" Value="0"/>
             <Setter Property="Effect" Value="{StaticResource DropShadowEffect}"/>
             <Setter Property="Background" Value="#E89CAE"/>
-            <!-- akcent boja -->
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border Background="{TemplateBinding Background}"
-CornerRadius="20"
-SnapsToDevicePixels="True">
-                            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" >
-                                <ContentPresenter ContentSource="Content" HorizontalAlignment="Center" Margin="0,0,0,5" />
-                                <TextBlock x:Name="CountTextBlock" FontSize="28" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
-                            </StackPanel>
+                        <Border x:Name="ButtonBorder" Background="{TemplateBinding Background}" CornerRadius="20" SnapsToDevicePixels="True">
+                            <ContentPresenter ContentSource="Content" VerticalAlignment="Center" HorizontalAlignment="Center"/>
                         </Border>
                         <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#F0B5C1" TargetName="ButtonBorder"/>
+                            </Trigger>
+
                             <Trigger Property="IsPressed" Value="True">
-                                <Setter TargetName="CountTextBlock" Property="Foreground" Value="#E89CAE"/>
+                                <Setter Property="Background" Value="#A07281" TargetName="ButtonBorder"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -123,7 +119,8 @@ SnapsToDevicePixels="True">
         </Style>
 
 
-      
+
+
     </UserControl.Resources>
     <Grid Background="White">
         <!-- Definicija redova: Header, Glavni sadržaj, Donji action bar -->
@@ -330,7 +327,7 @@ SnapsToDevicePixels="True">
                     <StackPanel Grid.Column="0" HorizontalAlignment="Center">
                         <Grid Width="140" Height="130">
                             <lvc:PieChart Series="{Binding ActiveAccommodationsSeries}" InnerRadius="50" LegendLocation="None" HoverPushOut="0"/>
-                            <TextBlock Text="{Binding ActiveAccommodations}" FontSize="20" FontWeight="Bold" Foreground="#333" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            <TextBlock Text="{Binding ActiveAccommodations}" FontSize="25" FontWeight="Bold" Foreground="#333" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Grid>
                         <TextBlock Text="Aktivni smeštaji" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,6,0,0"/>
                     </StackPanel>
@@ -351,7 +348,7 @@ SnapsToDevicePixels="True">
                     <StackPanel Grid.Column="2" HorizontalAlignment="Center">
                         <Grid Width="140" Height="130">
                             <lvc:PieChart Series="{Binding RequestsSeries}" InnerRadius="50" LegendLocation="None" HoverPushOut="0"/>
-                            <TextBlock Text="{Binding RequestsForReschedule}" FontSize="20" FontWeight="Bold" Foreground="#333" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            <TextBlock Text="{Binding RequestsForReschedule}" FontSize="25" FontWeight="Bold" Foreground="#333" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Grid>
                         <TextBlock Text="Zahtevi za pomeranje" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,6,0,0"/>
                     </StackPanel>
@@ -360,42 +357,42 @@ SnapsToDevicePixels="True">
                 <!-- Kartice sa obaveštenjima -->
                 <UniformGrid Columns="2" Rows="2" HorizontalAlignment="Center" Margin="0,-20,0,20">
                     <Button Background="#E89CAE" Click="NeocenjeniGosti_Click" Style="{StaticResource CardButtonStyle}">
-                        <StackPanel VerticalAlignment="Center">
-                            <TextBlock Text="Neocenjeni gosti" FontWeight="Bold" Foreground="White" FontSize="14" HorizontalAlignment="Center" Margin="0,40,0,5"/>
+                        <StackPanel VerticalAlignment="Center" Margin="0,-20,0,20">
+                            <TextBlock Text="Neocenjeni gosti" FontWeight="Bold" Foreground="White" FontSize="15" HorizontalAlignment="Center" Margin="0,40,0,5"/>
                             <TextBlock x:Name="NeocenjeniGostiCountTextBlock" Text="0" FontSize="28" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
                         </StackPanel>
                     </Button>
 
                     <Button Background="#E89CAE" Click="ZahteviPomeranje_Click" Style="{StaticResource CardButtonStyle}">
-                        <StackPanel VerticalAlignment="Center">
-                            <TextBlock Text="Zahtevi za pomeranje" FontWeight="Bold" Foreground="White" FontSize="14" HorizontalAlignment="Center" Margin="0,40,0,5"/>
+                        <StackPanel VerticalAlignment="Center"  Margin="0,-20,0,20">
+                            <TextBlock Text="Zahtevi za pomeranje" FontWeight="Bold" Foreground="White" FontSize="15" HorizontalAlignment="Center" Margin="0,40,0,5"/>
                             <TextBlock x:Name="ZahteviPomeranjeCountTextBlock" Text="0" FontSize="28" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
                         </StackPanel>
                     </Button>
 
                     <Button Background="#E89CAE" Click="OpenSuggestions_Click" Style="{StaticResource CardButtonStyle}">
-                        <StackPanel VerticalAlignment="Center">
-                            <TextBlock Text="Predlozi sistema" FontWeight="Bold" Foreground="White" FontSize="14" HorizontalAlignment="Center" Margin="0,40,0,5"/>
+                        <StackPanel VerticalAlignment="Center"  Margin="0,-20,0,20">
+                            <TextBlock Text="Predlozi sistema" FontWeight="Bold" Foreground="White" FontSize="15" HorizontalAlignment="Center" Margin="0,40,0,5"/>
                             <TextBlock Text="2" FontSize="28" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
                         </StackPanel>
                     </Button>
 
                     <Button Background="#E89CAE" Click="OpenForum_Click" Style="{StaticResource CardButtonStyle}">
-                        <StackPanel VerticalAlignment="Center">
-                            <TextBlock Text="Novi forumi" FontWeight="Bold" Foreground="White" FontSize="14" HorizontalAlignment="Center" Margin="0,40,0,5"/>
+                        <StackPanel VerticalAlignment="Center"  Margin="0,-20,0,20">
+                            <TextBlock Text="Novi forumi" FontWeight="Bold" Foreground="White" FontSize="15" HorizontalAlignment="Center" Margin="0,40,0,5"/>
                             <TextBlock Text="1" FontSize="28" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
                         </StackPanel>
                     </Button>
                 </UniformGrid>
 
 
-                <StackPanel Margin="0,-15,0,40" HorizontalAlignment="Center" Width="320" >
+                <StackPanel Margin="0,-10,0,40" HorizontalAlignment="Center" Width="320" >
 
 
 
 
                     <Button Content="➕ Dodaj smeštaj"
-                            FontSize="16" FontWeight="SemiBold"
+                            FontSize="18" FontWeight="SemiBold"
                             Background="#659BB9" Foreground="White"
                             Padding="10,5" Margin="-30,0,-30,10"
                             HorizontalAlignment="Stretch" Height="42"
@@ -417,7 +414,7 @@ SnapsToDevicePixels="True">
 
 
                     <Button Content="💡 Predlozi sistema"
-           FontSize="16" FontWeight="SemiBold"
+           FontSize="18" FontWeight="SemiBold"
            Background="#659BB9" Foreground="White"
            Padding="10,5" Margin="-30,0,-30,10"
            HorizontalAlignment="Stretch" Height="42"
@@ -443,7 +440,7 @@ SnapsToDevicePixels="True">
 
                     <Button x:Name="ReportsButton"
         Content="📄 Izveštaj o ocenama"
-        FontSize="16" FontWeight="SemiBold"
+        FontSize="18" FontWeight="SemiBold"
         Background="#659BB9" Foreground="White"
         Padding="10,5" Margin="-30,0,-30,10"
         HorizontalAlignment="Stretch" Height="42"
@@ -478,7 +475,7 @@ SnapsToDevicePixels="True">
                         <ItemsControl>
                             <ItemsControl.Items>
 
-                                <Border Background="#FFFFFF"
+                            <Border Background="#F0F4F8"
                         CornerRadius="12"
                         BorderBrush="#E0E0E0"
                         BorderThickness="1"
@@ -517,10 +514,10 @@ SnapsToDevicePixels="True">
                                             <TextBlock Text="📍" FontSize="16" Margin="0,0,6,0"/>
                                             <TextBlock Text="Kneza Miloša 54" FontWeight="Bold" FontSize="16" Foreground="#333" VerticalAlignment="Center"/>
                                         </StackPanel>
-                                        <TextBlock Text="Rezervacije: 154" FontSize="12" Foreground="#666" Margin="0,4,0,0"/>
-                                        <TextBlock Text="Popunjenost: 78%" FontSize="12" Foreground="#666" Margin="0,4,0,0"/>
+                                        <TextBlock Text="Rezervacije: 154" FontSize="14" Foreground="#666" Margin="0,4,0,0"/>
+                                        <TextBlock Text="Popunjenost: 78%" FontSize="14" Foreground="#666" Margin="0,4,0,0"/>
                                         <TextBlock Text="Visoka potražnja, odlično za početak!"
-                                   FontSize="12"
+                                   FontSize="14"
                                    Foreground="#E89CAE"
                                    FontWeight="SemiBold"
                                    TextWrapping="Wrap"
@@ -528,7 +525,7 @@ SnapsToDevicePixels="True">
                                     </StackPanel>
                                 </Border>
 
-                                <Border Background="#FFFFFF"
+                            <Border Background="#F0F4F8"
                         CornerRadius="12"
                         BorderBrush="#E0E0E0"
                         BorderThickness="1"
@@ -567,10 +564,10 @@ SnapsToDevicePixels="True">
                                             <TextBlock Text="📍" FontSize="16" Margin="0,0,6,0"/>
                                             <TextBlock Text="Bulevar oslobođenja 121" FontWeight="Bold" FontSize="16" Foreground="#333" VerticalAlignment="Center"/>
                                         </StackPanel>
-                                        <TextBlock Text="Rezervacije: 102" FontSize="12" Foreground="#666" Margin="0,4,0,0"/>
-                                        <TextBlock Text="Popunjenost: 55%" FontSize="12" Foreground="#666" Margin="0,4,0,0"/>
+                                        <TextBlock Text="Rezervacije: 102" FontSize="14" Foreground="#666" Margin="0,4,0,0"/>
+                                        <TextBlock Text="Popunjenost: 55%" FontSize="14" Foreground="#666" Margin="0,4,0,0"/>
                                         <TextBlock Text="Umerena potražnja, idealno za balans."
-                                   FontSize="12"
+                                   FontSize="14"
                                    Foreground="#E89CAE"
                                    FontWeight="SemiBold"
                                    TextWrapping="Wrap"
@@ -578,7 +575,7 @@ SnapsToDevicePixels="True">
                                     </StackPanel>
                                 </Border>
 
-                                <Border Background="#FFFFFF"
+                            <Border Background="#F0F4F8"
                         CornerRadius="12"
                         BorderBrush="#E0E0E0"
                         BorderThickness="1"
@@ -617,10 +614,10 @@ SnapsToDevicePixels="True">
                                             <TextBlock Text="📍" FontSize="16" Margin="0,0,6,0"/>
                                             <TextBlock Text="Cara Dušana 22" FontWeight="Bold" FontSize="16" Foreground="#333" VerticalAlignment="Center"/>
                                         </StackPanel>
-                                        <TextBlock Text="Rezervacije: 45" FontSize="12" Foreground="#666" Margin="0,4,0,0"/>
-                                        <TextBlock Text="Popunjenost: 21%" FontSize="12" Foreground="#666" Margin="0,4,0,0"/>
+                                        <TextBlock Text="Rezervacije: 45" FontSize="14" Foreground="#666" Margin="0,4,0,0"/>
+                                        <TextBlock Text="Popunjenost: 21%" FontSize="14" Foreground="#666" Margin="0,4,0,0"/>
                                         <TextBlock Text="Niža potražnja, idealno za novu publiku."
-                                   FontSize="12"
+                                   FontSize="14"
                                    Foreground="#E89CAE"
                                    FontWeight="SemiBold"
                                    TextWrapping="Wrap"
@@ -650,11 +647,11 @@ SnapsToDevicePixels="True">
 
         <!-- Donji Action bar sa zaobljenim uglovima -->
         <Border Grid.Row="3" Background="#659BB9" Height="60" VerticalAlignment="Bottom" Effect="{StaticResource DropShadowEffect}">
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
-                <Button x:Name="MenuButton" Content="☰ Meni" Tag="Menu" Click="NavigationButton_Click" Style="{StaticResource ActionButtonStyle}" Margin="10"/>
-                <Button x:Name="HomeButton" Content="🏠 Početna" Tag="Home" Click="NavigationButton_Click" Style="{StaticResource ActionButtonStyle}" Margin="10"/>
-                <Button x:Name="AccommodationButton" Content="🏨 Smestaj" Tag="Accommodation" Click="NavigationButton_Click" Style="{StaticResource ActionButtonStyle}" Margin="10"/>
-                <Button Content="🖊️ Forumi" Tag="Forum" Click="NavigationButton_Click" Style="{StaticResource ActionButtonStyle}" Margin="10"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" >
+                <Button x:Name="MenuButton" FontSize="18" Content="☰ Meni" Tag="Menu" Click="NavigationButton_Click" Style="{StaticResource ActionButtonStyle}" Margin="10"/>
+                <Button x:Name="HomeButton" FontSize="18" Content="🏠 Početna" Tag="Home" Click="NavigationButton_Click" Style="{StaticResource ActionButtonStyle}" Margin="10"/>
+                <Button x:Name="AccommodationButton" FontSize="18" Content="🏨 Smestaj" Tag="Accommodation" Click="NavigationButton_Click" Style="{StaticResource ActionButtonStyle}" Margin="10"/>
+                <Button Content="🖊️ Forumi" FontSize="18" Tag="Forum" Click="NavigationButton_Click" Style="{StaticResource ActionButtonStyle}" Margin="10"/>
             </StackPanel>
         </Border>
 

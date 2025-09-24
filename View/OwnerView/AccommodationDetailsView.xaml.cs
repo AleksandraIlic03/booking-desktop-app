@@ -47,6 +47,7 @@ namespace BookingApp.View
                 { "RegisterAccommodation",()=>_service.Navigation.NavigateToRegisterAccommodationView() },
                    { "SuggestionsWindow",()=>_service.Navigation.NavigateToSuggestionView()},
                 { "OwnerView",()=>_service.Navigation.NavigateToOwnerView() },
+                 
                 { "AccommodationView",()=>_service.Navigation.NavigateToAccommodationView() },
                 { "Logout",()=>{ new SignInForm().Show(); Window.GetWindow(this)?.Close(); } },
                 { "Forum",()=>_service.Navigation.NavigateToForumView() },

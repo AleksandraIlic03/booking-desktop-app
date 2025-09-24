@@ -258,7 +258,7 @@
             <!-- Leva kolona sa pozadinom i naslovom -->
             <Border Grid.Column="0" Background="#EDE7F6" Padding="10" CornerRadius="10" Margin="10,10,5,10">
                 <StackPanel>
-                    <TextBlock Text="Teme pomoći" FontSize="16" FontWeight="Bold" Foreground="#659BB9" Margin="0,0,0,15" HorizontalAlignment="Center"/>
+                    <TextBlock Text="Mogucnosti:" FontSize="17" FontWeight="Bold" Foreground="#659BB9" Margin="0,0,0,15" HorizontalAlignment="Center"/>
 
                     <ListBox x:Name="TopicsListBox"
                      BorderThickness="0"

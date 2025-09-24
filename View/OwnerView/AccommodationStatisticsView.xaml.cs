@@ -35,7 +35,6 @@ namespace BookingApp.View
         private AccommodationStatisticsViewModel _viewModel;
         private AccommodationStatisticsViewModel VM => (AccommodationStatisticsViewModel)DataContext;
 
-        // Ispravljeno: polja klase
         private ObservableCollection<int> AllYears;
         private ICollectionView _yearsView;
 
@@ -51,11 +50,9 @@ namespace BookingApp.View
             YearlyStatsContent.Visibility = Visibility.Visible;
             MonthlyStatsContent.Visibility = Visibility.Collapsed;
 
-            // Inicijalizacija ComboBox predloga
             AllYears = new ObservableCollection<int> { 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024 };
             _yearsView = CollectionViewSource.GetDefaultView(AllYears);
 
-            // Navigacija i ostalo
             _service = new AccommodationUIService(_user, _hostWindow, SidebarMenu);
 
             _navigationMap = new Dictionary<string, Action>
@@ -94,7 +91,7 @@ namespace BookingApp.View
 
         private void ScrollToTopButton_Click(object sender, RoutedEventArgs e)
         {
-            // Pretpostavljamo da je glavni ScrollViewer x:Name="MainScrollViewer"
+           
             MainScrollViewer.ScrollToTop();
             MainScrollViewerr.ScrollToTop();
         }
@@ -131,7 +128,6 @@ namespace BookingApp.View
             return dto;
         }
 
-        // Dugmad za navigaciju grafa
         private void NextYears_Click(object sender, RoutedEventArgs e) => VM.NextYears();
         private void PrevYears_Click(object sender, RoutedEventArgs e) => VM.PrevYears();
 
@@ -171,7 +167,10 @@ namespace BookingApp.View
             MonthlyStatsContent.Visibility = Visibility.Visible;
             YearlyStatsContent.Visibility = Visibility.Collapsed;
         }
-
+        private void DetaljiButton_Click(object sender, RoutedEventArgs e)
+        {
+            MonthlyStatsTabButton_Click(MonthlyStatsTabButton, null);
+        }
         private void NumberValidationTextBox(object sender, TextCompositionEventArgs e)
         {
             e.Handled = !int.TryParse(e.Text, out _);

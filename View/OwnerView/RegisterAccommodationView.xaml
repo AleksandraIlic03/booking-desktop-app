@@ -32,7 +32,7 @@
                     <Setter Property="Foreground" Value="#F6D4E8"/>
                 </Trigger>
                 <Trigger Property="IsPressed" Value="True">
-                    <Setter Property="Foreground" Value="#FF6200EE"/>
+                    <Setter Property="Foreground" Value="#E89CAE"/>
                 </Trigger>
             </Style.Triggers>
         </Style>
@@ -41,9 +41,9 @@
             <Setter Property="Height" Value="45"/>
             <Setter Property="Padding" Value="10,0,10,0"/>
             <Setter Property="FontSize" Value="14"/>
-            <Setter Property="Background" Value="#F0F4F8"/>
+            <Setter Property="Background" Value="White"/>
             <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="BorderBrush" Value="#E0E0E0"/>
+            <Setter Property="BorderBrush" Value="#E89CAE"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
             <Setter Property="SnapsToDevicePixels" Value="True"/>
             <Setter Property="Template">
@@ -73,19 +73,19 @@
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsFocused" Value="True">
                                 <Setter TargetName="PlaceholderText" Property="Visibility" Value="Hidden"/>
-                                <Setter TargetName="border" Property="BorderBrush" Value="#6A5ACD"/>
+                                <Setter TargetName="border" Property="BorderBrush" Value="#E89CAE"/>
                                 <Setter TargetName="border" Property="Effect">
                                     <Setter.Value>
-                                        <DropShadowEffect Color="#6A5ACD" ShadowDepth="0" BlurRadius="8" Opacity="1"/>
+                                        <DropShadowEffect Color="#E89CAE" ShadowDepth="0" BlurRadius="8" Opacity="1"/>
                                     </Setter.Value>
                                 </Setter>
                             </Trigger>
 
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="border" Property="BorderBrush" Value="#C2B2D3"/>
+                                <Setter TargetName="border" Property="BorderBrush" Value="#E89CAE"/>
                                 <Setter TargetName="border" Property="Effect">
                                     <Setter.Value>
-                                        <DropShadowEffect Color="#C2B2D3" ShadowDepth="0" BlurRadius="5" Opacity="0.8"/>
+                                        <DropShadowEffect Color="#E89CAE" ShadowDepth="0" BlurRadius="5" Opacity="0.8"/>
                                     </Setter.Value>
                                 </Setter>
                             </Trigger>
@@ -171,8 +171,8 @@
 
         <Style TargetType="ComboBox" x:Key="ModernComboBoxStyle">
             <Setter Property="Height" Value="40"/>
-            <Setter Property="Background" Value="White"/>
-            <Setter Property="BorderBrush" Value="#E0E0E0"/>
+            <Setter Property="Background" Value="#E89CAE"/>
+            <Setter Property="BorderBrush" Value="#F0F4F8"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
             <Setter Property="Padding" Value="10,0,0,0"/>
@@ -194,6 +194,7 @@
                             CornerRadius="10"/>
 
                             <ContentPresenter Grid.Column="0"
+                                             
                                       IsHitTestVisible="False"
                                       Margin="{TemplateBinding Padding}"
                                       HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
@@ -264,7 +265,7 @@
         <Style x:Key="NumericInputFieldStyle" TargetType="TextBox" BasedOn="{StaticResource InputFieldStyle}">
             <Setter Property="Padding" Value="10, 5"/>
             <Setter Property="Background" Value="White"/>
-            <Setter Property="BorderBrush" Value="#659BB9"/>
+            <Setter Property="BorderBrush" Value="#E89CAE"/>
             <Setter Property="BorderThickness" Value="1"/>
 
             <Setter Property="FontWeight" Value="SemiBold"/>
@@ -417,11 +418,145 @@
                 </Setter.Value>
             </Setter>
         </Style>
-        
-        
-        
-        
-        
+
+        <Style x:Key="AnimatedButtonStylee" TargetType="Button">
+            <Setter Property="Background" Value="#E89CAE"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Padding" Value="15,12"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                        CornerRadius="20"
+                        Background="{TemplateBinding Background}"
+                        Effect="{StaticResource ButtonDropShadowEffect}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#F2A8B9"/>
+                                <Setter TargetName="border" Property="Effect">
+                                    <Setter.Value>
+                                        <DropShadowEffect BlurRadius="12" ShadowDepth="4" Opacity="0.25"/>
+                                    </Setter.Value>
+                                </Setter>
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1.05" Duration="0:0:0.1"/>
+                                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1.05" Duration="0:0:0.1"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.EnterActions>
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1.0" Duration="0:0:0.1"/>
+                                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1.0" Duration="0:0:0.1"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.ExitActions>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#D88C9E"/>
+                                <Setter Property="Effect">
+                                    <Setter.Value>
+                                        <DropShadowEffect BlurRadius="5" ShadowDepth="1" Opacity="0.1"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="RenderTransform">
+                <Setter.Value>
+                    <ScaleTransform/>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
+        </Style>
+
+        <DropShadowEffect x:Key="ButtonDropShadowEffect" BlurRadius="8" ShadowDepth="3" Opacity="0.15" Color="Black"/>
+
+
+
+
+
+        <Style x:Key="AnimatedButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#E89CAE"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Padding" Value="15,12"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid>
+                            <Border x:Name="border"
+                            CornerRadius="20"
+                            Background="{TemplateBinding Background}"
+                            Effect="{StaticResource ButtonDropShadowEffect}"
+                            RenderTransformOrigin="0.5,0.5">
+                                <Border.RenderTransform>
+                                    <ScaleTransform x:Name="ScaleTransform"/>
+                                </Border.RenderTransform>
+                            </Border>
+
+                            <Border x:Name="ShineEffect"
+                            CornerRadius="20"
+                            Background="{Binding Path=Background, RelativeSource={RelativeSource Mode=TemplatedParent}}"
+                            Opacity="0"
+                            RenderTransformOrigin="0.5,0.5"
+                            RenderTransform="{Binding ElementName=border, Path=RenderTransform}">
+                                <Border.Effect>
+                                    <BlurEffect Radius="25"/>
+                                </Border.Effect>
+                            </Border>
+
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Grid>
+
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#D88C9E"/>
+                                <Setter Property="Effect">
+                                    <Setter.Value>
+                                        <DropShadowEffect BlurRadius="5" ShadowDepth="1" Opacity="0.1"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+
+                            <EventTrigger RoutedEvent="Button.Click">
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="ScaleTransform" Storyboard.TargetProperty="ScaleX" From="1" To="1.05" Duration="0:0:0.1" AutoReverse="True"/>
+                                        <DoubleAnimation Storyboard.TargetName="ScaleTransform" Storyboard.TargetProperty="ScaleY" From="1" To="1.05" Duration="0:0:0.1" AutoReverse="True"/>
+
+                                        <DoubleAnimation Storyboard.TargetName="ShineEffect" Storyboard.TargetProperty="Opacity" From="0" To="0.7" Duration="0:0:0.2"/>
+                                        <DoubleAnimation Storyboard.TargetName="ShineEffect" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" From="1" To="1.2" Duration="0:0:0.2" AutoReverse="True"/>
+                                        <DoubleAnimation Storyboard.TargetName="ShineEffect" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" From="1" To="1.2" Duration="0:0:0.2" AutoReverse="True"/>
+                                        <DoubleAnimation Storyboard.TargetName="ShineEffect" Storyboard.TargetProperty="Opacity" To="0" BeginTime="0:0:0.2" Duration="0:0:0.3"/>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </EventTrigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+
+
+
+
+
     </UserControl.Resources>
 
 
@@ -517,22 +652,22 @@
             </Grid>
         </Border>
 
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        <ScrollViewer VerticalScrollBarVisibility="Hidden" Margin="10,80,10,70">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        <ScrollViewer VerticalScrollBarVisibility="Hidden" Margin="10,80,10,70" Background="#FDF7F5">
             <StackPanel HorizontalAlignment="Center" Width="400">
                 <TextBlock Text="Naziv smeštaja:" FontWeight="Bold" Margin="0,0,0,2"/>
                 <TextBox x:Name="NameBox" Style="{StaticResource InputFieldStyle}"
@@ -552,7 +687,7 @@
                 <TextBlock Text="Tip smeštaja:" FontWeight="Bold" Margin="0,0,0,2"/>
                 <ComboBox x:Name="TypeCombo"
                           Style="{StaticResource ModernComboBoxStyle}"
-                          Margin="0,0,0,5"
+                          Margin="0,0,0,5" FontSize="16"
                           ToolTip="Izaberite tip smeštaja">
                     <ComboBoxItem Content="Apartman"/>
                     <ComboBoxItem Content="Kuća"/>
@@ -582,7 +717,7 @@
 
              
 
-                <Border Background="#FAFAFA"
+                <Border Background="White"
         CornerRadius="12"
         BorderBrush="#DDD"
         BorderThickness="1"
@@ -592,7 +727,7 @@
                         <TextBlock Text="📸 Slike smeštaja" 
                    FontWeight="Bold" 
                    FontSize="16" 
-                   Margin="0,0,0,8"
+                   Margin="10,0,0,8"
                    Foreground="#333"/>
 
                         <!-- Preview thumbnails -->
@@ -662,13 +797,15 @@
                             <Button Click="SelectImages_Click" 
                     Cursor="Hand"
                     Padding="14,8"
+                          Height="40"           
                     Background="#E89CAE"
                     Foreground="White"
                     FontWeight="Bold"
                     BorderBrush="{x:Null}"
                     FontSize="14"
+                                      Style="{StaticResource AnimatedButtonStyle}"
                     Content="📁 Dodaj slike"
-                    Width="150">
+                    Width="180" >
                                 
                                 
                                 
@@ -694,10 +831,10 @@
 
 
 
-                <Border CornerRadius="20" Background="#E89CAE" Margin="0,15,0,0">
+                <Border CornerRadius="20" Background="#E89CAE" Margin="50,10,50,10">
                     <Button Content="✅ Potvrdi registraciju"
-                            Click="Submit_Click"
-                            Style="{StaticResource ConfirmButtonStyle}"/>
+                            Click="Submit_Click" Height="40"
+                          Style="{StaticResource AnimatedButtonStylee}"/>
                 </Border>
 
             </StackPanel>
@@ -780,10 +917,9 @@
                         </ItemsControl.Resources>
                         <Button Content="📝 Ocenjivanje gostiju" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21" Click="NavigationButton_Click" Tag="RateGuests"/>
                         <Button Content="📅 Zahtevi za pomeranje" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21" Click="NavigationButton_Click" Tag="Requests"/>
-                        <Button Content="🖊️ Forumi" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21" Tag="Forum" Click="NavigationButton_Click"/>
+                        <Button Content="💡 Predlozi" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21" Click="NavigationButton_Click" Tag="Suggestions"/>
+                        <Button Content="🖊️ Forumi" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21"/>
                         <Button Content="🏨 Smeštaji" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21" Click="NavigationButton_Click" Tag="Accommodation"/>
-                        <Button Content="📈 Predlog sistema" Style="{StaticResource SidebarMenuButtonStyle}"  FontSize="21" Click="NavigationButton_Click"  Tag="SuggestionsWindow"/>
-
                         <TextBlock Text="⚙️ Pomoć" FontSize="21" FontWeight="Bold" Margin="0,10,0,15" Foreground="Black"/>
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,10,0,0">
                             <TextBlock Text="❓ Prikaz pomoći:"

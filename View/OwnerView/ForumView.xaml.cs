@@ -53,7 +53,8 @@ namespace BookingApp.View
                 { "Exit", () => Window.GetWindow(this)?.Close() },
                 { "Logout", () => { new SignInForm().Show(); Window.GetWindow(this)?.Close(); } },
                 { "Menu", () => _sidebarService.Show() },
-                { "GeneratePdf", () => {} }
+                { "GeneratePdf", () => {} },
+                   {"Forum", ()=>_hostWindow.NavigateTo(new ForumView(_user, _hostWindow))}
             };
 
             _notificationBellService = new NotificationBellService(_user.Id);
