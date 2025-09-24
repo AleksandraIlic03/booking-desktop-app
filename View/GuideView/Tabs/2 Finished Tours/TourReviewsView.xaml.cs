@@ -43,11 +43,27 @@ namespace BookingApp.View
             }
         }
 
-        private void MarkButtonClick(object sender, RoutedEventArgs e)
+        private void MarkValidButtonClick(object sender, RoutedEventArgs e)
         {
             if (SelectedReview != null)
             {
-                SelectedReview.IsValid = !SelectedReview.IsValid;
+                if (!SelectedReview.IsValid)
+                {
+                    SelectedReview.IsValid = !SelectedReview.IsValid;
+                }
+                _reviewRepository.Save(SelectedReview);
+                LoadReviews();
+            }
+        }
+
+        private void MarkInvalidButtonClick(object sender, RoutedEventArgs e)
+        {
+            if (SelectedReview != null)
+            {
+                if (SelectedReview.IsValid)
+                {
+                    SelectedReview.IsValid = !SelectedReview.IsValid;
+                }
                 _reviewRepository.Save(SelectedReview);
                 LoadReviews();
             }

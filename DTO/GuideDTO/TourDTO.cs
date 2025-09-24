@@ -1,5 +1,6 @@
 ﻿using BookingApp.Model;
 using BookingApp.Model.GuideModel;
+using BookingApp.DTO.OwnerDTO;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -16,7 +17,7 @@ namespace BookingApp.DTO.GuideDTO
 
         private int _id;
         private string _name;
-        private Location _location;
+        private LocationDTO _location;
         private string _description;
         private CultureInfo _language;
         private int _capacity;
@@ -39,7 +40,7 @@ namespace BookingApp.DTO.GuideDTO
             set { _name = value; OnPropertyChanged(); }
         }
 
-        public Location Location
+        public LocationDTO Location
         {
             get => _location;
             set { _location = value; OnPropertyChanged(); }
@@ -129,7 +130,7 @@ namespace BookingApp.DTO.GuideDTO
         {
             Id = tour.Id;
             Name = tour.Name;
-            Location = tour.Location;
+            Location = LocationDTO.FromModel(tour.Location);
             Description = tour.Description;
             Language = tour.Language;
             Capacity = tour.Capacity;
@@ -145,7 +146,7 @@ namespace BookingApp.DTO.GuideDTO
         {
             return new Tour(
                 Name,
-                Location,
+                Location.ToModel(),
                 Description,
                 Language,
                 Capacity,

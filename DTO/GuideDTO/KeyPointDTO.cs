@@ -46,9 +46,14 @@ namespace BookingApp.DTO.GuideDTO
             return $"{Order}. {Name}";
         }
 
+        public string OrderName => $"{Order}. {Name}";
+
         private void OnPropertyChanged([CallerMemberName] string propertyName = null)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+
+            if (propertyName == nameof(Order) || propertyName == nameof(Name))
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(OrderName)));
         }
     }
 }

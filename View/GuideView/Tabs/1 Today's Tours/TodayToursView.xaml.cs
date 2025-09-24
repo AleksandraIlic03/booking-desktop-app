@@ -5,31 +5,27 @@ using BookingApp.Model.TouristModel;
 using BookingApp.Repository;
 using BookingApp.Repository.GuideRepository;
 using BookingApp.Repository.TouristRepository;
+using BookingApp.Service.GuideService;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
+using System.Windows.Threading;
+
 
 namespace BookingApp.View
 {
     public partial class TodayToursView : Page, INotifyPropertyChanged
     {
+        private readonly DispatcherTimer _timer;
         public ObservableCollection<TourDTO> TodayTours { get; set; } = new();
+        public ICollectionView FilteredTours { get; set; }
         public TourDTO SelectedTour { get; set; }
-        public UserDTO LoggedInUser { get; set; }
-
-        private GuideHomeView _parentWindow;
 
         private readonly TourRepository _tourRepository;
         private readonly TourExecutionRepository _executionRepository;
@@ -37,28 +33,36 @@ namespace BookingApp.View
 
         public event PropertyChangedEventHandler PropertyChanged;
 
-        public TodayToursView(UserDTO user, GuideHomeView parent)
+        public TodayToursView()
         {
             InitializeComponent();
             DataContext = this;
-            LoggedInUser = user;
-            _parentWindow = parent;
             _tourRepository = new TourRepository();
             _executionRepository = new TourExecutionRepository();
             _reservationRepository = new TourReservationRepository();
 
             LoadTours();
+
+            _timer = new DispatcherTimer();
+            _timer.Interval = TimeSpan.FromSeconds(10);
+            _timer.Tick += (s, e) => LoadTours();
+            _timer.Start();
         }
 
         private void LoadTours()
         {
-            var userTours = _tourRepository.GetByUser(LoggedInUser.ToUser()).Where(t => t.StartTimes.Any(dt => dt.Date == DateTime.Today && !_executionRepository.IsFinished(t.Id, dt)));
+            var userTours = _tourRepository.GetByUser(GuideSession.LoggedInUser.ToUser())
+                .Where(t => t.StartTimes.Any(dt => dt.Date == DateTime.Today
+                    && dt >= DateTime.Now.AddMinutes(-5)
+                    && !_executionRepository.IsFinished(t.Id, dt)));
 
-            var tourDTOs = userTours.Select(t =>
-            {
-                t.NextActiveStartTime = CalculateNextActiveStartTime(t);
-                return new TourDTO(t);
-            }).ToList();
+            var tourDTOs = userTours
+                .Select(t =>
+                {
+                    t.NextActiveStartTime = CalculateNextActiveStartTime(t);
+                    return new TourDTO(t);
+                })
+                .ToList();
 
             TodayTours.Clear();
             foreach (var tourDTO in tourDTOs)
@@ -67,6 +71,15 @@ namespace BookingApp.View
             }
 
             OnPropertyChanged(nameof(TodayTours));
+            FilteredTours = CollectionViewSource.GetDefaultView(TodayTours);
+
+            FilteredTours.SortDescriptions.Clear();
+            FilteredTours.SortDescriptions.Add(
+                new System.ComponentModel.SortDescription(
+                    nameof(TourDTO.NextActiveStartTime),
+                    System.ComponentModel.ListSortDirection.Ascending
+                )
+            );
         }
 
         protected virtual void OnPropertyChanged(string propertyName)
@@ -76,19 +89,11 @@ namespace BookingApp.View
 
         private DateTime? CalculateNextActiveStartTime(Tour tour)
         {
+            DateTime toleranceTime = DateTime.Now.AddMinutes(-5);
             return tour.StartTimes
-                .Where(dt => !_executionRepository.IsFinished(tour.Id, dt))
+                .Where(dt => dt.Date == DateTime.Today && dt >= toleranceTime && !_executionRepository.IsFinished(tour.Id, dt))
                 .OrderBy(dt => dt)
                 .FirstOrDefault();
-        }
-
-        private void ShowViewTourForm(object sender, RoutedEventArgs e)
-        {
-            if (SelectedTour != null)
-            {
-                TourFormView viewTourForm = new TourFormView(SelectedTour);
-                viewTourForm.ShowDialog();
-            }
         }
 
         private void ShowStartTourExecution(object sender, RoutedEventArgs e)
@@ -112,8 +117,8 @@ namespace BookingApp.View
             _executionRepository.Save(tourExecution);
 
             var tourExecutionDTO = new TourExecutionDTO(tourExecution);
-            _parentWindow.CurrentActiveExecution = tourExecutionDTO;
-            _parentWindow.SellectedTab.Content = new ActiveTourView(LoggedInUser, tourExecutionDTO, _parentWindow);
+            GuideSession.CurrentActiveExecution = tourExecutionDTO;
+            Navigator.Navigate(new ActiveTourView(tourExecutionDTO));
         }
 
         private bool IsTourSelected()
@@ -149,6 +154,47 @@ namespace BookingApp.View
         private DateTime FindStartTime(TourDTO tour)
         {
             return tour.StartTimes.FirstOrDefault(dt => dt.Date == DateTime.Today && !_executionRepository.IsFinished(tour.Id, dt));
+        }
+
+        private void ListBox_MouseDoubleClick(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        {
+            if (SelectedTour != null)
+            {
+                Navigator.Navigate(new TourDetailsView(SelectedTour));
+            }
+        }
+
+        private void ListBox_KeyDown(object sender, System.Windows.Input.KeyEventArgs e)
+        {
+            if (e.Key == System.Windows.Input.Key.Enter && SelectedTour != null)
+            {
+                Navigator.Navigate(new TourDetailsView(SelectedTour));
+            }
+        }
+        private void SearchBox_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            string filterText = (sender as TextBox)?.Text.ToLower() ?? "";
+
+            if (string.IsNullOrWhiteSpace(filterText))
+            {
+                FilteredTours.Filter = null;
+            }
+            else
+            {
+                FilteredTours.Filter = obj =>
+                {
+                    if (obj is TourDTO tour)
+                    {
+                        return tour.Name.ToLower().Contains(filterText) ||
+                               tour.Location.City.ToLower().Contains(filterText) ||
+                               tour.Location.Country.ToLower().Contains(filterText) ||
+                               tour.Language.EnglishName.Split('(')[0].Trim().ToLower().Contains(filterText);
+                    }
+                    return false;
+                };
+            }
+
+            FilteredTours.Refresh();
         }
     }
 }

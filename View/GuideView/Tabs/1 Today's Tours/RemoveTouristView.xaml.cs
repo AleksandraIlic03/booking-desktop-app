@@ -47,21 +47,53 @@ namespace BookingApp.View
 
         private void RemoveButton_Click(object sender, RoutedEventArgs e)
         {
-            if (SelectedTourist == null)
+            var selectedTourists = TouristDataGrid.SelectedItems.Cast<TouristInfoDTO>().ToList();
+
+            if (selectedTourists == null || selectedTourists.Count == 0)
             {
-                MessageBox.Show("Please select a tourist to remove.");
+                MessageBox.Show("Please select one or more tourists to remove.");
                 return;
             }
 
-            var attendanceToRemove = Execution.TouristAttendances
-                .FirstOrDefault(ta => ta.Tourist.Id == SelectedTourist.Id && ta.JoinedAt.Order == lastChecked.Order);
-
-            if (attendanceToRemove != null)
+            foreach (var tourist in selectedTourists)
             {
-                Execution.TouristAttendances.Remove(attendanceToRemove);
-                TouristsInKeyPoint.Remove(SelectedTourist);
-                _executionRepository.Save(Execution.ToModel());
+                var attendanceToRemove = Execution.TouristAttendances
+                    .FirstOrDefault(ta => ta.Tourist.Id == tourist.Id && ta.JoinedAt.Order == lastChecked.Order);
+
+                if (attendanceToRemove != null)
+                {
+                    Execution.TouristAttendances.Remove(attendanceToRemove);
+                    TouristsInKeyPoint.Remove(tourist);
+                }
             }
+
+            _executionRepository.Save(Execution.ToModel());
+
+            this.DialogResult = true;
+            Close();
+        }
+
+        private void RemoveAllButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (TouristsInKeyPoint.Count == 0)
+            {
+                MessageBox.Show("There are no tourists to remove.");
+                return;
+            }
+
+            var attendancesToRemove = Execution.TouristAttendances
+                .Where(ta => ta.JoinedAt.Order == lastChecked.Order)
+                .ToList();
+
+            foreach (var attendance in attendancesToRemove)
+            {
+                Execution.TouristAttendances.Remove(attendance);
+            }
+
+            TouristsInKeyPoint.Clear();
+
+            _executionRepository.Save(Execution.ToModel());
+
             this.DialogResult = true;
             Close();
         }

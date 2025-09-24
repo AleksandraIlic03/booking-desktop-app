@@ -16,6 +16,7 @@
    
   <ItemGroup>
     <None Remove="Resources\Images\add.png" />
+    <None Remove="Resources\Images\city_placeholder.png" />
     <None Remove="Resources\Images\close.png" />
     <None Remove="Resources\Images\delete.png" />
     <None Remove="Resources\Images\edit.png" />
@@ -25,7 +26,13 @@
     <None Remove="Resources\Images\max_window.png" />
     <None Remove="Resources\Images\minimize.png" />
     <None Remove="Resources\Images\noviSad.jpg" />
+    <None Remove="Resources\Images\parchment.png" />
     <None Remove="Resources\Images\star.png" />
+    <None Remove="Resources\Images\todaytour.png" />
+    <None Remove="Resources\Images\tourschedule.png" />
+    <None Remove="Resources\Images\tourschedule1.png" />
+    <None Remove="Resources\Images\tourschedule2.png" />
+    <None Remove="Resources\Images\tourschedule3.png" />
     <None Remove="Resources\Images\view.png" />
   </ItemGroup>
 
@@ -33,6 +40,7 @@
     <Content Include="Resources\Images\add.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+    <Resource Include="Resources\Images\city_placeholder.png" />
     <Resource Include="Resources\Images\empty_star.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
@@ -40,6 +48,9 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Resources\Images\gray_star.png" />
+    <Resource Include="Resources\Images\map.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
     <Resource Include="Resources\Images\minimize.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
@@ -52,7 +63,25 @@
     <Resource Include="Resources\Images\max_window.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
+    <Resource Include="Resources\Images\parchment.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
     <Resource Include="Resources\Images\star.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\todaytour.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\tourschedule.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\tourschedule1.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\tourschedule2.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\tourschedule3.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Content Include="Resources\Images\edit.png">
@@ -71,6 +100,7 @@
 
     <PackageReference Include="MahApps.Metro" Version="2.4.11" />
    <PackageReference Include="iTextSharp" Version="5.5.13.3" />
+   <PackageReference Include="MahApps.Metro.IconPacks" Version="6.1.0" />
    <PackageReference Include="OxyPlot.Core" Version="2.2.0" />
    <PackageReference Include="OxyPlot.Wpf" Version="2.2.0" />
 

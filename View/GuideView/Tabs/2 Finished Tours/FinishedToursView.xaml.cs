@@ -3,12 +3,15 @@ using BookingApp.Model;
 using BookingApp.Model.GuideModel;
 using BookingApp.Repository.GuideRepository;
 using BookingApp.Repository.TouristRepository;
+using BookingApp.Service.GuideService;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Data;
 
 namespace BookingApp.View
 {
@@ -16,21 +19,17 @@ namespace BookingApp.View
     {
         public static ObservableCollection<TourDTO> FinishedTours { get; set; } = new();
         public static ObservableCollection<TourExecutionDTO> FinishedExecutions { get; set; } = new();
+        public ICollectionView FilteredExecutions { get; set; }
         public TourExecutionDTO SelectedExecution { get; set; }
-        public UserDTO LoggedInUser { get; set; }
-
-        private GuideHomeView _parentWindow;
 
         private readonly TourRepository _tourRepository;
         private readonly TourExecutionRepository _executionRepository;
         private readonly TourReviewRepository _reviewRepository;
 
-        public FinishedToursView(UserDTO user, GuideHomeView parent)
+        public FinishedToursView()
         {
             InitializeComponent();
             DataContext = this;
-            LoggedInUser = user;
-            _parentWindow = parent;
             _tourRepository = new TourRepository();
             _executionRepository = new TourExecutionRepository();
             _reviewRepository = new TourReviewRepository();
@@ -41,7 +40,7 @@ namespace BookingApp.View
 
         private void InitializeFinished()
         {
-            var userTours = _tourRepository.GetByUser(LoggedInUser.ToUser());
+            var userTours = _tourRepository.GetByUser(GuideSession.LoggedInUser.ToUser());
 
             var userTourIds = userTours.Select(t => t.Id).ToHashSet();
 
@@ -52,13 +51,22 @@ namespace BookingApp.View
             );
 
             FinishedTours = new ObservableCollection<TourDTO>(userTours.Where(t => FinishedExecutions.Any(e => e.Tour.Id == t.Id)).Select(t => new TourDTO(t)));
+            FilteredExecutions = CollectionViewSource.GetDefaultView(FinishedExecutions);
         }
 
         private void InitializeYearFilter()
         {
+            YearFilterComboBox.Items.Clear();
             YearFilterComboBox.Items.Add("All Time");
 
-            for (int year = 2025; year >= 2015; year--)
+            var years = _executionRepository
+                .GetFinished()
+                .Where(e => e.Tour.GuideId == GuideSession.LoggedInUser.Id)
+                .Select(e => e.StartTime.Year)
+                .Distinct()
+                .OrderByDescending(y => y);
+
+            foreach (var year in years)
             {
                 YearFilterComboBox.Items.Add(year.ToString());
             }
@@ -73,7 +81,7 @@ namespace BookingApp.View
                 return;
             }
 
-            _parentWindow.SellectedTab.Content = new TourReviewsView(SelectedExecution);
+            Navigator.Navigate(new TourReviewsView(SelectedExecution));
         }
 
         private bool IsExecutionSelected()
@@ -106,7 +114,7 @@ namespace BookingApp.View
 
             IEnumerable<TourExecutionDTO> allFinished = _executionRepository
                 .GetFinished()
-                .Where(e => e.Tour.GuideId == LoggedInUser.Id).Select(e => new TourExecutionDTO(e));
+                .Where(e => e.Tour.GuideId == GuideSession.LoggedInUser.Id).Select(e => new TourExecutionDTO(e));
 
             if (selected != "All Time")
             {
@@ -129,23 +137,51 @@ namespace BookingApp.View
             if (!IsExecutionSelected())
                 return;
 
-            int under18 = 0, between18And50 = 0, over50 = 0;
-
-            foreach (var attendance in SelectedExecution.TouristAttendances)
-            {
-                int age = Convert.ToInt32(attendance.Tourist.Age);
-
-                if (age < 18)
-                    under18++;
-                else if (age <= 50)
-                    between18And50++;
-                else
-                    over50++;
-            }
-
-            var statsWindow = new TouristStatsView(under18, between18And50, over50);
+            var statsWindow = new TouristStatsView(SelectedExecution);
             statsWindow.Owner = Window.GetWindow(this);
             statsWindow.ShowDialog();
+        }
+
+        private void ListBox_MouseDoubleClick(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        {
+            if (SelectedExecution != null)
+            {
+                Navigator.Navigate(new ExecutionDetailsView(SelectedExecution));
+            }
+        }
+
+        private void ListBox_KeyDown(object sender, System.Windows.Input.KeyEventArgs e)
+        {
+            if (e.Key == System.Windows.Input.Key.Enter && SelectedExecution != null)
+            {
+                Navigator.Navigate(new ExecutionDetailsView(SelectedExecution));
+            }
+        }
+
+        private void SearchBox_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            string filterText = (sender as TextBox)?.Text.ToLower() ?? "";
+
+            if (string.IsNullOrWhiteSpace(filterText))
+            {
+                FilteredExecutions.Filter = null;
+            }
+            else
+            {
+                FilteredExecutions.Filter = obj =>
+                {
+                    if (obj is TourExecutionDTO execution)
+                    {
+                        return execution.Tour.Name.ToLower().Contains(filterText) ||
+                               execution.Tour.Location.City.ToLower().Contains(filterText) ||
+                               execution.Tour.Location.Country.ToLower().Contains(filterText) ||
+                               execution.Tour.Language.EnglishName.Split('(')[0].Trim().ToLower().Contains(filterText);
+                    }
+                    return false;
+                };
+            }
+
+            FilteredExecutions.Refresh();
         }
     }
 }

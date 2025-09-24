@@ -1,16 +1,29 @@
-﻿using BookingApp.Model;
+﻿using BookingApp.DTO.GuideDTO;
+using BookingApp.DTO.TouristDTO;
+using BookingApp.Model;
 using BookingApp.ViewModels.GuideViewModel;
+using System.Collections.Generic;
+using System.Linq;
 using System.Windows.Controls;
-using BookingApp.DTO.GuideDTO;
 
 namespace BookingApp.View
 {
     public partial class ActiveTourView : Page
     {
-        public ActiveTourView(UserDTO user, TourExecutionDTO execution, GuideHomeView parent)
+        public ActiveTourView(TourExecutionDTO execution)
         {
             InitializeComponent();
-            DataContext = new ActiveTourViewModel(user, execution, parent);
+            DataContext = new ActiveTourViewModel(execution);
+        }
+
+        private void TouristGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (DataContext is ActiveTourViewModel vm)
+            {
+                vm.SelectedTourists = TouristGrid.SelectedItems
+                    .OfType<TouristInfoDTO>()
+                    .ToList();
+            }
         }
     }
 }

@@ -1,0 +1,281 @@
+﻿<Page
+    x:Class="BookingApp.View.ExecutionDetailsView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:BookingApp.View"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="ExecutionFormView"
+    d:DesignHeight="450"
+    d:DesignWidth="800"
+    mc:Ignorable="d">
+    <Page.Resources>
+
+        <Style BasedOn="{StaticResource DarkDataGrid}" TargetType="DataGrid">
+            <Setter Property="CellStyle" Value="{StaticResource DarkDataGridCell}" />
+            <Setter Property="ColumnHeaderStyle" Value="{StaticResource DarkDataGridHeader}" />
+            <Setter Property="RowStyle" Value="{StaticResource DarkDataGridRow}" />
+        </Style>
+
+    </Page.Resources>
+
+    <Grid Background="#393E46">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="55" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!--  Header  -->
+        <StackPanel
+            Grid.Row="0"
+            Margin="30,0,0,0"
+            VerticalAlignment="Center"
+            Orientation="Horizontal">
+            <Label
+                Content="Tour Details"
+                FontSize="22"
+                Style="{StaticResource BoldLabel}" />
+        </StackPanel>
+
+        <!--  Body  -->
+        <ScrollViewer
+            Grid.Row="1"
+            Margin="35,0"
+            VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+
+                <!--  Basic info  -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <!--  Leva kolona  -->
+                    <StackPanel Grid.Column="0" Margin="0,0,20,0">
+                        <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                            <Label
+                                Content="Tour Name:"
+                                FontSize="18"
+                                Foreground="#B0B0B0"
+                                Style="{StaticResource DefaultLabel}" />
+                            <Label
+                                Margin="10,0,0,0"
+                                Content="{Binding Execution.Tour.Name}"
+                                FontSize="18"
+                                Style="{StaticResource DefaultLabel}" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                            <Label
+                                Content="Location:"
+                                FontSize="18"
+                                Foreground="#B0B0B0"
+                                Style="{StaticResource DefaultLabel}" />
+                            <Label
+                                Margin="10,0,0,0"
+                                Content="{Binding Execution.Tour.Location}"
+                                FontSize="18"
+                                Style="{StaticResource DefaultLabel}" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                            <Label
+                                Content="Language:"
+                                FontSize="18"
+                                Foreground="#B0B0B0"
+                                Style="{StaticResource DefaultLabel}" />
+                            <Label
+                                Margin="10,0,0,0"
+                                Content="{Binding Execution.Tour.Language, Converter={StaticResource CultureInfoToShortLanguageConverter}}"
+                                FontSize="18"
+                                Style="{StaticResource DefaultLabel}" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                            <Label
+                                Content="Duration:"
+                                FontSize="18"
+                                Foreground="#B0B0B0"
+                                Style="{StaticResource DefaultLabel}" />
+                            <Label
+                                Margin="10,0,0,0"
+                                Content="{Binding Execution.Tour.Duration}"
+                                FontSize="18"
+                                Style="{StaticResource DefaultLabel}" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                            <Label
+                                Content="Capacity:"
+                                FontSize="18"
+                                Foreground="#B0B0B0"
+                                Style="{StaticResource DefaultLabel}" />
+                            <Label
+                                Margin="10,0,0,0"
+                                Content="{Binding Execution.Tour.Capacity}"
+                                FontSize="18"
+                                Style="{StaticResource DefaultLabel}" />
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                            <Label
+                                Content="Start Time:"
+                                FontSize="18"
+                                Foreground="#B0B0B0"
+                                Style="{StaticResource DefaultLabel}" />
+                            <Label
+                                Margin="10,0,0,0"
+                                Content="{Binding Execution.StartTime}"
+                                ContentStringFormat="{}{0:dd.MM.yyyy HH:mm}"
+                                FontSize="18"
+                                Style="{StaticResource DefaultLabel}" />
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                            <Label
+                                Content="Attendance:"
+                                FontSize="18"
+                                Foreground="#B0B0B0"
+                                Style="{StaticResource DefaultLabel}" />
+                            <Label
+                                Margin="10,0,0,0"
+                                Content="{Binding Execution.TouristAttendances.Count}"
+                                FontSize="18"
+                                Style="{StaticResource DefaultLabel}" />
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,0,5">
+                            <Label
+                                Content="Description:"
+                                FontSize="18"
+                                Foreground="#B0B0B0"
+                                Style="{StaticResource DefaultLabel}" />
+                            <Border
+                                Margin="0,5,0,0"
+                                Padding="10"
+                                Background="#2C2F33"
+                                CornerRadius="8">
+                                <TextBlock
+                                    FontFamily="Calibri"
+                                    FontSize="16"
+                                    Foreground="#eeeeee"
+                                    Text="{Binding Execution.Tour.Description}"
+                                    TextWrapping="Wrap" />
+                            </Border>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!--  Desna kolona  -->
+                    <StackPanel Grid.Column="1">
+
+                        <!--  Turisti  -->
+                        <StackPanel Margin="0,0,0,5">
+                            <Label
+                                Content="Tourists:"
+                                FontSize="18"
+                                Foreground="#B0B0B0"
+                                Style="{StaticResource DefaultLabel}" />
+                            <DataGrid
+                                Grid.Row="1"
+                                Height="Auto"
+                                MaxHeight="200"
+                                Margin="0,5"
+                                ItemsSource="{Binding Execution.Tourists}"
+                                VirtualizingStackPanel.ScrollUnit="Pixel">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn
+                                        Width="80"
+                                        Binding="{Binding FirstName}"
+                                        ElementStyle="{StaticResource DataGridTextBlockStyle}"
+                                        Header="Name">
+                                        <DataGridTextColumn.HeaderStyle>
+                                            <Style BasedOn="{StaticResource DarkDataGridHeader}" TargetType="DataGridColumnHeader">
+                                                <Setter Property="HorizontalContentAlignment" Value="Left" />
+                                                <Setter Property="Margin" Value="3,0,0,0" />
+                                            </Style>
+                                        </DataGridTextColumn.HeaderStyle>
+                                    </DataGridTextColumn>
+                                    <DataGridTextColumn
+                                        Width="90"
+                                        Binding="{Binding LastName}"
+                                        ElementStyle="{StaticResource DataGridTextBlockStyle}"
+                                        Header="Surname">
+                                        <DataGridTextColumn.HeaderStyle>
+                                            <Style BasedOn="{StaticResource DarkDataGridHeader}" TargetType="DataGridColumnHeader">
+                                                <Setter Property="HorizontalContentAlignment" Value="Left" />
+                                                <Setter Property="Margin" Value="3,0,0,0" />
+                                            </Style>
+                                        </DataGridTextColumn.HeaderStyle>
+                                    </DataGridTextColumn>
+                                    <DataGridTextColumn
+                                        Width="120"
+                                        Binding="{Binding PhoneNumber}"
+                                        ElementStyle="{StaticResource DataGridTextBlockStyle}"
+                                        Header="Phone">
+                                        <DataGridTextColumn.HeaderStyle>
+                                            <Style BasedOn="{StaticResource DarkDataGridHeader}" TargetType="DataGridColumnHeader">
+                                                <Setter Property="HorizontalContentAlignment" Value="Left" />
+                                                <Setter Property="Margin" Value="3,0,0,0" />
+                                            </Style>
+                                        </DataGridTextColumn.HeaderStyle>
+                                    </DataGridTextColumn>
+                                    <DataGridTextColumn
+                                        Width="*"
+                                        Binding="{Binding Age}"
+                                        ElementStyle="{StaticResource DataGridTextBlockNumStyle}"
+                                        Header="Age">
+                                        <DataGridTextColumn.HeaderStyle>
+                                            <Style BasedOn="{StaticResource DarkDataGridHeader}" TargetType="DataGridColumnHeader">
+                                                <Setter Property="HorizontalContentAlignment" Value="Right" />
+                                                <Setter Property="Padding" Value="0,0,3,0" />
+                                            </Style>
+                                        </DataGridTextColumn.HeaderStyle>
+                                    </DataGridTextColumn>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </StackPanel>
+
+                        <!--  Posete  -->
+                        <StackPanel Margin="0,0,0,5">
+                            <Label
+                                Content="Key Points:"
+                                FontSize="18"
+                                Foreground="#B0B0B0"
+                                Style="{StaticResource DefaultLabel}" />
+                            <ItemsControl Margin="0,0,0,5" ItemsSource="{Binding Execution.Tour.KeyPoints}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Loaded="KeyPointStackPanel_Loaded" Orientation="Horizontal">
+                                            <Ellipse
+                                                x:Name="KeyPointEllipse"
+                                                Width="10"
+                                                Height="10"
+                                                Margin="0,0,5,2" />
+                                            <TextBlock
+                                                Margin="0,0,0,2"
+                                                FontFamily="Calibri"
+                                                FontSize="17"
+                                                Foreground="#eeeeee"
+                                                Text="{Binding Name}" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+
+                <!--  Slike  -->
+                <ItemsControl Margin="0,20,0,0" ItemsSource="{Binding Execution.Tour.ImagePaths, Converter={StaticResource RelativeToAbsolutePathConverter}}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Image
+                                Width="800"
+                                Margin="0,0,0,20"
+                                Source="{Binding}"
+                                Stretch="UniformToFill" />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

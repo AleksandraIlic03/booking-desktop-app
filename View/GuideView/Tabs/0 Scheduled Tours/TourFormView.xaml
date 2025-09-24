@@ -7,236 +7,265 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     Title="Create New Tour"
     Width="500"
-    Height="670"
+    Height="810"
+    Background="#393E46"
     WindowStartupLocation="CenterScreen"
     mc:Ignorable="d">
-    <ScrollViewer VerticalScrollBarVisibility="Auto">
-        <StackPanel Margin="20">
-            <StackPanel Orientation="Horizontal">
-                <!--  Name  -->
-                <StackPanel>
-                    <TextBlock
-                        Height="20"
-                        FontSize="14"
-                        Text="Tour name:" />
-                    <TextBox
-                        x:Name="NameBox"
-                        Width="180"
-                        Height="20"
-                        FontSize="14"
-                        Text="{Binding Tour.Name, UpdateSourceTrigger=PropertyChanged}" />
-                </StackPanel>
-                <!--  Duration  -->
-                <StackPanel Margin="50,0,0,0">
-                    <TextBlock
-                        Height="20"
-                        FontSize="14"
-                        Text="Duration (h:m):" />
-                    <StackPanel Orientation="Horizontal">
-                        <TextBox
-                            x:Name="HourBox"
-                            Width="40"
-                            Height="20"
-                            FontSize="14"
-                            Text="{Binding Tour.DurationHours, UpdateSourceTrigger=PropertyChanged}" />
-                        <TextBlock VerticalAlignment="Center" Text=":" />
-                        <TextBox
-                            x:Name="MinuteBox"
-                            Width="40"
-                            Height="20"
-                            FontSize="14"
-                            Text="{Binding Tour.DurationMinutes, UpdateSourceTrigger=PropertyChanged}" />
-                    </StackPanel>
-                </StackPanel>
-            </StackPanel>
 
-            <StackPanel Margin="0,10,0,0" Orientation="Horizontal">
-                <!--  City  -->
-                <StackPanel>
-                    <TextBlock
-                        Height="20"
-                        FontSize="14"
-                        Text="City:" />
-                    <TextBox
-                        x:Name="CityBox"
-                        Width="180"
-                        Height="20"
-                        FontSize="14"
-                        Text="{Binding Tour.Location.City, UpdateSourceTrigger=PropertyChanged}" />
-                </StackPanel>
-                <!--  Country  -->
-                <StackPanel Margin="50,0,0,0">
-                    <TextBlock
-                        Height="20"
-                        FontSize="14"
-                        Text="Country:" />
-                    <TextBox
-                        x:Name="CountryBox"
-                        Width="180"
-                        Height="20"
-                        FontSize="14"
-                        Text="{Binding Tour.Location.Country, UpdateSourceTrigger=PropertyChanged}" />
-                </StackPanel>
-            </StackPanel>
+    <StackPanel Margin="20" Orientation="Vertical">
 
-            <!--  Description  -->
-            <TextBlock
-                Height="20"
-                Margin="0,10,0,0"
-                FontSize="14"
-                Text="Description:" />
-            <TextBox
-                x:Name="DescriptionBox"
-                Height="60"
-                FontSize="14"
-                Text="{Binding Tour.Description, UpdateSourceTrigger=PropertyChanged}" />
-
-            <StackPanel Margin="0,10,0,0" Orientation="Horizontal">
-                <!--  Language  -->
-                <StackPanel>
-                    <TextBlock
-                        Height="20"
-                        FontSize="14"
-                        Text="Language:" />
-                    <ComboBox
-                        x:Name="LanguageBox"
-                        Width="180"
-                        Height="20"
-                        DisplayMemberPath="EnglishName"
-                        ItemsSource="{Binding Languages}"
-                        SelectedItem="{Binding Tour.Language, UpdateSourceTrigger=PropertyChanged}" />
-                </StackPanel>
-                <!--  Capacity  -->
-                <StackPanel Margin="50,0,0,0">
-                    <TextBlock
-                        Height="20"
-                        FontSize="14"
-                        Text="Capacity:" />
-                    <TextBox
-                        x:Name="CapacityBox"
-                        Width="180"
-                        Height="20"
-                        FontSize="14"
-                        Text="{Binding Tour.Capacity, UpdateSourceTrigger=PropertyChanged}" />
-                </StackPanel>
-            </StackPanel>
-
-            <!--  Key Points  -->
-            <TextBlock
-                Height="20"
-                Margin="0,10,0,0"
-                FontSize="14"
-                Text="Key points:" />
-            <StackPanel Orientation="Horizontal">
+        <!--  Name + Duration  -->
+        <StackPanel Margin="0,5" Orientation="Horizontal">
+            <StackPanel>
+                <TextBlock Style="{StaticResource FormLabel}" Text="Tour name:" />
                 <TextBox
-                    x:Name="NewKPBox"
+                    x:Name="NameBox"
                     Width="180"
-                    Height="20"
-                    FontSize="14"
-                    Text="{Binding NewKeyPoint, UpdateSourceTrigger=PropertyChanged}" />
-                <Button
-                    x:Name="btnAddKP"
-                    Width="50"
-                    Height="20"
-                    Margin="5,0,0,0"
-                    Command="{Binding AddKeyPointCommand}"
-                    Content="Add"
-                    FontSize="12" />
+                    Style="{StaticResource FormTextBox}"
+                    Text="{Binding Tour.Name, UpdateSourceTrigger=PropertyChanged}" />
             </StackPanel>
-            <ListBox
-                x:Name="KeyPointBox"
-                Height="60"
-                FontSize="14"
-                ItemsSource="{Binding Tour.KeyPoints, UpdateSourceTrigger=PropertyChanged}" />
-
-            <!--  Start times  -->
-            <TextBlock
-                Height="20"
-                Margin="0,10,0,0"
-                FontSize="14"
-                Text="Start times:" />
-            <StackPanel Orientation="Horizontal">
-                <DatePicker x:Name="DateBox" SelectedDate="{Binding NewDate, UpdateSourceTrigger=PropertyChanged}" />
-                <TextBox
-                    x:Name="DateHourBox"
-                    Width="40"
-                    Text="{Binding NewHour, UpdateSourceTrigger=PropertyChanged}" />
-                <TextBlock Text=":" />
-                <TextBox
-                    x:Name="DateMinuteBox"
-                    Width="40"
-                    Text="{Binding NewMinute, UpdateSourceTrigger=PropertyChanged}" />
-                <Button
-                    x:Name="btnAddDate"
-                    Width="60"
-                    Margin="5,0,0,0"
-                    Command="{Binding AddStartTimeCommand}"
-                    Content="Add" />
-            </StackPanel>
-
-            <ListBox
-                x:Name="StartTimeBox"
-                Height="60"
-                FontSize="14"
-                ItemsSource="{Binding Tour.StartTimes, UpdateSourceTrigger=PropertyChanged}">
-                <ListBox.ItemTemplate>
-                    <DataTemplate>
-                        <TextBlock Text="{Binding StringFormat=dd.MM.yyyy. HH:mm}" />
-                    </DataTemplate>
-                </ListBox.ItemTemplate>
-            </ListBox>
-
-            <!--  Images  -->
-            <TextBlock
-                Height="20"
-                Margin="0,10,0,0"
-                FontSize="14"
-                Text="Image paths:" />
-            <StackPanel Orientation="Horizontal">
-                <TextBox
-                    x:Name="NewImageBox"
-                    Width="180"
-                    Height="20"
-                    FontSize="14"
-                    Text="{Binding NewImagePath, UpdateSourceTrigger=PropertyChanged}" />
-                <Button
-                    x:Name="btnBrowseImage"
-                    Width="60"
-                    Height="20"
-                    Margin="5,0,0,0"
-                    Command="{Binding BrowseImageCommand}"
-                    Content="Browse"
-                    FontSize="12" />
-                <Button
-                    x:Name="btnAddImagePath"
-                    Width="50"
-                    Height="20"
-                    Margin="5,0,0,0"
-                    Command="{Binding AddImagePathCommand}"
-                    Content="Add"
-                    FontSize="12" />
-            </StackPanel>
-            <ListBox
-                x:Name="ImagePathBox"
-                Height="60"
-                FontSize="14"
-                ItemsSource="{Binding Tour.ImagePaths, UpdateSourceTrigger=PropertyChanged}" />
-
-            <StackPanel
-                Margin="0,20,0,0"
-                HorizontalAlignment="Right"
-                Orientation="Horizontal">
-                <Button
-                    x:Name="btnSave"
-                    Width="80"
-                    Command="{Binding SaveCommand}"
-                    Content="Save" />
-                <Button
-                    Width="80"
-                    Margin="10,0,0,0"
-                    Command="{Binding CancelCommand}"
-                    Content="Cancel" />
+            <StackPanel Margin="50,0,0,0">
+                <TextBlock Style="{StaticResource FormLabel}" Text="Duration (h:m):" />
+                <StackPanel Orientation="Horizontal">
+                    <TextBox
+                        x:Name="HourBox"
+                        Width="40"
+                        Style="{StaticResource FormTextBox}"
+                        Text="{Binding Tour.DurationHours, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock
+                        Margin="3,0"
+                        Style="{StaticResource FormLabel}"
+                        Text=":" />
+                    <TextBox
+                        x:Name="MinuteBox"
+                        Width="40"
+                        Style="{StaticResource FormTextBox}"
+                        Text="{Binding Tour.DurationMinutes, UpdateSourceTrigger=PropertyChanged}" />
+                </StackPanel>
             </StackPanel>
         </StackPanel>
-    </ScrollViewer>
+
+        <!--  City + Country  -->
+        <StackPanel Margin="0,10,0,0" Orientation="Horizontal">
+            <StackPanel>
+                <TextBlock Style="{StaticResource FormLabel}" Text="City:" />
+                <TextBox
+                    x:Name="CityBox"
+                    Width="180"
+                    Style="{StaticResource FormTextBox}"
+                    Text="{Binding Tour.Location.City, UpdateSourceTrigger=PropertyChanged}" />
+            </StackPanel>
+            <StackPanel Margin="50,0,0,0">
+                <TextBlock Style="{StaticResource FormLabel}" Text="Country:" />
+                <TextBox
+                    x:Name="CountryBox"
+                    Width="180"
+                    Style="{StaticResource FormTextBox}"
+                    Text="{Binding Tour.Location.Country, UpdateSourceTrigger=PropertyChanged}" />
+            </StackPanel>
+        </StackPanel>
+
+        <!--  Description  -->
+        <TextBlock
+            Margin="0,10,0,0"
+            Style="{StaticResource FormLabel}"
+            Text="Description:" />
+        <TextBox
+            x:Name="DescriptionBox"
+            Height="60"
+            AcceptsReturn="True"
+            Style="{StaticResource FormTextBox}"
+            Text="{Binding Tour.Description, UpdateSourceTrigger=PropertyChanged}"
+            TextWrapping="Wrap" />
+
+        <!--  Language + Capacity  -->
+        <StackPanel Margin="0,10,0,0" Orientation="Horizontal">
+            <StackPanel>
+                <TextBlock Style="{StaticResource FormLabel}" Text="Language:" />
+                <ComboBox
+                    x:Name="LanguageBox"
+                    Width="180"
+                    Height="26"
+                    FontSize="14"
+                    ItemsSource="{Binding Languages}"
+                    SelectedItem="{Binding Tour.Language, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                    Style="{StaticResource FormComboBox}"
+                    TextSearch.TextPath="EnglishName">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Converter={StaticResource CultureInfoToShortLanguageConverter}}" />
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+            </StackPanel>
+            <StackPanel Margin="50,0,0,0">
+                <TextBlock Style="{StaticResource FormLabel}" Text="Capacity:" />
+                <TextBox
+                    x:Name="CapacityBox"
+                    Width="180"
+                    Style="{StaticResource FormTextBox}"
+                    Text="{Binding Tour.Capacity, UpdateSourceTrigger=PropertyChanged}"
+                    Validation.Error="OnValidationErrorHandler" />
+            </StackPanel>
+        </StackPanel>
+
+        <!--  Key Points  -->
+        <TextBlock
+            Margin="0,10,0,0"
+            Style="{StaticResource FormLabel}"
+            Text="Key points:" />
+        <StackPanel Orientation="Horizontal">
+            <TextBox
+                x:Name="NewKPBox"
+                Width="180"
+                Style="{StaticResource FormTextBox}"
+                Text="{Binding NewKeyPoint, UpdateSourceTrigger=PropertyChanged}" />
+            <Button
+                x:Name="btnAddKP"
+                Width="80"
+                Height="28"
+                Command="{Binding AddKeyPointCommand}"
+                Content="Add"
+                Style="{StaticResource StandardButton}" />
+            <Button
+                Width="80"
+                Height="28"
+                Command="{Binding RemoveKeyPointCommand}"
+                Content="Remove"
+                Style="{StaticResource StandardRedButton}" />
+        </StackPanel>
+        <ListBox
+            x:Name="KeyPointBox"
+            Height="60"
+            Background="#2C2F33"
+            BorderBrush="#00ADB5"
+            Foreground="#eeeeee"
+            ItemsSource="{Binding Tour.KeyPoints, UpdateSourceTrigger=PropertyChanged}"
+            SelectedItem="{Binding SelectedKeyPoint, Mode=TwoWay}">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Foreground="#eeeeee" Text="{Binding Path=OrderName}" />
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <!--  Start times  -->
+        <TextBlock
+            Margin="0,10,0,0"
+            Style="{StaticResource FormLabel}"
+            Text="Start times:" />
+        <StackPanel Orientation="Horizontal">
+            <DatePicker x:Name="DateBox" SelectedDate="{Binding NewDate, UpdateSourceTrigger=PropertyChanged}" />
+            <TextBox
+                x:Name="DateHourBox"
+                Width="40"
+                MaxLength="2"
+                Style="{StaticResource FormTextBox}"
+                Text="{Binding NewHour, UpdateSourceTrigger=PropertyChanged}" />
+            <TextBlock
+                Margin="3,0"
+                Style="{StaticResource FormLabel}"
+                Text=":" />
+            <TextBox
+                x:Name="DateMinuteBox"
+                Width="40"
+                MaxLength="2"
+                Style="{StaticResource FormTextBox}"
+                Text="{Binding NewMinute, UpdateSourceTrigger=PropertyChanged}" />
+            <Button
+                x:Name="btnAddDate"
+                Width="80"
+                Height="28"
+                Command="{Binding AddStartTimeCommand}"
+                Content="Add"
+                Style="{StaticResource StandardButton}" />
+            <Button
+                Width="80"
+                Height="28"
+                Command="{Binding RemoveStartTimeCommand}"
+                Content="Remove"
+                Style="{StaticResource StandardRedButton}" />
+        </StackPanel>
+        <ListBox
+            x:Name="StartTimeBox"
+            Height="60"
+            Background="#2C2F33"
+            BorderBrush="#00ADB5"
+            Foreground="#eeeeee"
+            ItemsSource="{Binding Tour.StartTimes, UpdateSourceTrigger=PropertyChanged}"
+            SelectedItem="{Binding SelectedStartTime, Mode=TwoWay}">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Foreground="#eeeeee" Text="{Binding StringFormat=dd.MM.yyyy. HH:mm}" />
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <!--  Images  -->
+
+        <TextBlock
+            Margin="0,10,0,0"
+            Style="{StaticResource FormLabel}"
+            Text="Image paths:" />
+        <StackPanel Orientation="Horizontal">
+            <Button
+                x:Name="btnBrowseImage"
+                Width="80"
+                Height="28"
+                HorizontalAlignment="Left"
+                Command="{Binding BrowseImageCommand}"
+                Content="Browse"
+                Style="{StaticResource StandardButton}" />
+            <Button
+                Width="80"
+                Height="28"
+                HorizontalAlignment="Left"
+                Command="{Binding RemoveImageCommand}"
+                Content="Remove"
+                Style="{StaticResource StandardRedButton}" />
+        </StackPanel>
+        <ListBox
+            Height="100"
+            ItemsSource="{Binding Tour.ImagePaths}"
+            SelectedItem="{Binding SelectedImage, Mode=TwoWay}"
+            Style="{StaticResource ImageListBoxStyle}"
+            VirtualizingStackPanel.ScrollUnit="Pixel">
+            <ListBox.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <StackPanel Orientation="Horizontal" />
+                </ItemsPanelTemplate>
+            </ListBox.ItemsPanel>
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Image
+                        Width="80"
+                        Height="80"
+                        Margin="5"
+                        Source="{Binding}"
+                        Stretch="UniformToFill" />
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <!--  Buttons  -->
+        <StackPanel
+            Margin="0,20,0,0"
+            HorizontalAlignment="Right"
+            Orientation="Horizontal">
+            <Button
+                x:Name="btnSave"
+                Width="80"
+                Height="28"
+                Command="{Binding SaveCommand}"
+                Content="Save"
+                Style="{StaticResource StandardButton}" />
+            <Button
+                Width="80"
+                Height="28"
+                Margin="10,0,0,0"
+                Command="{Binding CancelCommand}"
+                Content="Cancel"
+                Style="{StaticResource StandardRedButton}" />
+        </StackPanel>
+    </StackPanel>
 </Window>

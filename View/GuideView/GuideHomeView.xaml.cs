@@ -1,7 +1,8 @@
-﻿using BookingApp.Model;
-using BookingApp.Model.GuideModel;
+﻿using BookingApp.DTO.GuideDTO;
+using BookingApp.Model;
+using BookingApp.Model.TouristModel;
 using BookingApp.Repository.GuideRepository;
-using BookingApp.DTO.GuideDTO;
+using BookingApp.Service.GuideService;
 using System;
 using System.Linq;
 using System.Windows;
@@ -14,20 +15,17 @@ namespace BookingApp.View
 {
     public partial class GuideHomeView : Window
     {
-        public UserDTO LoggedInUser { get; set; }
-
         private readonly TourExecutionRepository _executionRepository;
         private readonly TourRepository _tourRepository;
-
-        public TourExecutionDTO CurrentActiveExecution { get; set; }
 
         public GuideHomeView(UserDTO user)
         {
             InitializeComponent();
             SetStatusBarClock();
-            LoggedInUser = user;
+            GuideSession.LoggedInUser = user;
             _executionRepository = new TourExecutionRepository();
             _tourRepository = new TourRepository();
+            Navigator.Initialize(MainFrame);
 
             DataContext = this;
             ChangeTab(0);
@@ -58,9 +56,7 @@ namespace BookingApp.View
         {
             var tabActions = new Action[]
             {
-                LoadScheduledToursTab,
-                LoadTodayToursTab,
-                LoadFinishedToursTab
+                LoadToursTab
             };
 
             if (tabNum >= 0 && tabNum < tabActions.Length)
@@ -79,7 +75,7 @@ namespace BookingApp.View
         }
         private void ResetActiveButtons()
         {
-            var buttons = new[] { B0, B1, B2 };
+            var buttons = new[] { B0 };
             foreach (var button in buttons)
             {
                 button.Fill = new SolidColorBrush(Colors.Transparent);
@@ -108,36 +104,11 @@ namespace BookingApp.View
                 : WindowState.Maximized;
         }
 
-        private void LoadScheduledToursTab()
+        private void LoadToursTab()
         {
-            SellectedTab.Content = new ScheduledToursView(LoggedInUser);
+            MenuFrame.Navigate(new ToursMenuView());
             ResetActiveButtons();
             B0.Fill = SelectedTabBrush();
-        }
-
-        private void LoadTodayToursTab()
-        {
-            ResetActiveButtons();
-            B1.Fill = SelectedTabBrush();
-
-            var execution = GetCurrentActiveExecution();
-
-            if (execution != null)
-            {
-                CurrentActiveExecution = execution;
-                SellectedTab.Content = new ActiveTourView(LoggedInUser, execution, this);
-            }
-            else
-            {
-                SellectedTab.Content = new TodayToursView(LoggedInUser, this);
-            }
-        }
-
-        private void LoadFinishedToursTab()
-        {
-            SellectedTab.Content = new FinishedToursView(LoggedInUser, this);
-            ResetActiveButtons();
-            B2.Fill = SelectedTabBrush();
         }
 
         private SolidColorBrush SelectedTabBrush()
@@ -147,7 +118,7 @@ namespace BookingApp.View
 
         private TourExecutionDTO GetCurrentActiveExecution()
         {
-            var execution = _executionRepository.GetAll().FirstOrDefault(ex => ex.IsActive && _tourRepository.GetById(ex.Tour.Id).GuideId == LoggedInUser.Id);
+            var execution = _executionRepository.GetAll().FirstOrDefault(ex => ex.IsActive && _tourRepository.GetById(ex.Tour.Id).GuideId == GuideSession.LoggedInUser.Id);
             if (execution != null)
                 return new TourExecutionDTO(execution);
 

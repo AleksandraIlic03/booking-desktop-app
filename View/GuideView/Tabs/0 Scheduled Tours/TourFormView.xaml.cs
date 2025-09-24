@@ -19,42 +19,11 @@ namespace BookingApp.View
             Title = "Create new tour";
         }
 
-        public TourFormView(TourDTO selectedTour)
-        {
-            InitializeComponent();
-            _viewModel = new TourFormViewModel(selectedTour);
-            InitializeView();
-            SetReadOnlyMode();
-            Title = "View tour";
-        }
-
         private void InitializeView()
         {
             DataContext = _viewModel;
             _viewModel.CloseRequested += OnCloseRequested;
             _viewModel.ValidationErrorOccurred += OnValidationError;
-        }
-
-        private void SetReadOnlyMode()
-        {
-            NameBox.IsEnabled = false;
-            HourBox.IsEnabled = false;
-            MinuteBox.IsEnabled = false;
-            CityBox.IsEnabled = false;
-            CountryBox.IsEnabled = false;
-            DescriptionBox.IsEnabled = false;
-            LanguageBox.IsEnabled = false;
-            CapacityBox.IsEnabled = false;
-            NewKPBox.IsEnabled = false;
-            DateBox.IsEnabled = false;
-            DateHourBox.IsEnabled = false;
-            DateMinuteBox.IsEnabled = false;
-            NewImageBox.IsEnabled = false;
-            btnAddKP.Visibility = Visibility.Collapsed;
-            btnAddDate.Visibility = Visibility.Collapsed;
-            btnBrowseImage.Visibility = Visibility.Collapsed;
-            btnAddImagePath.Visibility = Visibility.Collapsed;
-            btnSave.Visibility = Visibility.Collapsed;
         }
 
         private void OnCloseRequested(bool dialogResult)
@@ -89,6 +58,17 @@ namespace BookingApp.View
                 "StartTimes" => StartTimeBox,
                 _ => null
             };
+        }
+        private void OnValidationErrorHandler(object sender, ValidationErrorEventArgs e)
+        {
+            if (e.Action == ValidationErrorEventAction.Added)
+            {
+                MarkInvalid((Control)sender, "Invalid number");
+            }
+            else
+            {
+                MarkValid((Control)sender);
+            }
         }
 
         private void MarkInvalid(Control control, string toolTipMessage)

@@ -3,6 +3,7 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
     xmlns:local="clr-namespace:BookingApp.View"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     Title="ActiveTour"
@@ -87,34 +88,66 @@
                     Style="{StaticResource DefaultLabel}" />
 
                 <DataGrid
+                    x:Name="TouristGrid"
                     Grid.Row="1"
                     Width="380"
                     Height="400"
                     Margin="0,10"
                     HorizontalAlignment="Left"
                     ItemsSource="{Binding Tourists}"
-                    SelectedItem="{Binding Path=SelectedTourist}">
+                    SelectionChanged="TouristGrid_SelectionChanged"
+                    SelectionMode="Extended"
+                    SelectionUnit="FullRow"
+                    VirtualizingStackPanel.ScrollUnit="Pixel">
                     <DataGrid.Columns>
                         <DataGridTextColumn
                             Width="90"
                             Binding="{Binding FirstName}"
                             ElementStyle="{StaticResource DataGridTextBlockStyle}"
-                            Header="Name" />
+                            Header="Name">
+                            <DataGridTextColumn.HeaderStyle>
+                                <Style BasedOn="{StaticResource DarkDataGridHeader}" TargetType="DataGridColumnHeader">
+                                    <Setter Property="HorizontalContentAlignment" Value="Left" />
+                                    <Setter Property="Margin" Value="3,0,0,0" />
+                                </Style>
+                            </DataGridTextColumn.HeaderStyle>
+                        </DataGridTextColumn>
                         <DataGridTextColumn
                             Width="100"
                             Binding="{Binding LastName}"
                             ElementStyle="{StaticResource DataGridTextBlockStyle}"
-                            Header="Surname" />
+                            Header="Surname">
+                            <DataGridTextColumn.HeaderStyle>
+                                <Style BasedOn="{StaticResource DarkDataGridHeader}" TargetType="DataGridColumnHeader">
+                                    <Setter Property="HorizontalContentAlignment" Value="Left" />
+                                    <Setter Property="Margin" Value="3,0,0,0" />
+                                </Style>
+                            </DataGridTextColumn.HeaderStyle>
+                        </DataGridTextColumn>
                         <DataGridTextColumn
                             Width="120"
                             Binding="{Binding PhoneNumber}"
                             ElementStyle="{StaticResource DataGridTextBlockStyle}"
-                            Header="Phone" />
+                            Header="Phone">
+                            <DataGridTextColumn.HeaderStyle>
+                                <Style BasedOn="{StaticResource DarkDataGridHeader}" TargetType="DataGridColumnHeader">
+                                    <Setter Property="HorizontalContentAlignment" Value="Left" />
+                                    <Setter Property="Margin" Value="3,0,0,0" />
+                                </Style>
+                            </DataGridTextColumn.HeaderStyle>
+                        </DataGridTextColumn>
                         <DataGridTextColumn
                             Width="*"
                             Binding="{Binding Age}"
-                            ElementStyle="{StaticResource DataGridTextBlockStyle}"
-                            Header="Age" />
+                            ElementStyle="{StaticResource DataGridTextBlockNumStyle}"
+                            Header="Age">
+                            <DataGridTextColumn.HeaderStyle>
+                                <Style BasedOn="{StaticResource DarkDataGridHeader}" TargetType="DataGridColumnHeader">
+                                    <Setter Property="HorizontalContentAlignment" Value="Right" />
+                                    <Setter Property="Padding" Value="0,0,3,0" />
+                                </Style>
+                            </DataGridTextColumn.HeaderStyle>
+                        </DataGridTextColumn>
                     </DataGrid.Columns>
                 </DataGrid>
 
@@ -125,26 +158,82 @@
                 <Button
                     Margin="0,0,0,30"
                     Command="{Binding AddTouristCommand}"
-                    Content="Add"
-                    Style="{StaticResource StandardButton}" />
+                    Style="{StaticResource StandardButton}">
+                    <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial
+                            Width="18"
+                            Height="18"
+                            Margin="0,0,5,0"
+                            VerticalAlignment="Center"
+                            Foreground="#eeeeee"
+                            Kind="AccountPlus" />
+                        <Label
+                            VerticalAlignment="Center"
+                            Content="Add"
+                            FontSize="16"
+                            Foreground="#eeeeee" />
+                    </StackPanel>
+                </Button>
 
                 <Button
                     Margin="0,0,0,30"
                     Command="{Binding AddAllCommand}"
-                    Content="Add All"
-                    Style="{StaticResource StandardButton}" />
+                    Style="{StaticResource StandardButton}">
+                    <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial
+                            Width="20"
+                            Height="20"
+                            Margin="0,0,5,0"
+                            VerticalAlignment="Center"
+                            Foreground="#eeeeee"
+                            Kind="AccountMultiplePlus" />
+                        <Label
+                            VerticalAlignment="Center"
+                            Content="Add All"
+                            FontSize="16"
+                            Foreground="#eeeeee" />
+                    </StackPanel>
+                </Button>
 
                 <Button
                     Margin="0,0,0,30"
                     Command="{Binding RemoveTouristCommand}"
-                    Content="Remove"
-                    Style="{StaticResource StandardRedButton}" />
+                    Style="{StaticResource StandardRedButton}">
+                    <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial
+                            Width="18"
+                            Height="18"
+                            Margin="0,0,5,0"
+                            VerticalAlignment="Center"
+                            Foreground="#eeeeee"
+                            Kind="AccountMinus" />
+                        <Label
+                            VerticalAlignment="Center"
+                            Content="Remove"
+                            FontSize="16"
+                            Foreground="#eeeeee" />
+                    </StackPanel>
+                </Button>
 
                 <Button
                     Margin="0,0,0,30"
                     Command="{Binding FinishTourCommand}"
-                    Content="Finish"
-                    Style="{StaticResource StandardRedButton}" />
+                    Style="{StaticResource StandardRedButton}">
+                    <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial
+                            Width="18"
+                            Height="18"
+                            Margin="0,0,5,0"
+                            VerticalAlignment="Center"
+                            Foreground="#eeeeee"
+                            Kind="FlagCheckered" />
+                        <Label
+                            VerticalAlignment="Center"
+                            Content="Finish"
+                            FontSize="16"
+                            Foreground="#eeeeee" />
+                    </StackPanel>
+                </Button>
 
             </StackPanel>
 

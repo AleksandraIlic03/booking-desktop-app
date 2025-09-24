@@ -8,6 +8,7 @@ using System.ComponentModel;
 using System.Globalization;
 using System.Linq;
 using Microsoft.Win32;
+using BookingApp.DTO.OwnerDTO;
 
 namespace BookingApp.ViewModels
 {
@@ -53,11 +54,34 @@ namespace BookingApp.ViewModels
             set { _newImagePath = value; OnPropertyChanged(); }
         }
 
+        private KeyPointDTO _selectedKeyPoint;
+        public KeyPointDTO SelectedKeyPoint
+        {
+            get => _selectedKeyPoint;
+            set { _selectedKeyPoint = value; OnPropertyChanged(); }
+        }
+
+        private DateTime _selectedStartTime;
+        public DateTime SelectedStartTime
+        {
+            get => _selectedStartTime;
+            set { _selectedStartTime = value; OnPropertyChanged(); }
+        }
+
+        private string _selectedImage;
+        public string SelectedImage
+        {
+            get => _selectedImage;
+            set { _selectedImage = value; OnPropertyChanged(); }
+        }
+
         // Commands
         public RelayCommand<object> AddKeyPointCommand { get; private set; }
+        public RelayCommand<object> RemoveKeyPointCommand { get; private set; }
         public RelayCommand<object> AddStartTimeCommand { get; private set; }
-        public RelayCommand<object> AddImagePathCommand { get; private set; }
+        public RelayCommand<object> RemoveStartTimeCommand { get; private set; }
         public RelayCommand<object> BrowseImageCommand { get; private set; }
+        public RelayCommand<object> RemoveImageCommand { get; private set; }
         public RelayCommand<object> SaveCommand { get; private set; }
         public RelayCommand<object> CancelCommand { get; private set; }
 
@@ -73,13 +97,6 @@ namespace BookingApp.ViewModels
         {
             IsReadOnly = false;
             Tour = CreateEmptyTour(guideId);
-            Initialize();
-        }
-
-        public TourFormViewModel(TourDTO selectedTour)
-        {
-            IsReadOnly = true;
-            Tour = selectedTour;
             Initialize();
         }
 
@@ -105,31 +122,45 @@ namespace BookingApp.ViewModels
                 KeyPoints = new ObservableCollection<KeyPointDTO>(),
                 StartTimes = new ObservableCollection<DateTime>(),
                 ImagePaths = new ObservableCollection<string>(),
-                Location = new Location(),
-                Language = CultureInfo.GetCultureInfo("en-US")
+                Location = new LocationDTO(),
+                Language = CultureInfo.GetCultureInfo("en-001"),
+                Duration = new TimeSpan(0, 1, 0)
             };
         }
 
         private void LoadLanguages()
         {
             Languages = new ObservableCollection<CultureInfo>(
-                CultureInfo.GetCultures(CultureTypes.SpecificCultures));
+                CultureInfo.GetCultures(CultureTypes.SpecificCultures)
+                    .GroupBy(c => c.TwoLetterISOLanguageName)
+                    .Select(g => g.First())
+                    .OrderBy(c => c.EnglishName)
+                    .ToList()
+            );
         }
 
         private void SetupValidation()
         {
             _validationService.ValidationErrorOccurred += (fieldName, error) =>
-                ValidationErrorOccurred?.Invoke(fieldName, error);
+        ValidationErrorOccurred?.Invoke(fieldName, error);
 
             Tour.PropertyChanged += (s, e) =>
                 _validationService.ValidateProperty(Tour, e.PropertyName);
+
+            if (Tour.Location != null)
+            {
+                Tour.Location.PropertyChanged += (s, e) =>
+                    _validationService.ValidateProperty(Tour, e.PropertyName);
+            }
         }
 
         private void InitializeCommands()
         {
             AddKeyPointCommand = new RelayCommand<object>(_ => AddKeyPoint());
+            RemoveKeyPointCommand = new RelayCommand<object>(_ => RemoveKeyPoint());
             AddStartTimeCommand = new RelayCommand<object>(_ => AddStartTime());
-            AddImagePathCommand = new RelayCommand<object>(_ => AddImagePath());
+            RemoveStartTimeCommand = new RelayCommand<object>(_ => RemoveStartTime());
+            RemoveImageCommand = new RelayCommand<object>(_ => RemoveImage());
             BrowseImageCommand = new RelayCommand<object>(_ => BrowseImage());
             SaveCommand = new RelayCommand<object>(_ => Save());
             CancelCommand = new RelayCommand<object>(_ => CloseRequested?.Invoke(false));
@@ -149,13 +180,32 @@ namespace BookingApp.ViewModels
             _validationService.ValidateKeyPoints(Tour.KeyPoints.Count);
         }
 
+        private void RemoveKeyPoint()
+        {
+            if (SelectedKeyPoint != null)
+            {
+                Tour.KeyPoints.Remove(SelectedKeyPoint);
+                SelectedKeyPoint = null;
+
+                for (int i = 0; i < Tour.KeyPoints.Count; i++)
+                {
+                    Tour.KeyPoints[i].Order = i + 1;
+                }
+
+                _validationService.ValidateKeyPoints(Tour.KeyPoints.Count);
+            }
+        }
+
         private void AddStartTime()
         {
             if (!NewDate.HasValue ||
                 !int.TryParse(NewHour, out int h) ||
                 !int.TryParse(NewMinute, out int m)) return;
 
+            if (h < 0 || h > 23 || m < 0 || m > 59) return;
+
             var dateTime = NewDate.Value.Date.AddHours(h).AddMinutes(m);
+            if (dateTime < DateTime.Now) return;
             Tour.StartTimes.Add(dateTime);
             Tour.StartTimes = new ObservableCollection<DateTime>(Tour.StartTimes.OrderBy(x => x));
             OnPropertyChanged(nameof(Tour.StartTimes));
@@ -163,24 +213,40 @@ namespace BookingApp.ViewModels
             _validationService.ValidateStartTimes(Tour.StartTimes.Count);
         }
 
-        private void AddImagePath()
+        private void RemoveStartTime()
         {
-            if (string.IsNullOrWhiteSpace(NewImagePath)) return;
-
-            Tour.ImagePaths.Add(NewImagePath);
-            NewImagePath = "";
+            if (SelectedStartTime != default)
+            {
+                Tour.StartTimes.Remove(SelectedStartTime);
+                SelectedStartTime = default;
+                _validationService.ValidateStartTimes(Tour.StartTimes.Count);
+            }
         }
 
         private void BrowseImage()
         {
             var dlg = new OpenFileDialog
             {
-                Filter = "Image Files|*.jpg;*.jpeg;*.png;*.bmp;*.gif|All Files|*.*"
+                Filter = "Image Files|*.jpg;*.jpeg;*.png;*.bmp;*.gif|All Files|*.*",
+                Multiselect = true
             };
 
             if (dlg.ShowDialog() == true)
             {
-                NewImagePath = dlg.FileName;
+                foreach (var file in dlg.FileNames)
+                {
+                    Tour.ImagePaths.Add(file);
+                }
+            }
+        }
+
+        private void RemoveImage()
+        {
+            if (!string.IsNullOrEmpty(SelectedImage))
+            {
+                Tour.ImagePaths.Remove(SelectedImage);
+                SelectedImage = null;
+                OnPropertyChanged(nameof(Tour.ImagePaths));
             }
         }
 
@@ -188,9 +254,46 @@ namespace BookingApp.ViewModels
         {
             if (!_validationService.ValidateAllFields(Tour)) return;
 
+            CopyImagesToProject();
+
             var createdTour = _tourService.CreateTour(Tour);
             CreatedTour = new TourDTO(createdTour);
             CloseRequested?.Invoke(true);
+        }
+
+        private void CopyImagesToProject()
+        {
+            string projectDir = System.IO.Path.GetFullPath(
+                System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\..\..\"));
+
+            string imagesDir = System.IO.Path.Combine(projectDir, "Resources", "Images", "Tours");
+            if (!System.IO.Directory.Exists(imagesDir))
+                System.IO.Directory.CreateDirectory(imagesDir);
+
+            var newPaths = new ObservableCollection<string>();
+
+            foreach (var srcPath in Tour.ImagePaths)
+            {
+                string fileName = System.IO.Path.GetFileName(srcPath);
+                string destPath = System.IO.Path.Combine(imagesDir, fileName);
+
+                int counter = 1;
+                while (System.IO.File.Exists(destPath))
+                {
+                    string nameWithoutExt = System.IO.Path.GetFileNameWithoutExtension(fileName);
+                    string ext = System.IO.Path.GetExtension(fileName);
+                    fileName = $"{nameWithoutExt}_{counter}{ext}";
+                    destPath = System.IO.Path.Combine(imagesDir, fileName);
+                    counter++;
+                }
+
+                System.IO.File.Copy(srcPath, destPath, true);
+
+                newPaths.Add(System.IO.Path.Combine("Resources", "Images", "Tours", fileName));
+            }
+
+            Tour.ImagePaths = newPaths;
+            OnPropertyChanged(nameof(Tour.ImagePaths));
         }
 
         protected void OnPropertyChanged([System.Runtime.CompilerServices.CallerMemberName] string propertyName = null)
