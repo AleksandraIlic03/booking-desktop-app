@@ -50,7 +50,7 @@
             VerticalAlignment="Center"
             Orientation="Horizontal">
 
-            <Button Click="ShowStartTourExecution" Style="{StaticResource StandardButton}">
+            <Button Command="{Binding StartTourCommand}" Style="{StaticResource StandardButton}">
                 <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
                     <iconPacks:PackIconMaterial
                         Width="18"
@@ -75,7 +75,7 @@
                     FontSize="18"
                     Style="{StaticResource DefaultLabel}" />
                 <TextBox
-                    x:Name="SearchBox"
+                    x:Name="FilterTextBox"
                     Width="120"
                     Height="25"
                     Margin="10,0,10,0"
@@ -89,6 +89,7 @@
         </StackPanel>
 
         <ListBox
+            x:Name="TodayToursListBox"
             Grid.Row="2"
             Margin="20"
             HorizontalContentAlignment="Stretch"

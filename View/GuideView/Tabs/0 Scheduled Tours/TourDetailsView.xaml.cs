@@ -1,38 +1,37 @@
 ﻿using BookingApp.DTO.GuideDTO;
+using BookingApp.ViewModels;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Media;
 using System.Windows.Input;
-
+using System.Windows.Media;
 
 namespace BookingApp.View
 {
     public partial class TourDetailsView : Page
     {
-        public TourDTO Tour { get; set; }
         public TourDetailsView(TourDTO tour)
         {
             InitializeComponent();
-            DataContext = tour;
+            DataContext = new TourDetailsViewModel(tour);
         }
-
         private void ListBox_PreviewMouseWheel(object sender, MouseWheelEventArgs e)
         {
             e.Handled = true;
 
-            var eventArg = new MouseWheelEventArgs(e.MouseDevice, e.Timestamp, e.Delta)
-            {
-                RoutedEvent = UIElement.MouseWheelEvent,
-                Source = sender
-            };
-
-            var parent = ((DependencyObject)sender);
-            while (parent != null && !(parent is ScrollViewer))
+            ScrollViewer parentScrollViewer = null;
+            DependencyObject parent = (DependencyObject)sender;
+            while (parent != null && parentScrollViewer == null)
             {
                 parent = VisualTreeHelper.GetParent(parent);
+                if (parent is ScrollViewer sv)
+                    parentScrollViewer = sv;
             }
 
-            (parent as UIElement)?.RaiseEvent(eventArg);
+            if (parentScrollViewer != null)
+            {
+                parentScrollViewer.ScrollToVerticalOffset(parentScrollViewer.VerticalOffset - e.Delta);
+            }
         }
+
     }
 }

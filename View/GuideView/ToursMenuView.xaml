@@ -17,24 +17,25 @@
             <ColumnDefinition Width="210" />
             <ColumnDefinition Width="210" />
         </Grid.ColumnDefinitions>
+
         <Rectangle
             Name="B0"
             Grid.Column="0"
-            Fill="{x:Null}" />
+            Fill="{Binding Tab0Brush}" />
         <Rectangle
             Name="B1"
             Grid.Column="1"
-            Fill="{x:Null}" />
+            Fill="{Binding Tab1Brush}" />
         <Rectangle
             Name="B2"
             Grid.Column="2"
-            Fill="{x:Null}" />
+            Fill="{Binding Tab2Brush}" />
 
         <Button
             Grid.Column="0"
-            Click="HandleTabButtonClick"
+            Command="{Binding ChangeTabCommand}"
+            CommandParameter="0"
             Style="{StaticResource SideMenuButton}"
-            Tag="0"
             Template="{StaticResource BlankButton}">
             <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
                 <iconPacks:PackIconMaterial
@@ -55,9 +56,9 @@
 
         <Button
             Grid.Column="1"
-            Click="HandleTabButtonClick"
+            Command="{Binding ChangeTabCommand}"
+            CommandParameter="1"
             Style="{StaticResource SideMenuButton}"
-            Tag="1"
             Template="{StaticResource BlankButton}">
             <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
                 <iconPacks:PackIconMaterial
@@ -78,9 +79,9 @@
 
         <Button
             Grid.Column="2"
-            Click="HandleTabButtonClick"
+            Command="{Binding ChangeTabCommand}"
+            CommandParameter="2"
             Style="{StaticResource SideMenuButton}"
-            Tag="2"
             Template="{StaticResource BlankButton}">
             <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
                 <iconPacks:PackIconMaterial
@@ -98,6 +99,5 @@
                     Foreground="#eeeeee" />
             </StackPanel>
         </Button>
-
     </Grid>
 </Page>

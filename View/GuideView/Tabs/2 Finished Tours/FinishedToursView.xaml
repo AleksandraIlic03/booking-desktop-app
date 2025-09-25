@@ -50,7 +50,7 @@
             VerticalAlignment="Center"
             Orientation="Horizontal">
 
-            <Button Click="ShowTourReviews" Style="{StaticResource StandardButton}">
+            <Button Command="{Binding ShowReviewsCommand}" Style="{StaticResource StandardButton}">
                 <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
                     <iconPacks:PackIconMaterial
                         Width="18"
@@ -68,7 +68,7 @@
             </Button>
             <Button
                 Margin="35,0,0,0"
-                Click="ShowTourStatistics"
+                Command="{Binding ShowStatsCommand}"
                 Style="{StaticResource StandardButton}">
                 <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
                     <iconPacks:PackIconMaterial
@@ -95,7 +95,8 @@
                 HorizontalContentAlignment="Center"
                 VerticalContentAlignment="Center"
                 FontSize="14"
-                SelectionChanged="YearFilterComboBox_SelectionChanged"
+                ItemsSource="{Binding Years}"
+                SelectedItem="{Binding SelectedYear}"
                 Style="{StaticResource FormComboBox}" />
             <StackPanel Orientation="Horizontal">
                 <Label
@@ -105,7 +106,7 @@
                     FontSize="18"
                     Style="{StaticResource DefaultLabel}" />
                 <TextBox
-                    x:Name="SearchBox"
+                    x:Name="FilterTextBox"
                     Width="120"
                     Height="25"
                     Margin="10,0,10,0"
@@ -119,6 +120,7 @@
         </StackPanel>
 
         <ListBox
+            x:Name="ListBoxExecutions"
             Grid.Row="2"
             Margin="20"
             HorizontalContentAlignment="Stretch"

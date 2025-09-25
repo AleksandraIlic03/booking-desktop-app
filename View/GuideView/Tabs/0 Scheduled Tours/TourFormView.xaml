@@ -7,17 +7,51 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     Title="Create New Tour"
     Width="500"
-    Height="810"
+    Height="830"
     Background="#393E46"
     WindowStartupLocation="CenterScreen"
     mc:Ignorable="d">
+
+    <Window.InputBindings>
+        <KeyBinding
+            Key="S"
+            Command="{Binding SaveCommand}"
+            Modifiers="Ctrl" />
+        <KeyBinding Key="Escape" Command="{Binding CancelCommand}" />
+        <KeyBinding
+            Key="K"
+            Command="{Binding AddKeyPointCommand}"
+            Modifiers="Ctrl" />
+        <KeyBinding
+            Key="T"
+            Command="{Binding AddStartTimeCommand}"
+            Modifiers="Ctrl" />
+        <KeyBinding
+            Key="I"
+            Command="{Binding BrowseImageCommand}"
+            Modifiers="Ctrl" />
+        <KeyBinding
+            Key="K"
+            Command="{Binding FocusKeyPointsCommand}"
+            Modifiers="Ctrl+Alt" />
+        <KeyBinding
+            Key="T"
+            Command="{Binding FocusStartTimesCommand}"
+            Modifiers="Ctrl+Alt" />
+        <KeyBinding
+            Key="I"
+            Command="{Binding FocusImagesCommand}"
+            Modifiers="Ctrl+Alt" />
+    </Window.InputBindings>
 
     <StackPanel Margin="20" Orientation="Vertical">
 
         <!--  Name + Duration  -->
         <StackPanel Margin="0,5" Orientation="Horizontal">
             <StackPanel>
-                <TextBlock Style="{StaticResource FormLabel}" Text="Tour name:" />
+                <Label Style="{StaticResource FormLabel}" Target="{Binding ElementName=NameBox}">
+                    <AccessText Text="Tour _name:" />
+                </Label>
                 <TextBox
                     x:Name="NameBox"
                     Width="180"
@@ -25,17 +59,19 @@
                     Text="{Binding Tour.Name, UpdateSourceTrigger=PropertyChanged}" />
             </StackPanel>
             <StackPanel Margin="50,0,0,0">
-                <TextBlock Style="{StaticResource FormLabel}" Text="Duration (h:m):" />
+                <Label Style="{StaticResource FormLabel}" Target="{Binding ElementName=HourBox}">
+                    <AccessText Text="_Duration (h:m):" />
+                </Label>
                 <StackPanel Orientation="Horizontal">
                     <TextBox
                         x:Name="HourBox"
                         Width="40"
                         Style="{StaticResource FormTextBox}"
                         Text="{Binding Tour.DurationHours, UpdateSourceTrigger=PropertyChanged}" />
-                    <TextBlock
+                    <Label
                         Margin="3,0"
-                        Style="{StaticResource FormLabel}"
-                        Text=":" />
+                        Content=":"
+                        Style="{StaticResource FormLabel}" />
                     <TextBox
                         x:Name="MinuteBox"
                         Width="40"
@@ -48,7 +84,9 @@
         <!--  City + Country  -->
         <StackPanel Margin="0,10,0,0" Orientation="Horizontal">
             <StackPanel>
-                <TextBlock Style="{StaticResource FormLabel}" Text="City:" />
+                <Label Style="{StaticResource FormLabel}" Target="{Binding ElementName=CityBox}">
+                    <AccessText Text="_City:" />
+                </Label>
                 <TextBox
                     x:Name="CityBox"
                     Width="180"
@@ -56,7 +94,9 @@
                     Text="{Binding Tour.Location.City, UpdateSourceTrigger=PropertyChanged}" />
             </StackPanel>
             <StackPanel Margin="50,0,0,0">
-                <TextBlock Style="{StaticResource FormLabel}" Text="Country:" />
+                <Label Style="{StaticResource FormLabel}" Target="{Binding ElementName=CountryBox}">
+                    <AccessText Text="C_ountry:" />
+                </Label>
                 <TextBox
                     x:Name="CountryBox"
                     Width="180"
@@ -66,10 +106,9 @@
         </StackPanel>
 
         <!--  Description  -->
-        <TextBlock
-            Margin="0,10,0,0"
-            Style="{StaticResource FormLabel}"
-            Text="Description:" />
+        <Label Style="{StaticResource FormLabel}" Target="{Binding ElementName=DescriptionBox}">
+            <AccessText Text="D_escription:" />
+        </Label>
         <TextBox
             x:Name="DescriptionBox"
             Height="60"
@@ -81,7 +120,9 @@
         <!--  Language + Capacity  -->
         <StackPanel Margin="0,10,0,0" Orientation="Horizontal">
             <StackPanel>
-                <TextBlock Style="{StaticResource FormLabel}" Text="Language:" />
+                <Label Style="{StaticResource FormLabel}" Target="{Binding ElementName=LanguageBox}">
+                    <AccessText Text="_Language:" />
+                </Label>
                 <ComboBox
                     x:Name="LanguageBox"
                     Width="180"
@@ -99,7 +140,9 @@
                 </ComboBox>
             </StackPanel>
             <StackPanel Margin="50,0,0,0">
-                <TextBlock Style="{StaticResource FormLabel}" Text="Capacity:" />
+                <Label Style="{StaticResource FormLabel}" Target="{Binding ElementName=CapacityBox}">
+                    <AccessText Text="C_apacity:" />
+                </Label>
                 <TextBox
                     x:Name="CapacityBox"
                     Width="180"
@@ -110,14 +153,14 @@
         </StackPanel>
 
         <!--  Key Points  -->
-        <TextBlock
-            Margin="0,10,0,0"
-            Style="{StaticResource FormLabel}"
-            Text="Key points:" />
+        <Label Style="{StaticResource FormLabel}" Target="{Binding ElementName=NewKPBox}">
+            <AccessText Text="_Key points:" />
+        </Label>
         <StackPanel Orientation="Horizontal">
             <TextBox
                 x:Name="NewKPBox"
                 Width="180"
+                Height="28"
                 Style="{StaticResource FormTextBox}"
                 Text="{Binding NewKeyPoint, UpdateSourceTrigger=PropertyChanged}" />
             <Button
@@ -142,6 +185,9 @@
             Foreground="#eeeeee"
             ItemsSource="{Binding Tour.KeyPoints, UpdateSourceTrigger=PropertyChanged}"
             SelectedItem="{Binding SelectedKeyPoint, Mode=TwoWay}">
+            <ListBox.InputBindings>
+                <KeyBinding Key="Delete" Command="{Binding RemoveKeyPointCommand}" />
+            </ListBox.InputBindings>
             <ListBox.ItemTemplate>
                 <DataTemplate>
                     <TextBlock Foreground="#eeeeee" Text="{Binding Path=OrderName}" />
@@ -150,25 +196,29 @@
         </ListBox>
 
         <!--  Start times  -->
-        <TextBlock
-            Margin="0,10,0,0"
-            Style="{StaticResource FormLabel}"
-            Text="Start times:" />
+        <Label Style="{StaticResource FormLabel}" Target="{Binding ElementName=DateBox}">
+            <AccessText Text="Start _times:" />
+        </Label>
         <StackPanel Orientation="Horizontal">
-            <DatePicker x:Name="DateBox" SelectedDate="{Binding NewDate, UpdateSourceTrigger=PropertyChanged}" />
+            <DatePicker
+                x:Name="DateBox"
+                Height="28"
+                SelectedDate="{Binding NewDate, UpdateSourceTrigger=PropertyChanged}" />
             <TextBox
                 x:Name="DateHourBox"
                 Width="40"
+                Height="28"
                 MaxLength="2"
                 Style="{StaticResource FormTextBox}"
                 Text="{Binding NewHour, UpdateSourceTrigger=PropertyChanged}" />
-            <TextBlock
+            <Label
                 Margin="3,0"
-                Style="{StaticResource FormLabel}"
-                Text=":" />
+                Content=":"
+                Style="{StaticResource FormLabel}" />
             <TextBox
                 x:Name="DateMinuteBox"
                 Width="40"
+                Height="28"
                 MaxLength="2"
                 Style="{StaticResource FormTextBox}"
                 Text="{Binding NewMinute, UpdateSourceTrigger=PropertyChanged}" />
@@ -194,6 +244,9 @@
             Foreground="#eeeeee"
             ItemsSource="{Binding Tour.StartTimes, UpdateSourceTrigger=PropertyChanged}"
             SelectedItem="{Binding SelectedStartTime, Mode=TwoWay}">
+            <ListBox.InputBindings>
+                <KeyBinding Key="Delete" Command="{Binding RemoveStartTimeCommand}" />
+            </ListBox.InputBindings>
             <ListBox.ItemTemplate>
                 <DataTemplate>
                     <TextBlock Foreground="#eeeeee" Text="{Binding StringFormat=dd.MM.yyyy. HH:mm}" />
@@ -202,11 +255,7 @@
         </ListBox>
 
         <!--  Images  -->
-
-        <TextBlock
-            Margin="0,10,0,0"
-            Style="{StaticResource FormLabel}"
-            Text="Image paths:" />
+        <Label Content="Image paths:" Style="{StaticResource FormLabel}" />
         <StackPanel Orientation="Horizontal">
             <Button
                 x:Name="btnBrowseImage"
@@ -225,11 +274,15 @@
                 Style="{StaticResource StandardRedButton}" />
         </StackPanel>
         <ListBox
+            x:Name="ImageListBox"
             Height="100"
             ItemsSource="{Binding Tour.ImagePaths}"
             SelectedItem="{Binding SelectedImage, Mode=TwoWay}"
             Style="{StaticResource ImageListBoxStyle}"
             VirtualizingStackPanel.ScrollUnit="Pixel">
+            <ListBox.InputBindings>
+                <KeyBinding Key="Delete" Command="{Binding RemoveImageCommand}" />
+            </ListBox.InputBindings>
             <ListBox.ItemsPanel>
                 <ItemsPanelTemplate>
                     <StackPanel Orientation="Horizontal" />

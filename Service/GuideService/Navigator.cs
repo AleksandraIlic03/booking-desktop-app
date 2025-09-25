@@ -11,6 +11,8 @@ namespace BookingApp.Service.GuideService
     {
         private static Frame _mainFrame;
 
+        public static Page CurrentPage => _mainFrame?.Content as Page;
+
         public static void Initialize(Frame frame)
         {
             _mainFrame = frame;

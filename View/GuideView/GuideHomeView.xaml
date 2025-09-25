@@ -8,6 +8,7 @@
     Height="685"
     MinWidth="900"
     MinHeight="630"
+    KeyDown="Window_KeyDown"
     WindowStartupLocation="CenterScreen">
 
     <WindowChrome.WindowChrome>
@@ -49,7 +50,7 @@
 
             <Button
                 Grid.Column="2"
-                Click="ButtonMinimize"
+                Command="{Binding MinimizeCommand}"
                 Style="{StaticResource SideMenuButton}"
                 Template="{StaticResource BlankButton}">
                 <Image
@@ -60,7 +61,7 @@
 
             <Button
                 Grid.Column="3"
-                Click="ButtonResize"
+                Command="{Binding ResizeCommand}"
                 Style="{StaticResource SideMenuButton}"
                 Template="{StaticResource BlankButton}">
                 <Image
@@ -72,7 +73,7 @@
 
             <Button
                 Grid.Column="4"
-                Click="ButtonClose"
+                Command="{Binding CloseCommand}"
                 Style="{StaticResource SideMenuButtonRed}"
                 Template="{StaticResource BlankButton}">
                 <Image
@@ -115,9 +116,9 @@
 
                             <Button
                                 Grid.Row="0"
-                                Click="HandleTabButtonClick"
+                                Command="{Binding ChangeTabCommand}"
+                                CommandParameter="0"
                                 Style="{StaticResource SideMenuButton}"
-                                Tag="0"
                                 Template="{StaticResource BlankTabButton}">
                                 <StackPanel
                                     Margin="5,0,0,0"
@@ -144,7 +145,7 @@
                                 Margin="0,10,10,10"
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Bottom"
-                                Click="ButtonLogOut"
+                                Command="{Binding LogOutCommand}"
                                 Style="{StaticResource SideMenuButton}"
                                 Template="{StaticResource RoundButton}">
                                 <StackPanel Orientation="Horizontal">
@@ -199,7 +200,7 @@
                             HorizontalAlignment="Right"
                             VerticalAlignment="Center"
                             VerticalContentAlignment="Center"
-                            Content="16:14 │ 12/07/2025"
+                            Content="{Binding DateAndTime}"
                             FontSize="12"
                             Foreground="#FFC9C9C9" />
 

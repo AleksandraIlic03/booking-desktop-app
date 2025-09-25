@@ -1,29 +1,46 @@
 ﻿using BookingApp.DTO.GuideDTO;
 using BookingApp.ViewModels;
+using System;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 using System.Windows.Media;
 
 namespace BookingApp.View
 {
     public partial class TourFormView : Window
     {
-        private TourFormViewModel _viewModel;
-        public TourDTO CreatedTour => _viewModel?.CreatedTour;
+        private TourFormViewModel _vm;
+        public TourDTO CreatedTour => _vm?.CreatedTour;
 
         public TourFormView(int guideId)
         {
             InitializeComponent();
-            _viewModel = new TourFormViewModel(guideId);
+            _vm = new TourFormViewModel(guideId);
             InitializeView();
             Title = "Create new tour";
+            _vm.FocusListRequested += listName =>
+            {
+                switch (listName)
+                {
+                    case "KeyPoints":
+                        FocusFirstItem(KeyPointBox);
+                        break;
+                    case "StartTimes":
+                        FocusFirstItem(StartTimeBox);
+                        break;
+                    case "Images":
+                        FocusFirstItem(ImageListBox);
+                        break;
+                }
+            };
         }
 
         private void InitializeView()
         {
-            DataContext = _viewModel;
-            _viewModel.CloseRequested += OnCloseRequested;
-            _viewModel.ValidationErrorOccurred += OnValidationError;
+            DataContext = _vm;
+            _vm.CloseRequested += OnCloseRequested;
+            _vm.ValidationErrorOccurred += OnValidationError;
         }
 
         private void OnCloseRequested(bool dialogResult)
@@ -83,6 +100,20 @@ namespace BookingApp.View
             control.ClearValue(Control.BorderBrushProperty);
             control.ClearValue(Control.BorderThicknessProperty);
             control.ClearValue(Control.ToolTipProperty);
+        }
+
+        private void FocusFirstItem(ListBox listBox)
+        {
+            if (listBox.Items.Count > 0)
+            {
+                listBox.SelectedIndex = 0;
+                listBox.Dispatcher.BeginInvoke(new Action(() =>
+                {
+                    var firstItem = (ListBoxItem)listBox.ItemContainerGenerator.ContainerFromIndex(0);
+                    firstItem?.Focus();
+                    Keyboard.Focus(firstItem);
+                }));
+            }
         }
     }
 }

@@ -11,6 +11,23 @@
     Height="520"
     mc:Ignorable="d">
 
+    <Window.InputBindings>
+        <KeyBinding
+            Key="R"
+            Command="{Binding RemoveCommand}"
+            CommandParameter="{Binding SelectedItems, ElementName=TouristDataGrid}"
+            Modifiers="Ctrl" />
+        <KeyBinding
+            Key="R"
+            Command="{Binding RemoveAllCommand}"
+            Modifiers="Ctrl+Shift" />
+        <KeyBinding Key="Escape" Command="{Binding CloseCommand}" />
+        <KeyBinding
+            Key="T"
+            Command="{Binding CycleSelectionCommand}"
+            Modifiers="Ctrl" />
+    </Window.InputBindings>
+
     <Window.Resources>
 
         <Style BasedOn="{StaticResource DarkDataGrid}" TargetType="DataGrid">
@@ -65,9 +82,10 @@
             Margin="0,0,0,10"
             HorizontalAlignment="Center"
             Orientation="Horizontal">
+
             <Button
-                Grid.Column="0"
-                Click="RemoveButton_Click"
+                Command="{Binding RemoveCommand}"
+                CommandParameter="{Binding SelectedItems, ElementName=TouristDataGrid}"
                 Style="{StaticResource StandardRedButton}">
                 <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
                     <iconPacks:PackIconMaterial
@@ -85,10 +103,7 @@
                 </StackPanel>
             </Button>
 
-            <Button
-                Grid.Column="1"
-                Click="RemoveAllButton_Click"
-                Style="{StaticResource StandardRedButton}">
+            <Button Command="{Binding RemoveAllCommand}" Style="{StaticResource StandardRedButton}">
                 <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
                     <iconPacks:PackIconMaterial
                         Width="20"

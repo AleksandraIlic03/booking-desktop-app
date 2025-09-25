@@ -8,15 +8,19 @@ using BookingApp.Service;
 using BookingApp.Service.GuideService;
 using BookingApp.Utill;
 using BookingApp.View;
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Linq;
 using System.Windows;
+using System.Windows.Input;
 
 namespace BookingApp.ViewModels.GuideViewModel
 {
-    public class ActiveTourViewModel
+    public class ActiveTourViewModel : IKeyboardShortcuts
     {
+        private int _currentTouristIndex = -1;
         public ObservableCollection<KeyPointCheckboxDTO> KeyPointCheckboxes { get; set; }
         public ObservableCollection<TouristInfoDTO> Tourists { get; set; }
         public TouristInfoDTO SelectedTourist { get; set; }
@@ -30,6 +34,9 @@ namespace BookingApp.ViewModels.GuideViewModel
         public RelayCommand<object> AddAllCommand { get; }
         public RelayCommand<object> RemoveTouristCommand { get; }
         public RelayCommand<object> FinishTourCommand { get; }
+
+        public event Action FocusTouristsGridRequested;
+        public event Action FocusKeyPointsListRequested;
 
         public ActiveTourViewModel(TourExecutionDTO execution)
         {
@@ -100,9 +107,11 @@ namespace BookingApp.ViewModels.GuideViewModel
             {
                 var removeWindow = new RemoveTouristView(Execution, lastChecked);
                 removeWindow.ShowDialog();
+                var executionModel = executionRepo.GetById(Execution.Id);
                 Tourists.Clear();
-                foreach (var t in _executionService.GetUnassignedTourists(executionRepo.GetById(Execution.Id)))
+                foreach (var t in _executionService.GetUnassignedTourists(executionModel))
                     Tourists.Add(new TouristInfoDTO(t));
+                Execution = new TourExecutionDTO(executionModel);
             }
         }
 
@@ -125,6 +134,52 @@ namespace BookingApp.ViewModels.GuideViewModel
 
             MessageBox.Show(message, "Tour Finished", MessageBoxButton.OK, MessageBoxImage.Information);
             Navigator.Navigate(new TodayToursView());
+        }
+        public void CycleTouristSelection()
+        {
+            if (Tourists == null || Tourists.Count == 0)
+                return;
+
+            _currentTouristIndex++;
+            if (_currentTouristIndex >= Tourists.Count)
+                _currentTouristIndex = 0;
+
+            SelectedTourist = Tourists[_currentTouristIndex];
+            SelectedTourists.Clear();
+            SelectedTourists.Add(SelectedTourist);
+
+            FocusTouristsGridRequested?.Invoke();
+        }
+        public void FocusFirstKeyPoint()
+        {
+            FocusKeyPointsListRequested?.Invoke();
+        }
+        public void ExecuteShortcut(Key key, ModifierKeys modifiers)
+        {
+            if ((modifiers & ModifierKeys.Control) == ModifierKeys.Control)
+            {
+                switch (key)
+                {
+                    case Key.D:
+                        if ((modifiers & ModifierKeys.Shift) == ModifierKeys.Shift)
+                            AddAllCommand.Execute(null);
+                        else
+                            AddTouristCommand.Execute(null);
+                        break;
+                    case Key.R:
+                        RemoveTouristCommand.Execute(null);
+                        break;
+                    case Key.F:
+                        FinishTourCommand.Execute(null);
+                        break;
+                    case Key.T:
+                        CycleTouristSelection();
+                        break;
+                    case Key.K:
+                        FocusFirstKeyPoint();
+                        break;
+                }
+            }
         }
     }
 }

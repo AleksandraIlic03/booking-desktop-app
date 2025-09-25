@@ -5,6 +5,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:local="clr-namespace:BookingApp.View"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:vm="clr-namespace:BookingApp.ViewModels"
     Title="TourDetailsView"
     d:DesignHeight="550"
     d:DesignWidth="840"
@@ -27,7 +28,6 @@
                 Content="Tour Details"
                 FontSize="22"
                 Style="{StaticResource BoldLabel}" />
-
         </StackPanel>
 
         <ScrollViewer
@@ -52,7 +52,7 @@
                                 Style="{StaticResource DefaultLabel}" />
                             <Label
                                 Margin="10,0,0,0"
-                                Content="{Binding Name}"
+                                Content="{Binding Tour.Name}"
                                 FontSize="18"
                                 Style="{StaticResource DefaultLabel}" />
                         </StackPanel>
@@ -64,7 +64,7 @@
                                 Style="{StaticResource DefaultLabel}" />
                             <Label
                                 Margin="10,0,0,0"
-                                Content="{Binding Location}"
+                                Content="{Binding Tour.Location}"
                                 FontSize="18"
                                 Style="{StaticResource DefaultLabel}" />
                         </StackPanel>
@@ -76,7 +76,7 @@
                                 Style="{StaticResource DefaultLabel}" />
                             <Label
                                 Margin="10,0,0,0"
-                                Content="{Binding Language, Converter={StaticResource CultureInfoToShortLanguageConverter}}"
+                                Content="{Binding Tour.Language, Converter={StaticResource CultureInfoToShortLanguageConverter}}"
                                 FontSize="18"
                                 Style="{StaticResource DefaultLabel}" />
                         </StackPanel>
@@ -88,7 +88,7 @@
                                 Style="{StaticResource DefaultLabel}" />
                             <Label
                                 Margin="10,0,0,0"
-                                Content="{Binding Duration}"
+                                Content="{Binding Tour.Duration}"
                                 FontSize="18"
                                 Style="{StaticResource DefaultLabel}" />
                         </StackPanel>
@@ -100,7 +100,7 @@
                                 Style="{StaticResource DefaultLabel}" />
                             <Label
                                 Margin="10,0,0,0"
-                                Content="{Binding Capacity}"
+                                Content="{Binding Tour.Capacity}"
                                 FontSize="18"
                                 Style="{StaticResource DefaultLabel}" />
                         </StackPanel>
@@ -119,12 +119,11 @@
                                     FontFamily="Calibri"
                                     FontSize="16"
                                     Foreground="#eeeeee"
-                                    Text="{Binding Description}"
+                                    Text="{Binding Tour.Description}"
                                     TextWrapping="Wrap" />
                             </Border>
                         </StackPanel>
                     </StackPanel>
-
 
                     <!--  Desna kolona  -->
                     <StackPanel Grid.Column="1">
@@ -134,7 +133,7 @@
                                 FontSize="18"
                                 Foreground="#B0B0B0"
                                 Style="{StaticResource DefaultLabel}" />
-                            <ItemsControl ItemsSource="{Binding StartTimes}">
+                            <ItemsControl ItemsSource="{Binding Tour.StartTimes}">
                                 <ItemsControl.ItemsPanel>
                                     <ItemsPanelTemplate>
                                         <WrapPanel />
@@ -170,9 +169,12 @@
                                 FontFamily="Calibri"
                                 FontSize="16"
                                 Foreground="#eeeeee"
-                                IsHitTestVisible="False"
-                                ItemsSource="{Binding KeyPoints}"
-                                PreviewMouseWheel="ListBox_PreviewMouseWheel">
+                                ItemsSource="{Binding Tour.KeyPoints}">
+                                <ListBox.ItemContainerStyle>
+                                    <Style TargetType="ListBoxItem">
+                                        <EventSetter Event="PreviewMouseWheel" Handler="ListBox_PreviewMouseWheel" />
+                                    </Style>
+                                </ListBox.ItemContainerStyle>
                                 <ListBox.ItemTemplate>
                                     <DataTemplate>
                                         <TextBlock Text="{Binding}" />
@@ -182,7 +184,8 @@
                         </StackPanel>
                     </StackPanel>
                 </Grid>
-                <ItemsControl Margin="0,20,0,0" ItemsSource="{Binding ImagePaths, Converter={StaticResource RelativeToAbsolutePathConverter}}">
+
+                <ItemsControl Margin="0,20,0,0" ItemsSource="{Binding Tour.ImagePaths, Converter={StaticResource RelativeToAbsolutePathConverter}}">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
                             <Image

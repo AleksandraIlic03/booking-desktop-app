@@ -239,15 +239,15 @@
                                 FontSize="18"
                                 Foreground="#B0B0B0"
                                 Style="{StaticResource DefaultLabel}" />
-                            <ItemsControl Margin="0,0,0,5" ItemsSource="{Binding Execution.Tour.KeyPoints}">
+                            <ItemsControl Margin="0,0,0,5" ItemsSource="{Binding KeyPoints}">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
-                                        <StackPanel Loaded="KeyPointStackPanel_Loaded" Orientation="Horizontal">
+                                        <StackPanel Orientation="Horizontal">
                                             <Ellipse
-                                                x:Name="KeyPointEllipse"
                                                 Width="10"
                                                 Height="10"
-                                                Margin="0,0,5,2" />
+                                                Margin="0,0,5,2"
+                                                Fill="{Binding Fill}" />
                                             <TextBlock
                                                 Margin="0,0,0,2"
                                                 FontFamily="Calibri"

@@ -84,11 +84,15 @@ namespace BookingApp.ViewModels
         public RelayCommand<object> RemoveImageCommand { get; private set; }
         public RelayCommand<object> SaveCommand { get; private set; }
         public RelayCommand<object> CancelCommand { get; private set; }
+        public RelayCommand<object> FocusKeyPointsCommand { get; private set; }
+        public RelayCommand<object> FocusStartTimesCommand { get; private set; }
+        public RelayCommand<object> FocusImagesCommand { get; private set; }
 
         // Events
         public event PropertyChangedEventHandler PropertyChanged;
         public event Action<bool> CloseRequested;
         public event Action<string, string> ValidationErrorOccurred;
+        public event Action<string> FocusListRequested;
 
         private TourService _tourService;
         private TourValidationService _validationService;
@@ -124,7 +128,7 @@ namespace BookingApp.ViewModels
                 ImagePaths = new ObservableCollection<string>(),
                 Location = new LocationDTO(),
                 Language = CultureInfo.GetCultureInfo("en-001"),
-                Duration = new TimeSpan(0, 1, 0)
+                Duration = new TimeSpan(1, 0, 0)
             };
         }
 
@@ -164,6 +168,10 @@ namespace BookingApp.ViewModels
             BrowseImageCommand = new RelayCommand<object>(_ => BrowseImage());
             SaveCommand = new RelayCommand<object>(_ => Save());
             CancelCommand = new RelayCommand<object>(_ => CloseRequested?.Invoke(false));
+            FocusKeyPointsCommand = new RelayCommand<object>(_ => FocusListRequested?.Invoke("KeyPoints"));
+            FocusStartTimesCommand = new RelayCommand<object>(_ => FocusListRequested?.Invoke("StartTimes"));
+            FocusImagesCommand = new RelayCommand<object>(_ => FocusListRequested?.Invoke("Images"));
+
         }
 
         private void AddKeyPoint()

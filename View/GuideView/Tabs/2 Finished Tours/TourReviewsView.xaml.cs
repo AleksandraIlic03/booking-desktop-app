@@ -1,116 +1,39 @@
 ﻿using BookingApp.DTO.GuideDTO;
-using BookingApp.Model.GuideModel;
-using BookingApp.Model.TouristModel;
-using BookingApp.Repository.TouristRepository;
-using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Globalization;
-using System.Windows;
+using BookingApp.Utill;
+using BookingApp.ViewModels;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Media;
+using System.Windows.Input;
 
 namespace BookingApp.View
 {
-
-    public partial class TourReviewsView : Page
+    public partial class TourReviewsView : Page, IKeyboardShortcuts
     {
-
-        public ObservableCollection<TourReview> Reviews { get; set; } = new();
-
-        private readonly TourReviewRepository _reviewRepository;
-
-        public TourReview SelectedReview { get; set; }
-        public TourExecutionDTO SelectedExecution { get; set; }
-        public TourReviewsView(TourExecutionDTO selectedExecution)
+        public readonly TourReviewsViewModel _vm;
+        public TourReviewsView(TourExecutionDTO execution)
         {
             InitializeComponent();
-            DataContext = this;
-            _reviewRepository = new TourReviewRepository();
-            SelectedExecution = selectedExecution;
-            LoadReviews();
-        }
+            _vm = new TourReviewsViewModel(execution);
+            DataContext = _vm;
 
-        private void LoadReviews()
-        {
-            var tourReviews = new ObservableCollection<TourReview>(_reviewRepository.GetByExecutionId(SelectedExecution.Id));
-
-            Reviews.Clear();
-            foreach (var review in tourReviews)
+            _vm.FocusListRequested += () =>
             {
-                Reviews.Add(review);
-            }
-        }
-
-        private void MarkValidButtonClick(object sender, RoutedEventArgs e)
-        {
-            if (SelectedReview != null)
-            {
-                if (!SelectedReview.IsValid)
+                if (ListBoxReviews.Items.Count > 0)
                 {
-                    SelectedReview.IsValid = !SelectedReview.IsValid;
+                    ListBoxReviews.SelectedIndex = 0;
+
+                    var firstItem = (ListBoxItem)ListBoxReviews.ItemContainerGenerator.ContainerFromIndex(0);
+                    if (firstItem != null)
+                    {
+                        firstItem.Focus();
+                        Keyboard.Focus(firstItem);
+                    }
                 }
-                _reviewRepository.Save(SelectedReview);
-                LoadReviews();
-            }
+            };
         }
 
-        private void MarkInvalidButtonClick(object sender, RoutedEventArgs e)
+        public void ExecuteShortcut(Key key, ModifierKeys modifiers)
         {
-            if (SelectedReview != null)
-            {
-                if (SelectedReview.IsValid)
-                {
-                    SelectedReview.IsValid = !SelectedReview.IsValid;
-                }
-                _reviewRepository.Save(SelectedReview);
-                LoadReviews();
-            }
+            _vm.ExecuteShortcut(key, modifiers);
         }
-    }
-
-    public class StarImageConverter : IValueConverter
-    {
-        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
-        {
-            int fullStars = System.Convert.ToInt32(value);
-            int emptyStars = 5 - fullStars;
-
-            var images = new List<string>();
-
-            for (int i = 0; i < fullStars; i++)
-                images.Add("/Resources/Images/star.png");
-
-            for (int i = 0; i < emptyStars; i++)
-                images.Add("/Resources/Images/gray_star.png");
-
-            return images;
-        }
-
-        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
-            => throw new NotImplementedException();
-    }
-
-    public class ValidityToTextConverter : IValueConverter
-    {
-        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
-        {
-            return (value is bool b && b) ? "VALID" : "INVALID";
-        }
-
-        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
-            => throw new NotImplementedException();
-    }
-
-    public class ValidityToBrushConverter : IValueConverter
-    {
-        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
-        {
-            return (value is bool b && b) ? Brushes.LimeGreen : Brushes.Red;
-        }
-
-        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
-            => throw new NotImplementedException();
     }
 }

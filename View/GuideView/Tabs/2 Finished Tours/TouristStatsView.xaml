@@ -11,8 +11,12 @@
     SizeToContent="WidthAndHeight"
     WindowStartupLocation="CenterOwner"
     mc:Ignorable="d">
-    <StackPanel Margin="20">
 
+    <Window.InputBindings>
+        <KeyBinding Key="Escape" Command="{Binding CloseCommand}" />
+    </Window.InputBindings>
+
+    <StackPanel Margin="20">
         <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
             <Label
                 Content="Tour Name:"
@@ -25,6 +29,7 @@
                 FontSize="18"
                 Style="{StaticResource DefaultLabel}" />
         </StackPanel>
+
         <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
             <Label
                 Content="Location:"
@@ -37,6 +42,7 @@
                 FontSize="18"
                 Style="{StaticResource DefaultLabel}" />
         </StackPanel>
+
         <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
             <Label
                 Content="Language:"
@@ -49,6 +55,7 @@
                 FontSize="18"
                 Style="{StaticResource DefaultLabel}" />
         </StackPanel>
+
         <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
             <Label
                 Content="Tourist under 18:"
@@ -56,11 +63,12 @@
                 Foreground="#B0B0B0"
                 Style="{StaticResource DefaultLabel}" />
             <Label
-                x:Name="Under18Text"
                 Margin="10,0,0,0"
+                Content="{Binding Under18}"
                 FontSize="18"
                 Style="{StaticResource DefaultLabel}" />
         </StackPanel>
+
         <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
             <Label
                 Content="Tourist between 18 and 50:"
@@ -68,11 +76,12 @@
                 Foreground="#B0B0B0"
                 Style="{StaticResource DefaultLabel}" />
             <Label
-                x:Name="Between18And50Text"
                 Margin="10,0,0,0"
+                Content="{Binding Between18And50}"
                 FontSize="18"
                 Style="{StaticResource DefaultLabel}" />
         </StackPanel>
+
         <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
             <Label
                 Content="Tourist over 50:"
@@ -80,8 +89,8 @@
                 Foreground="#B0B0B0"
                 Style="{StaticResource DefaultLabel}" />
             <Label
-                x:Name="Over50Text"
                 Margin="10,0,0,0"
+                Content="{Binding Over50}"
                 FontSize="18"
                 Style="{StaticResource DefaultLabel}" />
         </StackPanel>

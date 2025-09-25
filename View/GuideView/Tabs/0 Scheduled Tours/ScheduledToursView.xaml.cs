@@ -1,200 +1,84 @@
-﻿using BookingApp.DTO.GuideDTO;
-using BookingApp.Model;
-using BookingApp.Model.GuideModel;
-using BookingApp.Repository.GuideRepository;
-using BookingApp.Repository.TouristRepository;
-using BookingApp.Service.GuideService;
-using System;
-using System.Collections.ObjectModel;
-using System.ComponentModel;
-using System.Linq;
-using System.Windows;
+﻿using BookingApp.Service.GuideService;
+using BookingApp.Utill;
+using BookingApp.ViewModels;
 using System.Windows.Controls;
-using System.Windows.Data;
+using System.Windows.Input;
 
 namespace BookingApp.View
 {
-    public partial class ScheduledToursView : Page, INotifyPropertyChanged
+    public partial class ScheduledToursView : Page, IKeyboardShortcuts
     {
-        public ObservableCollection<TourDTO> Tours { get; set; } = new();
-        public ICollectionView FilteredTours { get; set; }
-        public TourDTO SelectedTour { get; set; }
-
-        private readonly TourRepository _tourRepository;
-        private readonly TourExecutionRepository _executionRepository;
-
-        public event PropertyChangedEventHandler PropertyChanged;
+        private readonly ScheduledToursViewModel _vm;
 
         public ScheduledToursView()
         {
             InitializeComponent();
-            DataContext = this;
+            _vm = new ScheduledToursViewModel();
+            DataContext = _vm;
 
-            _tourRepository = new TourRepository();
-            _executionRepository = new TourExecutionRepository();
+            _vm.ShowTourDetailsRequested += Vm_ShowTourDetailsRequested;
+            _vm.ShowMessage += Vm_ShowMessage;
 
-            LoadTours();
-        }
+            _vm.ExecutionsChanged += ScrollToTop;
 
-        private void LoadTours()
-        {
-            var userTours = _tourRepository.GetByUser(GuideSession.LoggedInUser.ToUser());
-
-            var tourDTOs = userTours
-                .Where(t => t.StartTimes[t.StartTimes.Count - 1] >= DateTime.Now)
-                .Select(t =>
+            _vm.FocusListRequested += () =>
+            {
+                if (ScheduledToursListBox.Items.Count > 0)
                 {
-                    t.NextActiveStartTime = CalculateNextActiveStartTime(t);
-                    return new TourDTO(t);
-                })
-                .ToList();
+                    ScheduledToursListBox.SelectedIndex = 0;
 
-            Tours.Clear();
-            foreach (var tourDto in tourDTOs)
-            {
-                Tours.Add(tourDto);
-            }
-
-            OnPropertyChanged(nameof(Tours));
-            FilteredTours = CollectionViewSource.GetDefaultView(Tours);
-
-            FilteredTours.SortDescriptions.Clear();
-            FilteredTours.SortDescriptions.Add(
-                new System.ComponentModel.SortDescription(
-                    nameof(TourDTO.NextActiveStartTime),
-                    System.ComponentModel.ListSortDirection.Ascending
-                )
-            );
-        }
-
-        protected virtual void OnPropertyChanged(string propertyName)
-        {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
-        }
-
-        private DateTime? CalculateNextActiveStartTime(Tour tour)
-        {
-            return tour
-                .StartTimes.Where(dt => !_executionRepository.IsFinished(tour.Id, dt))
-                .OrderBy(dt => dt)
-                .FirstOrDefault();
-        }
-
-        private void ShowCreateTourForm(object sender, RoutedEventArgs e)
-        {
-            TourFormView createTourForm = new TourFormView(GuideSession.LoggedInUser.Id);
-            if (createTourForm.ShowDialog() == true)
-            {
-                LoadTours();
-            }
-        }
-
-        private void CancelStartTime(object sender, RoutedEventArgs e)
-        {
-            if (SelectedTour == null)
-            {
-                MessageBox.Show(
-                    "Please select a tour to cancel appointments.",
-                    "No Tour Selected",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Warning
-                );
-                return;
-            }
-
-            var now = DateTime.Now;
-            var cancellableStartTimes = SelectedTour
-                .StartTimes.Where(startTime => (startTime - now).TotalHours >= 48)
-                .ToList();
-
-            if (!cancellableStartTimes.Any())
-            {
-                MessageBox.Show(
-                    "No appointments can be cancelled. Only appointments 48+ hours away can be cancelled.",
-                    "No Cancellable Appointments",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Information
-                );
-                return;
-            }
-
-            CancelTourView cancelWindow = new CancelTourView(SelectedTour);
-            cancelWindow.ShowDialog();
-
-            LoadTours();
-        }
-
-        private void DeleteTour(object sender, RoutedEventArgs e)
-        {
-            if (SelectedTour == null)
-            {
-                MessageBox.Show(
-                    "Please select a tour to delete.",
-                    "No Tour Selected",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Warning
-                );
-                return;
-            }
-            var result = MessageBox.Show(
-                $"Are you sure you want to delete the tour '{SelectedTour.Name}'? This action cannot be undone.",
-                "Confirm Deletion",
-                MessageBoxButton.YesNo,
-                MessageBoxImage.Warning
-            );
-            if (result == MessageBoxResult.Yes)
-            {
-                _tourRepository.Delete(SelectedTour.ToModel());
-                var reservationRepository = new TourReservationRepository();
-                var reservations = reservationRepository.GetByTourId(SelectedTour.Id);
-                foreach (var reservation in reservations)
-                {
-                    reservationRepository.Delete(reservation);
+                    var firstItem = (ListBoxItem)ScheduledToursListBox.ItemContainerGenerator.ContainerFromIndex(0);
+                    if (firstItem != null)
+                    {
+                        firstItem.Focus();
+                        Keyboard.Focus(firstItem);
+                    }
                 }
-                LoadTours();
-            }
+            };
+            _vm.FocusFilterRequested += () =>
+            {
+                FilterTextBox.Focus();
+                FilterTextBox.SelectAll();
+            };
         }
 
-        private void ListBox_MouseDoubleClick(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        private void Vm_ShowTourDetailsRequested(DTO.GuideDTO.TourDTO tour)
         {
-            if (SelectedTour != null)
-            {
-                Navigator.Navigate(new TourDetailsView(SelectedTour));
-            }
+            Navigator.Navigate(new TourDetailsView(tour));
         }
 
-        private void ListBox_KeyDown(object sender, System.Windows.Input.KeyEventArgs e)
+        private void Vm_ShowMessage(string message)
         {
-            if (e.Key == System.Windows.Input.Key.Enter && SelectedTour != null)
+            System.Windows.MessageBox.Show(message);
+        }
+
+        private void ListBox_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            _vm.ShowTourDetailsCommand.Execute(null);
+        }
+
+        private void ListBox_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Enter)
+                _vm.ShowTourDetailsCommand.Execute(null);
+        }
+
+        private void ScrollToTop()
+        {
+            if (ScheduledToursListBox.Items.Count > 0)
             {
-                Navigator.Navigate(new TourDetailsView(SelectedTour));
+                ScheduledToursListBox.ScrollIntoView(ScheduledToursListBox.Items[0]);
             }
         }
 
         private void SearchBox_TextChanged(object sender, TextChangedEventArgs e)
         {
-            string filterText = (sender as TextBox)?.Text.ToLower() ?? "";
+            _vm.FilterCommand.Execute((sender as TextBox)?.Text);
+        }
 
-            if (string.IsNullOrWhiteSpace(filterText))
-            {
-                FilteredTours.Filter = null;
-            }
-            else
-            {
-                FilteredTours.Filter = obj =>
-                {
-                    if (obj is TourDTO tour)
-                    {
-                        return tour.Name.ToLower().Contains(filterText) ||
-                               tour.Location.City.ToLower().Contains(filterText) ||
-                               tour.Location.Country.ToLower().Contains(filterText) ||
-                               tour.Language.EnglishName.Split('(')[0].Trim().ToLower().Contains(filterText);
-                    }
-                    return false;
-                };
-            }
-
-            FilteredTours.Refresh();
+        public void ExecuteShortcut(Key key, ModifierKeys modifiers)
+        {
+            _vm.ExecuteShortcut(key, modifiers);
         }
     }
 }
