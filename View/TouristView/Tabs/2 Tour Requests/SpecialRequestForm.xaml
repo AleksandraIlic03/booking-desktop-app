@@ -4,21 +4,15 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:BookingApp.View.TouristView"
+        xmlns:ns="clr-namespace:BookingApp.Localization"
         mc:Ignorable="d"
-        Title="SpecialRequestForm" Height="450" Width="800"
+        Title="{ns:Loc SpecialRequestForm}" Height="450" Width="800"
         WindowStartupLocation="CenterOwner">
     <Grid Margin="10">
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <!-- Top bar -->
-        <DockPanel Grid.Row="0" LastChildFill="False" Margin="0,0,0,10">
-            <Button Content="←" Width="40" DockPanel.Dock="Left" Margin="0,0,10,0" Click="Back_Click"/>
-            <Button Content="HOME" Width="100" DockPanel.Dock="Left" Margin="0,0,10,0" Click="Home_Click"/>
-            <Button Content="Notifications" Width="120" DockPanel.Dock="Right" Click="Notifications_Click"/>
-        </DockPanel>
 
         <!-- Main content -->
         <Grid Grid.Row="1">
@@ -39,15 +33,15 @@
             <!-- City, Country, Language -->
             <StackPanel Orientation="Horizontal" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,0,0,10">
                 <StackPanel Margin="0,0,20,0">
-                    <TextBlock Text="City"/>
+                    <TextBlock Text="{ns:Loc City}"/>
                     <TextBox Width="150" Text="{Binding City, UpdateSourceTrigger=PropertyChanged}"/>
                 </StackPanel>
                 <StackPanel Margin="0,0,20,0">
-                    <TextBlock Text="Country"/>
+                    <TextBlock Text="{ns:Loc Country}"/>
                     <TextBox Width="150" Text="{Binding Country, UpdateSourceTrigger=PropertyChanged}"/>
                 </StackPanel>
                 <StackPanel>
-                    <TextBlock Text="Language"/>
+                    <TextBlock Text="{ns:Loc Language}"/>
                     <ComboBox Width="150" ItemsSource="{Binding Languages}" SelectedItem="{Binding Path=SelectedLanguage, UpdateSourceTrigger=PropertyChanged}"
                               DisplayMemberPath="EnglishName"/>
                 </StackPanel>
@@ -55,41 +49,41 @@
 
             <!-- Description -->
             <StackPanel Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,0,0,10">
-                <TextBlock Text="Description"/>
+                <TextBlock Text="{ns:Loc Description}"/>
                 <TextBox Height="40" AcceptsReturn="True" TextWrapping="Wrap" Text="{Binding Description, UpdateSourceTrigger=PropertyChanged}"/>
             </StackPanel>
 
             <!-- Dates -->
             <StackPanel Grid.Row="2" Grid.Column="0" Margin="0,0,20,10">
-                <TextBlock Text="Pick earliest date that is possible:"/>
+                <TextBlock Text="{ns:Loc EarliestDate}"/>
                 <DatePicker Width="150" SelectedDate="{Binding EarliestDate, UpdateSourceTrigger=PropertyChanged}"/>
             </StackPanel>
             <StackPanel Grid.Row="2" Grid.Column="1" Margin="0,0,0,10">
-                <TextBlock Text="Pick latest date that is possible:"/>
+                <TextBlock Text="{ns:Loc LatestDate}"/>
                 <DatePicker Width="150" SelectedDate="{Binding LatestDate, UpdateSourceTrigger=PropertyChanged}"/>
             </StackPanel>
 
             <!-- Tourist Input -->
             <StackPanel Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal" Margin="0,0,0,10">
                 <StackPanel Margin="0,0,10,0">
-                    <TextBlock Text="First name"/>
+                    <TextBlock Text="{ns:Loc FirstName}"/>
                     <TextBox Width="100" Text="{Binding FirstName, UpdateSourceTrigger=PropertyChanged}"/>
                 </StackPanel>
                 <StackPanel Margin="0,0,10,0">
-                    <TextBlock Text="Last name"/>
+                    <TextBlock Text="{ns:Loc LastName}"/>
                     <TextBox Width="100" Text="{Binding LastName, UpdateSourceTrigger=PropertyChanged}"/>
                 </StackPanel>
                 <StackPanel Margin="0,0,10,0">
-                    <TextBlock Text="Phone number" />
+                    <TextBlock Text="{ns:Loc Phone}" />
                     <TextBox Width="120" Text="{Binding PhoneNumber, UpdateSourceTrigger=PropertyChanged}"/>
                 </StackPanel>
                 <StackPanel Margin="0,0,10,0">
-                    <TextBlock Text="Age"/>
+                    <TextBlock Text="{ns:Loc Age}"/>
                     <TextBox Width="50" Text="{Binding Age, UpdateSourceTrigger=PropertyChanged}"/>
                 </StackPanel>
                 <StackPanel Orientation="Vertical">
-                    <Button Content="Add tourist" Width="100" Margin="0,0,0,5" Click="AddTourist_Click"/>
-                    <Button Content="Remove tourist" Width="100" Click="RemoveTourist_Click"/>
+                    <Button Content="{ns:Loc AddTourist}" Width="100" Margin="0,0,0,5" Click="AddTourist_Click"/>
+                    <Button Content="{ns:Loc RemoveTourist}" Width="100" Click="RemoveTourist_Click"/>
                 </StackPanel>
             </StackPanel>
 
@@ -101,17 +95,17 @@
                       ItemsSource="{Binding Tourists}"
                       SelectedItem="{Binding SelectedTourist, Mode=TwoWay}">
                 <DataGrid.Columns>
-                    <DataGridTextColumn Header="First Name" Binding="{Binding FirstName, UpdateSourceTrigger=PropertyChanged}" Width="*"/>
-                    <DataGridTextColumn Header="Last name" Binding="{Binding LastName}" Width="*"/>
-                    <DataGridTextColumn Header="Phone number" Binding="{Binding PhoneNumber}" Width="*"/>
-                    <DataGridTextColumn Header="Age" Binding="{Binding Age}" Width="70"/>
+                    <DataGridTextColumn Header="{ns:Loc FirstName}" Binding="{Binding FirstName, UpdateSourceTrigger=PropertyChanged}" Width="*"/>
+                    <DataGridTextColumn Header="{ns:Loc LastName}" Binding="{Binding LastName}" Width="*"/>
+                    <DataGridTextColumn Header="{ns:Loc Phone}" Binding="{Binding PhoneNumber}" Width="*"/>
+                    <DataGridTextColumn Header="{ns:Loc Age}" Binding="{Binding Age}" Width="70"/>
                 </DataGrid.Columns>
             </DataGrid>
 
             <!-- Buttons -->
             <StackPanel Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,10,0,0">
-                <Button Content="Send request" Width="120" Margin="0,0,10,0" Click="Submit_Click"/>
-                <Button Content="Cancel" Width="120" Click="Back_Click"/>
+                <Button Content="{ns:Loc SendRequest}" Width="120" Margin="0,0,10,0" Click="Submit_Click"/>
+                <Button Content="{ns:Loc Cancel}" Width="120" Click="Back_Click"/>
             </StackPanel>
         </Grid>
     </Grid>

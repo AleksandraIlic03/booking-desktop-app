@@ -1,4 +1,5 @@
 ﻿using BookingApp.DTO.GuideDTO;
+using BookingApp.Localization;
 using BookingApp.Model;
 using BookingApp.Service.TouristService;
 using BookingApp.View.TouristView;
@@ -37,12 +38,12 @@ namespace BookingApp.View
         {
             if (SelectedTourRating == null)
             {
-                MessageBox.Show("Please select a tour to rate.");
+                MessageBox.Show(TranslationSource.Instance["SelectTourRate"]);
                 return;
             }
             if (SelectedTourRating.ExecutionId <= 0)
             {
-                MessageBox.Show("Invalid tour execution selected.");
+                MessageBox.Show(TranslationSource.Instance["InvalidExecution"]);
                 return;
             }
 
@@ -56,7 +57,7 @@ namespace BookingApp.View
         {
             if (SelectedReservationDisplay == null)
             {
-                MessageBox.Show("Please select a reservation to view.");
+                MessageBox.Show(TranslationSource.Instance["ViewReservation"]);
                 return;
             }
 
@@ -68,7 +69,7 @@ namespace BookingApp.View
             }
             catch (InvalidOperationException ex)
             {
-                MessageBox.Show(ex.Message, "Error", MessageBoxButton.OK);
+                MessageBox.Show(ex.Message, TranslationSource.Instance["Error"], MessageBoxButton.OK);
             }
         }
     }

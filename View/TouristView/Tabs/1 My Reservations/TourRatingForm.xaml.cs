@@ -1,9 +1,16 @@
-﻿using BookingApp.Model.GuideModel;
+﻿using BookingApp.DTO.GuideDTO;
+using BookingApp.Localization;
+using BookingApp.Model.GuideModel;
 using BookingApp.Model.TouristModel;
+using BookingApp.Repository.TouristRepository;
+using Microsoft.Win32;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.IO;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
@@ -13,13 +20,7 @@ using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using Microsoft.Win32;
-using System.ComponentModel;
-using System.Runtime.CompilerServices;
-using BookingApp.Repository.TouristRepository;
-using System.IO;
 using System.Windows.Media.Imaging;
-using BookingApp.DTO.GuideDTO;
 
 namespace BookingApp.View
 {
@@ -149,7 +150,7 @@ namespace BookingApp.View
 
             if (!IsHostPresent())
             {
-                MessageBox.Show("You cannot submit a review if you didn't come to the tour!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(TranslationSource.Instance["CannotSubmit"], TranslationSource.Instance["Error"], MessageBoxButton.OK, MessageBoxImage.Error);
             }
             else
             {
@@ -159,7 +160,7 @@ namespace BookingApp.View
 
                 _repository.Save(review);
 
-                MessageBox.Show("Thank you for your feedback!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show(TranslationSource.Instance["Feedback"], TranslationSource.Instance["Success"], MessageBoxButton.OK, MessageBoxImage.Information);
             }
 
             Close();

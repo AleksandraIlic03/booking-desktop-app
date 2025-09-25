@@ -38,8 +38,6 @@ namespace BookingApp.View.TouristView.Tabs._4_Settings
             }
             string languageCode = rb.Tag.ToString();
             App.ChangeLanguage(languageCode);
-
-            MessageBox.Show($"Language changed to {languageCode}");
         }
 
         private void Theme_Checked(object sender, RoutedEventArgs e)
@@ -50,8 +48,6 @@ namespace BookingApp.View.TouristView.Tabs._4_Settings
 
             string themeCode = rb.Tag.ToString();
             App.ChangeTheme(themeCode);
-
-            MessageBox.Show($"Theme changed to {themeCode}");
         }
     }
 }

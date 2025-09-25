@@ -33,7 +33,6 @@ namespace BookingApp.View.TouristView
         {
             InitializeComponent();
             DataContext = this;
-            Title = "Special Tour Requests";
             SpecialRequests = new ObservableCollection<SpecialTourRequestDTO>(
                 _repository.GetAll().Select(r => new SpecialTourRequestDTO(r))
             );

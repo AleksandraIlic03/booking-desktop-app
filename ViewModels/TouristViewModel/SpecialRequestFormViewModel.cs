@@ -1,4 +1,5 @@
 ﻿using BookingApp.DTO.TouristDTO;
+using BookingApp.Localization;
 using BookingApp.Model;
 using BookingApp.Model.TouristModel;
 using BookingApp.Repository.TouristRepository;
@@ -64,13 +65,13 @@ namespace BookingApp.ViewModels.TouristViewModel
             if (string.IsNullOrWhiteSpace(FirstName) || string.IsNullOrWhiteSpace(LastName) ||
                 string.IsNullOrWhiteSpace(PhoneNumber) || string.IsNullOrWhiteSpace(Age))
             {
-                MessageBox.Show("Please fill in all fields.", "Warning", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(TranslationSource.Instance["FillFields"], TranslationSource.Instance["Warning"], MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
             if (!long.TryParse(PhoneNumber, out _) || !int.TryParse(Age, out _))
             {
-                MessageBox.Show("Phone number and age must be numeric.", "Invalid Input", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(TranslationSource.Instance["MustBeNumeric"], TranslationSource.Instance["InvalidInput"], MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
@@ -83,7 +84,7 @@ namespace BookingApp.ViewModels.TouristViewModel
             if (SelectedTourist != null)
                 Tourists.Remove(SelectedTourist);
             else
-                MessageBox.Show("Please select a tourist to remove.", "No Selection", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(TranslationSource.Instance["SelectRemoveTourist"], TranslationSource.Instance["NoSelection"], MessageBoxButton.OK, MessageBoxImage.Warning);
         }
 
         public void ReserveTour(Window owner)
@@ -91,12 +92,12 @@ namespace BookingApp.ViewModels.TouristViewModel
             if (string.IsNullOrWhiteSpace(City) || string.IsNullOrWhiteSpace(Country) ||
                 string.IsNullOrWhiteSpace(Description) || SelectedLanguage == null)
             {
-                MessageBox.Show("Please fill in all required fields.");
+                MessageBox.Show(TranslationSource.Instance["FillFields"]);
                 return;
             }
             if (Tourists.Count == 0)
             {
-                MessageBox.Show("Please add at least one tourist.");
+                MessageBox.Show(TranslationSource.Instance["LeastOneTourist"]);
                 return;
             }
 
@@ -109,7 +110,7 @@ namespace BookingApp.ViewModels.TouristViewModel
                 LatestDate);
 
             _repository.Save(reservation);
-            MessageBox.Show("Tour reserved successfully!");
+            MessageBox.Show(TranslationSource.Instance["SuccessReservation"]);
         }
 
         public event PropertyChangedEventHandler PropertyChanged;

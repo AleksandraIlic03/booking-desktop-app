@@ -16,7 +16,7 @@ namespace BookingApp.View
             InitializeComponent();
             _vm = new TourReservationViewModel(selected);
             DataContext = _vm;
-            Title = $"Reserve tour: {selected.Name}";
+            //Title = $"Reserve tour: {selected.Name}";
         }
 
         private void AddTourist_Click(object sender, RoutedEventArgs e) => _vm.AddTourist();

@@ -79,47 +79,20 @@ namespace BookingApp.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Dodaj katedru.
+        ///   Looks up a localized string similar to Ostavite dodatni komentar:.
         /// </summary>
-        internal static string Add_department {
+        internal static string AdditionalComment {
             get {
-                return ResourceManager.GetString("Add_department", resourceCulture);
+                return ResourceManager.GetString("AdditionalComment", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Dodaj ocenu.
+        ///   Looks up a localized string similar to Dodaj turistu.
         /// </summary>
-        internal static string Add_grade {
+        internal static string AddTourist {
             get {
-                return ResourceManager.GetString("Add_grade", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Dodaj profesora.
-        /// </summary>
-        internal static string Add_professor {
-            get {
-                return ResourceManager.GetString("Add_professor", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Dodaj studenta.
-        /// </summary>
-        internal static string Add_student {
-            get {
-                return ResourceManager.GetString("Add_student", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Dodaj predmet.
-        /// </summary>
-        internal static string Add_subject {
-            get {
-                return ResourceManager.GetString("Add_subject", resourceCulture);
+                return ResourceManager.GetString("AddTourist", resourceCulture);
             }
         }
         
@@ -133,29 +106,20 @@ namespace BookingApp.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Aplikacija za korišćenje u okviru rada studentske službe jednog fakulteta. Upravlja podacima o studentima, profesorima i predmetima. Korisnik ove aplikacije je referent studentske službe..
+        ///   Looks up a localized string similar to Godine.
         /// </summary>
-        internal static string AppInfo {
+        internal static string Age {
             get {
-                return ResourceManager.GetString("AppInfo", resourceCulture);
+                return ResourceManager.GetString("Age", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Postavi šefa katedre.
+        ///   Looks up a localized string similar to Aplikacija za zakazivanje.
         /// </summary>
-        internal static string Appoint_department_head {
+        internal static string AppName {
             get {
-                return ResourceManager.GetString("Appoint_department_head", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Autori.
-        /// </summary>
-        internal static string Authors {
-            get {
-                return ResourceManager.GetString("Authors", resourceCulture);
+                return ResourceManager.GetString("AppName", resourceCulture);
             }
         }
         
@@ -169,38 +133,11 @@ namespace BookingApp.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Prosečna ocena.
+        ///   Looks up a localized string similar to Pronađite....
         /// </summary>
-        internal static string Average_grade {
+        internal static string Browse {
             get {
-                return ResourceManager.GetString("Average_grade", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Aleksa Bijelić RA 35/2022, iz Banja Luke, rođen u istoj. Student Fakulteta tehničkih nauka, smer Računarstvo i automatika. .
-        /// </summary>
-        internal static string BioAleksa {
-            get {
-                return ResourceManager.GetString("BioAleksa", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Luka Subotić RA 53/2022, iz Iriga, rođen u Novom Sadu. Student Fakulteta tehničkih nauka, smer Računarstvo i automatika. .
-        /// </summary>
-        internal static string BioLuka {
-            get {
-                return ResourceManager.GetString("BioLuka", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Datum rođenja.
-        /// </summary>
-        internal static string Birth_date {
-            get {
-                return ResourceManager.GetString("Birth_date", resourceCulture);
+                return ResourceManager.GetString("Browse", resourceCulture);
             }
         }
         
@@ -214,20 +151,29 @@ namespace BookingApp.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Poništi ocenu.
+        ///   Looks up a localized string similar to Ne možete da rezervišete za više od {0} ljudi..
         /// </summary>
-        internal static string Cancel_grade {
+        internal static string CannotReserveMoreThan {
             get {
-                return ResourceManager.GetString("Cancel_grade", resourceCulture);
+                return ResourceManager.GetString("CannotReserveMoreThan", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Izaberi drugi predmet.
+        ///   Looks up a localized string similar to Ne možete da ostavite recenziju ako niste bili na turi!.
         /// </summary>
-        internal static string Choose_second_subject {
+        internal static string CannotSubmit {
             get {
-                return ResourceManager.GetString("Choose_second_subject", resourceCulture);
+                return ResourceManager.GetString("CannotSubmit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Grad.
+        /// </summary>
+        internal static string City {
+            get {
+                return ResourceManager.GetString("City", resourceCulture);
             }
         }
         
@@ -250,47 +196,11 @@ namespace BookingApp.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Da li ste sigurni da želite da poništite ocenu iz predmeta {0}?.
+        ///   Looks up a localized string similar to Država.
         /// </summary>
-        internal static string ConfirmCancelGrade {
+        internal static string Country {
             get {
-                return ResourceManager.GetString("ConfirmCancelGrade", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Da li ste sigurni da želite da obrišete predmet {0}?.
-        /// </summary>
-        internal static string ConfirmDeleteDepartment {
-            get {
-                return ResourceManager.GetString("ConfirmDeleteDepartment", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Da li ste sigurni da želite da obrišete profesora {0} {1}?.
-        /// </summary>
-        internal static string ConfirmDeleteProfessor {
-            get {
-                return ResourceManager.GetString("ConfirmDeleteProfessor", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Da li ste sigurni da želite da obrišete studenta {0} {1}?.
-        /// </summary>
-        internal static string ConfirmDeleteStudent {
-            get {
-                return ResourceManager.GetString("ConfirmDeleteStudent", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Da li ste sigurni da želite da obrišete katedru {0}?.
-        /// </summary>
-        internal static string ConfirmDeleteSubject {
-            get {
-                return ResourceManager.GetString("ConfirmDeleteSubject", resourceCulture);
+                return ResourceManager.GetString("Country", resourceCulture);
             }
         }
         
@@ -331,56 +241,11 @@ namespace BookingApp.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Katedra.
+        ///   Looks up a localized string similar to Opis.
         /// </summary>
-        internal static string Department {
+        internal static string Description {
             get {
-                return ResourceManager.GetString("Department", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Šifra katedre.
-        /// </summary>
-        internal static string Department_code {
-            get {
-                return ResourceManager.GetString("Department_code", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Naziv katedre.
-        /// </summary>
-        internal static string Department_name {
-            get {
-                return ResourceManager.GetString("Department_name", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Profesori sa katedre.
-        /// </summary>
-        internal static string Department_professors {
-            get {
-                return ResourceManager.GetString("Department_professors", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Predmeti katedre.
-        /// </summary>
-        internal static string Department_subjects {
-            get {
-                return ResourceManager.GetString("Department_subjects", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Katedre.
-        /// </summary>
-        internal static string Departments {
-            get {
-                return ResourceManager.GetString("Departments", resourceCulture);
+                return ResourceManager.GetString("Description", resourceCulture);
             }
         }
         
@@ -394,47 +259,20 @@ namespace BookingApp.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Izaberite najraniji mogući datum:.
+        /// </summary>
+        internal static string EarliestDate {
+            get {
+                return ResourceManager.GetString("EarliestDate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Izmeni.
         /// </summary>
         internal static string Edit {
             get {
                 return ResourceManager.GetString("Edit", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Izmeni katedru.
-        /// </summary>
-        internal static string Edit_department {
-            get {
-                return ResourceManager.GetString("Edit_department", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Izmeni profesora.
-        /// </summary>
-        internal static string Edit_professor {
-            get {
-                return ResourceManager.GetString("Edit_professor", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Izmeni studenta.
-        /// </summary>
-        internal static string Edit_student {
-            get {
-                return ResourceManager.GetString("Edit_student", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Izmeni predmet.
-        /// </summary>
-        internal static string Edit_subject {
-            get {
-                return ResourceManager.GetString("Edit_subject", resourceCulture);
             }
         }
         
@@ -448,15 +286,6 @@ namespace BookingApp.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Broj upisa.
-        /// </summary>
-        internal static string Enrollment_number {
-            get {
-                return ResourceManager.GetString("Enrollment_number", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Greška.
         /// </summary>
         internal static string Error {
@@ -466,11 +295,11 @@ namespace BookingApp.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to ESPB bodovi.
+        ///   Looks up a localized string similar to Hvala vam za ocene!.
         /// </summary>
-        internal static string ESPB_points {
+        internal static string Feedback {
             get {
-                return ResourceManager.GetString("ESPB_points", resourceCulture);
+                return ResourceManager.GetString("Feedback", resourceCulture);
             }
         }
         
@@ -480,6 +309,33 @@ namespace BookingApp.Properties {
         internal static string File {
             get {
                 return ResourceManager.GetString("File", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Molim vas popunite sva polja..
+        /// </summary>
+        internal static string FillFields {
+            get {
+                return ResourceManager.GetString("FillFields", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ime.
+        /// </summary>
+        internal static string FirstName {
+            get {
+                return ResourceManager.GetString("FirstName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Odabrani datum je popunjen. Prikazujemo vam druge ture u okolini..
+        /// </summary>
+        internal static string FullyBookedTour {
+            get {
+                return ResourceManager.GetString("FullyBookedTour", resourceCulture);
             }
         }
         
@@ -511,11 +367,20 @@ namespace BookingApp.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Šef katedre.
+        ///   Looks up a localized string similar to Znanje vodiča.
         /// </summary>
-        internal static string Head_of_department {
+        internal static string GuideKnowledge {
             get {
-                return ResourceManager.GetString("Head_of_department", resourceCulture);
+                return ResourceManager.GetString("GuideKnowledge", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Jezik vodiča.
+        /// </summary>
+        internal static string GuideLanguage {
+            get {
+                return ResourceManager.GetString("GuideLanguage", resourceCulture);
             }
         }
         
@@ -538,15 +403,6 @@ namespace BookingApp.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Broj indeksa.
-        /// </summary>
-        internal static string Index_number {
-            get {
-                return ResourceManager.GetString("Index_number", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Informacija.
         /// </summary>
         internal static string Information {
@@ -565,11 +421,101 @@ namespace BookingApp.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Nevalidno pokretanje ture izabrano..
+        /// </summary>
+        internal static string InvalidExecution {
+            get {
+                return ResourceManager.GetString("InvalidExecution", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nevalidan unos.
+        /// </summary>
+        internal static string InvalidInput {
+            get {
+                return ResourceManager.GetString("InvalidInput", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ključne tačke.
+        /// </summary>
+        internal static string KeyPoints {
+            get {
+                return ResourceManager.GetString("KeyPoints", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Jezik.
         /// </summary>
         internal static string Language {
             get {
                 return ResourceManager.GetString("Language", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Prezime.
+        /// </summary>
+        internal static string LastName {
+            get {
+                return ResourceManager.GetString("LastName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Izaberite najkasniji mogući datum:.
+        /// </summary>
+        internal static string LatestDate {
+            get {
+                return ResourceManager.GetString("LatestDate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Molim vas dodajte makar jednog turistu..
+        /// </summary>
+        internal static string LeastOneTourist {
+            get {
+                return ResourceManager.GetString("LeastOneTourist", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ostavite recenziju.
+        /// </summary>
+        internal static string LeaveRating {
+            get {
+                return ResourceManager.GetString("LeaveRating", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Lokacija.
+        /// </summary>
+        internal static string Location {
+            get {
+                return ResourceManager.GetString("Location", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ODJAVI SE.
+        /// </summary>
+        internal static string LogOut {
+            get {
+                return ResourceManager.GetString("LogOut", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Broj telefona i broj godina moraju biti brojevi..
+        /// </summary>
+        internal static string MustBeNumeric {
+            get {
+                return ResourceManager.GetString("MustBeNumeric", resourceCulture);
             }
         }
         
@@ -592,11 +538,29 @@ namespace BookingApp.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Sledeća ▶.
+        ///   Looks up a localized string similar to Bez odabira.
         /// </summary>
-        internal static string Next {
+        internal static string NoSelection {
             get {
-                return ResourceManager.GetString("Next", resourceCulture);
+                return ResourceManager.GetString("NoSelection", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nema dovoljno mesta. Ostalo je: {0}.
+        /// </summary>
+        internal static string NotEnoughSpace {
+            get {
+                return ResourceManager.GetString("NotEnoughSpace", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Obaveštenja.
+        /// </summary>
+        internal static string Notifications {
+            get {
+                return ResourceManager.GetString("Notifications", resourceCulture);
             }
         }
         
@@ -610,182 +574,92 @@ namespace BookingApp.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Položeni predmeti.
+        ///   Looks up a localized string similar to Posećene ključne tačke:.
         /// </summary>
-        internal static string Passed_subjects {
+        internal static string PastKeyPoints {
             get {
-                return ResourceManager.GetString("Passed_subjects", resourceCulture);
+                return ResourceManager.GetString("PastKeyPoints", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Šifra.
+        ///   Looks up a localized string similar to Prošle ture.
         /// </summary>
-        internal static string Password {
+        internal static string PastTours {
             get {
-                return ResourceManager.GetString("Password", resourceCulture);
+                return ResourceManager.GetString("PastTours", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Kontakt telefon.
+        ///   Looks up a localized string similar to Broj ljudi.
         /// </summary>
-        internal static string Phone_number {
+        internal static string PeopleCount {
             get {
-                return ResourceManager.GetString("Phone_number", resourceCulture);
+                return ResourceManager.GetString("PeopleCount", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Molimo izaberite datum..
+        ///   Looks up a localized string similar to Telefon.
         /// </summary>
-        internal static string Pick_date_message {
+        internal static string Phone {
             get {
-                return ResourceManager.GetString("Pick_date_message", resourceCulture);
+                return ResourceManager.GetString("Phone", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Molimo izaberite katedru..
+        ///   Looks up a localized string similar to Oceni.
         /// </summary>
-        internal static string Pick_department_message {
+        internal static string Rate {
             get {
-                return ResourceManager.GetString("Pick_department_message", resourceCulture);
+                return ResourceManager.GetString("Rate", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Molimo izaberite ocenu..
+        ///   Looks up a localized string similar to Ukloni.
         /// </summary>
-        internal static string Pick_grade_message {
+        internal static string Remove {
             get {
-                return ResourceManager.GetString("Pick_grade_message", resourceCulture);
+                return ResourceManager.GetString("Remove", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Molimo izaberite profesora..
+        ///   Looks up a localized string similar to Ukloni turistu.
         /// </summary>
-        internal static string Pick_professor_message {
+        internal static string RemoveTourist {
             get {
-                return ResourceManager.GetString("Pick_professor_message", resourceCulture);
+                return ResourceManager.GetString("RemoveTourist", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Molimo izaberite studenta..
+        ///   Looks up a localized string similar to Moje rezervacije.
         /// </summary>
-        internal static string Pick_student_message {
+        internal static string ReservationTitle {
             get {
-                return ResourceManager.GetString("Pick_student_message", resourceCulture);
+                return ResourceManager.GetString("ReservationTitle", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Molimo izaberite predmet..
+        ///   Looks up a localized string similar to Rezerviši.
         /// </summary>
-        internal static string Pick_subject_message {
+        internal static string Reserve {
             get {
-                return ResourceManager.GetString("Pick_subject_message", resourceCulture);
+                return ResourceManager.GetString("Reserve", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to ◀ Prethodna.
+        ///   Looks up a localized string similar to Resetuj.
         /// </summary>
-        internal static string Previous {
+        internal static string Reset {
             get {
-                return ResourceManager.GetString("Previous", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Profesor.
-        /// </summary>
-        internal static string Professor {
-            get {
-                return ResourceManager.GetString("Professor", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Izabrani profesor ne ispunjava uslove za šefa katedre!.
-        /// </summary>
-        internal static string ProfessorNotEligible {
-            get {
-                return ResourceManager.GetString("ProfessorNotEligible", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Profesori.
-        /// </summary>
-        internal static string Professors {
-            get {
-                return ResourceManager.GetString("Professors", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Uspešno ste postavili profesora {0} {1} za šefa katedre!.
-        /// </summary>
-        internal static string ProfessorSetAsHead {
-            get {
-                return ResourceManager.GetString("ProfessorSetAsHead", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Oznaka smera.
-        /// </summary>
-        internal static string Program_code {
-            get {
-                return ResourceManager.GetString("Program_code", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Uslov.
-        /// </summary>
-        internal static string Qualification {
-            get {
-                return ResourceManager.GetString("Qualification", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Studenti sa uslovom.
-        /// </summary>
-        internal static string Qualified_students {
-            get {
-                return ResourceManager.GetString("Qualified_students", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Nepoloženi predmeti.
-        /// </summary>
-        internal static string Remaining_subjects {
-            get {
-                return ResourceManager.GetString("Remaining_subjects", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Ukloni profesora.
-        /// </summary>
-        internal static string Remove_professor {
-            get {
-                return ResourceManager.GetString("Remove_professor", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Ukloni predmet.
-        /// </summary>
-        internal static string Remove_subject {
-            get {
-                return ResourceManager.GetString("Remove_subject", resourceCulture);
+                return ResourceManager.GetString("Reset", resourceCulture);
             }
         }
         
@@ -808,11 +682,47 @@ namespace BookingApp.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Semestar.
+        ///   Looks up a localized string similar to Izaberite zvezdu da date ocenu:.
         /// </summary>
-        internal static string Semester {
+        internal static string SelectAStar {
             get {
-                return ResourceManager.GetString("Semester", resourceCulture);
+                return ResourceManager.GetString("SelectAStar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Izaberite slike:.
+        /// </summary>
+        internal static string SelectImages {
+            get {
+                return ResourceManager.GetString("SelectImages", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Molim vas izaberite turistu za uklanjanje..
+        /// </summary>
+        internal static string SelectRemoveTourist {
+            get {
+                return ResourceManager.GetString("SelectRemoveTourist", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Molim izaberite turu da ocenite..
+        /// </summary>
+        internal static string SelectTourRate {
+            get {
+                return ResourceManager.GetString("SelectTourRate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pošalji zahtev.
+        /// </summary>
+        internal static string SendRequest {
+            get {
+                return ResourceManager.GetString("SendRequest", resourceCulture);
             }
         }
         
@@ -826,11 +736,38 @@ namespace BookingApp.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Podešavanja.
+        /// </summary>
+        internal static string Settings {
+            get {
+                return ResourceManager.GetString("Settings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Prikaži.
         /// </summary>
         internal static string Show {
             get {
                 return ResourceManager.GetString("Show", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Formular za specijalne zahteve.
+        /// </summary>
+        internal static string SpecialRequestForm {
+            get {
+                return ResourceManager.GetString("SpecialRequestForm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Specijalni zahtevi.
+        /// </summary>
+        internal static string SpecialRequests {
+            get {
+                return ResourceManager.GetString("SpecialRequests", resourceCulture);
             }
         }
         
@@ -844,65 +781,20 @@ namespace BookingApp.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Studentska služba - .
-        /// </summary>
-        internal static string Student_service {
-            get {
-                return ResourceManager.GetString("Student_service", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Studentska služba.
-        /// </summary>
-        internal static string Student_service_title {
-            get {
-                return ResourceManager.GetString("Student_service_title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Studenti.
-        /// </summary>
-        internal static string Students {
-            get {
-                return ResourceManager.GetString("Students", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Šifra predmeta.
-        /// </summary>
-        internal static string Subject_code {
-            get {
-                return ResourceManager.GetString("Subject_code", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Naziv predmeta.
-        /// </summary>
-        internal static string Subject_name {
-            get {
-                return ResourceManager.GetString("Subject_name", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Predmeti.
-        /// </summary>
-        internal static string Subjects {
-            get {
-                return ResourceManager.GetString("Subjects", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Uspeh.
         /// </summary>
         internal static string Success {
             get {
                 return ResourceManager.GetString("Success", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tura uspešno rezervisana!.
+        /// </summary>
+        internal static string SuccessReservation {
+            get {
+                return ResourceManager.GetString("SuccessReservation", resourceCulture);
             }
         }
         
@@ -916,11 +808,11 @@ namespace BookingApp.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Polaganje ispita.
+        ///   Looks up a localized string similar to Vreme.
         /// </summary>
-        internal static string Taking_an_exam {
+        internal static string Time {
             get {
-                return ResourceManager.GetString("Taking_an_exam", resourceCulture);
+                return ResourceManager.GetString("Time", resourceCulture);
             }
         }
         
@@ -934,56 +826,146 @@ namespace BookingApp.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Ukupno ESPB.
+        ///   Looks up a localized string similar to Kapacitet ture.
         /// </summary>
-        internal static string Total_ESPB {
+        internal static string TourCapacity {
             get {
-                return ResourceManager.GetString("Total_ESPB", resourceCulture);
+                return ResourceManager.GetString("TourCapacity", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Studenti bez uslova.
+        ///   Looks up a localized string similar to Praćenje informacija o turi.
         /// </summary>
-        internal static string Unqualified_students {
+        internal static string TourInfoTracker {
             get {
-                return ResourceManager.GetString("Unqualified_students", resourceCulture);
+                return ResourceManager.GetString("TourInfoTracker", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Studentska služba v1.0.0.
+        ///   Looks up a localized string similar to Turisti:.
         /// </summary>
-        internal static string Version {
+        internal static string Tourists {
             get {
-                return ResourceManager.GetString("Version", resourceCulture);
+                return ResourceManager.GetString("Tourists", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Godina upisa.
+        ///   Looks up a localized string similar to Dužina ture.
         /// </summary>
-        internal static string Year_of_enrollment {
+        internal static string TourLength {
             get {
-                return ResourceManager.GetString("Year_of_enrollment", resourceCulture);
+                return ResourceManager.GetString("TourLength", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Godina studija.
+        ///   Looks up a localized string similar to Zanimljivost ture.
         /// </summary>
-        internal static string Year_of_study {
+        internal static string TourLike {
             get {
-                return ResourceManager.GetString("Year_of_study", resourceCulture);
+                return ResourceManager.GetString("TourLike", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Godine radnog staža.
+        ///   Looks up a localized string similar to Ime ture.
         /// </summary>
-        internal static string Years_of_work_experience {
+        internal static string TourName {
             get {
-                return ResourceManager.GetString("Years_of_work_experience", resourceCulture);
+                return ResourceManager.GetString("TourName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ocenite turu.
+        /// </summary>
+        internal static string TourRate {
+            get {
+                return ResourceManager.GetString("TourRate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rezervacije tura.
+        /// </summary>
+        internal static string TourReservations {
+            get {
+                return ResourceManager.GetString("TourReservations", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pretražite ture.
+        /// </summary>
+        internal static string TourSearch {
+            get {
+                return ResourceManager.GetString("TourSearch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Predstojeće ključne tačke: .
+        /// </summary>
+        internal static string UpcomingKeyPoints {
+            get {
+                return ResourceManager.GetString("UpcomingKeyPoints", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Predstojeće ture.
+        /// </summary>
+        internal static string UpcomingTours {
+            get {
+                return ResourceManager.GetString("UpcomingTours", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Okačite slike.
+        /// </summary>
+        internal static string UploadImages {
+            get {
+                return ResourceManager.GetString("UploadImages", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Prikaži.
+        /// </summary>
+        internal static string View {
+            get {
+                return ResourceManager.GetString("View", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Izaberite rezervaciju za prikaz..
+        /// </summary>
+        internal static string ViewReservation {
+            get {
+                return ResourceManager.GetString("ViewReservation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Upozorenje.
+        /// </summary>
+        internal static string Warning {
+            get {
+                return ResourceManager.GetString("Warning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dobrodošli, .
+        /// </summary>
+        internal static string WelcomeText {
+            get {
+                return ResourceManager.GetString("WelcomeText", resourceCulture);
             }
         }
     }

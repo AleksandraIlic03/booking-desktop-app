@@ -4,6 +4,7 @@
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:BookingApp.View.TouristView.Tabs._4_Settings"
+      xmlns:ns="clr-namespace:BookingApp.Localization"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
       Title="TouristSettingsPage">
@@ -43,13 +44,13 @@
             <StackPanel>
                 <Label Content="Theme" FontSize="28" FontWeight="Bold" HorizontalAlignment="Center" Padding="20"/>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                    <RadioButton Content="Light" Width="150" Height="60" FontSize="20"
+                    <RadioButton Content="{ns:Loc Light}" Width="150" Height="60" FontSize="20"
                          GroupName="ThemeGroup" IsChecked="True"
                          Style="{StaticResource SettingRadioStyle}"
                          Tag="Light"
                          Checked="Theme_Checked"
                          x:Name="LightRadio"/>
-                    <RadioButton Content="Dark" Width="150" Height="60" FontSize="20"
+                    <RadioButton Content="{ns:Loc Dark}" Width="150" Height="60" FontSize="20"
                          GroupName="ThemeGroup"
                          Style="{StaticResource SettingRadioStyle}"
                          Tag="Dark"
@@ -60,13 +61,13 @@
             <StackPanel>
                 <Label Content="Language" FontSize="28" FontWeight="Bold" HorizontalAlignment="Center" Padding="20"/>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                    <RadioButton Content="English" Width="150" Height="60" FontSize="20"
+                    <RadioButton Content="{ns:Loc English}" Width="150" Height="60" FontSize="20"
                          GroupName="LangGroup" IsChecked="True"
                          Style="{StaticResource SettingRadioStyle}"
                          Tag="en-US"
                          Checked="Language_Checked"
                          x:Name="EnglishRadio"/>
-                    <RadioButton Content="Serbian" Width="150" Height="60" FontSize="20"
+                    <RadioButton Content="{ns:Loc Serbian}" Width="150" Height="60" FontSize="20"
                          GroupName="LangGroup"
                          Style="{StaticResource SettingRadioStyle}"
                          Tag="sr-RS"

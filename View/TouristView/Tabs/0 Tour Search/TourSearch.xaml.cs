@@ -24,7 +24,7 @@ namespace BookingApp.View
         private void TourCard_Click(object sender, RoutedEventArgs e)
         {
             var border = sender as Border;
-            var tour = border.DataContext as TourDTO; // ili kako se zove model
+            var tour = border.DataContext as TourDTO;
             _vm.ViewTourCommand.Execute(tour);
         }
     }

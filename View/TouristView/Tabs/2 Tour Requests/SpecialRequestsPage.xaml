@@ -5,11 +5,11 @@
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
       xmlns:local="clr-namespace:BookingApp.View.TouristView"
       xmlns:converters="clr-namespace:BookingApp.Converters"
+      xmlns:ns="clr-namespace:BookingApp.Localization"
       mc:Ignorable="d"
-      Title="SpecialRequestsPage">
+      >
 
     <Page.Resources>
-        <!-- Declare the converter -->
         <converters:DateTimeToStringConverter x:Key="DateTimeToStringConverter"/>
     </Page.Resources>
 
@@ -19,18 +19,17 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <!-- Content -->
         <TabControl Grid.Row="0" Margin="10">
-            <TabItem Header="Your tour requests">
+            <TabItem Header="{ns:Loc TourRequests}">
                 <DataGrid x:Name="TourRequestsGrid" AutoGenerateColumns="False" CanUserAddRows="False" ItemsSource="{Binding SpecialRequests}" 
                           SelectedItem="{Binding SelectedRequest, Mode=TwoWay}" IsReadOnly="True">
                     <DataGrid.Columns>
-                        <DataGridTextColumn Header="Location" Binding="{Binding Destination}" Width="Auto"/>
-                        <DataGridTextColumn Header="Language" Binding="{Binding Language.DisplayName}" Width="Auto"/>
-                        <DataGridTextColumn Header="Earliest date" Binding="{Binding EarliestDate, StringFormat='dd/MM/yyyy'}" Width="150"/>
-                        <DataGridTextColumn Header="Latest date" Binding="{Binding LatestDate, StringFormat='dd/MM/yyyy'}" Width="150"/>
-                        <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="120"/>
-                        <DataGridTemplateColumn Header="Time of tour">
+                        <DataGridTextColumn Header="{ns:Loc Location}" Binding="{Binding Destination}" Width="Auto"/>
+                        <DataGridTextColumn Header="{ns:Loc Language}" Binding="{Binding Language.DisplayName}" Width="Auto"/>
+                        <DataGridTextColumn Header="{ns:Loc EarliestDate2}" Binding="{Binding EarliestDate, StringFormat='dd/MM/yyyy'}" Width="150"/>
+                        <DataGridTextColumn Header="{ns:Loc LatestDate2}" Binding="{Binding LatestDate, StringFormat='dd/MM/yyyy'}" Width="150"/>
+                        <DataGridTextColumn Header="{ns:Loc Status}" Binding="{Binding Status}" Width="120"/>
+                        <DataGridTemplateColumn Header="{ns:Loc TimeOfTour}">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
                                     <TextBlock Text="{Binding TourDate, Converter={StaticResource DateTimeToStringConverter}}" Width="150"/>
@@ -40,14 +39,14 @@
                     </DataGrid.Columns>
                 </DataGrid>
             </TabItem>
-            <TabItem Header="Your complex tour requests">
+            <TabItem Header="{ns:Loc ComplexTourRequests}">
                 <DataGrid x:Name="ComplexTourRequestsGrid" AutoGenerateColumns="False" CanUserAddRows="False" ItemsSource="{Binding ComplexRequests}">
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="Part" Binding="{Binding Part}"/>
-                        <DataGridTextColumn Header="Language" Binding="{Binding Language}"/>
+                        <DataGridTextColumn Header="{ns:Loc Language}" Binding="{Binding Language}"/>
                         <DataGridTextColumn Header="Date Range" Binding="{Binding DateRange}"/>
-                        <DataGridTextColumn Header="Status" Binding="{Binding Status}"/>
-                        <DataGridTemplateColumn Header="Time of tour">
+                        <DataGridTextColumn Header="{ns:Loc Status}" Binding="{Binding Status}"/>
+                        <DataGridTemplateColumn Header="{ns:Loc TimeOfTour}">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
                                     <TextBlock Text="{Binding TimeOfTour, Converter={StaticResource DateTimeToStringConverter}}"/>
@@ -61,9 +60,9 @@
 
         <!-- Footer -->
         <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
-            <Button x:Name="RequestTourButton" Content="Request tour" Padding="10,5" Click="RequestTour_Click"/>
-            <Button x:Name="RequestComplexTourButton" Content="Request complex tour" Padding="10,5"/>
-            <Button x:Name="ViewStatisticsButton" Content="View statistics" Padding="10,5"/>
+            <Button x:Name="RequestTourButton" Content="{ns:Loc RequestTour}" Padding="10,5" Click="RequestTour_Click"/>
+            <Button x:Name="RequestComplexTourButton" Content="{ns:Loc RequestComplexTour}" Padding="10,5"/>
+            <Button x:Name="ViewStatisticsButton" Content="{ns:Loc ViewStatistics}" Padding="10,5"/>
         </StackPanel>
     </Grid>
 </Page>

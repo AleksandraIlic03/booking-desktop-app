@@ -26,12 +26,12 @@ namespace BookingApp.View
     public partial class TouristHome : Window
     {
         public UserDTO LoggedInUser { get; set; }
+        private App App => (App)Application.Current;
 
-        public string WelcomeText => $"Welcome, {LoggedInUser.Username}!";
+        public string WelcomeText => App.GetCurrentLanguage() == "en-US" ? $"Welcome, {LoggedInUser.Username}!" : $"Dobrodošli, {LoggedInUser.Username}!";
 
         public TouristHome(UserDTO user)
         {
-            Title = "Home screen";
             InitializeComponent();
             DataContext = this;
             LoggedInUser = user;

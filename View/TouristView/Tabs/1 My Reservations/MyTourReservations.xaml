@@ -3,44 +3,45 @@
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:ns="clr-namespace:BookingApp.Localization"
       xmlns:local="clr-namespace:BookingApp.View"
       mc:Ignorable="d"
-      Title="MyTourReservations">
+      Title="{ns:Loc ReservationTitle}">
 
     <Grid Margin="10">
         <TabControl Margin="10,60,10,60">
-            <TabItem Header="Upcoming tours">
+            <TabItem Header="{ns:Loc UpcomingTours}">
                 <Grid>
                     <DataGrid x:Name="UpcomingToursGrid" AutoGenerateColumns="False" Margin="0,0,0,50"
                               ItemsSource="{Binding ReservationsDisplay}"
                               SelectedItem="{Binding SelectedReservationDisplay, Mode=TwoWay }" CanUserAddRows="False">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="150" />
-                            <DataGridTextColumn Header="Location" Binding="{Binding Location}" Width="*"/>
-                            <DataGridTextColumn Header="Length" Binding="{Binding Length}" Width="100"/>
-                            <DataGridTextColumn Header="Date" Binding="{Binding Date}" Width="150" />
-                            <DataGridTextColumn Header="Time" Binding="{Binding Time}" Width="120" />
+                            <DataGridTextColumn Header="{ns:Loc Name}" Binding="{Binding Name}" Width="150" />
+                            <DataGridTextColumn Header="{ns:Loc Location}" Binding="{Binding Location}" Width="*"/>
+                            <DataGridTextColumn Header="{ns:Loc TourLength}" Binding="{Binding Length}" Width="100"/>
+                            <DataGridTextColumn Header="{ns:Loc Date}" Binding="{Binding Date}" Width="150" />
+                            <DataGridTextColumn Header="{ns:Loc Time}" Binding="{Binding Time}" Width="120" />
                         </DataGrid.Columns>
                     </DataGrid>
 
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,10">
-                        <Button Content="View" Width="100" Margin="10,0" Click="View_Click"/>
+                        <Button Content="{ns:Loc View}" Width="100" Margin="10,0" Click="View_Click"/>
                     </StackPanel>
                 </Grid>
             </TabItem>
-            <TabItem Header="Past tours">
+            <TabItem Header="{ns:Loc PastTours}">
                 <Grid>
                     <DataGrid x:Name="PastToursGrid" AutoGenerateColumns="False" Margin="0,0,0,50" ItemsSource="{Binding PastTours}"
                               SelectedItem="{Binding SelectedTourRating, Mode=TwoWay}" CanUserAddRows="False">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="250"/>
-                            <DataGridTextColumn Header="Location" Binding="{Binding Location}" Width="*"/>
-                            <DataGridTextColumn Header="Date" Binding="{Binding StartTime}" Width="150" />
-                            <DataGridTextColumn Header="Rating" Binding="{Binding Rating}" Width="100"/>
+                            <DataGridTextColumn Header="{ns:Loc Name}" Binding="{Binding Name}" Width="250"/>
+                            <DataGridTextColumn Header="{ns:Loc Location}" Binding="{Binding Location}" Width="*"/>
+                            <DataGridTextColumn Header="{ns:Loc Date}" Binding="{Binding StartTime}" Width="150" />
+                            <DataGridTextColumn Header="{ns:Loc Rating}" Binding="{Binding Rating}" Width="100"/>
                         </DataGrid.Columns>
                     </DataGrid>
 
-                    <Button Content="Rate" Width="100" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,10" Click="Rating_Click"/>
+                    <Button Content="{ns:Loc Rate}" Width="100" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,10" Click="Rating_Click"/>
                 </Grid>
             </TabItem>
         </TabControl>
