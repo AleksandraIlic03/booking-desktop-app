@@ -45,21 +45,33 @@
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                     <RadioButton Content="Light" Width="150" Height="60" FontSize="20"
                          GroupName="ThemeGroup" IsChecked="True"
-                         Style="{StaticResource SettingRadioStyle}"/>
+                         Style="{StaticResource SettingRadioStyle}"
+                         Tag="Light"
+                         Checked="Theme_Checked"
+                         x:Name="LightRadio"/>
                     <RadioButton Content="Dark" Width="150" Height="60" FontSize="20"
                          GroupName="ThemeGroup"
-                         Style="{StaticResource SettingRadioStyle}"/>
+                         Style="{StaticResource SettingRadioStyle}"
+                         Tag="Dark"
+                         Checked="Theme_Checked"
+                         x:Name="DarkRadio"/>
                 </StackPanel>
             </StackPanel>
             <StackPanel>
                 <Label Content="Language" FontSize="28" FontWeight="Bold" HorizontalAlignment="Center" Padding="20"/>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                    <RadioButton Content="Serbian" Width="150" Height="60" FontSize="20"
-                             GroupName="LangGroup" IsChecked="True"
-                             Style="{StaticResource SettingRadioStyle}"/>
                     <RadioButton Content="English" Width="150" Height="60" FontSize="20"
-                             GroupName="LangGroup"
-                             Style="{StaticResource SettingRadioStyle}"/>
+                         GroupName="LangGroup" IsChecked="True"
+                         Style="{StaticResource SettingRadioStyle}"
+                         Tag="en-US"
+                         Checked="Language_Checked"
+                         x:Name="EnglishRadio"/>
+                    <RadioButton Content="Serbian" Width="150" Height="60" FontSize="20"
+                         GroupName="LangGroup"
+                         Style="{StaticResource SettingRadioStyle}"
+                         Tag="sr-RS"
+                         Checked="Language_Checked"
+                         x:Name="SerbianRadio"/>
                 </StackPanel>
             </StackPanel>
         </StackPanel>

@@ -5,91 +5,128 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:BookingApp.View"
         mc:Ignorable="d"
-        Title="TourRatingForm" Height="450" Width="400"
+        Title="TourRatingForm" Height="650" Width="420"
         WindowStartupLocation="CenterOwner">
     <Window.Resources>
-        <!-- Star Image Converter -->
         <BooleanToVisibilityConverter x:Key="BoolToVisibility"/>
     </Window.Resources>
 
     <ScrollViewer VerticalScrollBarVisibility="Auto">
         <StackPanel Margin="10">
             <TextBlock Text="Rate the tour" 
-                       FontSize="22" 
-                       FontWeight="Bold"
-                       HorizontalAlignment="Center"
-                       Margin="0,0,0,20"/>
+               FontSize="22" 
+               FontWeight="Bold"
+               HorizontalAlignment="Center"
+               Margin="0,0,0,20"/>
 
-            <!-- Guide Knowledge -->
+            <TextBlock Text="Select a star according to your rating:"
+               FontSize="16"
+               Foreground="Gray"
+               HorizontalAlignment="Left"
+               Margin="0,0,0,15"/>
+
             <Grid Margin="0,5">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="150"/>
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
-                <TextBlock Text="Guide knowledge" Width="150" VerticalAlignment="Center" Grid.Column="0"/>
+                <TextBlock Text="Guide knowledge" Width="150" VerticalAlignment="Center" Grid.Column="0" FontSize="18"/>
                 <StackPanel x:Name="GuideKnowledgePanel" Orientation="Horizontal" Margin="0,5" Grid.Column="1">
-                    <Image Width="25" Height="25" MouseLeftButtonDown="Star_Click"/>
-                    <Image Width="25" Height="25" MouseLeftButtonDown="Star_Click"/>
-                    <Image Width="25" Height="25" MouseLeftButtonDown="Star_Click"/>
-                    <Image Width="25" Height="25" MouseLeftButtonDown="Star_Click"/>
-                    <Image Width="25" Height="25" MouseLeftButtonDown="Star_Click"/>
-                </StackPanel>
-            </Grid> 
-
-            <!-- Guide Language -->
-            <Grid Margin="0,5">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="150"/>
-                    <ColumnDefinition Width="*"/>
-                </Grid.ColumnDefinitions>
-
-                <TextBlock Text="Guide language" Width="150" VerticalAlignment="Center" Grid.Column="0"/>
-                <StackPanel x:Name="GuideLanguagePanel" Orientation="Horizontal" Margin="0,5" Grid.Column="1">
-                    <Image Width="25" Height="25" MouseLeftButtonDown="Star_Click"/>
-                    <Image Width="25" Height="25" MouseLeftButtonDown="Star_Click"/>
-                    <Image Width="25" Height="25" MouseLeftButtonDown="Star_Click"/>
-                    <Image Width="25" Height="25" MouseLeftButtonDown="Star_Click"/>
-                    <Image Width="25" Height="25" MouseLeftButtonDown="Star_Click"/>
+                    <Image Width="35" Height="35" MouseLeftButtonDown="Star_Click"/>
+                    <Image Width="35" Height="35" MouseLeftButtonDown="Star_Click"/>
+                    <Image Width="35" Height="35" MouseLeftButtonDown="Star_Click"/>
+                    <Image Width="35" Height="35" MouseLeftButtonDown="Star_Click"/>
+                    <Image Width="35" Height="35" MouseLeftButtonDown="Star_Click"/>
                 </StackPanel>
             </Grid>
 
-            <!-- Tour Likeability -->
             <Grid Margin="0,5">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="150"/>
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
 
-                <!-- Text on the left -->
+                <TextBlock Text="Guide language" Width="150" VerticalAlignment="Center" Grid.Column="0" FontSize="18"/>
+                <StackPanel x:Name="GuideLanguagePanel" Orientation="Horizontal" Margin="0,5" Grid.Column="1">
+                    <Image Width="35" Height="35" MouseLeftButtonDown="Star_Click"/>
+                    <Image Width="35" Height="35" MouseLeftButtonDown="Star_Click"/>
+                    <Image Width="35" Height="35" MouseLeftButtonDown="Star_Click"/>
+                    <Image Width="35" Height="35" MouseLeftButtonDown="Star_Click"/>
+                    <Image Width="35" Height="35" MouseLeftButtonDown="Star_Click"/>
+                </StackPanel>
+            </Grid>
+
+            <Grid Margin="0,5">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="150"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
                 <TextBlock Text="Tour likeability" 
                     VerticalAlignment="Center"
-                    Grid.Column="0"/>
+                    Grid.Column="0"
+                    FontSize="18"/>
 
-                <!-- Stars on the right -->
                 <StackPanel x:Name="TourLikeabilityPanel" 
                     Orientation="Horizontal" 
                     Grid.Column="1"
                     HorizontalAlignment="Left">
-                    <Image Width="25" Height="25" MouseLeftButtonDown="Star_Click"/>
-                    <Image Width="25" Height="25" MouseLeftButtonDown="Star_Click"/>
-                    <Image Width="25" Height="25" MouseLeftButtonDown="Star_Click"/>
-                    <Image Width="25" Height="25" MouseLeftButtonDown="Star_Click"/>
-                    <Image Width="25" Height="25" MouseLeftButtonDown="Star_Click"/>
+                    <Image Width="35" Height="35" MouseLeftButtonDown="Star_Click"/>
+                    <Image Width="35" Height="35" MouseLeftButtonDown="Star_Click"/>
+                    <Image Width="35" Height="35" MouseLeftButtonDown="Star_Click"/>
+                    <Image Width="35" Height="35" MouseLeftButtonDown="Star_Click"/>
+                    <Image Width="35" Height="35" MouseLeftButtonDown="Star_Click"/>
                 </StackPanel>
             </Grid>
 
-            <!-- Comments -->
             <TextBlock Text="Leave any additional comments:" Margin="0,15,0,5"/>
             <TextBox Name="CommentsBox" AcceptsReturn="True" Height="72" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"/>
 
-            <!-- Upload picture -->
-            <StackPanel Orientation="Horizontal" Margin="0,15,0,0" VerticalAlignment="Center">
-                <TextBox Name="PicturePathBox" Width="260" IsReadOnly="True" Height="41" AcceptsReturn="True" HorizontalScrollBarVisibility="Auto"/>
-                <Button Content="Browse..." Width="80" Height="20" Margin="5,0,0,0" Click="Browse_Click"/>
-            </StackPanel>
+            <GroupBox Header="Upload images" Margin="0,15,0,0">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,10">
+                        <Label Content="Select images:" VerticalAlignment="Center"/>
+                        <Button Content="Browse..."
+                            Width="100" Height="30" Margin="10,0,0,0"
+                            Background="#4CAF50" Foreground="White"
+                            FontWeight="Bold" BorderThickness="0"
+                            Cursor="Hand"
+                            Click="Browse_Click"/>
+                    </StackPanel>
 
-            <!-- Submit -->
-            <Button Content="Leave a rating" Height="40" Margin="0,20,0,0" Click="Submit_Click"/>
+                    <ScrollViewer Height="100" VerticalScrollBarVisibility="Auto">
+                        <ItemsControl Name="PicturesPanel">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel Orientation="Horizontal"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Margin="5">
+                                        <Image Source="{Binding}" 
+                                           Width="100" Height="100"
+                                           Stretch="UniformToFill"
+                                           Margin="0,0,0,5"
+                                           Cursor="Hand"/>
+                                        <Button Content="Remove"
+                                            Width="100" Height="25"
+                                            Background="#E53935"
+                                            Foreground="White"
+                                            FontWeight="Bold"
+                                            BorderThickness="0"
+                                            Cursor="Hand"
+                                            Click="Remove_Click"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </StackPanel>
+            </GroupBox>
+
+            <Button Content="Leave a rating" Height="40" Margin="0,20,0,0" Click="Submit_Click" Width="200" Background="DarkOliveGreen" Foreground="White"
+                            FontWeight="Bold" BorderThickness="0"/>
         </StackPanel>
     </ScrollViewer>
 </Window>

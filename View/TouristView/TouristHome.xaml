@@ -1,7 +1,8 @@
 ﻿<Window x:Class="BookingApp.View.TouristHome"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Tourist Home"
+        xmlns:ns="clr-namespace:BookingApp.Localization"
+        Title="{ns:Loc AppName}"
         Width="1200"
         Height="750"
         MinWidth="960"
@@ -36,7 +37,7 @@
             </Grid.ColumnDefinitions>
 
             <Label Grid.Column="0" Margin="10,0,0,0" VerticalAlignment="Center"
-                   Content="Tourist Portal" FontFamily="CandaraBold" FontSize="16"/>
+                   Content="{ns:Loc AppName}" FontFamily="CandaraBold" FontSize="16"/>
 
             <Button Grid.Column="2" Click="ButtonMinimize" Style="{StaticResource SideMenuButton}" Template="{StaticResource BlankButton}">
                 <Image Width="12" Source="/Resources/Images/minimize.png"/>
@@ -79,16 +80,16 @@
                     <Rectangle Name="B2" Grid.Row="2" Fill="{x:Null}"/>
                     <Rectangle Name="B3" Grid.Row="3" Fill="{x:Null}"/>
 
-                    <Button Grid.Row="0" Click="SearchTours_Click" Content="Search Tours"
+                    <Button Grid.Row="0" Click="SearchTours_Click" Content="{ns:Loc TourSearch}"
                             Style="{StaticResource SideMenuButton}" Tag="0" Template="{StaticResource BlankButton}" />
 
-                    <Button Grid.Row="1" Click="TourReservations_Click" Content="My Reservations"
+                    <Button Grid.Row="1" Click="TourReservations_Click" Content="{ns:Loc TourReservations}"
                             Style="{StaticResource SideMenuButton}" Tag="1" Template="{StaticResource BlankButton}" />
 
-                    <Button Grid.Row="2" Click="SpecialRequests_Click" Content="Special Requests"
+                    <Button Grid.Row="2" Click="SpecialRequests_Click" Content="{ns:Loc SpecialRequests}"
                             Style="{StaticResource SideMenuButton}" Tag="2" Template="{StaticResource BlankButton}" />
 
-                    <Button Grid.Row="3" Click="Notifications_Click" Content="Notifications"
+                    <Button Grid.Row="3" Click="Notifications_Click" Content="{ns:Loc Notifications}"
                             Style="{StaticResource SideMenuButton}" Tag="3" Template="{StaticResource BlankButton}" />
 
                     <Button Grid.Row="4" Click="Settings_Click" Content="Settings"
@@ -124,8 +125,9 @@
                Margin="0,20,0,20"/>
 
                 <Frame Grid.Row="1"
-           x:Name="SelectedTab"
-           NavigationUIVisibility="Hidden"/>
+                   x:Name="SelectedTab"
+                   NavigationUIVisibility="Hidden"
+                   Background="{DynamicResource WindowBackgroundBrush}"/>
 
                 <!-- Separator -->
                 <Border Grid.Row="2" Background="Gray" Height="1" />
