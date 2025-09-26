@@ -447,4 +447,13 @@
   <data name="Dark" xml:space="preserve">
     <value>Tamni</value>
   </data>
+  <data name="Theme" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="SendRequest" xml:space="preserve">
+    <value>Pošaljite zahtev</value>
+  </data>
+  <data name="Rating" xml:space="preserve">
+    <value>Ocena</value>
+  </data>
 </root>

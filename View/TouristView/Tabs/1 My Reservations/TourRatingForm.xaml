@@ -126,7 +126,7 @@
                 </StackPanel>
             </GroupBox>
 
-            <Button Content="{ns:Loc LeaveRating}" Height="40" Margin="0,20,0,0" Click="Submit_Click" Width="200" Background="DarkOliveGreen" Foreground="White"
+            <Button Content="{ns:Loc LeaveRating}" Height="40" Margin="0,20,0,0" Click="Submit_Click" Width="200"
                             FontWeight="Bold" BorderThickness="0"/>
         </StackPanel>
     </ScrollViewer>

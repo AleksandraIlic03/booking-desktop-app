@@ -58,10 +58,9 @@
             </TabItem>
         </TabControl>
 
-        <!-- Footer -->
         <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
             <Button x:Name="RequestTourButton" Content="{ns:Loc RequestTour}" Padding="10,5" Click="RequestTour_Click"/>
-            <Button x:Name="RequestComplexTourButton" Content="{ns:Loc RequestComplexTour}" Padding="10,5"/>
+            <Button x:Name="RequestComplexTourButton" Content="{ns:Loc RequestComplexTour}" Padding="10,5" Click="ComplexTour_Click"/>
             <Button x:Name="ViewStatisticsButton" Content="{ns:Loc ViewStatistics}" Padding="10,5"/>
         </StackPanel>
     </Grid>

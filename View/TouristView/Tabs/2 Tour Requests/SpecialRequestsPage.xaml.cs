@@ -16,6 +16,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using BookingApp.DTO.TouristDTO;
+using BookingApp.View.TouristView.Tabs._2_Tour_Requests;
 
 namespace BookingApp.View.TouristView
 {
@@ -26,6 +27,7 @@ namespace BookingApp.View.TouristView
     {
         public UserDTO LoggedInUser { get; set; }
         public ObservableCollection<SpecialTourRequestDTO> SpecialRequests { get; set; }
+        public ObservableCollection<SpecialTourRequestDTO> ComplexRequests { get; set; }
         private SpecialTourRequestRepository _repository = new SpecialTourRequestRepository();
         public SpecialTourRequestDTO SelectedRequest { get; set; }
 
@@ -59,6 +61,13 @@ namespace BookingApp.View.TouristView
                 }
                 SpecialRequests.Add(new SpecialTourRequestDTO(request));
             }
+        }
+
+        private void ComplexTour_Click(object sender, RoutedEventArgs e)
+        {
+            ComplexTourRequestWindow window = new ComplexTourRequestWindow();
+            window.Owner = Window.GetWindow(this);
+            window.ShowDialog();
         }
     }
 }

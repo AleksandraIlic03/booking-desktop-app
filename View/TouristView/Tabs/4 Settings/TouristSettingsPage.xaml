@@ -42,7 +42,7 @@
     <Grid Margin="40">
         <StackPanel HorizontalAlignment="Center" VerticalAlignment="Top" Width="400">
             <StackPanel>
-                <Label Content="Theme" FontSize="28" FontWeight="Bold" HorizontalAlignment="Center" Padding="20"/>
+                <Label Content="{ns:Loc Theme}" FontSize="28" FontWeight="Bold" HorizontalAlignment="Center" Padding="20"/>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                     <RadioButton Content="{ns:Loc Light}" Width="150" Height="60" FontSize="20"
                          GroupName="ThemeGroup" IsChecked="True"
@@ -59,7 +59,7 @@
                 </StackPanel>
             </StackPanel>
             <StackPanel>
-                <Label Content="Language" FontSize="28" FontWeight="Bold" HorizontalAlignment="Center" Padding="20"/>
+                <Label Content="{ns:Loc Language}" FontSize="28" FontWeight="Bold" HorizontalAlignment="Center" Padding="20"/>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                     <RadioButton Content="{ns:Loc English}" Width="150" Height="60" FontSize="20"
                          GroupName="LangGroup" IsChecked="True"
