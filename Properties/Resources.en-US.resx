@@ -456,4 +456,7 @@
   <data name="Rating" xml:space="preserve">
     <value>Rating</value>
   </data>
+  <data name="TrackStatus" xml:space="preserve">
+    <value>Track status</value>
+  </data>
 </root>

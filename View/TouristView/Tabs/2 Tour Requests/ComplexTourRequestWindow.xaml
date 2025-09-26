@@ -31,6 +31,7 @@
                                 <RowDefinition Height="Auto" />
                                 <RowDefinition Height="Auto" />
                                 <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
                             </Grid.RowDefinitions>
 
                             <TextBlock Grid.Row="0" FontWeight="Bold" Text="{Binding Header}" Margin="0,0,0,10"/>
@@ -44,20 +45,32 @@
                             <TextBlock Grid.Row="2" Text="{Binding DescriptionInfo}" TextWrapping="Wrap" Margin="0,0,0,10" MaxWidth="1000"/>
 
                             <TextBlock Grid.Row="3" Text="{Binding DatesInfo}" Margin="0,0,0,10"/>
+
+                            <Button Grid.Row="4" 
+                                FontSize="15"
+                                Content="Remove"
+                                Background="Red"
+                                Foreground="White"
+                                FontWeight="Bold"
+                                HorizontalAlignment="Right"
+                                Padding="6,2"
+                                Margin="0,5,0,0"
+                                Click="RemovePart_Click"/>
                         </Grid>
                     </Border>
                 </DataTemplate>
+
             </ListBox.ItemTemplate>
         </ListBox>
 
         <!-- Dugmad u donjoj vrsti -->
         <StackPanel Grid.Row="2" Orientation="Horizontal"
                     HorizontalAlignment="Center" Margin="10">
-            <Button Content="Add part" Width="120" Margin="6"
+            <Button Content="Add part" Width="200" Margin="6" FontSize="16" Height="40" FontWeight="Bold"
                     Click="AddPart_Click"/>
-            <Button Content="Send request" Width="140" Margin="6"
+            <Button Content="Send request" Width="200" Margin="6" FontSize="16" FontWeight="Bold"
                     Click="SendRequest_Click"/>
-            <Button Content="Cancel" Width="120" Margin="6"
+            <Button Content="Cancel" Width="200" Margin="6" FontSize="16" FontWeight="Bold"
                     Click="Cancel_Click"/>
         </StackPanel>
     </Grid>

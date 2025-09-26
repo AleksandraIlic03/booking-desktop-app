@@ -8,11 +8,10 @@ using System.Windows.Controls;
 
 namespace BookingApp.View.TouristView.Tabs._2_Tour_Requests
 {
-    /// <summary>
-    /// Interaction logic for ComplexTourRequestWindow.xaml
-    /// </summary>
     public partial class ComplexTourRequestWindow : Window, INotifyPropertyChanged
     {
+        private SpecialRequestsPage _parentPage;
+
         public event PropertyChangedEventHandler PropertyChanged;
         protected void OnPropertyChanged(string propertyName = null)
         {
@@ -28,21 +27,21 @@ namespace BookingApp.View.TouristView.Tabs._2_Tour_Requests
 
         private List<TourPartData> _partDataList = new List<TourPartData>();
 
-        public ComplexTourRequestWindow()
+        public ComplexTourRequestWindow(SpecialRequestsPage parentPage)
         {
             InitializeComponent();
-            this.DataContext = this;
+            DataContext = this;
+            _parentPage = parentPage;
         }
 
         private void AddPart_Click(object sender, RoutedEventArgs e)
         {
-            var partWindow = new TourPartWindow(); // Za novi part, prosledi null
+            var partWindow = new TourPartWindow();
             if (partWindow.ShowDialog() == true)
             {
                 var data = partWindow.PartData;
                 _partDataList.Add(data);
 
-                // Dodaj display model
                 int index = _partDataList.Count;
                 Parts.Add(new PartDisplayViewModel
                 {
@@ -65,9 +64,28 @@ namespace BookingApp.View.TouristView.Tabs._2_Tour_Requests
                 return;
             }
 
-            // Ovde implementiraj slanje zahteva sa _partDataList
-            MessageBox.Show($"Request with {_partDataList.Count} parts sent!");
-            this.Close(); // ili clear, po potrebi
+            _parentPage?.AddComplexTourRequest(_partDataList.Count);
+
+            this.Close();
+        }
+
+        private void RemovePart_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is Button btn && btn.DataContext is PartDisplayViewModel partVm)
+            {
+                int index = Parts.IndexOf(partVm);
+                if (index >= 0 && index < _partDataList.Count)
+                {
+                    Parts.RemoveAt(index);
+                    _partDataList.RemoveAt(index);
+                }
+
+                // Ponovo osveži Header redne brojeve
+                for (int i = 0; i < Parts.Count; i++)
+                {
+                    Parts[i].Header = $"Part {i + 1}";
+                }
+            }
         }
 
         private void Cancel_Click(object sender, RoutedEventArgs e)
@@ -76,7 +94,6 @@ namespace BookingApp.View.TouristView.Tabs._2_Tour_Requests
         }
     }
 
-    // ViewModel za prikaz u ListBox-u
     public class PartDisplayViewModel
     {
         public string Header { get; set; }
