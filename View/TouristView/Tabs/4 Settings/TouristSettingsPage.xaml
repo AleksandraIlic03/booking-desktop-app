@@ -61,18 +61,19 @@
             <StackPanel>
                 <Label Content="{ns:Loc Language}" FontSize="28" FontWeight="Bold" HorizontalAlignment="Center" Padding="20"/>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                    <RadioButton Content="{ns:Loc English}" Width="150" Height="60" FontSize="20"
-                         GroupName="LangGroup" IsChecked="True"
-                         Style="{StaticResource SettingRadioStyle}"
-                         Tag="en-US"
-                         Checked="Language_Checked"
-                         x:Name="EnglishRadio"/>
+                    
                     <RadioButton Content="{ns:Loc Serbian}" Width="150" Height="60" FontSize="20"
                          GroupName="LangGroup"
                          Style="{StaticResource SettingRadioStyle}"
                          Tag="sr-RS"
-                         Checked="Language_Checked"
+                         Checked="Language_Checked" IsChecked="True"
                          x:Name="SerbianRadio"/>
+                    <RadioButton Content="{ns:Loc English}" Width="150" Height="60" FontSize="20"
+                         GroupName="LangGroup" 
+                         Style="{StaticResource SettingRadioStyle}"
+                         Tag="en-US"
+                         Checked="Language_Checked"
+                         x:Name="EnglishRadio"/>
                 </StackPanel>
             </StackPanel>
         </StackPanel>
