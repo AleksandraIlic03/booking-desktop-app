@@ -118,7 +118,6 @@ namespace BookingApp.ViewModels
                 }
             };
 
-            // Top 3 lokacije (mock)
             TopLocations = new ObservableCollection<TopLocation>
             {
                 new TopLocation { Name = "Beograd", OccupancyPercent = 92, ReservationsCount = 240 },
@@ -127,16 +126,13 @@ namespace BookingApp.ViewModels
             };
         }
         public IEnumerable<LocationSuggestion> Top3OpenSuggestions => SuggestionsVM.Top3OpenSuggestions;
-        // Sada osvežava postojeće ChartValues umesto da pravi nove
         public void RefreshMockData()
         {
-            // promeni vrednosti
             ActiveAccommodations = 14;
             MonthlyOccupancy = 78;
             RequestsForReschedule = 2;
 
 
-            // ažuriraj postojeće ChartValues (ne kreiraš nove objekte)
             ((ChartValues<double>)ActiveAccommodationsSeries[0].Values)[0] = ActiveAccommodations;
             ((ChartValues<double>)ActiveAccommodationsSeries[1].Values)[0] = 30 - ActiveAccommodations;
 
@@ -146,7 +142,6 @@ namespace BookingApp.ViewModels
             ((ChartValues<double>)RequestsSeries[0].Values)[0] = RequestsForReschedule;
             ((ChartValues<double>)RequestsSeries[1].Values)[0] = 10 - RequestsForReschedule;
 
-            // obavesti UI
             OnPropertyChanged(nameof(ActiveAccommodations));
             OnPropertyChanged(nameof(MonthlyOccupancy));
             OnPropertyChanged(nameof(RequestsForReschedule));

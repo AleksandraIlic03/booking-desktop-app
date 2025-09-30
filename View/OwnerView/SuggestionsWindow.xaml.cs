@@ -29,7 +29,7 @@ namespace BookingApp.View
 
         private readonly System.Collections.Generic.Dictionary<string, Action> _navigationMap;
         private readonly AccommodationUIService _service;
-
+        private readonly SidebarService _sidebarService;
         public SuggestionsWindow(User user, MobileHostWindow hostWindow)
         {
             InitializeComponent();
@@ -40,7 +40,7 @@ namespace BookingApp.View
 
             _reportsViewModel = new ReportsViewModel(_user);
             this.DataContext = new SuggestionsWindowViewModel();
-
+            _sidebarService = new SidebarService(SidebarMenu);
             _service = new AccommodationUIService(_user, _hostWindow, SidebarMenu);
 
             _navigationMap = new System.Collections.Generic.Dictionary<string, Action>
@@ -53,6 +53,7 @@ namespace BookingApp.View
                 { "AccommodationView",()=>_service.Navigation.NavigateToAccommodationView()},
                 { "Logout",()=>{ new SignInForm().Show(); Window.GetWindow(this)?.Close(); } },
                 { "Exit",()=>Window.GetWindow(this)?.Close()},
+                 {"Menu", ()=>_sidebarService.Show()},
                 { "Home",()=>_hostWindow.MainContent.Content=new OwnerView(_user,_hostWindow)},
                 {"Forum",()=>_service.Navigation.NavigateToForumView() },
                 { "Suggestions",()=>{} },

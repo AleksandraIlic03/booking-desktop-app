@@ -5,6 +5,7 @@ using System.Data;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Controls;
 using QuestPDF.Infrastructure;
 
 namespace BookingApp
@@ -15,13 +16,25 @@ namespace BookingApp
     public partial class App : Application
     {
 
+        public static bool AreTooltipsEnabled { get; set; } = true;
+
+        public static void UpdateTooltipsState()
+        {
+            ToolTipService.IsEnabledProperty.OverrideMetadata(
+                typeof(FrameworkElement),
+                new FrameworkPropertyMetadata(AreTooltipsEnabled));
+        }
+
         protected override void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
-
-            // Postavljanje besplatne QuestPDF licencije
             QuestPDF.Settings.License = LicenseType.Community;
+            UpdateTooltipsState();
         }
+
+      
+
+
 
     }
 }

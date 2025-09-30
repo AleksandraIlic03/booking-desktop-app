@@ -181,7 +181,7 @@
 
     </UserControl.Resources>
 
-    <Grid Background="White">
+    <Grid Background="#FDF7F5">
         <!-- Header -->
         <Border Height="60" VerticalAlignment="Top">
             <Border.Background>
@@ -419,6 +419,7 @@
                                             Background="#659BB9"
                                             Foreground="White"
                                             Padding="10,6"
+                                             Click="ReportButton_Click"
                                             FontSize="12"
                                             FontWeight="Medium"
                                             BorderThickness="0">
@@ -813,10 +814,10 @@
         <!-- Bottom Navigation -->
         <Border Background="#659BB9" Height="60" VerticalAlignment="Bottom" Effect="{StaticResource DropShadowEffect}">
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
-                <Button x:Name="MenuButton" Content="☰ Meni" Click="MenuButton_Click" Style="{StaticResource ActionButtonStyle}"  Margin="10"/>
-                <Button x:Name="HomeButton" Content="🏠 Početna" Click="NavigateButton_Click" Style="{StaticResource ActionButtonStyle}"  Tag="Home" Margin="10"/>
-                <Button x:Name="AccommodationButton" Content="🏨 Smestaj" Click="NavigateButton_Click" Style="{StaticResource ActionButtonStyle}"  Tag="AccommodationView"  Margin="10"/>
-                <Button Content="🖊️ Forumi"  Tag="Forum" Click="NavigateButton_Click" Style="{StaticResource ActionButtonStyle}" Margin="10"/>
+                <Button x:Name="MenuButton" FontSize="18" Content="☰ Meni" Tag="Menu" Click="NavigateButton_Click" Style="{StaticResource ActionButtonStyle}" Margin="10"/>
+                <Button x:Name="HomeButton" FontSize="18" Content="🏠 Početna" Tag="Home" Click="NavigateButton_Click" Style="{StaticResource ActionButtonStyle}" Margin="10"/>
+                <Button x:Name="AccommodationButton" FontSize="18" Content="🏨 Smestaj" Tag="Accommodation" Click="NavigateButton_Click" Style="{StaticResource ActionButtonStyle}" Margin="10"/>
+                <Button Content="🖊️ Forumi" FontSize="18" Tag="Forum" Click="NavigateButton_Click" Style="{StaticResource ActionButtonStyle}" Margin="10"/>
             </StackPanel>
         </Border>
     </Grid>
