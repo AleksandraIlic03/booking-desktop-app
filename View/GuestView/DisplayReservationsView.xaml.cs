@@ -1,23 +1,9 @@
 ﻿using BookingApp.DTO.GuestDTO;
 using BookingApp.Model;
-using BookingApp.Model.GuestModel;
-using BookingApp.Model.OwnerModel;
-using BookingApp.Repository.GuestRepository;
-using BookingApp.Repository.OwnerRepository;
-using BookingApp.Service.GuestService;
 using BookingApp.Service.GuestService.Helper;
-using BookingApp.ViewModels;
 using BookingApp.ViewModels.GuestViewModel;
-using Microsoft.Win32;
-using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Input;
-using System.Windows.Media.Imaging;
-
 
 namespace BookingApp.View
 {
@@ -42,21 +28,16 @@ namespace BookingApp.View
             DataContext = _viewModel;
 
         }
-        private void GoBack_Click(object sender, RoutedEventArgs e)
+        private void OpenForum_Click(object sender, RoutedEventArgs e)
         {
-            if (_hostWindow != null)
-            {
-                _hostWindow.GoBack();
-            }
+            NavigationHelper.Navigate(this, host => new DisplayForumsView(_user, host));
         }
 
-        private void GoForward_Click(object sender, RoutedEventArgs e)
+        private void OpenMyForum_Click(object sender, RoutedEventArgs e)
         {
-            if (_hostWindow != null)
-            {
-                _hostWindow.GoForward();
-            }
+            NavigationHelper.Navigate(this, host => new DisplayMyForumView(_user, host));
         }
+
         private void LeaveReview_Click(object sender, RoutedEventArgs e)
         {
             var button = sender as Button;
@@ -84,29 +65,19 @@ namespace BookingApp.View
         {
             _viewModel.ShowPast();
         }
-        private void Refresh_Click(object sender, RoutedEventArgs e)
-        {
-            _viewModel.ShowAll();
-        }
         private void Close_Click(object sender, RoutedEventArgs e) => Window.GetWindow(this)?.Close();
 
         private void ChangeDates_Click(object sender, RoutedEventArgs e)
         {
-            var button = sender as Button;
-            if (button == null) return;
-
-            var reservation = button.DataContext as AccommodationReservationDTO;
-            if (reservation == null) return;
-
-            var hostWindow = Window.GetWindow(this) as WebHostWindow;
-            if (hostWindow != null)
+            if (sender is Button button
+                && button.DataContext is AccommodationReservationDTO reservation
+                && Window.GetWindow(this) is WebHostWindow hostWindow)
             {
-                // prosleđuje se Id rezervacije
                 var changeDatesView = new ChangeDatesView(_user, hostWindow, reservation.Id);
                 hostWindow.NavigateTo(changeDatesView);
             }
-
         }
+
         private void Home_Click(object sender, RoutedEventArgs e)
         {
             NavigationHelper.Navigate(this, host => new GuestView(_user, host));
@@ -141,7 +112,5 @@ namespace BookingApp.View
                 hostWindow.NavigateTo(displayRequestsView);
             }
         }
-
-
     }
 }

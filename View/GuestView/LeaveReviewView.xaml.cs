@@ -24,32 +24,61 @@ namespace BookingApp.View
             DataContext = _viewModel;
 
         }
-        private void GoBack_Click(object sender, RoutedEventArgs e)
+        private void ScrollViewer_PreviewDragOver(object sender, DragEventArgs e)
         {
-            if (_hostWindow != null)
+            if (e.Data.GetDataPresent(DataFormats.FileDrop))
             {
-                _hostWindow.GoBack();
+                string[] files = (string[])e.Data.GetData(DataFormats.FileDrop);
+                if (files != null && files.Length > 0 && IsImageFile(files[0]))
+                {
+                    e.Effects = DragDropEffects.Copy;
+                    e.Handled = true;
+                    return;
+                }
+            }
+            e.Effects = DragDropEffects.None;
+            e.Handled = true;
+        }
+        private void ScrollViewer_Drop(object sender, DragEventArgs e)
+        {
+            if (e.Data.GetDataPresent(DataFormats.FileDrop))
+            {
+                string[] files = (string[])e.Data.GetData(DataFormats.FileDrop);
+                if (files != null)
+                {
+                    var viewModel = DataContext as LeaveReviewViewModel;
+
+                    foreach (string filePath in files)
+                    {
+                        if (IsImageFile(filePath))
+                        {
+                            viewModel?.AddImageFromPath(filePath);
+                        }
+                    }
+                }
             }
         }
-
-        private void GoForward_Click(object sender, RoutedEventArgs e)
+        private void OpenForum_Click(object sender, RoutedEventArgs e)
         {
-            if (_hostWindow != null)
-            {
-                _hostWindow.GoForward();
-            }
+            NavigationHelper.Navigate(this, host => new DisplayForumsView(_user, host));
         }
-
+        private void OpenMyForum_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationHelper.Navigate(this, host => new DisplayMyForumView(_user, host));
+        }
+        private bool IsImageFile(string filePath)
+        {
+            string extension = System.IO.Path.GetExtension(filePath)?.ToLower();
+            return extension == ".jpg" || extension == ".jpeg" || extension == ".png" || extension == ".gif" || extension == ".bmp";
+        }
         private void Button_Click(object sender, RoutedEventArgs e)
         {
-            var button = sender as Button;
-            if (button == null) return;
-
-            var selectedReview = button.DataContext as GuestReviewDTO;
-            if (selectedReview == null) return;
-
-            var leaveReviewView = new LeaveReviewView(_user, selectedReview.Reservation.Id, _hostWindow);
-            _hostWindow.NavigateTo(leaveReviewView);
+            if (sender is Button button
+                && button.DataContext is GuestReviewDTO selectedReview)
+            {
+                var leaveReviewView = new LeaveReviewView(_user, selectedReview.Reservation.Id, _hostWindow);
+                _hostWindow.NavigateTo(leaveReviewView);
+            }
         }
         private void Home_Click(object sender, RoutedEventArgs e)
         {
@@ -77,9 +106,6 @@ namespace BookingApp.View
             NavigationHelper.Navigate(this, host => new DisplayReviewView(_user, host));
         }
         private void Close_Click(object sender, RoutedEventArgs e) => Window.GetWindow(this)?.Close();
-        private void Refresh_Click(object sender, RoutedEventArgs e)
-        {
-            _viewModel.ResetForm();
-        }
+        
     }
 }

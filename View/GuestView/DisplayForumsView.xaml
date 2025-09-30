@@ -6,6 +6,9 @@
              Background="White">
 
     <UserControl.Resources>
+
+        
+
         <converters:StarFillConverter x:Key="StarFillConverter"/>
         <Style x:Key="MyScrollBarThumbStyle" TargetType="{x:Type Thumb}">
             <Setter Property="SnapsToDevicePixels" Value="True" />
@@ -15,7 +18,7 @@
                 <Setter.Value>
                     <ControlTemplate TargetType="{x:Type Thumb}">
                         <Border CornerRadius="5" 
-                        Background="#423324" 
+                        Background="Gray" 
                         Opacity="0.7"
                         Height="{TemplateBinding Height}" 
                         Width="{TemplateBinding Width}"/>
@@ -108,23 +111,23 @@
         <Border Grid.Row="0" Background="#EEE" BorderBrush="Gray" BorderThickness="0,0,0,1">
             <DockPanel VerticalAlignment="Center" Height="40">
                 <TextBlock Text="BookingApp" 
-                   FontSize="18" 
-                   FontWeight="Bold" 
-                   Foreground="#333" 
-                   VerticalAlignment="Center" 
-                   Margin="15,0,0,0"/>
+       FontSize="18" 
+       FontWeight="Bold" 
+       Foreground="#333" 
+       VerticalAlignment="Center" 
+       Margin="15,0,0,0"/>
                 <Button Content="✕" 
-                Width="30" Height="30" 
-                Margin="0,0,10,0"
-                Background="Transparent"
-                BorderThickness="0"
-                FontSize="14"
-                Foreground="#444"
-                HorizontalAlignment="Right" 
-                VerticalAlignment="Center"
-                Cursor="Hand"
-                Click="Close_Click" 
-                DockPanel.Dock="Right"/>
+    Width="30" Height="30" 
+    Margin="0,0,10,0"
+    Background="Transparent"
+    BorderThickness="0"
+    FontSize="14"
+    Foreground="#444"
+    HorizontalAlignment="Right" 
+    VerticalAlignment="Center"
+    Cursor="Hand"
+    Click="Close_Click" 
+    DockPanel.Dock="Right"/>
             </DockPanel>
         </Border>
 
@@ -132,44 +135,41 @@
         <Border Grid.Row="1" Background="#EEE" BorderBrush="Gray" BorderThickness="0,0,0,1">
             <DockPanel LastChildFill="True" Margin="10,0">
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <Button Content="◀" Width="28" Height="24" Margin="0,0,5,0"/>
-                    <Button Content="▶" Width="28" Height="24" Margin="0,0,5,0"/>
-                    <Button Content="🔄" Width="28" Height="24" Margin="0,0,5,0" Click="Refresh_Click"/>
-                    <TextBox Text="https://www.bookingapp.com/" 
-                     Width="1100" Height="24" 
-                     Margin="0,0,5,0" 
-                     BorderBrush="#CCC" 
-                     BorderThickness="1" 
-                     Padding="5,0"/>
+                    <Button Content="◀" Width="28" Height="24" Margin="0,0,5,0" Click="GoBack_Click"/>
+                    <Button Content="▶" Width="28" Height="24" Margin="0,0,5,0" Click="GoForward_Click"/>
+                    <Button Content="🔄" Width="28" Height="24" Margin="0,0,5,0" Command="{Binding RefreshCommand}"/>
+                    <TextBox x:Name="UrlTextBox" Text="https://www.bookingapp.com/" 
+         Width="1100" Height="24" 
+         Margin="0,0,5,0" 
+         BorderBrush="#CCC" 
+         BorderThickness="1" 
+         Padding="5,0"/>
                 </StackPanel>
             </DockPanel>
         </Border>
 
+
         <!-- Header -->
         <DockPanel Grid.Row="2" Margin="20,15,20,10">
             <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Top">
-                <TextBlock FontSize="18" FontWeight="Medium" Margin="10,0" VerticalAlignment="Center">
-            <Hyperlink Click="YourReservations_Click" Foreground="CadetBlue" Cursor="Hand">
-                Your reservations
-            </Hyperlink>
-                </TextBlock>
                 <Button Name="UserMenuButton" 
-                    Background="Transparent" 
-                    BorderThickness="0" 
-                    Padding="5" 
-                    Cursor="Hand"
-                    Click="UserMenuButton_Click">
+Background="Transparent" 
+BorderThickness="0" 
+Padding="5" 
+Cursor="Hand"
+Click="UserMenuButton_Click">
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="15,0,0,0">
                         <TextBlock Text="👤" FontSize="18" VerticalAlignment="Center" Margin="0,0,5,0"/>
                         <TextBlock x:Name="UsernameTextBlock" 
-                           FontWeight="Medium" 
-                           FontSize="16" 
-                           VerticalAlignment="Center" 
-                           Foreground="#333" />
+           FontWeight="Medium" 
+           FontSize="16" 
+           VerticalAlignment="Center" 
+           Foreground="#333" />
                     </StackPanel>
 
                     <Button.ContextMenu>
                         <ContextMenu x:Name="UserContextMenu">
+                            <MenuItem Header="💬 My forums" Click="OpenMyForum_Click"/>
                             <MenuItem Header="🚪 Logout" Click="LogOut_Click"/>
                         </ContextMenu>
                     </Button.ContextMenu>
@@ -178,15 +178,15 @@
 
             <StackPanel Orientation="Vertical">
                 <TextBlock Text="BookingApp" 
-                   FontSize="32" 
-                   FontWeight="SemiBold" 
-                   Foreground="#222" 
-                   Margin="40,0,0,10"/>
-                <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
-                    <RadioButton Content="🏨 Accommodations" Style="{StaticResource HederButton}" Click="Home_Click" FontSize="16" Padding="12,6" Margin="5,0" Background="#EEE" BorderThickness="0" Cursor="Hand"/>
-                    <RadioButton Content="📅 MyReservations" Style="{StaticResource HederButton}" FontSize="16" Padding="12,6" Margin="5,0" Background="#EEE" BorderThickness="0" Click="YourReservations_Click" Cursor="Hand"/>
-                    <RadioButton Content="⭐ Reviews" Click="Reviews_Click" Style="{StaticResource HederButton}" FontSize="16" Padding="12,6" Margin="5,0" Background="#EEE" BorderThickness="0" Cursor="Hand"/>
-                    <RadioButton Content="💬 Forum" Click="OpenForum_Click" IsChecked="True" Style="{StaticResource HederButton}" FontSize="16" Padding="12,6" Margin="5,0" Background="#EEE" BorderThickness="0" Cursor="Hand"/>
+       FontSize="32" 
+       FontWeight="SemiBold" 
+       Foreground="#222" 
+       Margin="40,0,0,10"/>
+                <StackPanel HorizontalAlignment="Left" Orientation="Horizontal" Margin="0,0,0,5">
+                    <RadioButton Content="🗂️ Home" Style="{StaticResource HederButton}" Click="Home_Click"  Padding="12,6" Margin="0,0"  Cursor="Hand"/>
+                    <RadioButton Content="📅 MyReservations" Style="{StaticResource HederButton}" Padding="12,6" Margin="0,0"  Click="YourReservations_Click" Cursor="Hand"/>
+                    <RadioButton Content="⭐ Reviews" Click="Reviews_Click"  Style="{StaticResource HederButton}" Padding="12,6" Margin="0,0"   Cursor="Hand"/>
+                    <RadioButton Content="💬 Forum" Click="OpenForum_Click" IsChecked="True" Style="{StaticResource HederButton}"  Padding="12,6" Margin="0,0"  Cursor="Hand"/>
                 </StackPanel>
             </StackPanel>
         </DockPanel>
@@ -196,7 +196,7 @@
         <Grid Grid.Row="2" Margin="45,150,45,30" Height="530" Grid.RowSpan="2">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="340" />
+                <ColumnDefinition Width="350" />
             </Grid.ColumnDefinitions>
 
             <Grid Grid.Column="0">
@@ -205,72 +205,145 @@
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
 
-                <Button Grid.Row="0" Content="Create a new forum topic" 
-                Click="CreateForum_Click"
-                HorizontalAlignment="Left" Width="200" Height="30" Margin="10,0,0,10"/>
+                <Grid Grid.Row="0" Margin="10,0,0,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
 
-                <Border Grid.Row="1" CornerRadius="10" Background="#D7B395" Padding="20" Margin="10,0,0,0" BorderBrush="Gray" BorderThickness="1">
+                    <TextBlock Text="Forums" FontWeight="SemiBold" FontSize="20" VerticalAlignment="Center" Margin="10,0,0,0" Grid.Column="0"/>
+
+                    <RadioButton Content="Create a new forum topic" Margin="0,0,10,0" FontSize="14" Click="CreateForum_Click" Width="230" Height="28" 
+             Style="{StaticResource GuestGreenButton}"   HorizontalAlignment="Right" Grid.Column="1"/>
+
+                </Grid>
+
+
+
+                <Border Grid.Row="1" CornerRadius="10" Background="#F5F5F5" Padding="20" Margin="10,0,0,0" BorderBrush="Gray" BorderThickness="1">
                     <ScrollViewer VerticalScrollBarVisibility="Visible">
-                        <StackPanel>
-                            <ItemsControl ItemsSource="{Binding OpenForums}">
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate>
-                                        <Border x:Name="ForumBorder" CornerRadius="5" Padding="10" Margin="0,0,10,10" Height="80">
-                                            <Grid>
-                                                <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="*" />
-                                                    <ColumnDefinition Width="Auto" />
-                                                </Grid.ColumnDefinitions>
-                                                <StackPanel Grid.Column="0">
-                                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
-                                                        <TextBlock Text="{Binding Location.City}" FontWeight="SemiBold"/>
-                                                        <TextBlock Text=", "/>
-                                                        <TextBlock Text="{Binding Location.Country}" FontWeight="SemiBold"/>
-                                                        <TextBlock Text=" 🔒" Margin="5,0,0,0"
-                                                   Visibility="{Binding IsClosed, Converter={StaticResource BoolToVisibilityConverter}}"/>
-                                                    </StackPanel>
-                                                    <StackPanel Orientation="Horizontal" Margin="0,5,0,0" VerticalAlignment="Center">
-                                                        <Border Width="24" Height="24" CornerRadius="12" BorderBrush="LightGray" BorderThickness="1" Margin="0,0,5,0">
-                                                            <Image Source="{Binding Creator.ProfilePhoto.Path, Converter={StaticResource ImagePathConverter}}"
-                                                   Width="22" Height="22" Stretch="UniformToFill" />
-                                                        </Border>
-                                                        <TextBlock Text="{Binding Creator.Username}" FontStyle="Italic" FontSize="12" VerticalAlignment="Center"/>
-                                                    </StackPanel>
-                                                </StackPanel>
-                                                <StackPanel Grid.Column="1" Orientation="Vertical" VerticalAlignment="Center" Margin="0,0,5,0" HorizontalAlignment="Right">
-                                                    <TextBlock Text="★" Foreground="Gold" FontSize="20" VerticalAlignment="Top" Margin="0,0,0,0" HorizontalAlignment="Right"
-                                               Visibility="{Binding IsMarked, Converter={StaticResource BoolToVisibilityConverter}}"/>
-                                                    <TextBlock Text="{Binding ReplyCount, StringFormat='Replies: {0}'}" FontSize="12" VerticalAlignment="Bottom" HorizontalAlignment="Right" Margin="0,20,0,0"/>
-                                                </StackPanel>
-                                            </Grid>
-                                            <Border.Style>
-                                                <Style TargetType="Border">
-                                                    <Setter Property="Background" Value="White"/>
-                                                    <Style.Triggers>
-                                                        <DataTrigger Binding="{Binding IsClosed}" Value="True">
-                                                            <Setter Property="Background" Value="LightGray"/>
-                                                        </DataTrigger>
-                                                        <DataTrigger Binding="{Binding IsClosed}" Value="False">
-                                                            <Setter Property="Background" Value="#F0F0F0"/>
-                                                        </DataTrigger>
-                                                    </Style.Triggers>
-                                                </Style>
-                                            </Border.Style>
-                                        </Border>
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
-                        </StackPanel>
+                        <ItemsControl ItemsSource="{Binding OpenForums}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <StackPanel HorizontalAlignment="Stretch" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Button Cursor="Hand" Click="OpenForum_Click" HorizontalAlignment="Stretch" Padding="0" Margin="0,0,10,10">
+                                        <Button.Template>
+                                            <ControlTemplate TargetType="Button">
+                                                <Border x:Name="ForumBorder" CornerRadius="5" Padding="10" Height="80.5"
+                          BorderBrush="Gray" BorderThickness="1"
+                          Background="{TemplateBinding Background}">
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="*" />
+                                                            <ColumnDefinition Width="Auto" />
+                                                            <ColumnDefinition Width="Auto" />
+                                                        </Grid.ColumnDefinitions>
+                                                        <StackPanel Grid.Column="0">
+                                                            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                                                <TextBlock Text="{Binding Location.City}" FontWeight="SemiBold"/>
+                                                                <TextBlock Text=", "/>
+                                                                <TextBlock Text="{Binding Location.Country}" FontWeight="SemiBold"/>
+                                                                <TextBlock Text=" 🔒" Margin="5,0,0,0"
+                                             Visibility="{Binding IsClosed, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                            </StackPanel>
+                                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" Margin="0,5,0,0">
+                                                                <Border Width="24" Height="24" CornerRadius="12" BorderBrush="LightGray" BorderThickness="1" Margin="0,0,5,0">
+                                                                    <Image Source="{Binding Creator.ProfilePhoto.Path, Converter={StaticResource ImagePathConverter}}"
+                                             Width="22" Height="22" Stretch="UniformToFill" />
+                                                                </Border>
+                                                                <TextBlock Text="{Binding Creator.Username}" FontStyle="Italic" FontSize="12" VerticalAlignment="Center"/>
+                                                            </StackPanel>
+                                                        </StackPanel>
+                                                        <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,5,0">
+                                                            <TextBlock FontSize="20" VerticalAlignment="Top" Margin="0,0,0,20" HorizontalAlignment="Right">
+                                                                <TextBlock.Style>
+                                                                    <Style TargetType="TextBlock">
+                                                                        <Setter Property="Text" Value=""/>
+                                                                        <Setter Property="Foreground" Value="#FFB74D"/>
+                                                                        <Style.Triggers>
+                                                                            <DataTrigger Binding="{Binding IsMarked}" Value="True">
+                                                                                <Setter Property="Text" Value="★"/>
+                                                                            </DataTrigger>
+                                                                        </Style.Triggers>
+                                                                    </Style>
+                                                                </TextBlock.Style>
+                                                            </TextBlock>
+                                                            <TextBlock Text="{Binding ReplyCount, StringFormat='Replies: {0}'}" Margin="0,0,0,5" FontSize="12" VerticalAlignment="Bottom" HorizontalAlignment="Right"/>
+                                                        </StackPanel>
+                                                    </Grid>
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <DataTrigger Binding="{Binding IsClosed}" Value="True">
+                                                        <Setter Property="Background" Value="LightGray"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding IsClosed}" Value="False">
+                                                        <Setter Property="Background" Value="White"/>
+                                                    </DataTrigger>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter Property="Background" Value="#EAEAEA"/>
+                                                    </Trigger>
+                                                    <Trigger Property="IsPressed" Value="True">
+                                                        <Setter Property="Background" Value="#D0D0D0"/>
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Button.Template>
+                                    </Button>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
                     </ScrollViewer>
                 </Border>
             </Grid>
 
-            <oxy:PlotView Grid.Column="1"
-              Model="{Binding MostPopularForumPlot}"
-              Height="500"
-              Width="320"
-              Margin="0,20,0,0"/>
+            <Grid Grid.Column="1" Margin="0,0,0,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <!-- Open Forums + search -->
+                    <RowDefinition Height="*"/>
+                    <!-- Grafikon -->
+                </Grid.RowDefinitions>
+
+                <!-- Naslov i search -->
+                <Grid Height="30" VerticalAlignment="Top">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Button Grid.Column="0"
+                    Grid.ColumnSpan="2"
+                    Width="30" Height="30"
+                    Margin="5,0,310,0"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    Cursor="Hand">
+                        <TextBlock Text="🔍" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Button>
+
+                    <!-- Search box -->
+                    <TextBox Grid.Column="1"
+                 Width="250"
+                 Height="24"
+                 Padding="5,0,0,0"
+                 Style="{StaticResource RoundedSearchTextBoxStyle}"
+                 Text="{Binding ForumSearchText, UpdateSourceTrigger=PropertyChanged}"/>
+                </Grid>
+
+                <!-- Grafikon ispod -->
+                <oxy:PlotView Grid.Row="1"
+                  Model="{Binding MostPopularForumPlot}"
+                  Height="450"
+                  Width="320"
+                  Margin="0,20,0,0"/>
             </Grid>
+        </Grid>
 
     </Grid>
 </UserControl>

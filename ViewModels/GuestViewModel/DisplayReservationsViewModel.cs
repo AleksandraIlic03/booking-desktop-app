@@ -10,6 +10,10 @@ using BookingApp.Model.GuestModel;
 using System.ComponentModel;
 using BookingApp.Service.OwnerService;
 using System.Windows;
+using BookingApp.Repository.GuestRepository;
+using System.Windows.Input;
+using BookingApp.Utill;
+using BookingApp.Utill.OwnerUtill;
 
 namespace BookingApp.ViewModels.GuestViewModel
 {
@@ -24,10 +28,31 @@ namespace BookingApp.ViewModels.GuestViewModel
         private ReservationService _reservationService = new ReservationService();
 
         private readonly User _user;
-
+        private AccommodationReservationDTO _selectedReservation;
+        private bool _isConfirmationVisible;
+        public bool IsConfirmationVisible
+        {
+            get => _isConfirmationVisible;
+            set
+            {
+                if (_isConfirmationVisible != value)
+                {
+                    _isConfirmationVisible = value;
+                    OnPropertyChanged(nameof(IsConfirmationVisible));
+                }
+            }
+        }
+        public ICommand CancelReservationCommand { get; }
+        public ICommand ConfirmCancelReservationCommand { get; }
+        public ICommand CancelCReservationCommand { get; }
         public DisplayReservationsViewModel(User user)
         {
             _user = user;
+
+
+            CancelReservationCommand = new RelayCommand<AccommodationReservationDTO>(CancelReservation);
+            ConfirmCancelReservationCommand = new RelayCommand<object>(_ => ConfirmCancelReservation());
+            CancelCReservationCommand = new RelayCommand<object>(_ => CancelCReservation());
 
             LoadReservations();
             ShowAll();
@@ -45,6 +70,7 @@ namespace BookingApp.ViewModels.GuestViewModel
             foreach (var r in categorized["Upcoming"]) UpcomingReservations.Add(r);
             foreach (var r in categorized["Ongoing"]) OngoingReservations.Add(r);
 
+
         }
 
         private void ClearReservations()
@@ -61,10 +87,37 @@ namespace BookingApp.ViewModels.GuestViewModel
             {
                 AllReservations.Add(r);
             }
+            //AllReservations[0].CanCancel = false;
 
             OnPropertyChanged(nameof(AllReservations));
         }
+        private void CancelReservation(AccommodationReservationDTO reservationDTO)
+        {
+            _selectedReservation = reservationDTO;
+            IsConfirmationVisible = true;
+        }
 
+        private void ConfirmCancelReservation()
+        {
+            if (_selectedReservation != null)
+            {
+                var res  = _reservationService.GetById(_selectedReservation.Id);
+                if (res != null)
+                {
+                    UpcomingReservations.Remove(_selectedReservation);
+                    AllReservations.Remove(_selectedReservation);
+                    ShowAll();
+                }
+            }
+            _selectedReservation = null;
+            IsConfirmationVisible = false;
+        }
+
+        private void CancelCReservation()
+        {
+            _selectedReservation = null;
+            IsConfirmationVisible = false;
+        }
         public void ShowAll() => ShowReservations(UpcomingReservations.Concat(OngoingReservations).Concat(PastReservations));
         public void ShowUpcoming() => ShowReservations(UpcomingReservations);
         public void ShowOngoing() => ShowReservations(OngoingReservations);

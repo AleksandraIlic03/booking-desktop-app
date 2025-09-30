@@ -39,7 +39,17 @@ namespace BookingApp.DTO.GuestDTO
         }
         public User Creator { get; set; }
         public int ReplyCount { get; set; }
-        public bool IsClosed { get; set; } = false;
+
+        private bool _isClosed;
+        public bool IsClosed
+        {
+            get => _isClosed;
+            set
+            {
+                _isClosed = value;
+                OnPropertyChanged(nameof(IsClosed));
+            }
+        }
         public bool IsMarked { get; set; } = false;
         public DateTime CreateAt { get; set; }
         public List<CommentDTO> Comments { get; set; } = new List<CommentDTO>();

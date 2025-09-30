@@ -8,6 +8,67 @@
 
     <UserControl.Resources>
         <converters:ImagePathToBitmapConverter x:Key="ImagePathToBitmapConverter"/>
+
+        <DropShadowEffect x:Key="ButtonDropShadow"
+  Color="#BBBBBB"
+  Direction="270"
+  ShadowDepth="2"
+  BlurRadius="4"
+  Opacity="0.6"/> 
+        <Style x:Key="ImageNavButton" TargetType="Button">
+            <Setter Property="Width" Value="36"/>
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                CornerRadius="18"
+                Effect="{StaticResource ButtonDropShadow}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#E0E0E0" />
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="False">
+                                <Setter Property="Background" Value="Transparent" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+
+
+        <Style x:Key="CircleNavArrowButton" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="25"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Width" Value="36"/>
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="18"
+                Effect="{StaticResource ButtonDropShadow}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#F0F0F0"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
     </UserControl.Resources>
 
     <Grid>
@@ -26,23 +87,23 @@
         <Border Grid.Row="0" Background="#EEE" BorderBrush="Gray" BorderThickness="0,0,0,1">
             <DockPanel VerticalAlignment="Center" Height="40">
                 <TextBlock Text="BookingApp" 
-                   FontSize="18" 
-                   FontWeight="Bold" 
-                   Foreground="#333" 
-                   VerticalAlignment="Center" 
-                   Margin="15,0,0,0"/>
+       FontSize="18" 
+       FontWeight="Bold" 
+       Foreground="#333" 
+       VerticalAlignment="Center" 
+       Margin="15,0,0,0"/>
                 <Button Content="✕" 
-                Width="30" Height="30" 
-                Margin="0,0,10,0"
-                Background="Transparent"
-                BorderThickness="0"
-                FontSize="14"
-                Foreground="#444"
-                HorizontalAlignment="Right" 
-                VerticalAlignment="Center"
-                Cursor="Hand"
-                Click="Close_Click" 
-                DockPanel.Dock="Right"/>
+    Width="30" Height="30" 
+    Margin="0,0,10,0"
+    Background="Transparent"
+    BorderThickness="0"
+    FontSize="14"
+    Foreground="#444"
+    HorizontalAlignment="Right" 
+    VerticalAlignment="Center"
+    Cursor="Hand"
+    Click="Close_Click" 
+    DockPanel.Dock="Right"/>
             </DockPanel>
         </Border>
 
@@ -52,42 +113,39 @@
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                     <Button Content="◀" Width="28" Height="24" Margin="0,0,5,0" Click="GoBack_Click"/>
                     <Button Content="▶" Width="28" Height="24" Margin="0,0,5,0" Click="GoForward_Click"/>
-                    <Button Content="🔄" Width="28" Height="24" Margin="0,0,5,0" Click="Refresh_Click"/>
-                    <TextBox Text="https://www.bookingapp.com/" 
-                     Width="1100" Height="24" 
-                     Margin="0,0,5,0" 
-                     BorderBrush="#CCC" 
-                     BorderThickness="1" 
-                     Padding="5,0"/>
+                    <Button Content="🔄" Width="28" Height="24" Margin="0,0,5,0" Command="{Binding RefreshCommand}"/>
+                    <TextBox x:Name="UrlTextBox" Text="https://www.bookingapp.com/" 
+         Width="1100" Height="24" 
+         Margin="0,0,5,0" 
+         BorderBrush="#CCC" 
+         BorderThickness="1" 
+         Padding="5,0"/>
                 </StackPanel>
             </DockPanel>
         </Border>
 
+
         <!-- Header -->
         <DockPanel Grid.Row="2" Margin="20,15,20,10">
             <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Top">
-                <TextBlock FontSize="18" FontWeight="Medium" Margin="10,0" VerticalAlignment="Center">
-            <Hyperlink Click="YourReservations_Click" Foreground="CadetBlue" Cursor="Hand">
-                Your reservations
-            </Hyperlink>
-                </TextBlock>
                 <Button Name="UserMenuButton" 
-                    Background="Transparent" 
-                    BorderThickness="0" 
-                    Padding="5" 
-                    Cursor="Hand"
-                    Click="UserMenuButton_Click">
+Background="Transparent" 
+BorderThickness="0" 
+Padding="5" 
+Cursor="Hand"
+Click="UserMenuButton_Click">
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="15,0,0,0">
                         <TextBlock Text="👤" FontSize="18" VerticalAlignment="Center" Margin="0,0,5,0"/>
                         <TextBlock x:Name="UsernameTextBlock" 
-                           FontWeight="Medium" 
-                           FontSize="16" 
-                           VerticalAlignment="Center" 
-                           Foreground="#333" />
+           FontWeight="Medium" 
+           FontSize="16" 
+           VerticalAlignment="Center" 
+           Foreground="#333" />
                     </StackPanel>
 
                     <Button.ContextMenu>
                         <ContextMenu x:Name="UserContextMenu">
+                            <MenuItem Header="💬 My forums" Click="OpenMyForum_Click"/>
                             <MenuItem Header="🚪 Logout" Click="LogOut_Click"/>
                         </ContextMenu>
                     </Button.ContextMenu>
@@ -96,25 +154,25 @@
 
             <StackPanel Orientation="Vertical">
                 <TextBlock Text="BookingApp" 
-                   FontSize="32" 
-                   FontWeight="SemiBold" 
-                   Foreground="#222" 
-                   Margin="40,0,0,10"/>
-                <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
-                    <Button Content="🏨 Accommodations" Click="Home_Click" FontSize="16" Padding="12,6" Margin="5,0" Background="#EEE" BorderThickness="0" Cursor="Hand"/>
-                    <Button Content="🌍 Anytime/Anywhere" FontSize="16" Padding="12,6" Margin="5,0" Background="#EEE" BorderThickness="0" Cursor="Hand"/>
-                    <Button Content="⭐ Reviews" Click="Reviews_Click"  FontSize="16" Padding="12,6" Margin="5,0" Background="#EEE" BorderThickness="0" Cursor="Hand"/>
-                    <Button Content="💬 Forum" FontSize="16" Padding="12,6" Margin="5,0" Background="#EEE" BorderThickness="0" Cursor="Hand"/>
+       FontSize="32" 
+       FontWeight="SemiBold" 
+       Foreground="#222" 
+       Margin="40,0,0,10"/>
+                <StackPanel HorizontalAlignment="Left" Orientation="Horizontal" Margin="0,0,0,5">
+                    <RadioButton Content="🗂️ Home" Style="{StaticResource HederButton}" Click="Home_Click"  Padding="12,6" Margin="0,0"  Cursor="Hand"/>
+                    <RadioButton Content="📅 MyReservations" Style="{StaticResource HederButton}" Padding="12,6" Margin="0,0"  Click="YourReservations_Click" Cursor="Hand"/>
+                    <RadioButton Content="⭐ Reviews" Click="Reviews_Click" Style="{StaticResource HederButton}" Padding="12,6" Margin="0,0"   Cursor="Hand"/>
+                    <RadioButton Content="💬 Forum" Click="OpenForum_Click" Style="{StaticResource HederButton}"  Padding="12,6" Margin="0,0"  Cursor="Hand"/>
                 </StackPanel>
             </StackPanel>
         </DockPanel>
 
 
         <!-- Content -->
-        <Border Grid.Row="2" CornerRadius="10" Margin="40,150,60,135" Background="LightGray" Padding="20" Grid.RowSpan="2">
+        <Border Grid.Row="2" CornerRadius="10" Margin="40,150,60,135" Background="#F5F5F5" Padding="20" Grid.RowSpan="2">
             <Grid>
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="2*"/>
+                    <ColumnDefinition Width="2.2*"/>
                     <!-- Left side -->
                     <ColumnDefinition Width="Auto"/>
                     <!-- Spacer -->
@@ -125,87 +183,99 @@
                 <!-- Left side: Accommodation info + images -->
                 <StackPanel Grid.Column="0" Margin="0,0,30,0">
 
-                    <!-- Accommodation Name -->
+                    <!-- Naziv smeštaja -->
                     <TextBlock Text="{Binding NewRequest.Accommodation.Name}" 
-               FontSize="22" FontWeight="Bold" Margin="10,0,0,10"/>
+                        FontSize="26" 
+                        FontWeight="Bold" 
+                        Margin="25,0,0,15"
+                        Foreground="#222"/>
 
-                    <!-- Images carousel -->
-                    <Border Background="#F9F9F9" Padding="10" CornerRadius="10" Margin="0,0,0,15" BorderBrush="#DDDDDD" BorderThickness="1">
+
+                    <!-- Slike i navigacija -->
+                    <Border Background="White" Padding="10" CornerRadius="10" Width="600" 
+BorderBrush="#DDD" BorderThickness="1" Margin="0,0,40,15" 
+Effect="{DynamicResource ShadowEffect}">
                         <Grid>
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto"/>
                                 <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
 
-                            <!-- Left arrow -->
-                            <Button Content="⮜" Width="25" Height="40" Command="{Binding PreviousImagesCommand}" Grid.Column="0" VerticalAlignment="Center" Background="#E0E0E0" BorderThickness="0" Cursor="Hand"/>
-
-                            <!-- Images -->
-                            <ItemsControl ItemsSource="{Binding NewRequest.Accommodation.VisibleImages}" Grid.Column="1">
+                            <ItemsControl Grid.Column="0" ItemsSource="{Binding NewRequest.Accommodation.VisibleImages}"
+              HorizontalAlignment="Center" VerticalAlignment="Center">
                                 <ItemsControl.ItemsPanel>
                                     <ItemsPanelTemplate>
-                                        <StackPanel Orientation="Horizontal"/>
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center"/>
                                     </ItemsPanelTemplate>
                                 </ItemsControl.ItemsPanel>
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
-                                        <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="5" Margin="3" Background="White">
-                                            <Border Width="178" Height="120"
-                                                CornerRadius="10"
-                                                BorderBrush="#CCC"
-                                                BorderThickness="0"
-                                                SnapsToDevicePixels="True"
-                                                ClipToBounds="True">
-
-                                                <Image Source="{Binding Converter={StaticResource ImagePathToBitmapConverter}}"
-                                                    Stretch="UniformToFill">
-                                                </Image>
-                                            </Border>
-
-
+                                        <Border Width="200" Height="160"
+                    CornerRadius="8"
+                    BorderBrush="#CCC"
+                    BorderThickness="1"
+                    Margin="3"
+                    SnapsToDevicePixels="True"
+                    ClipToBounds="True">
+                                            <Image Source="{Binding Converter={StaticResource ImagePathToBitmapConverter}}"
+                       Stretch="UniformToFill"/>
                                         </Border>
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>
 
-                            <!-- Right arrow -->
-                            <Button Content="⮞" Width="25" Height="40" Command="{Binding NextImagesCommand}" Grid.Column="2" VerticalAlignment="Center" Background="#E0E0E0" BorderThickness="0" Cursor="Hand"/>
+                            <!-- Navigaciona dugmad -->
+                            <Button Content="&#x25C0;" 
+        Style="{StaticResource CircleNavArrowButton}"
+        Command="{Binding PreviousImagesCommand}"
+        Grid.Column="0"
+        HorizontalAlignment="Left"
+        VerticalAlignment="Center"
+        Margin="10,0,0,0"
+        Panel.ZIndex="1"/>
+
+                            <Button Content="&#x25B6;" 
+        Style="{StaticResource CircleNavArrowButton}"
+        Command="{Binding NextImagesCommand}"
+        Grid.Column="0"
+        HorizontalAlignment="Right"
+        VerticalAlignment="Center"
+        Margin="0,0,10,0"
+        Panel.ZIndex="1"/>
                         </Grid>
                     </Border>
-
-                    <!-- Location -->
-                    <TextBlock FontSize="16" FontWeight="SemiBold" Margin="10,0,0,5">
-                        <Run Text="{Binding NewRequest.Accommodation.Location.City}" />
-                        <Run Text=", " />
-                        <Run Text="{Binding NewRequest.Accommodation.Location.Country}" />
+                    <!-- Lokacija -->
+                    <TextBlock FontSize="18" FontWeight="SemiBold" Margin="25,0,0,3" Foreground="#333">
+<Run Text="{Binding NewRequest.Accommodation.Location.City}" />
+<Run Text=", " />
+<Run Text="{Binding NewRequest.Accommodation.Location.Country}" />
                     </TextBlock>
 
-                    <!-- Type -->
-                    <TextBlock FontSize="14" Foreground="Gray" Margin="10,0,0,2">
-        <Run Text="{Binding NewRequest.Accommodation.Type.Name}" />
+                    <!-- Tip smeštaja -->
+                    <TextBlock FontSize="14" Foreground="Gray" Margin="25,0,0,3">
+<Run Text="{Binding NewRequest.Accommodation.Type.Name}" />
                     </TextBlock>
 
-                    <!-- Minimum stay & Max guests -->
-                    <StackPanel Orientation="Horizontal" Margin="10,5,0,0">
-                        <TextBlock FontSize="13" Foreground="Gray" Margin="0,0,15,0">
-            <Run Text="📅 Minimum stay: " />
-            <Run Text="{Binding NewRequest.Accommodation.MinReservationDays}" />
-            <Run Text=" nights"/>
+                    <!-- Info o min. noćenju i max gostima -->
+                    <StackPanel Orientation="Horizontal" Margin="25,0,0,20">
+                        <TextBlock FontSize="13" Foreground="Gray" Margin="0,0,20,0">
+    <Run Text="📅 Minimum stay: " />
+    <Run Text="{Binding NewRequest.Accommodation.MinDays}" />
+    <Run Text=" nights"/>
                         </TextBlock>
                         <TextBlock FontSize="13" Foreground="Gray">
-            <Run Text="👥 Max guests: " />
-            <Run Text="{Binding NewRequest.Accommodation.MaxGuests}" />
+    <Run Text="👥 Max guests: " />
+    <Run Text="{Binding NewRequest.Accommodation.MaxGuests}" />
                         </TextBlock>
                     </StackPanel>
                 </StackPanel>
-
 
                 <!-- Right: date + submit -->
                 <Border Background="White" Padding="25" CornerRadius="15" 
                 BorderBrush="#DDDDDD" BorderThickness="1" Margin="662,0,10,0" 
                 Grid.ColumnSpan="3">
                     <StackPanel>
+
+                        <TextBlock Text="Change reservation dates" FontSize="18" HorizontalAlignment="Center" FontWeight="Bold" Margin="20,20,0,20"/>
 
                         <!-- Current Reservation -->
                         <TextBlock Text="Current Reservation" FontWeight="Bold" FontSize="16" Margin="0,0,0,10"/>
@@ -256,9 +326,15 @@
                         Width="170" 
                         Height="30"
                         FontSize="16"
-                        Background="CadetBlue" 
-                        Foreground="White"
-                        Margin="0,0,0,10"/>
+                        Background="#00674F" Foreground="White" FontWeight="SemiBold" 
+                        Margin="0,0,0,10"
+                        Cursor="Hand">
+                            <Button.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="5"/>
+                                </Style>
+                            </Button.Resources>
+                        </Button>
 
                         <!-- Status Message -->
                         <TextBlock Text="{Binding StatusMessage}" 

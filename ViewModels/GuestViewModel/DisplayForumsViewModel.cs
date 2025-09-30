@@ -26,8 +26,24 @@ namespace BookingApp.ViewModels.GuestViewModel
 {
     public class DisplayForumsViewModel : INotifyPropertyChanged
     {
-        public ICommand CreateForumCommand { get; }
+        public ICommand CloseForumCommand { get; }
 
+        private ForumDTO _forumToClose;
+        public ICommand ReOpenForumCommand { get; }
+
+        private bool _isConfirmationVisible;
+        public bool IsConfirmationVisible
+        {
+            get => _isConfirmationVisible;
+            set
+            {
+                if (_isConfirmationVisible != value)
+                {
+                    _isConfirmationVisible = value;
+                    OnPropertyChanged(nameof(IsConfirmationVisible));
+                }
+            }
+        }
         private User _user;
         private readonly ForumRepository _forumRepository = new ForumRepository();
         private readonly CommentRepository _commentRepository = new CommentRepository();
@@ -86,9 +102,35 @@ namespace BookingApp.ViewModels.GuestViewModel
             NewForum.Creator = user;
             OpenForumCommand = new RelayCommand(_ => Submit(), _ => CanOpenForum());
             MostPopularForumPlot = _chartService.LoadMostPopularForums();
+            CloseForumCommand = new RelayCommand<ForumDTO>(CloseForum);
+            ReOpenForumCommand = new RelayCommand<ForumDTO>(ReOpenForum);
 
             LoadForums();
         }
+        private void CloseForum(ForumDTO forumDTO)
+        {
+            var forumToClose = _forumRepository.GetById(forumDTO.Id);
+            if (forumToClose != null)
+            {
+                forumToClose.IsClosed = true;
+                _forumRepository.Update(forumToClose);
+                forumDTO.IsClosed = true;
+                OnPropertyChanged(nameof(OpenForums)); 
+            }
+        }
+
+        private void ReOpenForum(ForumDTO forumDTO)
+        {
+            var forumToReopen = _forumRepository.GetById(forumDTO.Id);
+            if (forumToReopen != null)
+            {
+                forumToReopen.IsClosed = false;
+                _forumRepository.Update(forumToReopen);
+                forumDTO.IsClosed = false;
+                OnPropertyChanged(nameof(OpenForums)); 
+            }
+        }
+
         private Comment AddComment()
         {
             var newComment = new Comment
