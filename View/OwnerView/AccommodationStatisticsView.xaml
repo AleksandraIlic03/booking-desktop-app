@@ -465,7 +465,7 @@
 
 
             <Border x:Name="YearlyStatsContent" Background="Transparent" Visibility="Visible">
-                <ScrollViewer   x:Name="MainScrollViewer"  VerticalScrollBarVisibility="Hidden" HorizontalScrollBarVisibility="Disabled" Padding="10" Margin="-20,0,-20,0">
+                <ScrollViewer   x:Name="YearlyScrollViewer"  VerticalScrollBarVisibility="Hidden" HorizontalScrollBarVisibility="Disabled" Padding="10" Margin="-20,0,-20,0">
                     <StackPanel Orientation="Vertical" Margin="10,10,10,10">
 
                         <!-- Info Box -->
@@ -473,9 +473,9 @@
             BorderBrush="#F4C6B8" BorderThickness="1" Effect="{StaticResource DropShadowEffect}">
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                                 <TextBlock Text="ℹ️" FontSize="18" Margin="5,0,5,0" Foreground="White"/>
-                                <TextBlock Text="Najviše zauzet period: 2023."
-                       FontSize="18" FontWeight="Bold"
-                       Foreground="White"/>
+                                <TextBlock Text="{Binding MostOccupiedYearText, StringFormat='Najviše zauzet period: {0}'}"
+                               FontSize="18" FontWeight="Bold"
+                               Foreground="White"/>
                             </StackPanel>
                         </Border>
 
@@ -651,7 +651,7 @@
          
             <!-- Mesečna statistika -->
             <Border x:Name="MonthlyStatsContent" Background="#FDF7F5" CornerRadius="8" Padding="10" Visibility="Collapsed">
-                <ScrollViewer  x:Name="MainScrollViewerr"  VerticalScrollBarVisibility="Hidden" HorizontalScrollBarVisibility="Disabled" Padding="10" Margin="-20,0,-20,0">
+                <ScrollViewer  x:Name="MonthlyScrollViewer"  VerticalScrollBarVisibility="Hidden" HorizontalScrollBarVisibility="Disabled" Padding="10" Margin="-20,0,-20,0" >
                     <StackPanel Orientation="Vertical" Margin="10,10,0,10">
 
                         <!-- Info Box -->
@@ -659,9 +659,8 @@
                     BorderBrush="#F4C6B8" BorderThickness="1" Effect="{StaticResource DropShadowEffect}">
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                                 <TextBlock Text="ℹ️" FontSize="18" Margin="5,0,5,0" Foreground="White"/>
-                                <TextBlock Text="Najviše zauzet period: Avgust" 
-                               FontSize="18" FontWeight="Bold"
-                               Foreground="White"/>
+                                <TextBlock Text="{Binding MostOccupiedMonthText, StringFormat=Najviše zauzet period: {0}}" 
+                                 FontSize="18" FontWeight="Bold" Foreground="White"/>
                             </StackPanel>
                         </Border>
 
@@ -698,7 +697,7 @@
                                         <lvc:Axis Title="Meseci" Labels="{Binding MonthLabels}" />
                                     </lvc:CartesianChart.AxisX>
                                     <lvc:CartesianChart.AxisY>
-                                        <lvc:Axis Title="Broj" />
+                                        <lvc:Axis Title="Broj"   LabelFormatter="{Binding YFormatter}" />
                                     </lvc:CartesianChart.AxisY>
                                 </lvc:CartesianChart>
                             </Border>
