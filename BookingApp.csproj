@@ -27,6 +27,8 @@
     <None Remove="Resources\Images\noviSad.jpg" />
     <None Remove="Resources\Images\star.png" />
     <None Remove="Resources\Images\view.png" />
+    <None Remove="Resources\logo.png" />
+    <None Remove="Videos\Step1.mp4" />
   </ItemGroup>
 
   <ItemGroup>
@@ -53,6 +55,9 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Resources\Images\star.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\logo.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Content Include="Resources\Images\edit.png">

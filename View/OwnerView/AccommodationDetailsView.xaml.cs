@@ -47,6 +47,7 @@ namespace BookingApp.View
                 { "RegisterAccommodation",()=>_service.Navigation.NavigateToRegisterAccommodationView() },
                    { "SuggestionsWindow",()=>_service.Navigation.NavigateToSuggestionView()},
                 { "OwnerView",()=>_service.Navigation.NavigateToOwnerView() },
+                 
                 { "AccommodationView",()=>_service.Navigation.NavigateToAccommodationView() },
                 { "Logout",()=>{ new SignInForm().Show(); Window.GetWindow(this)?.Close(); } },
                 { "Forum",()=>_service.Navigation.NavigateToForumView() },
@@ -143,10 +144,9 @@ namespace BookingApp.View
                     MessageBoxImage.Error);
             }
         }
-
         private void Statistika_Click(object sender, RoutedEventArgs e)
         {
-            _hostWindow.MainContent.Content = new AccommodationStatisticsView(_user, _hostWindow);
+            _hostWindow.MainContent.Content = new AccommodationStatisticsView(_user, _hostWindow, _accommodation.Id);
         }
     }
 }

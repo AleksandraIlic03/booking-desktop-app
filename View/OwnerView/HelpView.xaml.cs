@@ -159,7 +159,7 @@ namespace BookingApp.View
         private void NotificationButton_Click(object sender, RoutedEventArgs e)
         {
 
-            (_hostWindow as MobileHostWindow)?.NavigateTo(new GuestRatingView(_user, _hostWindow));
+            (_hostWindow as MobileHostWindow)?.NavigateTo(new NotificationsView(_user, _hostWindow));
         }
 
         private void UpdateNotificationBadge(int count)

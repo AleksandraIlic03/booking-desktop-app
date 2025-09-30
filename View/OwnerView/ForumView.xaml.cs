@@ -47,13 +47,15 @@ namespace BookingApp.View
                 { "AccommodationView", () => _navigationService.NavigateToAccommodationView() },
                 { "Add", () => _navigationService.NavigateToRegisterAccommodationView() },
                 { "Help", () => _navigationService.NavigateToHelpView() },
+                  { "OwnerView",()=>_navigationService.NavigateToOwnerView() },
                 { "Requests", () => _navigationService.NavigateToRequestsView() },
                 { "RateGuests", () => _navigationService.NavigateToGuestRatingView() },
                    { "SuggestionsWindow",()=>_navigationService.NavigateToSuggestionView()},
                 { "Exit", () => Window.GetWindow(this)?.Close() },
                 { "Logout", () => { new SignInForm().Show(); Window.GetWindow(this)?.Close(); } },
                 { "Menu", () => _sidebarService.Show() },
-                { "GeneratePdf", () => {} }
+                { "GeneratePdf", () => {} },
+                   {"Forum", ()=>_hostWindow.NavigateTo(new ForumView(_user, _hostWindow))}
             };
 
             _notificationBellService = new NotificationBellService(_user.Id);

@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace BookingApp.Repository
 {
-    internal class LocationRepository
+    public class LocationRepository
     {
         private const string FilePath = "../../../Resources/Data/locations.csv";
 
