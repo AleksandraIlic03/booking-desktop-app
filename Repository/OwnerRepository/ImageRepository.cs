@@ -9,7 +9,7 @@ using BookingApp.Model.GuestModel;
 
 namespace BookingApp.Repository.OwnerRepository
 {
-    internal class ImageRepository
+    public class ImageRepository
     {
 
         private const string FilePath = "../../../Resources/Data/images.csv";

@@ -144,10 +144,9 @@ namespace BookingApp.View
                     MessageBoxImage.Error);
             }
         }
-
         private void Statistika_Click(object sender, RoutedEventArgs e)
         {
-            _hostWindow.MainContent.Content = new AccommodationStatisticsView(_user, _hostWindow);
+            _hostWindow.MainContent.Content = new AccommodationStatisticsView(_user, _hostWindow, _accommodation.Id);
         }
     }
 }

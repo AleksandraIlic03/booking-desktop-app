@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace BookingApp.Repository.OwnerRepository
 {
-    internal class NotificationRepository
+    public class NotificationRepository
     {
         private const string FilePath = "../../../Resources/Data/notifications.csv";
 

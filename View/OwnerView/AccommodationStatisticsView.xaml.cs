@@ -1,36 +1,35 @@
 ﻿using System;
-using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
-using System.Collections.ObjectModel;
-using System.ComponentModel;
+using System.Windows.Input;
+using System.Windows.Media;
 using BookingApp.Model;
 using BookingApp.DTO;
 using BookingApp.DTO.OwnerDTO;
 using BookingApp.Model.OwnerModel;
+using BookingApp.Repository;
 using BookingApp.Repository.OwnerRepository;
+using BookingApp.Service;
 using BookingApp.Service.OwnerService;
 using BookingApp.ViewModels.OwnerViewModels;
 using LiveCharts;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Navigation;
+using BookingApp.Repository.GuestRepository;
+using System.Collections.Generic;
 
 namespace BookingApp.View
 {
     public partial class AccommodationStatisticsView : UserControl
     {
-        private User _user;
-        private MobileHostWindow _hostWindow;
-        private AccommodationRepository accommodationRepository = new AccommodationRepository();
-        private ImageRepository imageRepository = new ImageRepository();
+        private readonly User _user;
+        private readonly MobileHostWindow _hostWindow;
         private ObservableCollection<AccommodationDTO> _accommodations;
         private readonly AccommodationUIService _service;
         private readonly Dictionary<string, Action> _navigationMap;
         private NotificationBellService _notificationBellService;
-        private readonly ReportsViewModel _reportsViewModel;
 
         private AccommodationStatisticsViewModel _viewModel;
         private AccommodationStatisticsViewModel VM => (AccommodationStatisticsViewModel)DataContext;
@@ -38,19 +37,24 @@ namespace BookingApp.View
         private ObservableCollection<int> AllYears;
         private ICollectionView _yearsView;
 
-        public AccommodationStatisticsView(User user, MobileHostWindow hostWindow)
+        public AccommodationStatisticsView(User user, MobileHostWindow hostWindow, int accommodationId)
         {
             InitializeComponent();
 
             _user = user;
             _hostWindow = hostWindow;
-            _viewModel = new AccommodationStatisticsViewModel();
+
+            var reservationRepo = new ReservationRepository();
+            var rescheduleRepo = new RescheduleRequestRepository();
+            var statisticsService = new StatisticsService(reservationRepo, rescheduleRepo);
+
+            _viewModel = new AccommodationStatisticsViewModel(statisticsService, accommodationId);
             DataContext = _viewModel;
 
             YearlyStatsContent.Visibility = Visibility.Visible;
             MonthlyStatsContent.Visibility = Visibility.Collapsed;
 
-            AllYears = new ObservableCollection<int> { 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024 };
+            AllYears = new ObservableCollection<int>(_viewModel.YearlyStats.Select(y => y.Year));
             _yearsView = CollectionViewSource.GetDefaultView(AllYears);
 
             _service = new AccommodationUIService(_user, _hostWindow, SidebarMenu);
@@ -62,10 +66,10 @@ namespace BookingApp.View
                 { "RateGuests",()=>_service.Navigation.NavigateToGuestRatingView() },
                 { "RegisterAccommodation",()=>_service.Navigation.NavigateToRegisterAccommodationView() },
                 { "OwnerView",()=>_service.Navigation.NavigateToOwnerView() },
-                   { "SuggestionsWindow",()=>_service.Navigation.NavigateToSuggestionView()},
+                { "SuggestionsWindow",()=>_service.Navigation.NavigateToSuggestionView()},
                 { "AccommodationView",()=>_service.Navigation.NavigateToAccommodationView() },
                 { "Logout",()=>{ new SignInForm().Show(); Window.GetWindow(this)?.Close(); } },
-                  {"Forum",()=>_service.Navigation.NavigateToForumView() },
+                { "Forum",()=>_service.Navigation.NavigateToForumView() },
                 { "Exit",()=>Window.GetWindow(this)?.Close() },
                 { "Home",()=>_hostWindow.MainContent.Content=new OwnerView(_user,_hostWindow) },
                 { "Details",()=> _service.Navigation.NavigateAccDetails()},
@@ -74,7 +78,6 @@ namespace BookingApp.View
             };
 
             LoadAccommodations();
-            _service.Images.StartImageRotation(_accommodations);
 
             _notificationBellService = new NotificationBellService(_user.Id);
             _notificationBellService.OnTotalCountChanged += count =>
@@ -86,54 +89,46 @@ namespace BookingApp.View
                 });
             };
             _notificationBellService.Refresh();
-            YearlyStatsTabButton_Click(YearlyStatsTabButton, null);
-        }
 
-        private void ScrollToTopButton_Click(object sender, RoutedEventArgs e)
-        {
-           
-            MainScrollViewer.ScrollToTop();
-            MainScrollViewerr.ScrollToTop();
+            YearlyStatsTabButton_Click(YearlyStatsTabButton, null);
         }
 
         private void LoadAccommodations()
         {
-            var accommodations = accommodationRepository.GetByOwnerId(_user.Id);
-            var dtoList = accommodations.Select(a => ToAccommodationDTO(a)).ToList();
+            var accommodationRepo = new AccommodationRepository();
+            var imageRepo = new ImageRepository();
+
+            var accommodations = accommodationRepo.GetByOwnerId(_user.Id);
+            var dtoList = accommodations.Select(a =>
+            {
+                var images = imageRepo.GetByAccommodationId(a.Id)
+                                      .Select(img => new ImageDTO { Id = img.Id, Path = img.Path })
+                                      .ToList();
+
+                var dto = new AccommodationDTO
+                {
+                    Id = a.Id,
+                    Name = a.Name,
+                    Location = LocationDTO.FromModel(a.Location),
+                    Type = AccommodationTypeDTO.FromModel(a.Type),
+                    MaxGuests = a.MaxGuests,
+                    MinDays = a.MinReservationDays,
+                    CancelDeadline = a.CancellationDeadLineDays,
+                    Images = images
+                };
+                dto.InitializeImages();
+                return dto;
+            }).ToList();
+
             _accommodations = new ObservableCollection<AccommodationDTO>(dtoList);
             _service.Images.StartImageRotation(_accommodations);
         }
 
-     
-
-        private AccommodationDTO ToAccommodationDTO(Accommodation a)
-        {
-            var images = imageRepository
-                .GetByAccommodationId(a.Id)
-                .Select(img => new ImageDTO { Id = img.Id, Path = img.Path })
-                .ToList();
-
-            var dto = new AccommodationDTO
-            {
-                Id = a.Id,
-                Name = a.Name,
-                Location = LocationDTO.FromModel(a.Location),
-                Type = AccommodationTypeDTO.FromModel(a.Type),
-                MaxGuests = a.MaxGuests,
-                MinDays = a.MinReservationDays,
-                CancelDeadline = a.CancellationDeadLineDays,
-                Images = images
-            };
-            dto.InitializeImages();
-            return dto;
-        }
-
+       
         private void NextYears_Click(object sender, RoutedEventArgs e) => VM.NextYears();
         private void PrevYears_Click(object sender, RoutedEventArgs e) => VM.PrevYears();
-
         private void MenuButton_Click(object sender, RoutedEventArgs e) => _service.Sidebar.Show();
         private void CloseSidebar_Click(object sender, RoutedEventArgs e) => _service.Sidebar.Hide();
-
         private void NavigateButton_Click(object sender, RoutedEventArgs e)
         {
             if (sender is Button btn && btn.Tag is string dest && _navigationMap.ContainsKey(dest))
@@ -143,10 +138,8 @@ namespace BookingApp.View
             }
         }
 
-        private void NotificationButton_Click(object sender, RoutedEventArgs e)
-        {
+        private void NotificationButton_Click(object sender, RoutedEventArgs e) =>
             (_hostWindow as MobileHostWindow)?.NavigateTo(new NotificationsView(_user, _hostWindow));
-        }
 
         private void YearlyStatsTabButton_Click(object sender, RoutedEventArgs e)
         {
@@ -167,15 +160,24 @@ namespace BookingApp.View
             MonthlyStatsContent.Visibility = Visibility.Visible;
             YearlyStatsContent.Visibility = Visibility.Collapsed;
         }
+
         private void DetaljiButton_Click(object sender, RoutedEventArgs e)
         {
             MonthlyStatsTabButton_Click(MonthlyStatsTabButton, null);
         }
+
         private void NumberValidationTextBox(object sender, TextCompositionEventArgs e)
         {
             e.Handled = !int.TryParse(e.Text, out _);
         }
+
         private void NextMonths_Click(object sender, RoutedEventArgs e) => VM.NextMonths();
         private void PrevMonths_Click(object sender, RoutedEventArgs e) => VM.PrevMonths();
+
+        private void ScrollToTopButton_Click(object sender, RoutedEventArgs e)
+        {
+            MainScrollViewer?.ScrollToTop();
+        }
+
     }
 }

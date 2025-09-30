@@ -549,7 +549,7 @@
                             <Border Grid.Column="1" Background="#FFF9F9F9" CornerRadius="8" Padding="10" Margin="-40,0,-30,0">
                                 <lvc:CartesianChart x:Name="YearlyChart" Series="{Binding SeriesCollection}">
                                     <lvc:CartesianChart.AxisX>
-                                        <lvc:Axis Title="Godine" Labels="{Binding DisplayedLabels}" />
+                                        <lvc:Axis Title="Godine" Labels="{Binding Labels}" />
                                     </lvc:CartesianChart.AxisX>
                                     <lvc:CartesianChart.AxisY>
                                         <lvc:Axis Title="Broj" />
