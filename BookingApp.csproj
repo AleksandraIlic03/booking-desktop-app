@@ -101,8 +101,10 @@
   </ItemGroup>
 
   <ItemGroup>
+
     <Page Update="View\GuestView\OpenForumView.xaml">
       <SubType>Designer</SubType>
     </Page>
+
   </ItemGroup>
 </Project>
