@@ -107,23 +107,23 @@
         <Border Grid.Row="0" Background="#EEE" BorderBrush="Gray" BorderThickness="0,0,0,1">
             <DockPanel VerticalAlignment="Center" Height="40">
                 <TextBlock Text="BookingApp" 
-                   FontSize="18" 
-                   FontWeight="Bold" 
-                   Foreground="#333" 
-                   VerticalAlignment="Center" 
-                   Margin="15,0,0,0"/>
+           FontSize="18" 
+           FontWeight="Bold" 
+           Foreground="#333" 
+           VerticalAlignment="Center" 
+           Margin="15,0,0,0"/>
                 <Button Content="✕" 
-                Width="30" Height="30" 
-                Margin="0,0,10,0"
-                Background="Transparent"
-                BorderThickness="0"
-                FontSize="14"
-                Foreground="#444"
-                HorizontalAlignment="Right" 
-                VerticalAlignment="Center"
-                Cursor="Hand"
-                Click="Close_Click" 
-                DockPanel.Dock="Right"/>
+        Width="30" Height="30" 
+        Margin="0,0,10,0"
+        Background="Transparent"
+        BorderThickness="0"
+        FontSize="14"
+        Foreground="#444"
+        HorizontalAlignment="Right" 
+        VerticalAlignment="Center"
+        Cursor="Hand"
+        Click="Close_Click" 
+        DockPanel.Dock="Right"/>
             </DockPanel>
         </Border>
 
@@ -131,15 +131,15 @@
         <Border Grid.Row="1" Background="#EEE" BorderBrush="Gray" BorderThickness="0,0,0,1">
             <DockPanel LastChildFill="True" Margin="10,0">
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <Button Content="◀" Width="28" Height="24" Margin="0,0,5,0"/>
-                    <Button Content="▶" Width="28" Height="24" Margin="0,0,5,0"/>
-                    <Button Content="🔄" Width="28" Height="24" Margin="0,0,5,0" Click="Refresh_Click"/>
-                    <TextBox Text="https://www.bookingapp.com/" 
-                     Width="1100" Height="24" 
-                     Margin="0,0,5,0" 
-                     BorderBrush="#CCC" 
-                     BorderThickness="1" 
-                     Padding="5,0"/>
+                    <Button Content="◀" Width="28" Height="24" Margin="0,0,5,0" Click="GoBack_Click"/>
+                    <Button Content="▶" Width="28" Height="24" Margin="0,0,5,0" Click="GoForward_Click"/>
+                    <Button Content="🔄" Width="28" Height="24" Margin="0,0,5,0" Command="{Binding RefreshCommand}"/>
+                    <TextBox Text=" https://www.bookingapp.com/" 
+             Width="1100" Height="24" 
+             Margin="0,0,5,0" 
+             BorderBrush="#CCC" 
+             BorderThickness="1" 
+             Padding="5,0"/>
                 </StackPanel>
             </DockPanel>
         </Border>
@@ -148,27 +148,25 @@
         <DockPanel Grid.Row="2" Margin="20,15,20,10">
             <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Top">
                 <TextBlock FontSize="18" FontWeight="Medium" Margin="10,0" VerticalAlignment="Center">
-            <Hyperlink Click="YourReservations_Click" Foreground="CadetBlue" Cursor="Hand">
-                Your reservations
-            </Hyperlink>
                 </TextBlock>
                 <Button Name="UserMenuButton" 
-                    Background="Transparent" 
-                    BorderThickness="0" 
-                    Padding="5" 
-                    Cursor="Hand"
-                    Click="UserMenuButton_Click">
+            Background="Transparent" 
+            BorderThickness="0" 
+            Padding="5" 
+            Cursor="Hand"
+            Click="UserMenuButton_Click">
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="15,0,0,0">
                         <TextBlock Text="👤" FontSize="18" VerticalAlignment="Center" Margin="0,0,5,0"/>
                         <TextBlock x:Name="UsernameTextBlock" 
-                           FontWeight="Medium" 
-                           FontSize="16" 
-                           VerticalAlignment="Center" 
-                           Foreground="#333" />
+                   FontWeight="Medium" 
+                   FontSize="16" 
+                   VerticalAlignment="Center" 
+                   Foreground="#333" />
                     </StackPanel>
 
                     <Button.ContextMenu>
                         <ContextMenu x:Name="UserContextMenu">
+                            <MenuItem Header="💬 My forums" Click="OpenMyForum_Click"/>
                             <MenuItem Header="🚪 Logout" Click="LogOut_Click"/>
                         </ContextMenu>
                     </Button.ContextMenu>
@@ -177,15 +175,15 @@
 
             <StackPanel Orientation="Vertical">
                 <TextBlock Text="BookingApp" 
-                   FontSize="32" 
-                   FontWeight="SemiBold" 
-                   Foreground="#222" 
-                   Margin="40,0,0,10"/>
-                <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
-                    <Button Content="🏨 Accommodations" Click="Home_Click" FontSize="16" Padding="12,6" Margin="5,0" Background="#EEE" BorderThickness="0" Cursor="Hand"/>
-                    <Button Content="🌍 Anytime/Anywhere" FontSize="16" Padding="12,6" Margin="5,0" Background="#EEE" BorderThickness="0" Cursor="Hand"/>
-                    <Button Content="⭐ Reviews" Click="Reviews_Click"  FontSize="16" Padding="12,6" Margin="5,0" Background="#EEE" BorderThickness="0" Cursor="Hand"/>
-                    <Button Content="💬 Forum" FontSize="16" Padding="12,6" Margin="5,0" Background="#EEE" BorderThickness="0" Cursor="Hand"/>
+           FontSize="32" 
+           FontWeight="SemiBold" 
+           Foreground="#222" 
+           Margin="40,0,0,10"/>
+                <StackPanel HorizontalAlignment="Left" Orientation="Horizontal" Margin="0,0,0,5">
+                    <RadioButton Content="🏨 Accommodations" Style="{StaticResource HederButton}" Click="Home_Click"  Padding="12,6" Margin="0,0"  Cursor="Hand"/>
+                    <RadioButton Content="📅 MyReservations" Style="{StaticResource HederButton}" FontSize="14" Padding="12,6" Margin="0,0"  Click="YourReservations_Click" Cursor="Hand"/>
+                    <RadioButton Content="⭐ Reviews" Click="Reviews_Click" Style="{StaticResource HederButton}" Padding="12,6" Margin="0,0"   Cursor="Hand"/>
+                    <RadioButton Content="💬 Forum" Click="OpenForum_Click" Style="{StaticResource HederButton}"  Padding="12,6" Margin="0,0"  Cursor="Hand"/>
                 </StackPanel>
             </StackPanel>
         </DockPanel>
@@ -198,7 +196,7 @@
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
-            <Border Grid.Column="0" CornerRadius="10" BorderThickness="1" Background="White" BorderBrush="Gray" Padding="20" Margin="0,0,10,0">
+            <Border Grid.Column="0" CornerRadius="10" BorderThickness="1" Background="#F5F5F5" BorderBrush="#F5F5F5" Padding="20" Margin="0,0,10,0">
                 <Grid Margin="20">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -230,7 +228,17 @@
                 Mode=TwoWay }" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Height="100" Margin="15,0,15,15"/>
 
                     <StackPanel Grid.Row="5">
-                        <Button Content="Create forum" Command="{Binding OpenForumCommand}" HorizontalAlignment="Center" Width="120" Height="30" Margin="0,100,15,0"/>
+                        <Button Content="Create forum" Command="{Binding OpenForumCommand}" 
+                                Background="#00674F" 
+                                FontWeight="SemiBold"
+                                Foreground="White"
+                                HorizontalAlignment="Center" Width="120" Height="30" Margin="0,100,15,0">
+                            <Button.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="5"/>
+                                </Style>
+                            </Button.Resources>
+                        </Button>
                         <TextBlock Text="{Binding StatusMessage}"
                             Foreground="DarkGreen"
                             FontWeight="SemiBold"
@@ -242,7 +250,7 @@
                 </Grid>
             </Border>
 
-            <Border Grid.Column="1" CornerRadius="10" Background="LightGray" Padding="20" Margin="10,0,0,0" BorderBrush="Gray" BorderThickness="1">
+            <Border Grid.Column="1" CornerRadius="10"  Padding="20" Margin="10,0,0,0" BorderThickness="1">
                 <Grid Margin="10">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>

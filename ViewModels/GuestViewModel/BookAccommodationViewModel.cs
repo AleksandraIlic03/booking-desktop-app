@@ -54,6 +54,7 @@ namespace BookingApp.ViewModels
                 CurrentReservation.EndDate = DateTime.Today.AddDays(30);
             }
 
+            CurrentReservation.Id = 0; // obican search
             CurrentReservation.Accommodation = AccommodationDTOGuest.FromModel(accommodation);
             user.LastViewedAccommodationId = accommodation.Id;
             _userRepository.Update(user);
@@ -89,6 +90,7 @@ namespace BookingApp.ViewModels
         private void SaveProgress()
         {
             _inProgressRepository.Delete(CurrentReservation.GuestId);
+            CurrentReservation.Id = 1;
             _inProgressRepository.Add(AccommodationReservationDTO.FromDTO(CurrentReservation));
         }
         private void SelectDate(string date)

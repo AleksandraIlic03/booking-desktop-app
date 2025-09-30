@@ -12,18 +12,42 @@ namespace BookingApp.View
     {
         private CreateForumViewModel _viewModel;
         private User _user;
+        private WebHostWindow _hostWindow;
         public CreateForumView(User user, WebHostWindow hostWindow)
         {
             InitializeComponent();
 
             _user = user;
+            _hostWindow = hostWindow;
             _viewModel = new CreateForumViewModel(_user);
             UsernameTextBlock.Text = $"{_user.Username}";
 
             DataContext = _viewModel;
 
         }
-        
+        private void OpenForum_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationHelper.Navigate(this, host => new DisplayForumsView(_user, host));
+        }
+        private void OpenMyForum_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationHelper.Navigate(this, host => new DisplayMyForumView(_user, host));
+        }
+        private void GoBack_Click(object sender, RoutedEventArgs e)
+        {
+            if (_hostWindow != null)
+            {
+                _hostWindow.GoBack();
+            }
+        }
+
+        private void GoForward_Click(object sender, RoutedEventArgs e)
+        {
+            if (_hostWindow != null)
+            {
+                _hostWindow.GoForward();
+            }
+        }
         private void Home_Click(object sender, RoutedEventArgs e)
         {
             NavigationHelper.Navigate(this, host => new GuestView(_user, host));

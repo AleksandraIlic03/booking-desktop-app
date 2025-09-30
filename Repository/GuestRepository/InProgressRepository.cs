@@ -54,6 +54,7 @@ namespace BookingApp.Repository.GuestRepository
             var acc = _accommodationRepository.GetById(last.AccommodationId);
             return new AccommodationReservationDTO
             {
+                Id = last.Id,
                 GuestId = last.GuestId,
                 Accommodation = AccommodationDTOGuest.FromModel(acc),
                 StartDate = last.StartDate,

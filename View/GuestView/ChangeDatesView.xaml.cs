@@ -35,7 +35,15 @@ namespace BookingApp.View
                 _hostWindow.GoBack();
             }
         }
+        private void OpenForum_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationHelper.Navigate(this, host => new DisplayForumsView(_user, host));
+        }
 
+        private void OpenMyForum_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationHelper.Navigate(this, host => new DisplayMyForumView(_user, host));
+        }
         private void GoForward_Click(object sender, RoutedEventArgs e)
         {
             if (_hostWindow != null)

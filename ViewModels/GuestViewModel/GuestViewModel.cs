@@ -128,7 +128,7 @@ namespace BookingApp.ViewModels.GuestViewModel
             var res = AccommodationReservationDTO.FromDTO(inProgressReservation);
             var acc = _accommodationService.GetById(res.AccommodationId);
             _accommodationService.LoadImages(acc);
-            if(SearchParameters.AdvanceSearch)
+            if(inProgressReservation.Id == 0)
                 NavigationHelper.Navigate(_hostWindow, host => new BookAnytimAnywhere(acc, _user, host, true, SearchParameters));
             else
                 NavigationHelper.Navigate(_hostWindow, host => new BookAccommodationView(acc, _user, host, true, SearchParameters));
@@ -139,7 +139,10 @@ namespace BookingApp.ViewModels.GuestViewModel
             {
                 var acc = _accommodationService.GetById(LastViewedAccommodation.Id);
                 _accommodationService.LoadImages(acc);
-                NavigationHelper.Navigate(_hostWindow, host => new BookAccommodationView(acc, _user, host, false, SearchParameters));
+                if (SearchParameters.AdvanceSearch)
+                    NavigationHelper.Navigate(_hostWindow, host => new BookAnytimAnywhere(acc, _user, host, true, SearchParameters));
+                else
+                    NavigationHelper.Navigate(_hostWindow, host => new BookAccommodationView(acc, _user, host, true, SearchParameters));
             }
         }
 

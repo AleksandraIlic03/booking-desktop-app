@@ -107,23 +107,23 @@
         <Border Grid.Row="0" Background="#EEE" BorderBrush="Gray" BorderThickness="0,0,0,1">
             <DockPanel VerticalAlignment="Center" Height="40">
                 <TextBlock Text="BookingApp" 
-                   FontSize="18" 
-                   FontWeight="Bold" 
-                   Foreground="#333" 
-                   VerticalAlignment="Center" 
-                   Margin="15,0,0,0"/>
+       FontSize="18" 
+       FontWeight="Bold" 
+       Foreground="#333" 
+       VerticalAlignment="Center" 
+       Margin="15,0,0,0"/>
                 <Button Content="✕" 
-                Width="30" Height="30" 
-                Margin="0,0,10,0"
-                Background="Transparent"
-                BorderThickness="0"
-                FontSize="14"
-                Foreground="#444"
-                HorizontalAlignment="Right" 
-                VerticalAlignment="Center"
-                Cursor="Hand"
-                Click="Close_Click" 
-                DockPanel.Dock="Right"/>
+    Width="30" Height="30" 
+    Margin="0,0,10,0"
+    Background="Transparent"
+    BorderThickness="0"
+    FontSize="14"
+    Foreground="#444"
+    HorizontalAlignment="Right" 
+    VerticalAlignment="Center"
+    Cursor="Hand"
+    Click="Close_Click" 
+    DockPanel.Dock="Right"/>
             </DockPanel>
         </Border>
 
@@ -131,41 +131,41 @@
         <Border Grid.Row="1" Background="#EEE" BorderBrush="Gray" BorderThickness="0,0,0,1">
             <DockPanel LastChildFill="True" Margin="10,0">
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <Button Content="◀" Width="28" Height="24" Margin="0,0,5,0" Click="GoBack_Click"/>
-                    <Button Content="▶" Width="28" Height="24" Margin="0,0,5,0" Click="GoForward_Click"/>
+                    <Button Content="◀" Width="28" Height="24" Margin="0,0,5,0"/>
+                    <Button Content="▶" Width="28" Height="24" Margin="0,0,5,0"/>
                     <Button Content="🔄" Width="28" Height="24" Margin="0,0,5,0" Command="{Binding RefreshCommand}"/>
-                    <TextBox Text=" https://www.bookingapp.com/" 
-                     Width="1100" Height="24" 
-                     Margin="0,0,5,0" 
-                     BorderBrush="#CCC" 
-                     BorderThickness="1" 
-                     Padding="5,0"/>
+                    <TextBox x:Name="UrlTextBox" Text="https://www.bookingapp.com/" 
+         Width="1100" Height="24" 
+         Margin="0,0,5,0" 
+         BorderBrush="#CCC" 
+         BorderThickness="1" 
+         Padding="5,0"/>
                 </StackPanel>
             </DockPanel>
         </Border>
 
+
         <!-- Header -->
         <DockPanel Grid.Row="2" Margin="20,15,20,10">
             <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Top">
-                <TextBlock FontSize="18" FontWeight="Medium" Margin="10,0" VerticalAlignment="Center">
-                </TextBlock>
                 <Button Name="UserMenuButton" 
-                    Background="Transparent" 
-                    BorderThickness="0" 
-                    Padding="5" 
-                    Cursor="Hand"
-                    Click="UserMenuButton_Click">
+Background="Transparent" 
+BorderThickness="0" 
+Padding="5" 
+Cursor="Hand"
+Click="UserMenuButton_Click">
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="15,0,0,0">
                         <TextBlock Text="👤" FontSize="18" VerticalAlignment="Center" Margin="0,0,5,0"/>
                         <TextBlock x:Name="UsernameTextBlock" 
-                           FontWeight="Medium" 
-                           FontSize="16" 
-                           VerticalAlignment="Center" 
-                           Foreground="#333" />
+           FontWeight="Medium" 
+           FontSize="16" 
+           VerticalAlignment="Center" 
+           Foreground="#333" />
                     </StackPanel>
 
                     <Button.ContextMenu>
                         <ContextMenu x:Name="UserContextMenu">
+                            <MenuItem Header="💬 My forums" Click="OpenMyForum_Click"/>
                             <MenuItem Header="🚪 Logout" Click="LogOut_Click"/>
                         </ContextMenu>
                     </Button.ContextMenu>
@@ -174,14 +174,14 @@
 
             <StackPanel Orientation="Vertical">
                 <TextBlock Text="BookingApp" 
-                   FontSize="32" 
-                   FontWeight="SemiBold" 
-                   Foreground="#222" 
-                   Margin="40,0,0,10"/>
+       FontSize="32" 
+       FontWeight="SemiBold" 
+       Foreground="#222" 
+       Margin="40,0,0,10"/>
                 <StackPanel HorizontalAlignment="Left" Orientation="Horizontal" Margin="0,0,0,5">
-                    <RadioButton Content="🏨 Accommodations" IsChecked="True" Style="{StaticResource HederButton}" Click="Home_Click"  Padding="12,6" Margin="0,0"  Cursor="Hand"/>
-                    <RadioButton Content="📅 MyReservations" Style="{StaticResource HederButton}" FontSize="14" Padding="12,6" Margin="0,0"  Click="YourReservations_Click" Cursor="Hand"/>
-                    <RadioButton Content="⭐ Reviews" Click="Reviews_Click" Style="{StaticResource HederButton}" Padding="12,6" Margin="0,0"   Cursor="Hand"/>
+                    <RadioButton Content="🗂️ Home" Style="{StaticResource HederButton}" Click="Home_Click"  Padding="12,6" Margin="0,0"  Cursor="Hand"/>
+                    <RadioButton Content="📅 MyReservations" Style="{StaticResource HederButton}" Padding="12,6" Margin="0,0"  Click="YourReservations_Click" Cursor="Hand"/>
+                    <RadioButton Content="⭐ Reviews" Click="Reviews_Click"  Style="{StaticResource HederButton}" Padding="12,6" Margin="0,0"   Cursor="Hand"/>
                     <RadioButton Content="💬 Forum" Click="OpenForum_Click" Style="{StaticResource HederButton}"  Padding="12,6" Margin="0,0"  Cursor="Hand"/>
                 </StackPanel>
             </StackPanel>
@@ -198,8 +198,10 @@
                     Height="25"
                     FontSize="13"
                     HorizontalAlignment="Right"
+                    Cursor="Hand"
                     BorderThickness="0"
-                    Background="#5f577d" 
+                    Background="#00674F" 
+                    FontWeight="SemiBold"
                     Foreground="White">
                     <Button.Resources>
                         <Style TargetType="Border">
@@ -207,33 +209,51 @@
                         </Style>
                     </Button.Resources>
                 </Button>
+                
                 <Grid Height="120">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="962*"/>
+                        <ColumnDefinition Width="45*"/>
+                        <ColumnDefinition Width="153*"/>
+                    </Grid.ColumnDefinitions>
 
-                    <StackPanel x:Name="SearchPanel1" Margin="0,10" HorizontalAlignment="Center">
-                        <Border Padding="20" Background="#aa5f577d" CornerRadius="12" Width="950" BorderBrush="#F0F3F3" BorderThickness="1">
+                    <StackPanel x:Name="SearchPanel1" Margin="105,10,0,10" HorizontalAlignment="Left" Grid.ColumnSpan="3">
+                        <Border Padding="20" Background="#F5F5F5" CornerRadius="12" Width="950" BorderBrush="Transparent" BorderThickness="1">
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                                 <!-- Name -->
                                 <StackPanel Margin="5" Width="140">
-                                    <TextBlock Text="🏷 Name" FontSize="14" Foreground="White"/>
-                                    <TextBox Text="{Binding LastSearchParameters.Name}" FontSize="16" BorderBrush="#CCC"/>
+                                    <TextBlock Text="🏷 Name" Margin="0,0,0,5" FontSize="14" FontWeight="SemiBold" Foreground="Black"/>
+                                    <TextBox Text="{Binding LastSearchParameters.Name, UpdateSourceTrigger=PropertyChanged}" FontSize="16" BorderBrush="LightGray">
+                                        <TextBox.InputBindings>
+                                            <KeyBinding Key="Enter" Command="{Binding SearchCommand}" />
+                                        </TextBox.InputBindings>
+                                    </TextBox>
                                 </StackPanel>
 
                                 <!-- City -->
                                 <StackPanel Margin="5" Width="140">
-                                    <TextBlock Text="🏙️ City" FontSize="14" Foreground="White"/>
-                                    <TextBox Text="{Binding LastSearchParameters.City}" FontSize="16" BorderBrush="#CCC"/>
+                                    <TextBlock Text="🏙️ City" Margin="0,0,0,5" FontSize="14" FontWeight="SemiBold" Foreground="Black"/>
+                                    <TextBox Text="{Binding LastSearchParameters.City, UpdateSourceTrigger=PropertyChanged}" FontSize="16" BorderBrush="LightGray">
+                                        <TextBox.InputBindings>
+                                            <KeyBinding Key="Enter" Command="{Binding SearchCommand}" />
+                                        </TextBox.InputBindings>
+                                    </TextBox>
                                 </StackPanel>
 
                                 <!-- Country -->
                                 <StackPanel Margin="5" Width="140">
-                                    <TextBlock Text="🌍 Country" FontSize="14" Foreground="White"/>
-                                    <TextBox Text="{Binding LastSearchParameters.Country}" FontSize="16" BorderBrush="#CCC"/>
+                                    <TextBlock Text="🌍 Country" Margin="0,0,0,5" FontSize="14" FontWeight="SemiBold" Foreground="Black"/>
+                                    <TextBox Text="{Binding LastSearchParameters.Country, UpdateSourceTrigger=PropertyChanged}" FontSize="16" BorderBrush="LightGray">
+                                        <TextBox.InputBindings>
+                                            <KeyBinding Key="Enter" Command="{Binding SearchCommand}" />
+                                        </TextBox.InputBindings>
+                                    </TextBox>
                                 </StackPanel>
 
                                 <!-- Type -->
                                 <StackPanel Margin="5" Width="120">
-                                    <TextBlock Text="🏡 Type" FontSize="14" Foreground="White"/>
-                                    <ComboBox Text="{Binding LastSearchParameters.Type}" Height="30" BorderBrush="#CCC">
+                                    <TextBlock Text="🏡 Type" Margin="0,0,0,5" FontSize="14" FontWeight="SemiBold" Foreground="Black"/>
+                                    <ComboBox Text="{Binding LastSearchParameters.Type, UpdateSourceTrigger=PropertyChanged}" Height="30" BorderBrush="LightGray">
                                         <ComboBoxItem Content="Apartman"/>
                                         <ComboBoxItem Content="Kuća"/>
                                         <ComboBoxItem Content="Koliba"/>
@@ -242,88 +262,125 @@
 
                                 <!-- Guests -->
                                 <StackPanel Margin="5" Width="120">
-                                    <TextBlock Text="👥 Guests" FontSize="14" Foreground="White"/>
-                                    <TextBox Text="{Binding LastSearchParameters.Guests}" FontSize="16" BorderBrush="#CCC"/>
+                                    <TextBlock Text="👥 Guests" Margin="0,0,0,5" FontSize="14" FontWeight="SemiBold" Foreground="Black"/>
+                                    <TextBox Text="{Binding LastSearchParameters.Guests, UpdateSourceTrigger=PropertyChanged}" FontSize="16" BorderBrush="LightGray">
+                                        <TextBox.InputBindings>
+                                            <KeyBinding Key="Enter" Command="{Binding SearchCommand}" />
+                                        </TextBox.InputBindings>
+                                    </TextBox>
                                 </StackPanel>
 
                                 <!-- Days -->
                                 <StackPanel Margin="5" Width="120">
-                                    <TextBlock Text="📅 Days" FontSize="14" Foreground="White"/>
-                                    <TextBox Text="{Binding LastSearchParameters.Days}" FontSize="16" BorderBrush="#CCC"/>
+                                    <TextBlock Text="📅 Days" Margin="0,0,0,5" FontSize="14" FontWeight="SemiBold" Foreground="Black"/>
+                                    <TextBox Text="{Binding LastSearchParameters.Days, UpdateSourceTrigger=PropertyChanged}" FontSize="16" BorderBrush="LightGray">
+                                        <TextBox.InputBindings>
+                                            <KeyBinding Key="Enter" Command="{Binding SearchCommand}" />
+                                        </TextBox.InputBindings>
+                                    </TextBox>
                                 </StackPanel>
 
                                 <!-- Search Button -->
                                 <StackPanel Margin="15,0,0,10" VerticalAlignment="Bottom">
-                                    <Button x:Name="SearchButton" 
-                                        Width="40" Height="40"
-                                        Background="#5f577d"
-                                        Foreground="White"
-                                        BorderThickness="0"
-                                        Cursor="Hand"
-                                        FontSize="16"
-                                        Command="{Binding SearchCommand}"  
-                                        Content="🔍">
+                                    <Button x:Name="SearchButton1" 
+                Width="40" Height="40"
+                Background="#00674F"
+                Foreground="White"
+                BorderThickness="0"
+                Cursor="Hand"
+                Command="{Binding SearchCommand}"
+                FontSize="16"
+                Content="🔍">
                                         <Button.Template>
                                             <ControlTemplate TargetType="Button">
-                                                <Border Background="{TemplateBinding Background}"
-                                CornerRadius="20"
-                                BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="{TemplateBinding BorderThickness}">
+                                                <Border x:Name="border"
+                            Background="{TemplateBinding Background}"
+                            CornerRadius="20"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}">
                                                     <ContentPresenter HorizontalAlignment="Center"
-                      VerticalAlignment="Center"/>
+                              VerticalAlignment="Center"
+                              RecognizesAccessKey="True"/>
                                                 </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="border" Property="Background" Value="LightBlue"/>
+                                                    </Trigger>
+                                                    <Trigger Property="IsPressed" Value="True">
+                                                        <Setter TargetName="border" Property="Background" Value="DarkCyan"/>
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
                                             </ControlTemplate>
                                         </Button.Template>
                                     </Button>
+
+
                                 </StackPanel>
                             </StackPanel>
                         </Border>
                     </StackPanel>
-                    <StackPanel x:Name="SearchPanel2" Visibility="Collapsed" Margin="0,10"  HorizontalAlignment="Center">
-                        <Border Padding="20" Background="#CCE0E6" CornerRadius="12" Width="950" BorderBrush="#F0F3F3" BorderThickness="1">
+
+                    <StackPanel x:Name="SearchPanel2" Visibility="Collapsed" Margin="105,10,0,10" HorizontalAlignment="Center">
+                        <Border Padding="20" Background="#F5F5F5" CornerRadius="12" Width="950" BorderBrush="Transparent" BorderThickness="1">
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+
+                                <StackPanel Margin="5" Width="120">
+                                    <TextBlock Text="📅 Start Date" Margin="0,0,0,5" FontSize="14" FontWeight="SemiBold"  Foreground="Black"/>
+                                    <DatePicker SelectedDate="{Binding LastSearchParameters.StartDate}" FontSize="14" BorderBrush="LightGray"/>
+                                </StackPanel>
+
+                                <StackPanel Margin="5" Width="120">
+                                    <TextBlock Text="📅 End Date" Margin="0,0,0,5" FontSize="14" FontWeight="SemiBold"  Foreground="Black"/>
+                                    <DatePicker SelectedDate="{Binding LastSearchParameters.EndDate}" FontSize="14" BorderBrush="LightGray"/>
+                                </StackPanel>
+
                                 <!-- Guests -->
                                 <StackPanel Margin="5" Width="120">
-                                    <TextBlock Text="👥 Guests" FontSize="14" Foreground="#555"/>
-                                    <TextBox Text="{Binding LastSearchParameters.Guests}" FontSize="16" BorderBrush="#CCC"/>
+                                    <TextBlock Text="👥 Guests" Margin="0,0,0,5" FontSize="14" FontWeight="SemiBold" Foreground="Black"/>
+                                    <TextBox Text="{Binding LastSearchParameters.Guests}" FontSize="14" BorderBrush="LightGray"/>
                                 </StackPanel>
 
                                 <!-- Days -->
                                 <StackPanel Margin="5" Width="120">
-                                    <TextBlock Text="📅 Days" FontSize="14" Foreground="#555"/>
-                                    <TextBox Text="{Binding LastSearchParameters.Days}" FontSize="16" BorderBrush="#CCC"/>
+                                    <TextBlock Text="📅 Days" Margin="0,0,0,5" FontSize="14" FontWeight="SemiBold" Foreground="Black"/>
+                                    <TextBox Text="{Binding LastSearchParameters.Days}" FontSize="14" BorderBrush="LightGray"/>
                                 </StackPanel>
-                                <StackPanel Margin="5" Width="200">
-                                    <TextBlock Text="📅 Start Date" FontSize="14" Foreground="#555"/>
-                                    <DatePicker SelectedDate="{Binding LastSearchParameters.StartDate}" FontSize="14" BorderBrush="#CCC"/>
-                                </StackPanel>
-                                <StackPanel Margin="5" Width="200">
-                                    <TextBlock Text="📅 End Date" FontSize="14" Foreground="#555"/>
-                                    <DatePicker SelectedDate="{Binding LastSearchParameters.EndDate}" FontSize="14" BorderBrush="#CCC"/>
-                                </StackPanel>
-                                
-                                <StackPanel Margin="15,0,0,10" VerticalAlignment="Bottom">
+
+                                <!-- Search Button -->
+                                <StackPanel Margin="20,0,0,10" VerticalAlignment="Bottom">
                                     <Button x:Name="SearchButton2" 
-                                    Width="40" Height="40"
-                                    Background="#2F4156"
-                                    Foreground="White"
-                                    BorderThickness="0"
-                                    Cursor="Hand"
-                                    FontSize="16"
-                                    Command="{Binding SearchCommand }"  
-                                    Content="🔍">
+                Width="40" Height="40"
+                Background="#00674F"
+                Foreground="White"
+                BorderThickness="0"
+                Cursor="Hand"
+Command="{Binding SearchCommand}"
+                                            FontSize="16"
+                Content="🔍">
                                         <Button.Template>
                                             <ControlTemplate TargetType="Button">
-                                                <Border Background="{TemplateBinding Background}"
-                                    CornerRadius="20"
-                                    BorderBrush="{TemplateBinding BorderBrush}"
-                                    BorderThickness="{TemplateBinding BorderThickness}">
+                                                <Border x:Name="border"
+                            Background="{TemplateBinding Background}"
+                            CornerRadius="20"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}">
                                                     <ContentPresenter HorizontalAlignment="Center"
-                                     VerticalAlignment="Center"/>
+                              VerticalAlignment="Center"
+                              RecognizesAccessKey="True"/>
                                                 </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="border" Property="Background" Value="LightBlue"/>
+                                                    </Trigger>
+                                                    <Trigger Property="IsPressed" Value="True">
+                                                        <Setter TargetName="border" Property="Background" Value="DarkCyan"/>
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
                                             </ControlTemplate>
                                         </Button.Template>
                                     </Button>
+
+
                                 </StackPanel>
                             </StackPanel>
                         </Border>
@@ -339,7 +396,7 @@
                 <ColumnDefinition Width="340"/>
             </Grid.ColumnDefinitions>
 
-            <Border Background="#aaC4BFAF" 
+            <Border Background="#F5F5F5" 
                     CornerRadius="5"
                     Margin="0,0,2,0"
                     BorderThickness="1"
@@ -347,19 +404,18 @@
                 <Grid Margin="5">
                     <ScrollViewer Grid.Column="0"
                       VerticalScrollBarVisibility="Auto"
-                      HorizontalAlignment="Left"
-                      FlowDirection="RightToLeft">
+                      HorizontalAlignment="Left">
 
                         <ItemsControl ItemsSource="{Binding FilteredAccommodations}" HorizontalContentAlignment="Stretch"  FlowDirection="LeftToRight">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
                                     <Border Background="White" 
-                        BorderBrush="#DDD" 
-                        BorderThickness="1" 
-                        CornerRadius="10" 
-                        Margin="10" 
-                        Width="770"
-                        Padding="12">
+                                        BorderBrush="#DDD" 
+                                        BorderThickness="1" 
+                                        CornerRadius="10" 
+                                        Margin="0,5,10,0" 
+                                        Width="775"
+                                        Padding="12">
                                         <Grid>
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="200"/>
@@ -371,7 +427,7 @@
                                             </Grid.ColumnDefinitions>
 
                                             <!-- Slika smeštaja -->
-                                            <Grid Width="190" Height="140">
+                                            <Grid Width="155" Height="110">
                                                 <!-- Sama slika -->
                                                 <Rectangle RadiusX="10" RadiusY="10"
                                         Stroke="#CCC" StrokeThickness="1">

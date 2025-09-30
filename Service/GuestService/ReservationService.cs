@@ -90,6 +90,7 @@ namespace BookingApp.Service.GuestService
 
                 _accommodationService.LoadImages(accommodation);
                 var dto = AccommodationReservationDTO.From(reservation, accommodation);
+                dto.CanCancel = true;
 
                 var status = GetReservationStatus(reservation);
                 if (status != null)
@@ -100,6 +101,16 @@ namespace BookingApp.Service.GuestService
             }
 
             return categorized;
+        }
+
+        public Reservation GetById(int id)
+        {
+            return _reservationRepository.GetById(id);
+        }
+
+        public void Delete(Reservation r)
+        {
+            _reservationRepository.Delete(r);
         }
 
         private string? GetReservationStatus(Reservation reservation)

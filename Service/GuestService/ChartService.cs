@@ -39,24 +39,21 @@ namespace BookingApp.Service.GuestService
                 .Take(12)
                 .ToList();
 
-            // 1. Kreiranje modela grafikona sa modernim stilovima
             var plotModel = new PlotModel
             {
                 Title = "Most popular Cities",
-                TitleFontSize = 16,
-                Subtitle = "Number of Reservations by City",
+                TitleFontSize = 14,
                 TitleFontWeight = FontWeights.Bold,
-                PlotAreaBorderColor = OxyColors.Transparent, // Uklanja okvir oko grafikona
+                PlotAreaBorderColor = OxyColors.Transparent
             };
 
-            // 2. Kreiranje serije podataka (horizontalni barovi)
             var barSeries = new BarSeries
             {
                 Title = "Reservation",
                 BarWidth = 12,
-                FillColor = OxyColor.FromRgb(95, 87, 125), 
+                FillColor = OxyColor.FromRgb(255, 183, 77),
                 StrokeThickness = 1,
-                StrokeColor = OxyColors.White, 
+                StrokeColor = OxyColors.White
             };
 
             foreach (var place in mostVisited)
@@ -67,11 +64,10 @@ namespace BookingApp.Service.GuestService
             var categoryAxis = new CategoryAxis
             {
                 Position = AxisPosition.Left,
-                FontSize = 12,
-                TickStyle = TickStyle.None, 
-                AxislineStyle = LineStyle.None, 
-                TextColor = OxyColors.DimGray,
-                MajorGridlineStyle = LineStyle.None, 
+                FontSize = 10,
+                AxislineStyle = LineStyle.Solid,
+                AxislineColor = OxyColors.Black,
+                MajorGridlineStyle = LineStyle.None,
             };
 
             foreach (var place in mostVisited)
@@ -79,20 +75,17 @@ namespace BookingApp.Service.GuestService
                 categoryAxis.Labels.Add(place.Name);
             }
 
-            // 4. Konfiguracija horizontalne ose (vrednosti)
             var valueAxis = new LinearAxis
             {
                 Position = AxisPosition.Bottom,
-                FontSize = 12,
-                TickStyle = TickStyle.Outside,
+                FontSize = 10,
                 AxislineStyle = LineStyle.Solid,
-                MajorGridlineStyle = LineStyle.Solid, // Dodaje vertikalne linije radi lakšeg čitanja
-                MajorGridlineColor = OxyColor.FromRgb(95, 87, 125),
-                TextColor = OxyColors.DimGray,
-                Title = "Broj rezervacija"
+                AxislineColor = OxyColors.Black,
+                MinimumPadding = 0,
+                AbsoluteMinimum = 0,
+                MajorGridlineStyle = LineStyle.None
             };
 
-            // 5. Dodavanje ose i serije u model
             plotModel.Series.Add(barSeries);
             plotModel.Axes.Add(categoryAxis);
             plotModel.Axes.Add(valueAxis);
@@ -121,25 +114,28 @@ namespace BookingApp.Service.GuestService
                 .GroupBy(f => new { f.City, f.Country })
                 .Select(g => new
                 {
-                    Location = $"{g.Key.City}, {g.Key.Country}",
+                    Location = $"{g.Key.City}",
                     Count = g.Sum(x => x.CommentCount)
                 })
                 .OrderByDescending(x => x.Count)
                 .Take(12)
                 .ToList();
 
-
             var plotModel = new PlotModel
             {
                 Title = "Top Forums by Comments",
-                TitleFontSize = 13
+                TitleFontSize = 14,
+                TitleFontWeight = FontWeights.Bold,
+                PlotAreaBorderColor = OxyColors.Transparent 
             };
 
             var barSeries = new BarSeries
             {
                 Title = "Comments",
-                BarWidth = 8,
-                FillColor = OxyColor.FromRgb(23, 104, 83),
+                BarWidth = 12,
+                FillColor = OxyColor.FromRgb(255, 183, 77),
+                StrokeThickness = 1,
+                StrokeColor = OxyColors.White
             };
 
             foreach (var forum in mostPopularForums)
@@ -151,6 +147,9 @@ namespace BookingApp.Service.GuestService
             {
                 Position = AxisPosition.Left,
                 FontSize = 10,
+                AxislineStyle = LineStyle.Solid, 
+                AxislineColor = OxyColors.Black,
+                MajorGridlineStyle = LineStyle.None, 
             };
 
             foreach (var forum in mostPopularForums)
@@ -162,6 +161,11 @@ namespace BookingApp.Service.GuestService
             {
                 Position = AxisPosition.Bottom,
                 FontSize = 10,
+                AxislineStyle = LineStyle.Solid, 
+                AxislineColor = OxyColors.Black,
+                MinimumPadding = 0,
+                AbsoluteMinimum = 0,
+                MajorGridlineStyle = LineStyle.None 
             };
 
             plotModel.Series.Add(barSeries);
@@ -170,5 +174,6 @@ namespace BookingApp.Service.GuestService
 
             return plotModel;
         }
+
     }
 }

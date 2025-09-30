@@ -186,6 +186,32 @@ namespace BookingApp.ViewModels
             _tempImagePaths.Clear(); 
         }
 
+        public void AddImageFromPath(string filePath)
+        {
+            // Provera da li slika već postoji u listi
+            if (ImagePaths.Any(img => img.Path == filePath))
+            {
+                // Ako postoji, ne radimo ništa
+                return;
+            }
+
+            try
+            {
+                var imageDTO = _imageService.SaveImage(filePath, 0);
+
+                if (imageDTO != null)
+                {
+                    ImagePaths.Add(imageDTO);
+                    SelectedImages.Add(imageDTO);
+
+                    _tempImagePaths.Add(imageDTO.Path);
+                }
+            }
+            catch (Exception ex)
+            {
+                StatusMessage = $"Greška pri dodavanju slike: {ex.Message}";
+            }
+        }
         private void SelectImages()
         {
             var dialog = new Microsoft.Win32.OpenFileDialog

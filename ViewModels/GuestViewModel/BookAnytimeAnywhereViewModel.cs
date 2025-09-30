@@ -52,6 +52,7 @@ namespace BookingApp.ViewModels
                 CurrentReservation.NumberOfNights = parameters.Days;
             }
 
+            CurrentReservation.Id = 1; // advance search
             CurrentReservation.Accommodation = AccommodationDTOGuest.FromModel(accommodation);
             CurrentReservation.GuestId = user.Id;
 
@@ -71,6 +72,7 @@ namespace BookingApp.ViewModels
         private void SaveProgress()
         {
             _inProgressRepository.Delete(CurrentReservation.GuestId);
+            CurrentReservation.Id = 0;
             _inProgressRepository.Add(AccommodationReservationDTO.FromDTO(CurrentReservation));
         }
         private void SelectDate(string date)
