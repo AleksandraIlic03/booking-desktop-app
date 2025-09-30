@@ -101,6 +101,10 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Videos\" />
+
+    <Page Update="View\GuestView\OpenForumView.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+
   </ItemGroup>
 </Project>

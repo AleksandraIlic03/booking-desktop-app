@@ -146,7 +146,7 @@ namespace BookingApp.ViewModels.GuestViewModel
 
             StatusMessage = "Forum created successfully ✔";
             LoadForums();
-            // ResetForm();
+            ResetForm();
         }
 
         public void ResetForm()

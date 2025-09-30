@@ -1,5 +1,5 @@
 ﻿using BookingApp.Model.GuestModel;
-using BookingApp.Repository;
+using BookingApp.Model;
 using BookingApp.Repository.GuestRepository;
 using System;
 using System.Collections.Generic;
@@ -16,9 +16,12 @@ namespace BookingApp.DTO.GuestDTO
         public int ForumId { get; set; }
         public string CretorName { get; set; }
         public int CretorId { get; set; }
+        public User Cretor { get; set; }
+
         public string Text { get; set; }
         public DateTime CreatedAt { get; set; }
         public bool IsMarked { get; set; }
+        public bool IsOwner { get; set; }
 
         public Comment FromDTO()
         {
