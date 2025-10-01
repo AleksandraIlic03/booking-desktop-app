@@ -1,4 +1,5 @@
-﻿using System;
+﻿using BookingApp.DTO.GuideDTO;
+using System;
 using System.Globalization;
 using System.Windows.Data;
 using System.Windows.Media;
@@ -9,7 +10,16 @@ namespace BookingApp.Converters
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
-            return (value is bool b && b) ? Brushes.LimeGreen : Brushes.Red;
+            if (value is bool b)
+            {
+                return b ? Brushes.LimeGreen : Brushes.Red;
+            }
+            else if (value is TourRequestStatus status)
+            {
+                return status == TourRequestStatus.Accepted ? Brushes.LimeGreen : Brushes.Red;
+            }
+
+            return Brushes.Gray;
         }
 
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)

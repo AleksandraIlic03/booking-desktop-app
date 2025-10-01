@@ -9,6 +9,7 @@ using System.Globalization;
 using System.Linq;
 using Microsoft.Win32;
 using BookingApp.DTO.OwnerDTO;
+using BookingApp.Service.GuideService;
 
 namespace BookingApp.ViewModels
 {
@@ -97,10 +98,11 @@ namespace BookingApp.ViewModels
         private TourService _tourService;
         private TourValidationService _validationService;
 
-        public TourFormViewModel(int guideId)
+        public TourFormViewModel(TourDTO existingTour = null)
         {
             IsReadOnly = false;
-            Tour = CreateEmptyTour(guideId);
+            Tour = existingTour ?? CreateEmptyTour(GuideSession.LoggedInUser.Id);
+            Tour.GuideId = GuideSession.LoggedInUser.Id;
             Initialize();
         }
 
@@ -127,7 +129,7 @@ namespace BookingApp.ViewModels
                 StartTimes = new ObservableCollection<DateTime>(),
                 ImagePaths = new ObservableCollection<string>(),
                 Location = new LocationDTO(),
-                Language = CultureInfo.GetCultureInfo("en-001"),
+                Language = CultureInfo.GetCultureInfo("en"),
                 Duration = new TimeSpan(1, 0, 0)
             };
         }

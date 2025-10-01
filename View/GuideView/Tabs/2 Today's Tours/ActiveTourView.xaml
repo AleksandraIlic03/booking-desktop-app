@@ -53,7 +53,7 @@
 
                 <Label
                     Margin="30,0,0,0"
-                    Content="Key Points:"
+                    Content="Key Points(Ctrl+K):"
                     FontSize="20"
                     Style="{StaticResource DefaultLabel}" />
 
@@ -85,7 +85,7 @@
             <StackPanel Grid.Column="1">
 
                 <Label
-                    Content="Tourists:"
+                    Content="Tourists(Ctrl+T):"
                     FontSize="20"
                     Style="{StaticResource DefaultLabel}" />
 
@@ -159,13 +159,15 @@
 
                 <Button
                     Margin="0,0,0,30"
+                    HorizontalContentAlignment="Left"
                     Command="{Binding AddTouristCommand}"
-                    Style="{StaticResource StandardButton}">
+                    Style="{StaticResource StandardButton}"
+                    Tag="Ctrl+D">
                     <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
                         <iconPacks:PackIconMaterial
                             Width="18"
                             Height="18"
-                            Margin="0,0,5,0"
+                            Margin="10,0,5,0"
                             VerticalAlignment="Center"
                             Foreground="#eeeeee"
                             Kind="AccountPlus" />
@@ -179,13 +181,15 @@
 
                 <Button
                     Margin="0,0,0,30"
+                    HorizontalContentAlignment="Left"
                     Command="{Binding AddAllCommand}"
-                    Style="{StaticResource StandardButton}">
+                    Style="{StaticResource StandardButton}"
+                    Tag="Ctrl+Shift+D">
                     <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
                         <iconPacks:PackIconMaterial
                             Width="20"
                             Height="20"
-                            Margin="0,0,5,0"
+                            Margin="10,0,5,0"
                             VerticalAlignment="Center"
                             Foreground="#eeeeee"
                             Kind="AccountMultiplePlus" />
@@ -199,13 +203,15 @@
 
                 <Button
                     Margin="0,0,0,30"
+                    HorizontalContentAlignment="Left"
                     Command="{Binding RemoveTouristCommand}"
-                    Style="{StaticResource StandardRedButton}">
+                    Style="{StaticResource StandardRedButton}"
+                    Tag="Ctrl+R">
                     <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
                         <iconPacks:PackIconMaterial
                             Width="18"
                             Height="18"
-                            Margin="0,0,5,0"
+                            Margin="10,0,5,0"
                             VerticalAlignment="Center"
                             Foreground="#eeeeee"
                             Kind="AccountMinus" />
@@ -219,13 +225,15 @@
 
                 <Button
                     Margin="0,0,0,30"
+                    HorizontalContentAlignment="Left"
                     Command="{Binding FinishTourCommand}"
-                    Style="{StaticResource StandardRedButton}">
+                    Style="{StaticResource StandardRedButton}"
+                    Tag="Ctrl+F">
                     <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
                         <iconPacks:PackIconMaterial
                             Width="18"
                             Height="18"
-                            Margin="0,0,5,0"
+                            Margin="10,0,5,0"
                             VerticalAlignment="Center"
                             Foreground="#eeeeee"
                             Kind="FlagCheckered" />

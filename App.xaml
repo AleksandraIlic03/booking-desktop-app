@@ -236,7 +236,15 @@
                         <ControlTemplate TargetType="Button">
                             <Grid>
                                 <Border Background="{TemplateBinding Background}" CornerRadius="8" />
-                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                                <TextBlock
+                                    Margin="0,2,4,0"
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Bottom"
+                                    FontSize="10"
+                                    Foreground="#eeeeee"
+                                    Text="{TemplateBinding Tag}"
+                                    Visibility="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource NullToVisibilityConverter}}" />
                             </Grid>
                         </ControlTemplate>
                     </Setter.Value>
@@ -267,7 +275,15 @@
                         <ControlTemplate TargetType="Button">
                             <Grid>
                                 <Border Background="{TemplateBinding Background}" CornerRadius="8" />
-                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                                <TextBlock
+                                    Margin="0,2,4,0"
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Bottom"
+                                    FontSize="10"
+                                    Foreground="#eeeeee"
+                                    Text="{TemplateBinding Tag}"
+                                    Visibility="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource NullToVisibilityConverter}}" />
                             </Grid>
                         </ControlTemplate>
                     </Setter.Value>
@@ -296,7 +312,15 @@
                         <ControlTemplate TargetType="Button">
                             <Grid Width="130" Height="40">
                                 <Border Background="{TemplateBinding Background}" CornerRadius="8" />
-                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                                <TextBlock
+                                    Margin="0,2,4,0"
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Bottom"
+                                    FontSize="10"
+                                    Foreground="#eeeeee"
+                                    Text="{TemplateBinding Tag}"
+                                    Visibility="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource NullToVisibilityConverter}}" />
                             </Grid>
                         </ControlTemplate>
                     </Setter.Value>

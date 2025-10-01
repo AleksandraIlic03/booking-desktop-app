@@ -8,13 +8,14 @@ using System;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Threading;
 
 namespace BookingApp.ViewModels
 {
-    public class ScheduledToursViewModel : INotifyPropertyChanged, IKeyboardShortcuts
+    public class ScheduledToursViewModel : INotifyPropertyChanged, IKeyboardShortcuts, IDemoCapable
     {
         private readonly TourRepository _tourRepository;
         private readonly TourExecutionRepository _executionRepository;
@@ -102,7 +103,7 @@ namespace BookingApp.ViewModels
 
         private void CreateTour()
         {
-            var createTourForm = new View.TourFormView(GuideSession.LoggedInUser.Id);
+            var createTourForm = new View.TourFormView();
             if (createTourForm.ShowDialog() == true)
                 LoadTours();
         }
@@ -176,6 +177,16 @@ namespace BookingApp.ViewModels
         public void FocusFilter()
         {
             FocusFilterRequested?.Invoke();
+        }
+
+        public async Task RunDemoStep()
+        {
+            if (ScheduledTours.Any())
+            {
+                SelectedTour = ScheduledTours.First();
+                ShowTourDetailsRequested?.Invoke(SelectedTour);
+                await Task.Delay(1000);
+            }
         }
 
         public void ExecuteShortcut(Key key, ModifierKeys modifiers)

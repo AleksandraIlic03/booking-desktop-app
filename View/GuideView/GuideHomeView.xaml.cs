@@ -46,13 +46,15 @@ namespace BookingApp.View
                     : WindowState.Maximized;
             };
 
-            ChangeTab(0);
+            _vm.ChangeTabCommand.Execute(0);
         }
 
         private void ChangeTab(int tabNum)
         {
             if (tabNum == 0)
                 MenuFrame.Navigate(new ToursMenuView());
+            if (tabNum == 1)
+                MenuFrame.Navigate(new RequestsMenuView());
         }
         private void TitleBar_MouseDown(object sender, MouseButtonEventArgs e)
         {
@@ -61,6 +63,10 @@ namespace BookingApp.View
         }
         private void Window_KeyDown(object sender, KeyEventArgs e)
         {
+            if (e.Key == Key.Escape)
+            {
+                _vm.StartDemoCommand.Execute(null);
+            }
             if (e.Key == Key.Q && Keyboard.Modifiers == ModifierKeys.Control)
             {
                 this.Close();
@@ -77,7 +83,7 @@ namespace BookingApp.View
                 }
                 else
                 {
-                    MenuFrame.Navigate(new ToursMenuView());
+                    _vm.ChangeTabCommand.Execute(0);
                     MenuFrame.Dispatcher.InvokeAsync(() =>
                     {
                         if (MenuFrame.Content is ToursMenuView newView && newView.DataContext is ToursMenuViewModel newVm)
@@ -93,7 +99,7 @@ namespace BookingApp.View
                 }
                 else
                 {
-                    MenuFrame.Navigate(new ToursMenuView());
+                    _vm.ChangeTabCommand.Execute(0);
                     MenuFrame.Dispatcher.InvokeAsync(() =>
                     {
                         if (MenuFrame.Content is ToursMenuView newView && newView.DataContext is ToursMenuViewModel newVm)
@@ -109,10 +115,58 @@ namespace BookingApp.View
                 }
                 else
                 {
-                    MenuFrame.Navigate(new ToursMenuView());
+                    _vm.ChangeTabCommand.Execute(0);
                     MenuFrame.Dispatcher.InvokeAsync(() =>
                     {
                         if (MenuFrame.Content is ToursMenuView newView && newView.DataContext is ToursMenuViewModel newVm)
+                            newVm.ChangeTabCommand.Execute(2);
+                    });
+                }
+            }
+            if (e.Key == Key.F4)
+            {
+                if (MenuFrame.Content is RequestsMenuView requestsView && requestsView.DataContext is RequestsMenuViewModel vm)
+                {
+                    vm.ChangeTabCommand.Execute(0);
+                }
+                else
+                {
+                    _vm.ChangeTabCommand.Execute(1);
+                    MenuFrame.Dispatcher.InvokeAsync(() =>
+                    {
+                        if (MenuFrame.Content is RequestsMenuView newView && newView.DataContext is RequestsMenuViewModel newVm)
+                            newVm.ChangeTabCommand.Execute(0);
+                    });
+                }
+            }
+            if (e.Key == Key.F5)
+            {
+                if (MenuFrame.Content is RequestsMenuView requestsView && requestsView.DataContext is RequestsMenuViewModel vm)
+                {
+                    vm.ChangeTabCommand.Execute(1);
+                }
+                else
+                {
+                    _vm.ChangeTabCommand.Execute(1);
+                    MenuFrame.Dispatcher.InvokeAsync(() =>
+                    {
+                        if (MenuFrame.Content is RequestsMenuView newView && newView.DataContext is RequestsMenuViewModel newVm)
+                            newVm.ChangeTabCommand.Execute(1);
+                    });
+                }
+            }
+            if (e.Key == Key.F6)
+            {
+                if (MenuFrame.Content is RequestsMenuView requestsView && requestsView.DataContext is RequestsMenuViewModel vm)
+                {
+                    vm.ChangeTabCommand.Execute(2);
+                }
+                else
+                {
+                    _vm.ChangeTabCommand.Execute(1);
+                    MenuFrame.Dispatcher.InvokeAsync(() =>
+                    {
+                        if (MenuFrame.Content is RequestsMenuView newView && newView.DataContext is RequestsMenuViewModel newVm)
                             newVm.ChangeTabCommand.Execute(2);
                     });
                 }

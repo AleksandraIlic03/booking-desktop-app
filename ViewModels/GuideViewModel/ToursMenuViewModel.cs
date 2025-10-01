@@ -2,7 +2,6 @@
 using BookingApp.Repository.GuideRepository;
 using BookingApp.Service.GuideService;
 using BookingApp.Utill;
-using System;
 using System.ComponentModel;
 using System.Linq;
 using System.Windows.Media;
@@ -47,11 +46,9 @@ namespace BookingApp.ViewModels
 
             ChangeTabCommand = new RelayCommand<object>(ChangeTab);
 
-            // inicijalno stanje boja
             ResetActiveButtons();
             Tab0Brush = SelectedTabBrush();
 
-            // odmah prikaži prvi tab
             Navigator.Navigate(new View.ScheduledToursView());
         }
 

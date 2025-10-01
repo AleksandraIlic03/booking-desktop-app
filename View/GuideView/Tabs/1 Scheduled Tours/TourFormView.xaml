@@ -129,9 +129,9 @@
                     Height="26"
                     FontSize="14"
                     ItemsSource="{Binding Languages}"
-                    SelectedItem="{Binding Tour.Language, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                    Style="{StaticResource FormComboBox}"
-                    TextSearch.TextPath="EnglishName">
+                    SelectedValue="{Binding Tour.Language, Mode=TwoWay}"
+                    SelectedValuePath="TwoLetterISOLanguageName"
+                    Style="{StaticResource FormComboBox}">
                     <ComboBox.ItemTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding Converter={StaticResource CultureInfoToShortLanguageConverter}}" />
@@ -165,16 +165,16 @@
                 Text="{Binding NewKeyPoint, UpdateSourceTrigger=PropertyChanged}" />
             <Button
                 x:Name="btnAddKP"
-                Width="80"
+                Width="90"
                 Height="28"
                 Command="{Binding AddKeyPointCommand}"
-                Content="Add"
+                Content="Add(Ctrl+K)"
                 Style="{StaticResource StandardButton}" />
             <Button
-                Width="80"
+                Width="90"
                 Height="28"
                 Command="{Binding RemoveKeyPointCommand}"
-                Content="Remove"
+                Content="Remove(Del)"
                 Style="{StaticResource StandardRedButton}" />
         </StackPanel>
         <ListBox
@@ -224,16 +224,16 @@
                 Text="{Binding NewMinute, UpdateSourceTrigger=PropertyChanged}" />
             <Button
                 x:Name="btnAddDate"
-                Width="80"
+                Width="90"
                 Height="28"
                 Command="{Binding AddStartTimeCommand}"
-                Content="Add"
+                Content="Add(Ctrl+T)"
                 Style="{StaticResource StandardButton}" />
             <Button
-                Width="80"
+                Width="90"
                 Height="28"
                 Command="{Binding RemoveStartTimeCommand}"
-                Content="Remove"
+                Content="Remove(Del)"
                 Style="{StaticResource StandardRedButton}" />
         </StackPanel>
         <ListBox
@@ -259,18 +259,18 @@
         <StackPanel Orientation="Horizontal">
             <Button
                 x:Name="btnBrowseImage"
-                Width="80"
+                Width="90"
                 Height="28"
                 HorizontalAlignment="Left"
                 Command="{Binding BrowseImageCommand}"
-                Content="Browse"
+                Content="Browse(Ctrl+I)"
                 Style="{StaticResource StandardButton}" />
             <Button
-                Width="80"
+                Width="90"
                 Height="28"
                 HorizontalAlignment="Left"
                 Command="{Binding RemoveImageCommand}"
-                Content="Remove"
+                Content="Remove(Del)"
                 Style="{StaticResource StandardRedButton}" />
         </StackPanel>
         <ListBox
@@ -307,17 +307,17 @@
             Orientation="Horizontal">
             <Button
                 x:Name="btnSave"
-                Width="80"
+                Width="90"
                 Height="28"
                 Command="{Binding SaveCommand}"
-                Content="Save"
+                Content="Save(Ctrl+S)"
                 Style="{StaticResource StandardButton}" />
             <Button
-                Width="80"
+                Width="90"
                 Height="28"
                 Margin="10,0,0,0"
                 Command="{Binding CancelCommand}"
-                Content="Cancel"
+                Content="Cancel(Esc)"
                 Style="{StaticResource StandardRedButton}" />
         </StackPanel>
     </StackPanel>

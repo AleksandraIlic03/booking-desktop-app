@@ -13,10 +13,10 @@ namespace BookingApp.View
         private TourFormViewModel _vm;
         public TourDTO CreatedTour => _vm?.CreatedTour;
 
-        public TourFormView(int guideId)
+        public TourFormView(TourDTO? existingTour = null)
         {
             InitializeComponent();
-            _vm = new TourFormViewModel(guideId);
+            _vm = new TourFormViewModel(existingTour);
             InitializeView();
             Title = "Create new tour";
             _vm.FocusListRequested += listName =>

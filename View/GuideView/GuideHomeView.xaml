@@ -11,6 +11,13 @@
     KeyDown="Window_KeyDown"
     WindowStartupLocation="CenterScreen">
 
+    <Window.InputBindings>
+        <KeyBinding
+            Key="G"
+            Command="{Binding OpenReportDialogCommand}"
+            Modifiers="Ctrl" />
+    </Window.InputBindings>
+
     <WindowChrome.WindowChrome>
         <WindowChrome
             CaptionHeight="0"
@@ -102,16 +109,21 @@
 
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="55" />
+                                <RowDefinition Height="55" />
                                 <RowDefinition Height="*" />
                             </Grid.RowDefinitions>
 
                             <Rectangle
                                 Name="B0"
                                 Grid.Row="0"
-                                Fill="{x:Null}" />
+                                Fill="{Binding Tab0Brush}" />
                             <Rectangle
                                 Name="B1"
                                 Grid.Row="1"
+                                Fill="{Binding Tab1Brush}" />
+                            <Rectangle
+                                Name="B2"
+                                Grid.Row="2"
                                 Fill="{x:Null}" />
 
                             <Button
@@ -139,9 +151,34 @@
                                         Foreground="#eeeeee" />
                                 </StackPanel>
                             </Button>
-
                             <Button
                                 Grid.Row="1"
+                                Command="{Binding ChangeTabCommand}"
+                                CommandParameter="1"
+                                Style="{StaticResource SideMenuButton}"
+                                Template="{StaticResource BlankTabButton}">
+                                <StackPanel
+                                    Margin="5,0,0,0"
+                                    HorizontalAlignment="Center"
+                                    Orientation="Horizontal">
+                                    <iconPacks:PackIconMaterial
+                                        Width="22"
+                                        Height="22"
+                                        Margin="0,0,5,0"
+                                        VerticalAlignment="Center"
+                                        Foreground="#eeeeee"
+                                        Kind="MessageBookmarkOutline" />
+                                    <Label
+                                        VerticalAlignment="Center"
+                                        Content="Requests"
+                                        FontFamily="Calibri Light"
+                                        FontSize="22"
+                                        Foreground="#eeeeee" />
+                                </StackPanel>
+                            </Button>
+
+                            <Button
+                                Grid.Row="2"
                                 Margin="0,10,10,10"
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Bottom"
@@ -179,7 +216,36 @@
                         <RowDefinition Height="25" />
                     </Grid.RowDefinitions>
 
-                    <Grid Grid.Row="0" Background="#2e343c" />
+                    <Grid
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        Background="#2e343c">
+                        <StackPanel Orientation="Horizontal">
+                            <Button
+                                Width="120"
+                                Height="35"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Center"
+                                Command="{Binding OpenReportDialogCommand}"
+                                Style="{StaticResource StandardButton}">
+                                <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+                                    <iconPacks:PackIconMaterial
+                                        Width="18"
+                                        Height="18"
+                                        Margin="0,0,5,0"
+                                        VerticalAlignment="Center"
+                                        Foreground="#eeeeee"
+                                        Kind="FileAccountOutline" />
+                                    <Label
+                                        VerticalAlignment="Center"
+                                        Content="Generate PDF"
+                                        FontSize="14"
+                                        Foreground="#eeeeee" />
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+
 
                     <Grid Grid.Row="1" Background="#393E46">
 
