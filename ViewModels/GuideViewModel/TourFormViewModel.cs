@@ -216,6 +216,19 @@ namespace BookingApp.ViewModels
 
             var dateTime = NewDate.Value.Date.AddHours(h).AddMinutes(m);
             if (dateTime < DateTime.Now) return;
+
+            if (_tourService.HasConflict(Tour.GuideId, dateTime, Tour.Duration, Tour.StartTimes.ToList()))
+            {
+                ValidationErrorOccurred?.Invoke("StartTimes", "Guide already has a tour at this time!");
+                return;
+            }
+
+            if (dateTime < Tour.MinStartDate || dateTime > Tour.MaxStartDate)
+            {
+                ValidationErrorOccurred?.Invoke("StartTimes", $"Start time must be between {Tour.MinStartDate:dd.MM.yyyy} and {Tour.MaxStartDate:dd.MM.yyyy}");
+                return;
+            }
+
             Tour.StartTimes.Add(dateTime);
             Tour.StartTimes = new ObservableCollection<DateTime>(Tour.StartTimes.OrderBy(x => x));
             OnPropertyChanged(nameof(Tour.StartTimes));

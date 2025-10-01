@@ -1,32 +1,40 @@
 ﻿using BookingApp.DTO.GuideDTO;
 using BookingApp.DTO.OwnerDTO;
-using BookingApp.Service.GuideService;
+using BookingApp.DTO.TouristDTO;
+using BookingApp.Model;
+using BookingApp.Model.GuideModel;
+using BookingApp.Model.TouristModel;
+using BookingApp.Repository.OwnerRepository;
+using BookingApp.Repository.TouristRepository;
 using BookingApp.Utill;
 using BookingApp.View;
 using BookingApp.View.GuideView.Tabs._4_Normal_Requests;
 using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Globalization;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Data;
 using System.Windows.Input;
 
 namespace BookingApp.ViewModels.GuideViewModel
 {
     public class NormalRequestsViewModel : INotifyPropertyChanged, IKeyboardShortcuts
     {
-        public ObservableCollection<TourRequestDTO> TourRequests { get; set; }
+        public ObservableCollection<BookingApp.DTO.TouristDTO.TourRequestDTO> TourRequests { get; set; }
 
-        private TourRequestDTO _selectedRequest;
-        public TourRequestDTO SelectedRequest
+        private readonly TourRequestRepository _tourRequestRepository;
+        private readonly TourReservationRepository _tourReservationRepository;
+        private readonly TouristNotificationRepository _notificationRepository;
+
+        private BookingApp.DTO.TouristDTO.TourRequestDTO _selectedRequest;
+        public BookingApp.DTO.TouristDTO.TourRequestDTO SelectedRequest
         {
             get => _selectedRequest;
             set { _selectedRequest = value; OnPropertyChanged(nameof(SelectedRequest)); }
         }
-        private ObservableCollection<TourRequestDTO> _allRequests;
+        private ObservableCollection<BookingApp.DTO.TouristDTO.TourRequestDTO> _allRequests;
         public RelayCommand<object> AcceptCommand { get; set; }
         public RelayCommand<object> FilterCommand { get; set; }
 
@@ -34,11 +42,26 @@ namespace BookingApp.ViewModels.GuideViewModel
 
         public NormalRequestsViewModel()
         {
-            _allRequests = TourRequestDTO.CreateMockList();
-            TourRequests = new ObservableCollection<TourRequestDTO>(_allRequests);
+            _tourRequestRepository = new TourRequestRepository();
+            _tourReservationRepository = new TourReservationRepository();
+            _notificationRepository = new TouristNotificationRepository();
+            LoadTourRequests();
 
             AcceptCommand = new RelayCommand<object>(_ => AcceptRequest());
             FilterCommand = new RelayCommand<object>(_ => OpenFilterWindow());
+        }
+
+        private void LoadTourRequests()
+        {
+            var pendingRequests = _tourRequestRepository.GetByStatus(BookingApp.Model.TouristModel.TourRequestStatus.Pending);
+
+            TourRequests = new ObservableCollection<BookingApp.DTO.TouristDTO.TourRequestDTO>(
+                pendingRequests.Select(r => BookingApp.DTO.TouristDTO.TourRequestDTO.FromModel(r)).OrderByDescending(r => r.StartDateRange)
+            );
+
+            _allRequests = new ObservableCollection<BookingApp.DTO.TouristDTO.TourRequestDTO>(
+                pendingRequests.Select(r => BookingApp.DTO.TouristDTO.TourRequestDTO.FromModel(r)).OrderByDescending(r => r.StartDateRange)
+            );
         }
 
         private void AcceptRequest()
@@ -57,7 +80,10 @@ namespace BookingApp.ViewModels.GuideViewModel
                 KeyPoints = new ObservableCollection<KeyPointDTO>(),
                 StartTimes = new ObservableCollection<DateTime>(),
                 ImagePaths = new ObservableCollection<string>(),
-                Duration = new TimeSpan(1, 0, 0)
+                Duration = new TimeSpan(1, 0, 0),
+                Capacity = SelectedRequest.Capacity,
+                MinStartDate = SelectedRequest.StartDateRange,
+                MaxStartDate = SelectedRequest.EndDateRange
             };
 
             var form = new TourFormView(tourDto);
@@ -65,7 +91,26 @@ namespace BookingApp.ViewModels.GuideViewModel
 
             if (result == true)
             {
-                TourRequests.Remove(SelectedRequest);
+                var createdTour = form._vm.CreatedTour;
+
+                SelectedRequest.Status = BookingApp.Model.TouristModel.TourRequestStatus.Accepted;
+                _tourRequestRepository.Update(SelectedRequest.ToModel());
+
+                var reservation = new Model.TourReservation(
+                createdTour.Id, SelectedRequest.Tourists.Select(t => t.ToModel()).ToList(), createdTour.StartTimes[0], SelectedRequest.Tourists.Count);
+                _tourReservationRepository.Save(reservation);
+
+                var notification = new TouristNotification
+                {
+                    Title = "Tour request accepted!",
+                    Message = $"Request for the tour {createdTour.Name} is accepted and tour is scheduled! Reservations are created automatically on {createdTour.StartTimes[0]}.",
+                    Date = DateTime.Now
+                };
+                _notificationRepository.Save(notification);
+
+                MessageBox.Show("Tour request accepted and tour created successfully!");
+                LoadTourRequests();
+                OnPropertyChanged(nameof(TourRequests));
             }
         }
 
@@ -89,7 +134,7 @@ namespace BookingApp.ViewModels.GuideViewModel
                     (!filter.EndDate.HasValue || t.EndDateRange <= filter.EndDate.Value)
                 );
 
-                TourRequests = new ObservableCollection<TourRequestDTO>(filtered);
+                TourRequests = new ObservableCollection<BookingApp.DTO.TouristDTO.TourRequestDTO>(filtered);
                 OnPropertyChanged(nameof(TourRequests));
             }
         }

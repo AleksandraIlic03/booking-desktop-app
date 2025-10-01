@@ -10,7 +10,7 @@ namespace BookingApp.View
 {
     public partial class TourFormView : Window
     {
-        private TourFormViewModel _vm;
+        public TourFormViewModel _vm;
         public TourDTO CreatedTour => _vm?.CreatedTour;
 
         public TourFormView(TourDTO? existingTour = null)
