@@ -7,7 +7,7 @@
 
     <UserControl.Resources>
 
-        
+
 
         <converters:StarFillConverter x:Key="StarFillConverter"/>
         <Style x:Key="MyScrollBarThumbStyle" TargetType="{x:Type Thumb}">
@@ -307,41 +307,11 @@ Click="UserMenuButton_Click">
                     <RowDefinition Height="*"/>
                     <!-- Grafikon -->
                 </Grid.RowDefinitions>
-
-                <!-- Naslov i search -->
-                <Grid Height="30" VerticalAlignment="Top">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
-
-                    <Button Grid.Column="0"
-                    Grid.ColumnSpan="2"
-                    Width="30" Height="30"
-                    Margin="5,0,310,0"
-                    HorizontalAlignment="Right"
-                    VerticalAlignment="Center"
-                    Background="Transparent"
-                    BorderThickness="0"
-                    Cursor="Hand">
-                        <TextBlock Text="🔍" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                    </Button>
-
-                    <!-- Search box -->
-                    <TextBox Grid.Column="1"
-                 Width="250"
-                 Height="24"
-                 Padding="5,0,0,0"
-                 Style="{StaticResource RoundedSearchTextBoxStyle}"
-                 Text="{Binding ForumSearchText, UpdateSourceTrigger=PropertyChanged}"/>
-                </Grid>
-
                 <!-- Grafikon ispod -->
                 <oxy:PlotView Grid.Row="1"
                   Model="{Binding MostPopularForumPlot}"
-                  Height="450"
                   Width="320"
-                  Margin="0,20,0,0"/>
+                  Margin="15,0,15,15"/>
             </Grid>
         </Grid>
 

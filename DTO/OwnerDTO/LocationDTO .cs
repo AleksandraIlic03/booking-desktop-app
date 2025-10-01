@@ -40,6 +40,7 @@ namespace BookingApp.DTO.OwnerDTO
                 Country = location.Country
             };
         }
+        public string CityAndCountry => $"{City}, {Country}";
 
         public static Location FromDTO(LocationDTO location)
         {

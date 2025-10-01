@@ -8,7 +8,7 @@ namespace BookingApp.Model.GuestModel
     public class Forum : ISerializable
     {
         public int Id { get; set; }
-        public int LocationId { get; set; } 
+        public Location Location { get; set; } 
         public int CreatorId { get; set; } 
         public bool IsClosed { get; set; } = false; 
         public DateTime CreatedAt { get; set; }
@@ -20,7 +20,7 @@ namespace BookingApp.Model.GuestModel
             return new string[]
             {
                 Id.ToString(),
-                LocationId.ToString(),
+                Location.Id.ToString(),
                 CreatorId.ToString(),
                 IsClosed.ToString(),
                 CreatedAt.ToString("yyyy-MM-dd"),
@@ -33,7 +33,8 @@ namespace BookingApp.Model.GuestModel
         public void FromCSV(string[] values)
         {
             Id = int.Parse(values[0]);
-            LocationId = int.Parse(values[1]);
+            int locationId = int.Parse(values[1]);
+            Location = new Location { Id = locationId };
             CreatorId = int.Parse(values[2]);
             IsClosed = bool.Parse(values[3]);
             CreatedAt = DateTime.Parse(values[4]);

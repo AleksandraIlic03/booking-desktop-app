@@ -25,7 +25,7 @@ namespace BookingApp.View
             UsernameTextBlock.Text = $"{_user.Username}";
 
             DataContext = _viewModel;
-            ((INotifyCollectionChanged)_viewModel.Comments).CollectionChanged += Comments_CollectionChanged;
+            ((INotifyCollectionChanged)_viewModel.CurrentForum.Comments).CollectionChanged += Comments_CollectionChanged;
 
         }
         private void OpenForum_Click(object sender, RoutedEventArgs e)

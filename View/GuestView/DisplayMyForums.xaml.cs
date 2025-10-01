@@ -5,14 +5,13 @@ using System.Windows.Controls;
 using BookingApp.Service.GuestService.Helper;
 using BookingApp.ViewModels.GuestViewModel;
 using BookingApp.DTO.GuestDTO;
-using Microsoft.Xaml.Behaviors.Core;
 using System.Windows.Input;
 
 namespace BookingApp.View
 {
     public partial class DisplayMyForumView : UserControl
     {
-        private DisplayForumsViewModel _viewModel;
+        private DisplayMyForumsViewModel _viewModel;
         private readonly WebHostWindow _hostWindow;
         private User _user;
         public DisplayMyForumView(User user, WebHostWindow hostWindow)
@@ -21,7 +20,7 @@ namespace BookingApp.View
 
             _user = user;
             _hostWindow = hostWindow;
-            _viewModel = new DisplayForumsViewModel(_user);
+            _viewModel = new DisplayMyForumsViewModel(_user);
             UsernameTextBlock.Text = $"{_user.Username}";
 
             DataContext = _viewModel;
@@ -44,8 +43,6 @@ namespace BookingApp.View
         {
             e.Handled = true;
         }
-
-
         private void OpenMyForum_Click(object sender, RoutedEventArgs e)
         {
             NavigationHelper.Navigate(this, host => new DisplayMyForumView(_user, host));
@@ -79,10 +76,6 @@ namespace BookingApp.View
                     NavigationHelper.Navigate(this, host => new OpenForumView(_user, forum.Id, host));
                 }
             }
-        }
-        private void CreateForum_Click(object sender, RoutedEventArgs e)
-        {
-            NavigationHelper.Navigate(this, host => new CreateForumView(_user, host));
         }
         private void Home_Click(object sender, RoutedEventArgs e)
         {

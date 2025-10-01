@@ -23,7 +23,7 @@ namespace BookingApp.Repository.GuestRepository
 
         public List<Forum> GetAll()
         {
-            return _forums;
+            return _serializer.FromCSV(FilePath);
         }
 
         public void Add(Forum forum)

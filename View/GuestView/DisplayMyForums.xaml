@@ -185,7 +185,7 @@ DockPanel.Dock="Right"/>
                     <RadioButton Content="🏨 Accommodations" Style="{StaticResource HederButton}" Click="Home_Click"  Padding="12,6" Margin="0,0"  Cursor="Hand"/>
                     <RadioButton Content="📅 MyReservations" Style="{StaticResource HederButton}" FontSize="14" Padding="12,6" Margin="0,0"  Click="YourReservations_Click" Cursor="Hand"/>
                     <RadioButton Content="⭐ Reviews" Click="Reviews_Click" Style="{StaticResource HederButton}" Padding="12,6" Margin="0,0"   Cursor="Hand"/>
-                    <RadioButton Content="💬 Forum" Click="OpenForum_Click" Style="{StaticResource HederButton}"  Padding="12,6" Margin="0,0"  Cursor="Hand"/>
+                    <RadioButton Content="💬 Forum" Click="OpenForums_Click" Style="{StaticResource HederButton}"  Padding="12,6" Margin="0,0"  Cursor="Hand"/>
                 </StackPanel>
             </StackPanel>
         </DockPanel>
@@ -336,51 +336,6 @@ DockPanel.Dock="Right"/>
                 </ScrollViewer>
             </Border>
         </Grid>
-        <Grid Grid.Row="2" Grid.RowSpan="2" Margin="45,150,45,30">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="*"/>
-            </Grid.RowDefinitions>
-
-            <StackPanel Grid.Row="0" HorizontalAlignment="Right" Orientation="Horizontal" Margin="0,10,25,0">
-                <TextBlock Text="Da li ste sigurni da želite da zatvorite forum?"
-                   Foreground="DarkRed"
-                   FontWeight="SemiBold"
-                   FontSize="14"
-                   Visibility="{Binding IsConfirmationVisible, Converter={StaticResource BoolToVisibilityConverter}}"/>
-
-                <Button Content="Potvrdi" 
-                Command="{Binding ConfirmCloseForumCommand}" 
-                Margin="5,0"
-                Width="70"
-                FontSize="13"
-                Background="#F5F5F5"
-                BorderBrush="LightGray"
-                Visibility="{Binding IsConfirmationVisible, Converter={StaticResource BoolToVisibilityConverter}}">
-                    <Button.Resources>
-                        <Style TargetType="Border">
-                            <Setter Property="CornerRadius" Value="2"/>
-                        </Style>
-                    </Button.Resources>
-                </Button>
-
-                <Button Content="Odustani" 
-                Width="70"
-                FontSize="13"
-                Background="#F5F5F5"
-                BorderBrush="LightGray"
-                Command="{Binding CancelCloseForumCommand}" 
-                Visibility="{Binding IsConfirmationVisible, Converter={StaticResource BoolToVisibilityConverter}}">
-                    <Button.Resources>
-                        <Style TargetType="Border">
-                            <Setter Property="CornerRadius" Value="2"/>
-                        </Style>
-                    </Button.Resources>
-                </Button>
-            </StackPanel>
-
-        </Grid>
-
-
+        
     </Grid>
 </UserControl>

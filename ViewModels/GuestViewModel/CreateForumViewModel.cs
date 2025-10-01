@@ -1,166 +1,125 @@
 ﻿using BookingApp.DTO.GuestDTO;
 using BookingApp.Model;
-using BookingApp.Repository.GuestRepository;
 using BookingApp.Repository;
-using BookingApp.Utill;
+using BookingApp.Utill.GuestUtill;
 using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Input;
-using BookingApp.DTO.OwnerDTO;
 using System.ComponentModel;
 using BookingApp.Service.GuestService;
-using BookingApp.Service.OwnerService;
-using BookingApp.Model.GuestModel;
-using BookingApp.Model.OwnerModel;
-using System.Windows;
-using BookingApp.Utill.OwnerUtill;
+using System.Collections.Generic;
+using BookingApp.DTO.OwnerDTO;
 
 namespace BookingApp.ViewModels.GuestViewModel
 {
     public class CreateForumViewModel : INotifyPropertyChanged
     {
-        public ICommand CreateForumCommand { get; }
-
-        private User _user;
-        private readonly ForumRepository _forumRepository = new ForumRepository();
-        private readonly CommentRepository _commentRepository = new CommentRepository();
-        private readonly UserRepository _userRepository = new UserRepository();
+        private readonly User _currentUser;
+        private readonly ForumService _forumService = new ForumService();
         private readonly LocationRepository _locationRepository = new LocationRepository();
-        public ObservableCollection<ForumDTO> OpenForums { get; set; } = new ObservableCollection<ForumDTO>();
-        private readonly ObservableCollection<ForumDTO> _allForums = new ObservableCollection<ForumDTO>();
-
-        private ForumDTO _newForum;
+        private const string ForumCreatedMessage = "Forum created successfully ✔";
+        public ObservableCollection<LocationDTO> Locations { get; } = new ObservableCollection<LocationDTO>();
+        public ObservableCollection<ForumDTO> OpenForums { get; } = new ObservableCollection<ForumDTO>();
+        private List<ForumDTO> _allForums = new List<ForumDTO>();
+        private ForumDTO _newForum = new ForumDTO();
         public ForumDTO NewForum
         {
             get => _newForum;
-            set
-            {
-                _newForum = value;
-                OnPropertyChanged(nameof(NewForum));
-                if (_newForum != null)
-                    _newForum.PropertyChanged += (s, e) => RaiseCanExecuteChanged();
-            }
+            set { _newForum = value; OnPropertyChanged(nameof(NewForum)); }
         }
         private string _statusMessage;
         public string StatusMessage
         {
             get => _statusMessage;
+            set { if (_statusMessage != value) { _statusMessage = value; OnPropertyChanged(nameof(StatusMessage)); } }
+        }
+        private string _forumSearchText;
+        public string ForumSearchText
+        {
+            get => _forumSearchText;
             set
             {
-                if (_statusMessage != value)
+                if (_forumSearchText != value)
                 {
-                    _statusMessage = value;
-                    OnPropertyChanged(nameof(StatusMessage));
+                    _forumSearchText = value;
+                    OnPropertyChanged(nameof(ForumSearchText));
+                    ApplyForumSearchFilter();
                 }
             }
         }
-        public ICommand OpenForumCommand { get; }
-        public ICommand AddCommentCommand => new RelayCommand<object>(_ => AddComment());
-
+        public ICommand CreateForumCommand { get; }
         public CreateForumViewModel(User user)
         {
-            _user = user;
-            NewForum = new ForumDTO();
-            OpenForums = new ObservableCollection<ForumDTO>();
-            _allForums = new ObservableCollection<ForumDTO>();
-            NewForum = new ForumDTO();
-            NewForum.Creator = user;
-            OpenForumCommand = new RelayCommand(_ => Submit(), _ => CanOpenForum());
+            _currentUser = user;
+            InitializeNewForum();
+            CreateForumCommand = new RelayCommand(_ => SubmitForum(), _ => CanSubmitForum());
 
+            LoadAvailableLocations();
             LoadForums();
         }
-        private Comment AddComment()
+        private void LoadAvailableLocations()
         {
-            var newComment = new Comment
-            {
-                GuestId = _user.Id, 
-                ForumId = NewForum.Id,
-                Text = NewForum.Comment,
-                CreatedAt = DateTime.Now
-            };
+            var allLocations = _locationRepository.GetAll().Select(LocationDTO.FromModel);
+            var usedLocationIds = _forumService.GetAll().Select(f => f.Location.Id).ToHashSet();
 
-            _commentRepository.Add(newComment);
+            var availableLocations = allLocations.Where(location => !usedLocationIds.Contains(location.Id)).ToList();
+            Locations.RefreshWith(availableLocations);
 
-            return newComment;
-            //LoadForums(); - posle da osvezimo forume
-
+            if (availableLocations.Any())
+                NewForum.Location = availableLocations.First();
         }
-        public void LoadForums()
+        private void LoadForums()
+        {
+            _allForums = _forumService.GetOpenForumsWithCommentCounts()
+                .Select(tuple => ForumDTO.FromModel(tuple.forum, tuple.commentCount))
+                .OrderByDescending(f => f.CreateAt)
+                .ToList();
+
+            ApplyForumSearchFilter();
+        }
+        private bool CanSubmitForum()
+        {
+            return NewForum.Location != null &&
+                   !string.IsNullOrWhiteSpace(NewForum.Comment.Text);
+        }
+        private void SubmitForum()
+        {
+            if (!CanSubmitForum()) return;
+            var createdForum = _forumService.CreateForumWithComment(
+                _currentUser,
+                LocationDTO.FromDTO(NewForum.Location),
+                NewForum.Comment.Text);
+
+            NewForum.Id = createdForum.Id;
+            StatusMessage = ForumCreatedMessage;
+            LoadForums();
+            LoadAvailableLocations();
+            ResetNewForumForm();
+        }
+        private void ApplyForumSearchFilter()
         {
             OpenForums.Clear();
-            var forums = _forumRepository.GetAll();
-            var comments = _commentRepository.GetAll().ToList();
-
-            foreach (var forum in forums)
-            {
-                var replyCount = comments.Count(c => c.ForumId == forum.Id);
-                OpenForums.Add(ForumDTO.FromModel(forum, replyCount));
-
-            }
+            var filteredForums = _forumService.FilterForumsBySearchText(_allForums, ForumSearchText);
+            foreach (var forum in filteredForums)
+                OpenForums.Add(forum);
         }
-        private bool CanOpenForum()
+        private void ResetNewForumForm()
         {
-            return !string.IsNullOrWhiteSpace(NewForum.Location.City)
-                && !string.IsNullOrWhiteSpace(NewForum.Location.Country)
-                && !string.IsNullOrWhiteSpace(NewForum.Comment);
+            InitializeNewForum();
+            if (Locations.Any())
+                NewForum.Location = Locations.First();
         }
-
-        private void RaiseCanExecuteChanged()
+        private void InitializeNewForum()
         {
-          //  (OpenForumCommand as RelayCommand)?.RaiseCanExecuteChanged();
-        }
-        private void Submit()
-        {
-            if (string.IsNullOrEmpty(NewForum.Location.City) || string.IsNullOrEmpty(NewForum.Comment))
+            NewForum = new ForumDTO
             {
-                return;
-            }
-
-            var existingLocation = _locationRepository.GetAll()
-                                                      .FirstOrDefault(l => l.City == NewForum.Location.City && l.Country == NewForum.Location.Country);
-
-            if (existingLocation == null)
-            {
-                var newLocation = LocationDTO.FromDTO(NewForum.Location);
-                _locationRepository.Save(newLocation);
-                NewForum.Location = LocationDTO.FromModel(newLocation);
-            }
-            else
-            {
-                NewForum.Location = LocationDTO.FromModel(existingLocation);
-            }
-
-            var forumToSave = NewForum.FromDTO();
-            forumToSave.CreatedAt = DateTime.Now; 
-
-            _forumRepository.Add(forumToSave);
-
-            NewForum.Id = forumToSave.Id;
-            forumToSave.Comments.Add(AddComment());
-            _forumRepository.Update(forumToSave);
-
-
-            StatusMessage = "Forum created successfully ✔";
-            LoadForums();
-            ResetForm();
+                Creator = _currentUser,
+                Comment = new CommentDTO()
+            };
         }
-
-        public void ResetForm()
-        {
-            NewForum.Location.City = "";
-            NewForum.Location.Country = "";
-            NewForum.Comment = "";
-        }
-
         public event PropertyChangedEventHandler PropertyChanged;
-        protected void OnPropertyChanged(string propertyName)
-        {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
-        }
-
+        private void OnPropertyChanged(string propertyName)
+            => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
     }
 }

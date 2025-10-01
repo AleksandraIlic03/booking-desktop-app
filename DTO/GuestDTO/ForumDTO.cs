@@ -5,6 +5,7 @@ using BookingApp.Repository;
 using OpenTK.Audio.OpenAL;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
 using System.Text;
@@ -27,8 +28,8 @@ namespace BookingApp.DTO.GuestDTO
             }
         }
 
-        private string _comment;
-        public string Comment
+        private CommentDTO _comment;
+        public CommentDTO Comment
         {
             get => _comment;
             set
@@ -50,33 +51,53 @@ namespace BookingApp.DTO.GuestDTO
                 OnPropertyChanged(nameof(IsClosed));
             }
         }
-        public bool IsMarked { get; set; } = false;
+
+        private bool _isMarked;
+        public bool IsMarked
+        {
+            get => _isMarked;
+            set
+            {
+                if (_isMarked != value)
+                {
+                    _isMarked = value;
+                    OnPropertyChanged(nameof(IsMarked));
+                }
+            }
+        }
         public DateTime CreateAt { get; set; }
-        public List<CommentDTO> Comments { get; set; } = new List<CommentDTO>();
+        public ObservableCollection<CommentDTO> Comments { get; set; } = new ObservableCollection<CommentDTO>();
 
         public static ForumDTO FromModel(Forum forum, int replyCount)
         {
+            if (forum == null) return null;
+
             UserRepository _userRepository = new UserRepository();
             LocationRepository _locationRepository = new LocationRepository();
-            var loc = _locationRepository.GetById(forum.LocationId);
+
+            var loc = forum.Location != null
+                ? _locationRepository.GetById(forum.Location.Id)
+                : null;
+
             return new ForumDTO
             {
                 Id = forum.Id,
-                Location = LocationDTO.FromModel(loc),
+                Location = loc != null ? LocationDTO.FromModel(loc) : null,
                 Creator = _userRepository.GetById(forum.CreatorId),
-                CreateAt = DateTime.Now,
+                CreateAt = forum.CreatedAt,
                 ReplyCount = replyCount,
                 IsClosed = forum.IsClosed,
                 IsMarked = forum.IsMarked
             };
         }
 
+
         public Forum FromDTO()
         {
             return new Forum
             {
                 Id = this.Id,
-                LocationId = this.Location.Id,
+                Location = LocationDTO.FromDTO(Location),
                 CreatorId = this.Creator.Id,
                 IsClosed = this.IsClosed,
                 CreatedAt = this.CreateAt,

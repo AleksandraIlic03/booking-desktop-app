@@ -196,7 +196,7 @@
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
-            <Border Grid.Column="0" CornerRadius="10" BorderThickness="1" Background="#F5F5F5" BorderBrush="#F5F5F5" Padding="20" Margin="0,0,10,0">
+            <Border Grid.Column="0" CornerRadius="10" BorderThickness="1" Background="#F5F5F5" BorderBrush="#F5F5F5" Padding="20" Margin="0,-14,10,14">
                 <Grid Margin="20">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -211,24 +211,31 @@
                     <TextBlock Grid.Row="0" Text="Start a New Forum" FontWeight="SemiBold" FontSize="20" Margin="15,0,0,15"/>
 
                     <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="15,5,0,10">
-                        <TextBlock Text="City: " VerticalAlignment="Center" FontWeight="SemiBold" Margin="0,0,32,0"/>
-                        <TextBox Text="{Binding NewForum.Location.City, UpdateSourceTrigger=PropertyChanged, 
-                Mode=TwoWay}" Height="20" Width="175"/>
+                        <TextBlock Text="Location:" VerticalAlignment="Center" FontWeight="SemiBold" Margin="0,0,10,0"/>
+                        <ComboBox 
+        ItemsSource="{Binding Locations}" 
+        SelectedItem="{Binding NewForum.Location, Mode=TwoWay}"
+        IsEditable="False"
+        Height="25" Width="200">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding CityAndCountry}" />
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
                     </StackPanel>
 
-                    <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="15,5,0,10">
-                        <TextBlock Text="Country: " VerticalAlignment="Center" FontWeight="SemiBold" Margin="0,0,10,0"/>
-                        <TextBox Text="{Binding NewForum.Location.Country, UpdateSourceTrigger=PropertyChanged, 
-                Mode=TwoWay}" Height="20" Width="175"/>
-                    </StackPanel>
 
-                    <TextBlock Grid.Row="3" Text="First Comment / Questions:" FontWeight="SemiBold" Margin="15,5,0,5"/>
+                    <TextBlock Grid.Row="2" Text="First Comment / Questions:" FontWeight="SemiBold" Margin="15,5,0,5"/>
 
-                    <TextBox Grid.Row="4" Text="{Binding NewForum.Comment, UpdateSourceTrigger=PropertyChanged, 
-                Mode=TwoWay }" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Height="100" Margin="15,0,15,15"/>
+                    <TextBox Grid.Row="3" 
+         Text="{Binding NewForum.Comment.Text, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" 
+         AcceptsReturn="True" TextWrapping="Wrap" 
+         VerticalScrollBarVisibility="Auto" 
+         Height="100" Margin="15,0,15,15"/>
 
-                    <StackPanel Grid.Row="5">
-                        <Button Content="Create forum" Command="{Binding OpenForumCommand}" 
+                    <StackPanel Grid.Row="4">
+                        <Button Content="Create forum" Command="{Binding CreateForumCommand}" 
                                 Background="#00674F" 
                                 FontWeight="SemiBold"
                                 Foreground="White"

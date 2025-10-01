@@ -1,6 +1,5 @@
 ﻿using BookingApp.DTO.GuestDTO;
 using BookingApp.Model;
-using BookingApp.Model.GuestModel;
 using BookingApp.Model.OwnerModel;
 using BookingApp.Repository.GuestRepository;
 using BookingApp.Repository;
@@ -9,7 +8,6 @@ using BookingApp.Utill;
 using System;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
-using System.Windows;
 using System.Windows.Input;
 
 namespace BookingApp.ViewModels
@@ -29,7 +27,6 @@ namespace BookingApp.ViewModels
             get => _errorMessage;
             set { _errorMessage = value; OnPropertyChanged(nameof(ErrorMessage)); }
         }
-
         public string SuccessMessage
         {
             get => _successMessage;
@@ -39,25 +36,15 @@ namespace BookingApp.ViewModels
         public ICommand ConfirmReservationCommand { get; set; }
         public ICommand RefreshCommand { get; set; }
         public ICommand SelectAvailableDateCommand { get; }
-
         public ICommand PreviousImagesCommand { get; }
         public ICommand NextImagesCommand { get; }
         public BookAccommodationViewModel(Accommodation accommodation, User user, bool last)
         {
-            var saved = _inProgressRepository.LoadLast(user.Id);
-            if (saved != null && saved.GuestId == user.Id && last)
-                CurrentReservation = saved;
-            else
-            {
-                CurrentReservation.GuestId = user.Id;
-                CurrentReservation.StartDate = DateTime.Today;
-                CurrentReservation.EndDate = DateTime.Today.AddDays(30);
-            }
-
-            CurrentReservation.Id = 0; // obican search
+            
+            CurrentReservation.GuestId = user.Id;
+            CurrentReservation.StartDate = DateTime.Today;
+            CurrentReservation.EndDate = DateTime.Today.AddDays(30);
             CurrentReservation.Accommodation = AccommodationDTOGuest.FromModel(accommodation);
-            user.LastViewedAccommodationId = accommodation.Id;
-            _userRepository.Update(user);
 
             CheckDatesCommand = new RelayCommand<object>(_ => CheckDates());
             ConfirmReservationCommand = new RelayCommand<object>(_ => ConfirmReservation());
@@ -66,12 +53,10 @@ namespace BookingApp.ViewModels
             {
                 SelectDate(date);
                 CurrentReservation.SelectedDate = date;
-                SaveProgress();
             });
             PreviousImagesCommand = new RelayCommand<object>(PreviousImages);
             NextImagesCommand = new RelayCommand<object>(NextImages);
         }
-
         private void PreviousImages(object parameter)
         {
             if (CurrentReservation.Accommodation.CurrentImageIndex > 0)
@@ -79,19 +64,12 @@ namespace BookingApp.ViewModels
                 CurrentReservation.Accommodation.CurrentImageIndex--;
             }
         }
-
         private void NextImages(object parameter)
         {
             if (CurrentReservation.Accommodation.CurrentImageIndex + 3 < CurrentReservation.Accommodation.Images.Count)
             {
                 CurrentReservation.Accommodation.CurrentImageIndex++;
             }
-        }
-        private void SaveProgress()
-        {
-            _inProgressRepository.Delete(CurrentReservation.GuestId);
-            CurrentReservation.Id = 1;
-            _inProgressRepository.Add(AccommodationReservationDTO.FromDTO(CurrentReservation));
         }
         private void SelectDate(string date)
         {
@@ -127,7 +105,6 @@ namespace BookingApp.ViewModels
             var endDate = startDate.AddDays(CurrentReservation.NumberOfNights);
             return $"{startDate:dd MMM yyyy} - {endDate:dd MMM yyyy}";
         }
-
         private void ConfirmReservation()
         {
             ErrorMessage = null;
@@ -141,15 +118,12 @@ namespace BookingApp.ViewModels
                     return;
                 }
             SuccessMessage = "Reservation successful!";
-            _inProgressRepository.Delete(CurrentReservation.GuestId);
         }
-
         private void Refresh()
         {
             CurrentReservation.StartDate = DateTime.Today;
             CurrentReservation.EndDate = DateTime.Today.AddDays(30);
-            CurrentReservation.NumberOfNights = 0;
-            CurrentReservation.NumberOfGuests = 0;
+            CurrentReservation.NumberOfNights = CurrentReservation.NumberOfGuests = 0;
             AvailableDates.Clear();
             ErrorMessage = null;
             SuccessMessage = null;

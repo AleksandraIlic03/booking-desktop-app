@@ -2,14 +2,11 @@
 using BookingApp.Model;
 using BookingApp.Model.GuestModel;
 using BookingApp.Model.OwnerModel;
-using BookingApp.Repository.GuestRepository;
-using BookingApp.Repository;
 using BookingApp.Service.GuestService;
 using BookingApp.Utill;
 using System;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
-using System.Windows;
 using System.Windows.Input;
 
 namespace BookingApp.ViewModels
@@ -17,10 +14,9 @@ namespace BookingApp.ViewModels
     public class BookAnytimeAnywhereViewModel : INotifyPropertyChanged
     {
         public event PropertyChangedEventHandler PropertyChanged;
+        ReservationService _reservationService = new ReservationService();
         private string _errorMessage;
         private string _successMessage;
-        private readonly InProgressRepository _inProgressRepository = new InProgressRepository();
-        UserRepository _userRepository = new UserRepository();
         public AccommodationReservationDTO CurrentReservation { get; set; } = new AccommodationReservationDTO();
         public ObservableCollection<DateTime> AvailableDates { get; set; } = new ObservableCollection<DateTime>();
         public ObservableCollection<string> AvailableDateRanges { get; set; } = new ObservableCollection<string>();
@@ -29,7 +25,6 @@ namespace BookingApp.ViewModels
             get => _errorMessage;
             set { _errorMessage = value; OnPropertyChanged(nameof(ErrorMessage)); }
         }
-
         public string SuccessMessage
         {
             get => _successMessage;
@@ -41,23 +36,12 @@ namespace BookingApp.ViewModels
         public ICommand SelectAvailableDateCommand { get; }
         public BookAnytimeAnywhereViewModel(Accommodation accommodation, User user, bool last, SearchParametersDTO parameters)
         {
-            var saved = _inProgressRepository.LoadLast(user.Id);
-            if (saved != null && saved.GuestId == user.Id && last)
-                CurrentReservation = saved;
-            else
-            {
-                CurrentReservation.StartDate = parameters.StartDate;
-                CurrentReservation.EndDate = parameters.EndDate;
-                CurrentReservation.NumberOfGuests = parameters.Guests;
-                CurrentReservation.NumberOfNights = parameters.Days;
-            }
-
-            CurrentReservation.Id = 1; // advance search
+            CurrentReservation.StartDate = parameters.StartDate;
+            CurrentReservation.EndDate = parameters.EndDate;
+            CurrentReservation.NumberOfGuests = parameters.Guests;
+            CurrentReservation.NumberOfNights = parameters.Days;
             CurrentReservation.Accommodation = AccommodationDTOGuest.FromModel(accommodation);
             CurrentReservation.GuestId = user.Id;
-
-            user.LastViewedAccommodationId = accommodation.Id;
-            _userRepository.Update(user);
 
             CheckDates();
             ConfirmReservationCommand = new RelayCommand<object>(_ => ConfirmReservation());
@@ -66,14 +50,7 @@ namespace BookingApp.ViewModels
             {
                 SelectDate(date);
                 CurrentReservation.SelectedDate = date;
-                SaveProgress();
             });
-        }
-        private void SaveProgress()
-        {
-            _inProgressRepository.Delete(CurrentReservation.GuestId);
-            CurrentReservation.Id = 0;
-            _inProgressRepository.Add(AccommodationReservationDTO.FromDTO(CurrentReservation));
         }
         private void SelectDate(string date)
         {
@@ -103,7 +80,6 @@ namespace BookingApp.ViewModels
             var endDate = startDate.AddDays(CurrentReservation.NumberOfNights);
             return $"{startDate:dd MMM yyyy} - {endDate:dd MMM yyyy}";
         }
-
         private void ConfirmReservation()
         {
             ErrorMessage = null;
@@ -111,10 +87,8 @@ namespace BookingApp.ViewModels
 
             var acc = CurrentReservation.Accommodation;
 
-            ReservationService reservationService = new ReservationService();
-            reservationService.MakeReservation(CurrentReservation);
+            _reservationService.MakeReservation(CurrentReservation);
             SuccessMessage = "Reservation successful!";
-            _inProgressRepository.Delete(CurrentReservation.GuestId);
         }
 
         private void Refresh()
