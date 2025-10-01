@@ -13,6 +13,8 @@ namespace BookingApp.DTO.OwnerDTO
 {
     public class LocationDTO : INotifyPropertyChanged
     {
+        public int Count { get; set; } = 0;
+
         private int _id;
         public int Id
         {
@@ -42,6 +44,7 @@ namespace BookingApp.DTO.OwnerDTO
                 Country = location.Country
             };
         }
+        
         public Location ToModel()
         {
             return new Location(City, Country)
@@ -53,6 +56,17 @@ namespace BookingApp.DTO.OwnerDTO
         {
             return $"{City}, {Country}";
         }
+
+        public static Location FromDTO(LocationDTO location)
+        {
+            return new Location
+            {
+                Id = location.Id,
+                City = location.City,
+                Country = location.Country
+            };
+        }
+
         public event PropertyChangedEventHandler PropertyChanged;
         protected void OnPropertyChanged(string propertyName)
         {

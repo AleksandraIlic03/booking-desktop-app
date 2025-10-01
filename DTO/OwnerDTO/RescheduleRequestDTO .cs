@@ -14,7 +14,13 @@ namespace BookingApp.DTO.OwnerDTO
         public int RequestId
         {
             get => _requestId;
-            set { _requestId = value; OnPropertyChanged(nameof(RequestId)); }
+            set
+            {
+                if (_requestId == value) return;
+                _requestId = value;
+                OnPropertyChanged(nameof(RequestId));
+            }
+
         }
         private int _reservationId;
         public int ReservationId

@@ -23,6 +23,15 @@ namespace BookingApp.View
 
             DataContext = _viewModel;
         }
+        private void OpenForum_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationHelper.Navigate(this, host => new DisplayForumsView(_user, host));
+        }
+
+        private void OpenMyForum_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationHelper.Navigate(this, host => new DisplayMyForumView(_user, host));
+        }
         private void GoBack_Click(object sender, RoutedEventArgs e)
         {
             if (_hostWindow != null)
@@ -79,10 +88,6 @@ namespace BookingApp.View
             signInForm.Show();
 
             Window.GetWindow(this)?.Close();
-        }
-        private void Refresh_Click(object sender, RoutedEventArgs e)
-        {
-            _viewModel.ShowAll();
         }
 
     }

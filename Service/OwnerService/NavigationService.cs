@@ -13,6 +13,7 @@ namespace BookingApp.Service.OwnerService
 
         private readonly MobileHostWindow _hostWindow;
         private readonly User _user;
+        private readonly AccommodationDTO _accommodationDTO;
 
         public NavigationService(User user, MobileHostWindow hostWindow)
         {
@@ -22,6 +23,14 @@ namespace BookingApp.Service.OwnerService
 
         public void NavigateToOwnerView() =>
             _hostWindow.MainContent.Content = new OwnerView(_user, _hostWindow);
+
+        public void NavigateToSuggestionView() =>
+           _hostWindow.MainContent.Content = new SuggestionsWindow(_user, _hostWindow);
+
+        public void NavigateAccDetails() =>
+           _hostWindow.MainContent.Content = new AccommodationDetailsView(_user, _hostWindow, _accommodationDTO);
+        public void NavigateToForumView() =>
+           _hostWindow.MainContent.Content = new ForumView(_user, _hostWindow);
 
         public void NavigateToAccommodationView() =>
             _hostWindow.MainContent.Content = new AccommodationView(_user, _hostWindow);

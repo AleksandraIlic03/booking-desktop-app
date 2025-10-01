@@ -6,7 +6,7 @@
         WindowStartupLocation="CenterScreen"
         ResizeMode="NoResize"
         WindowStyle="None"
-        Background="White">
+        Background="#FDF7F5">
 
     <Grid>
         <ContentControl x:Name="MainContent"/>

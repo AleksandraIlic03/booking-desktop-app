@@ -61,16 +61,21 @@ namespace BookingApp.DTO.GuestDTO
         }
         public string[] ImagePaths { get; set; } = new string[0];
         public List<ImageDTO> Images { get; set; } = new List<ImageDTO>();
+
         private int _currentImageIndex;
         public int CurrentImageIndex
         {
             get => _currentImageIndex;
             set
             {
-                _currentImageIndex = value;
-                OnPropertyChanged(nameof(CurrentImage));
-                OnPropertyChanged(nameof(CurrentBitmapImage));
-                UpdateVisibleImages();
+                if (_currentImageIndex != value)
+                {
+                    _currentImageIndex = value;
+                    OnPropertyChanged(nameof(CurrentImageIndex));
+                    OnPropertyChanged(nameof(CurrentImage));
+                    OnPropertyChanged(nameof(CurrentBitmapImage));
+                    UpdateVisibleImages(); 
+                }
             }
         }
         private int _maxGuests;
@@ -147,6 +152,7 @@ namespace BookingApp.DTO.GuestDTO
                 Location = LocationDTO.FromModel(acc.Location),
                 Type = AccommodationTypeDTO.FromModel(acc.Type),
                 CurrentBitmapImage0 = acc.CurrentBitmapImage,
+                CurrentImageIndex = acc.CurrentImageIndex,
                 MaxGuests = acc.MaxGuests,
                 MinDays = acc.MinReservationDays,
                 IsFavorite = acc.IsFavorite,

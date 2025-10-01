@@ -1,10 +1,12 @@
 ﻿using BookingApp.DTO.GuestDTO;
 using BookingApp.Model;
 using BookingApp.Model.OwnerModel;
+using BookingApp.Service.GuestService;
 using BookingApp.Service.OwnerService;
 using BookingApp.Utill;
 using BookingApp.Utill.OwnerUtill;
 using BookingApp.View;
+using OxyPlot;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -22,7 +24,18 @@ namespace BookingApp.ViewModels.GuestViewModel
         private readonly User _user;
         public ObservableCollection<Accommodation> Accommodations = new ObservableCollection<Accommodation>();
         private ObservableCollection<AccommodationDTOGuest> _filteredAccommodations = new();
+        private readonly ChartService _chartService = new ChartService();
 
+        private PlotModel _mostVisitedPlacesPlot;
+        public PlotModel MostVisitedPlacesPlot
+        {
+            get => _mostVisitedPlacesPlot;
+            set
+            {
+                _mostVisitedPlacesPlot = value;
+                OnPropertyChanged(nameof(MostVisitedPlacesPlot));
+            }
+        }
         public ObservableCollection<AccommodationDTOGuest> FilteredAccommodations
         {
             get => _filteredAccommodations;
@@ -52,6 +65,7 @@ namespace BookingApp.ViewModels.GuestViewModel
             if (parameters.Type != null)
                 LastSearchParameters.Type = char.ToUpper(parameters.Type[0]) + parameters.Type.Substring(1);
             LoadAccommodations();
+            MostVisitedPlacesPlot = _chartService.LoadMostVisitedPlaces();
 
             SearchCommand = new RelayCommand<object>(_ => ApplySearch(LastSearchParameters));
             AddToFavoritesCommand = new RelayCommand<object>(p =>

@@ -108,20 +108,20 @@
                 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" >
                     <TextBlock Text="👋 Zdravo!" FontSize="28" FontWeight="Bold" Foreground="#333" TextAlignment="Center" Margin="0,0,0,10"/>
                     <TextBlock Text="Dobrodošla u BookingApp — tvoj vodič za jednostavno upravljanje smeštajem!" 
-                               FontSize="16" TextWrapping="Wrap" Foreground="#444" TextAlignment="Center" Margin="0,0,0,20"/>
-                    <Button Content="Nastavi" Width="150" Height="45" Click="Next_Click" Style="{StaticResource RoundedButtonStyle}"/>
+                               FontSize="19" TextWrapping="Wrap" Foreground="#444" TextAlignment="Center" Margin="0,0,0,20"/>
+                    <Button Content="Nastavi" Width="150" FontSize="20" Height="45" Click="Next_Click" Style="{StaticResource RoundedButtonStyle}"/>
                 </StackPanel>
             </Grid>
 
             <!-- Step 2: Registracija smeštaja -->
             <Grid x:Name="Step2" Visibility="Collapsed" Opacity="0">
                 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" >
-                    <TextBlock Text="🏠 Registracija smeštaja" FontSize="26" FontWeight="Bold" Foreground="#333" TextAlignment="Center" Margin="0,0,0,10"/>
+                    <TextBlock Text="🏠 Registracija smeštaja" FontSize="28" FontWeight="Bold" Foreground="#333" TextAlignment="Center" Margin="0,0,0,10"/>
                     <TextBlock Text="Jednostavno unesi naziv, lokaciju, tip, kapacitet i slike svog smeštaja." 
-                               FontSize="16" TextWrapping="Wrap" Foreground="#444" TextAlignment="Center" Margin="0,0,0,20"/>
+                               FontSize="19" TextWrapping="Wrap" Foreground="#444" TextAlignment="Center" Margin="0,0,0,20"/>
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" >
-                        <Button Content="Nazad" Width="100" Height="40" Margin="5" Click="Back_Click" Style="{StaticResource RoundedButtonStyle}" />
-                        <Button Content="Dalje" Width="100" Height="40" Margin="5" Click="Next_Click" Style="{StaticResource RoundedButtonStyle}" />
+                        <Button Content="Nazad" Width="100" Height="40"  FontSize="20" Margin="5" Click="Back_Click" Style="{StaticResource RoundedButtonStyle}" />
+                        <Button Content="Dalje" Width="100" Height="40"  FontSize="20" Margin="5" Click="Next_Click" Style="{StaticResource RoundedButtonStyle}" />
                     </StackPanel>
                 </StackPanel>
             </Grid>
@@ -129,12 +129,12 @@
             <!-- Step 3: Ocenjivanje gostiju -->
             <Grid x:Name="Step3" Visibility="Collapsed" Opacity="0">
                 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" >
-                    <TextBlock Text="⭐ Ocenjivanje gostiju" FontSize="26" FontWeight="Bold" Foreground="#333" TextAlignment="Center" Margin="0,0,0,10"/>
+                    <TextBlock Text="⭐ Ocenjivanje gostiju" FontSize="28" FontWeight="Bold" Foreground="#333" TextAlignment="Center" Margin="0,0,0,10"/>
                     <TextBlock Text="Nakon posete, oceni goste po čistoći, poštovanju pravila i ostavi komentar. Rok za ocenu je 5 dana." 
                                FontSize="16" TextWrapping="Wrap" Foreground="#444" TextAlignment="Center" Margin="0,0,0,20"/>
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" >
-                        <Button Content="Nazad" Width="100" Height="40" Margin="5" Click="Back_Click" Style="{StaticResource RoundedButtonStyle}" />
-                        <Button Content="Dalje" Width="100" Height="40" Margin="5" Click="Next_Click" Style="{StaticResource RoundedButtonStyle}" />
+                        <Button Content="Nazad" Width="100"  FontSize="20" Height="40" Margin="5" Click="Back_Click" Style="{StaticResource RoundedButtonStyle}" />
+                        <Button Content="Dalje" Width="100"  FontSize="20" Height="40" Margin="5" Click="Next_Click" Style="{StaticResource RoundedButtonStyle}" />
                     </StackPanel>
                 </StackPanel>
             </Grid>
@@ -142,12 +142,12 @@
             <!-- Step 4: Prikaz recenzija -->
             <Grid x:Name="Step4" Visibility="Collapsed" Opacity="0">
                 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" >
-                    <TextBlock Text="📝 Prikaz recenzija" FontSize="26" FontWeight="Bold" Foreground="#333" TextAlignment="Center" Margin="0,0,0,10"/>
+                    <TextBlock Text="📝 Prikaz recenzija" FontSize="28" FontWeight="Bold" Foreground="#333" TextAlignment="Center" Margin="0,0,0,10"/>
                     <TextBlock Text="Vidi ocene koje su ti dali gosti tek nakon što i ti oceniš njih." 
                                FontSize="16" TextWrapping="Wrap" Foreground="#444" TextAlignment="Center" Margin="0,0,0,20"/>
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" >
-                        <Button Content="Nazad" Width="100" Height="40" Margin="5" Click="Back_Click" Style="{StaticResource RoundedButtonStyle}" />
-                        <Button Content="Dalje" Width="100" Height="40" Margin="5" Click="Next_Click" Style="{StaticResource RoundedButtonStyle}" />
+                        <Button Content="Nazad" Width="100" Height="40"  FontSize="20" Margin="5" Click="Back_Click" Style="{StaticResource RoundedButtonStyle}" />
+                        <Button Content="Dalje" Width="100" Height="40" FontSize="20"  Margin="5" Click="Next_Click" Style="{StaticResource RoundedButtonStyle}" />
                     </StackPanel>
                 </StackPanel>
             </Grid>
@@ -155,15 +155,15 @@
             <!-- Step 5: Upravljanje zahtevima za pomeranje -->
             <Grid x:Name="Step5" Visibility="Collapsed" Opacity="0">
                 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" >
-                    <TextBlock FontSize="26" FontWeight="Bold" Foreground="#333" TextAlignment="Center" Margin="0,0,0,10" TextWrapping="Wrap">
+                    <TextBlock FontSize="28" FontWeight="Bold" Foreground="#333" TextAlignment="Center" Margin="0,0,0,10" TextWrapping="Wrap">
     <Run Text="🔄 " BaselineAlignment="Center"/>
     <Run Text="Upravljanje zahtevima za pomeranje"/>
                     </TextBlock>
                     <TextBlock Text="Pregledaj, odobri ili odbij zahteve za promenu datuma rezervacije, sa mogućnošću dodavanja obrazloženja." 
                                FontSize="16" TextWrapping="Wrap" Foreground="#444" TextAlignment="Center" Margin="0,0,0,20"/>
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" >
-                        <Button Content="Nazad" Width="100" Height="40" Margin="5" Click="Back_Click" Style="{StaticResource RoundedButtonStyle}" />
-                        <Button Content="Dalje" Width="100" Height="40" Margin="5" Click="Next_Click" Style="{StaticResource RoundedButtonStyle}" />
+                        <Button Content="Nazad" Width="100" Height="40"  FontSize="20" Margin="5" Click="Back_Click" Style="{StaticResource RoundedButtonStyle}" />
+                        <Button Content="Dalje" Width="100" Height="40"  FontSize="20" Margin="5" Click="Next_Click" Style="{StaticResource RoundedButtonStyle}" />
                     </StackPanel>
                 </StackPanel>
             </Grid>
@@ -171,12 +171,12 @@
             <!-- Step 6: Statistika o smeštaju -->
             <Grid x:Name="Step6" Visibility="Collapsed" Opacity="0">
                 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" >
-                    <TextBlock Text="📊 Statistika o smeštaju" FontSize="26" FontWeight="Bold" Foreground="#333" TextAlignment="Center" Margin="0,0,0,10"/>
+                    <TextBlock Text="📊 Statistika o smeštaju" FontSize="28" FontWeight="Bold" Foreground="#333" TextAlignment="Center" Margin="0,0,0,10"/>
                     <TextBlock Text="Prikaži statistike po godinama i mesecima: broj rezervacija, otkazivanja i pomeranja." 
                                FontSize="16" TextWrapping="Wrap" Foreground="#444" TextAlignment="Center" Margin="0,0,0,20"/>
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" >
-                        <Button Content="Nazad" Width="100" Height="40" Margin="5" Click="Back_Click" Style="{StaticResource RoundedButtonStyle}" />
-                        <Button Content="Dalje" Width="100" Height="40" Margin="5" Click="Next_Click" Style="{StaticResource RoundedButtonStyle}" />
+                        <Button Content="Nazad" Width="100" Height="40" FontSize="20"  Margin="5" Click="Back_Click" Style="{StaticResource RoundedButtonStyle}" />
+                        <Button Content="Dalje" Width="100" Height="40"  FontSize="20" Margin="5" Click="Next_Click" Style="{StaticResource RoundedButtonStyle}" />
                     </StackPanel>
                 </StackPanel>
             </Grid>
@@ -184,12 +184,12 @@
             <!-- Step 7: Predlog za registraciju ili uklanjanje smeštaja -->
             <Grid x:Name="Step7" Visibility="Collapsed" Opacity="0">
                 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" >
-                    <TextBlock Text="💡 Predlozi za smeštaj" FontSize="26" FontWeight="Bold" Foreground="#333" TextAlignment="Center" Margin="0,0,0,10"/>
+                    <TextBlock Text="💡 Predlozi za smeštaj" FontSize="28" FontWeight="Bold" Foreground="#333" TextAlignment="Center" Margin="0,0,0,10"/>
                     <TextBlock Text="Na osnovu statistika, sistem predlaže gde da otvoriš novi smeštaj ili ukloniš nepopularne." 
                                FontSize="16" TextWrapping="Wrap" Foreground="#444" TextAlignment="Center" Margin="0,0,0,20"/>
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" >
-                        <Button Content="Nazad" Width="100" Height="40" Margin="5" Click="Back_Click" Style="{StaticResource RoundedButtonStyle}" />
-                        <Button Content="Dalje" Width="100" Height="40" Margin="5" Click="Next_Click" Style="{StaticResource RoundedButtonStyle}" />
+                        <Button Content="Nazad" Width="100" Height="40"  FontSize="20" Margin="5" Click="Back_Click" Style="{StaticResource RoundedButtonStyle}" />
+                        <Button Content="Dalje" Width="100" Height="40"  FontSize="20" Margin="5" Click="Next_Click" Style="{StaticResource RoundedButtonStyle}" />
                     </StackPanel>
                 </StackPanel>
             </Grid>
@@ -197,23 +197,23 @@
             <!-- Step 8: Forum i prijava komentara -->
             <Grid x:Name="Step8" Visibility="Collapsed" Opacity="0">
                 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" >
-                    <TextBlock Text="💬 Forum i komentari" FontSize="26" FontWeight="Bold" Foreground="#333" TextAlignment="Center" Margin="0,0,0,10"/>
+                    <TextBlock Text="💬 Forum i komentari" FontSize="28" FontWeight="Bold" Foreground="#333" TextAlignment="Center" Margin="0,0,0,10"/>
                     <TextBlock Text="Dobijaj obaveštenja o forumima za svoje smeštaje, komentariši i prijavi nevalidne komentare." 
                                FontSize="16" TextWrapping="Wrap" Foreground="#444" TextAlignment="Center" Margin="0,0,0,20"/>
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" >
-                        <Button Content="Nazad" Width="100" Height="40" Margin="5" Click="Back_Click" Style="{StaticResource RoundedButtonStyle}" />
-                        <Button Content="Završi" Width="100" Height="40" Margin="5" Click="Finish_Click" Style="{StaticResource RoundedButtonStyle}" />
+                        <Button Content="Nazad" Width="100" Height="40"  FontSize="20" Margin="5" Click="Back_Click" Style="{StaticResource RoundedButtonStyle}" />
+                        <Button Content="Završi" Width="100" Height="40"  FontSize="20" Margin="5" Click="Finish_Click" Style="{StaticResource RoundedButtonStyle}" />
                     </StackPanel>
                 </StackPanel>
             </Grid>
         </Grid>
 
         <!-- Skip button -->
-        <Button Content="Preskoči uvod" Width="160" Height="40"
+        <Button Content="Preskoči uvod" Width="160" Height="40" 
                 HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,30"
                 Background="Transparent" Foreground="#555" BorderBrush="Transparent"
                 Cursor="Hand" Click="Skip_Click" Opacity="0.9"
-                FontWeight="SemiBold" FontSize="16" Padding="10,5">
+                FontWeight="SemiBold" FontSize="25" Padding="10,5">
             <Button.Style>
                 <Style TargetType="Button" BasedOn="{StaticResource RoundedButtonStyle}">
                     <Setter Property="Background" Value="Transparent"/>

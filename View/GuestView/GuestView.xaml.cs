@@ -1,20 +1,12 @@
 ﻿using BookingApp.Model;
-using System.Collections.ObjectModel;
-using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using BookingApp.Utill;
-using BookingApp.Model.OwnerModel;
 using BookingApp.DTO.GuestDTO;
-using BookingApp.Service.OwnerService;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using BookingApp.Service.GuestService.Helper;
-using BookingApp.Repository.GuestRepository;
-using BookingApp.Service.GuestService;
 using BookingApp.ViewModels.GuestViewModel;
-using System;
 
 namespace BookingApp.View
 {
@@ -34,7 +26,6 @@ namespace BookingApp.View
                 OnPropertyChanged(nameof(SearchParameters));
             }
         }
-
         public GuestView(User user, WebHostWindow hostWindow)
         {
             InitializeComponent();
@@ -49,29 +40,9 @@ namespace BookingApp.View
                 _viewModel.ScrollLeft += () => FavoritesScrollViewer.ScrollToHorizontalOffset(FavoritesScrollViewer.HorizontalOffset - 280);
                 _viewModel.ScrollRight += () => FavoritesScrollViewer.ScrollToHorizontalOffset(FavoritesScrollViewer.HorizontalOffset + 280); 
             }
-
             SearchParameters = new SearchParametersDTO();
-            
             SearchParameters.AdvanceSearch = false;
-
         }
-
-        private void GoBack_Click(object sender, RoutedEventArgs e)
-        {
-            if (_hostWindow != null)
-            {
-                _hostWindow.GoBack();
-            }
-        }
-
-        private void GoForward_Click(object sender, RoutedEventArgs e)
-        {
-            if (_hostWindow != null)
-            {
-                _hostWindow.GoForward();
-            }
-        }
-
         private void ToggleButton_Click(object sender, RoutedEventArgs e)
         {
             if (this.DataContext is GuestViewModel viewModel)
@@ -89,6 +60,14 @@ namespace BookingApp.View
                     SearchPanel2.Visibility = Visibility.Collapsed;
                 }
             }
+        }
+        private void OpenForum_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationHelper.Navigate(this, host => new DisplayForumsView(_user, host));
+        }
+        private void OpenMyForum_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationHelper.Navigate(this, host => new DisplayMyForumView(_user, host));
         }
         private void Refresh_Click(object sender, RoutedEventArgs e)
         {

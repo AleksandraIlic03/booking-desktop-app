@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace BookingApp.Repository.OwnerRepository
 {
-    internal class AccommodationTypeRepository
+    public class AccommodationTypeRepository
     {
         private const string FilePath = "../../../Resources/Data/accommodation_types.csv";
 

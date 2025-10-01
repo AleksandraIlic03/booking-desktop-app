@@ -1,5 +1,8 @@
 ﻿using BookingApp.Serializer;
 using System;
+using System.Drawing;
+using BookingApp.Model.OwnerModel;
+using Image = BookingApp.Model.OwnerModel.Image;
 
 namespace BookingApp.Model
 {
@@ -10,6 +13,7 @@ namespace BookingApp.Model
         public string Password { get; set; }
         public string Role { get; set; }
         public int? LastViewedAccommodationId { get; set; }
+        public Image ProfilePhoto { get; set; }
 
         public User() { }
 
@@ -23,7 +27,7 @@ namespace BookingApp.Model
 
         public string[] ToCSV()
         {
-            return new string[] { Id.ToString(), Username, Password, Role, LastViewedAccommodationId?.ToString() ?? "null" };
+            return new string[] { Id.ToString(), Username, Password, Role, LastViewedAccommodationId?.ToString() ?? "null",  ProfilePhoto.Id.ToString()};
         }
 
         public void FromCSV(string[] values)
@@ -36,6 +40,7 @@ namespace BookingApp.Model
                 LastViewedAccommodationId = Convert.ToInt32(values[4]);
             else
                 LastViewedAccommodationId = null;
+            ProfilePhoto = new Image { Id = int.Parse(values[5]) };
         }
     }
 }

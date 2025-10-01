@@ -111,6 +111,13 @@ namespace BookingApp.View
         private void HomeButton_Click(object sender, RoutedEventArgs e) =>
             _hostWindow.MainContent.Content = new OwnerView(_user, _hostWindow);
 
+        private void ForumButton_Click(object sender, RoutedEventArgs e) =>
+          _hostWindow.MainContent.Content = new ForumView(_user, _hostWindow);
+
+        private void Suggestion_Click(object sender, RoutedEventArgs e) =>
+         _hostWindow.MainContent.Content = new SuggestionsWindow(_user, _hostWindow);
+
+        
         private void MenuButton_Click(object sender, RoutedEventArgs e)
         {
             SidebarMenu.Visibility = Visibility.Visible;
@@ -152,7 +159,7 @@ namespace BookingApp.View
         private void NotificationButton_Click(object sender, RoutedEventArgs e)
         {
 
-            (_hostWindow as MobileHostWindow)?.NavigateTo(new GuestRatingView(_user, _hostWindow));
+            (_hostWindow as MobileHostWindow)?.NavigateTo(new NotificationsView(_user, _hostWindow));
         }
 
         private void UpdateNotificationBadge(int count)

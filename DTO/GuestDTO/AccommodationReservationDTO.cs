@@ -53,6 +53,21 @@ namespace BookingApp.DTO.GuestDTO
                 }
             }
 
+            private bool _canCancel;
+            public bool CanCancel
+            {
+                get => _canCancel;
+                set
+                {
+                    if (_canCancel != value)
+                    {
+                        _canCancel = value;
+                        OnPropertyChanged(nameof(CanCancel));
+                    }
+                }
+            }
+        public int Count { get; set; } = 0;
+
         public static AccommodationReservationDTO From(Reservation reservation, Accommodation accommodation)
         {
             return new AccommodationReservationDTO
@@ -72,6 +87,7 @@ namespace BookingApp.DTO.GuestDTO
         {
             return new Reservation
             {
+                Id = reservationDTO.Id,
                 GuestId = reservationDTO.GuestId,
                 AccommodationId = reservationDTO.Accommodation.Id,
                 StartDate = reservationDTO.StartDate,

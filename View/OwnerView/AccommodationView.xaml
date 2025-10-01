@@ -335,7 +335,7 @@
         </Style>
     </UserControl.Resources>
 
-    <Grid Background="White">
+    <Grid Background="#FDF7F5">
         <Border Height="60" VerticalAlignment="Top">
             <Border.Background>
                 <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
@@ -357,20 +357,20 @@
                         VerticalAlignment="Center"
                         ToolTip="Nazad"
                         FontSize="20"
-                        Grid.Column="0" Tag="OwnerView" >
+                        Grid.Column="0" Tag="Home" >
                     <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE72B;" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                 </Button>
 
-                <TextBlock x:Name="DateTextBlock"
+                <TextBlock x:Name="DateTextBlock" 
                            Text="Vaši smeštaji"
-                           Foreground="White" FontWeight="Bold" FontSize="16"
+                           Foreground="White" FontWeight="Bold" FontSize="20"
                            VerticalAlignment="Center" HorizontalAlignment="Center"
                            Grid.Column="1"/>
 
                 <Grid>
                     <Button x:Name="NotificationButton"
                             Width="44" Height="40"
-                            Margin="-330,0"
+                            Margin="-330,0,-330,0"
                             Click="NotificationButton_Click"
                             Background="Transparent"
                             BorderThickness="0"
@@ -487,7 +487,7 @@
         ToolTip="Dodaj novi smeštaj"/>
 
         <Border x:Name="SidebarMenu"
-                Background="White"
+                Background="#F0F4F8"
                 Width="280"
                 VerticalAlignment="Stretch"
                 HorizontalAlignment="Left"
@@ -518,7 +518,7 @@
                 </Grid>
 
                 <StackPanel x:Name="SidebarPanel" Grid.Row="1" Margin="10,-40,0,0" VerticalAlignment="Top">
-                    <TextBlock Grid.Row="1" Text="🔽 Navigacija" FontSize="21" FontWeight="Bold" Margin="0,10,0,10" Foreground="Black"/>
+                    <TextBlock Grid.Row="1" Text="🔽 Navigacija" FontSize="22" FontWeight="Bold" Margin="0,10,0,10" Foreground="#659BB9"/>
                     <ItemsControl>
                         <ItemsControl.Resources>
                             <Style TargetType="Button" x:Key="SidebarMenuButtonStyle">
@@ -555,13 +555,11 @@
 
                         <Button Content="📝 Ocenjivanje gostiju" Style="{StaticResource SidebarMenuButtonStyle}"  FontSize="21" Click="NavigateButton_Click"  Tag="RateGuests"/>
                         <Button Content="📅 Zahtevi za pomeranje" Style="{StaticResource SidebarMenuButtonStyle}"  FontSize="21" Click="NavigateButton_Click"  Tag="Requests"/>
-                        <Button Content="💡 Predlozi" Style="{StaticResource SidebarMenuButtonStyle}"  FontSize="21"  Click="NavigateButton_Click" Tag="Suggestions"/>
-                        <Button Content="➕ Dodaj smeštaj" Style="{StaticResource SidebarMenuButtonStyle}"  FontSize="21"  Click="NavigateButton_Click"  Tag="RegisterAccommodation"/>
-                        <Button Content="🖊️ Forumi" Style="{StaticResource SidebarMenuButtonStyle}"  FontSize="21"/>
+                        <Button Content="🖊️ Forumi" Style="{StaticResource SidebarMenuButtonStyle}" Click="NavigateButton_Click" Tag="Forum" FontSize="21"/>
                         <Button Content="🏨 Smeštaji" Style="{StaticResource SidebarMenuButtonStyle}"  FontSize="21" Click="NavigateButton_Click"  Tag="AccommodationView"/>
-                        <Button Content="📄 Izveštaj o ocenama" Style="{StaticResource SidebarMenuButtonStyle}"  FontSize="21" Click="NavigateButton_Click"  Command="{Binding GeneratePdfReportCommand}"  Tag="GeneratePdf"/>
+                        <Button Content="📈 Predlog sistema" Style="{StaticResource SidebarMenuButtonStyle}"  FontSize="21" Click="NavigateButton_Click"  Tag="SuggestionsWindow"/>
 
-                        <TextBlock Text="⚙️ Pomoć" FontSize="21" FontWeight="Bold" Margin="0,10,0,15" Foreground="Black"/>
+                        <TextBlock Text="⚙️ Pomoć" FontSize="22" FontWeight="Bold" Margin="0,10,0,15" Foreground="#659BB9"/>
 
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,10,0,0">
                             <TextBlock Text="❓ Prikaz pomoći:"
@@ -625,10 +623,10 @@
 
         <Border Background="#659BB9" Height="60" VerticalAlignment="Bottom" Effect="{StaticResource DropShadowEffect}">
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
-                <Button x:Name="MenuButton" Content="☰ Meni" Click="MenuButton_Click" Style="{StaticResource ActionButtonStyle}"  Margin="10"/>
-                <Button x:Name="HomeButton" Content="🏠 Početna" Click="NavigateButton_Click" Style="{StaticResource ActionButtonStyle}"  Tag="Home" Margin="10"/>
-                <Button x:Name="AccommodationButton" Content="🏨 Smestaj" Click="NavigateButton_Click" Style="{StaticResource ActionButtonStyle}"  Tag="AccommodationView"  Margin="10"/>
-                <Button Content="🖊️ Forumi" Style="{StaticResource ActionButtonStyle}" Margin="10"/>
+                <Button x:Name="MenuButton" FontSize="18" Content="☰ Meni" Tag="Menu" Click="NavigateButton_Click" Style="{StaticResource ActionButtonStyle}" Margin="10"/>
+                <Button x:Name="HomeButton" FontSize="18" Content="🏠 Početna" Tag="Home" Click="NavigateButton_Click" Style="{StaticResource ActionButtonStyle}" Margin="10"/>
+                <Button x:Name="AccommodationButton" FontSize="18" Content="🏨 Smestaj" Tag="Accommodation" Click="NavigateButton_Click" Style="{StaticResource ActionButtonStyle}" Margin="10"/>
+                <Button Content="🖊️ Forumi" FontSize="18" Tag="Forum" Click="NavigateButton_Click" Style="{StaticResource ActionButtonStyle}" Margin="10"/>
             </StackPanel>
         </Border>
     </Grid>

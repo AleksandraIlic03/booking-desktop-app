@@ -9,9 +9,82 @@
              d:DesignHeight="750" d:DesignWidth="430">
 
     <UserControl.Resources>
-        
-        
-        
+
+
+
+
+
+
+        <Style x:Key="MinimalButtonStyle" TargetType="Button">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Foreground" Value="White"/>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Foreground" Value="White"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+
+
+        <DropShadowEffect x:Key="DropShadowEffect" BlurRadius="12" ShadowDepth="3" Opacity="0.3" Color="#444"/>
+
+        <Style x:Key="ActionButtonStyle" TargetType="Button">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="Margin" Value="10,0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Foreground" Value="#F4C6B8"/>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Foreground" Value="#C7988D"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="SidebarMenuTextStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#444"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Margin" Value="0,4,0,4"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Foreground" Value="#444"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+
+
+
         <!-- Dugme sa mikrointerakcijom -->
         <Style x:Key="InteractiveButton" TargetType="Button">
             <Setter Property="Foreground" Value="White"/>
@@ -50,7 +123,7 @@
                         <ControlTemplate.Resources>
                             <ScaleTransform x:Key="ScaleTransform" ScaleX="1" ScaleY="1"/>
                         </ControlTemplate.Resources>
-                       
+
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
@@ -67,33 +140,180 @@
                 </Setter.Value>
             </Setter>
         </Style>
+
+        <Style x:Key="SidebarMenuButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#444"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Padding" Value="10 8"/>
+            <Setter Property="Margin" Value="0 4"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="8" Padding="5">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" >
+                                <TextBlock Text="{TemplateBinding Content}" />
+                            </StackPanel>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="white"/>
+                                <Setter Property="Foreground" Value="#E89CAE"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#E89CAE"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
     </UserControl.Resources>
 
-    <Grid Background="#F5F5F5">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
-        </Grid.RowDefinitions>
+    <Grid Background="White">
 
-        <!-- Hero slika sa animacijom fade-in -->
-        <Grid Grid.Row="0" Height="250" HorizontalAlignment="Stretch">
-            <Image x:Name="AccommodationImage"
+     
+
+        <Grid Background="#F5F5F5">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <!-- Heder/hero slika -->
+                <RowDefinition Height="Auto"/>
+                <!-- NOVI RED – ovde ubacuješ content/action bar -->
+                <RowDefinition Height="*"/>
+                <!-- Ostatak – ScrollViewer -->
+            </Grid.RowDefinitions>
+
+
+
+
+            <Border Grid.Row="0" Height="60" VerticalAlignment="Top">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                        <GradientStop Color="#659BB9" Offset="0"/>
+                        <GradientStop Color="#659BB9" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+                <Grid Margin="15,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Button Click="NavigateButton_Click"
+                   Style="{StaticResource MinimalButtonStyle}"
+                   Margin="10,0,0,0"
+                   VerticalAlignment="Center"
+                   ToolTip="Nazad"
+                   FontSize="20"
+                   Grid.Column="0" Tag="AccommodationView" >
+                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE72B;" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Button>
+
+                    <TextBlock x:Name="DateTextBlock"
+                     
+                      Foreground="White" FontWeight="Bold" FontSize="16"
+                      VerticalAlignment="Center" HorizontalAlignment="Center"
+                      Grid.Column="1"/>
+
+                    <Grid>
+                        <Button x:Name="NotificationButton"
+                       Width="44" Height="40"
+                       Margin="-330,0"
+                       Click="NotificationButton_Click"
+                       Background="Transparent"
+                       BorderThickness="0"
+                       HorizontalAlignment="Right"
+                       VerticalAlignment="Center"
+                       Cursor="Hand"
+                       ToolTip="Obaveštenja">
+                            <Grid>
+                                <fa:ImageAwesome Icon="Bell" Width="24" Height="24" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+
+                                <Border x:Name="NotificationBadge"
+                               Background="#E89CAE"
+                               Width="18" Height="18"
+                               CornerRadius="9"
+                               HorizontalAlignment="Right"
+                               VerticalAlignment="Top"
+                               Margin="0,-4,-4,0"
+                               Visibility="Collapsed">
+                                    <TextBlock x:Name="NotificationCountText"
+                                      Text="0"
+                                      Foreground="White"
+                                      FontSize="10"
+                                      FontWeight="Bold"
+                                      HorizontalAlignment="Center"
+                                      VerticalAlignment="Center"/>
+                                </Border>
+                            </Grid>
+                        </Button>
+                    </Grid>
+
+                    <Button Grid.Column="3"
+                   Content="✕"
+                   Foreground="White" Background="Transparent" BorderBrush="Transparent"
+                   FontWeight="Bold" FontSize="18"
+                   VerticalAlignment="Center" Margin="0,0,10,0"
+                   Cursor="Hand"
+                   ToolTip="Izlaz iz aplikacije"
+                   Click="NavigateButton_Click" HorizontalAlignment="Right" Width="15" Tag="Exit">
+                        <Button.Style>
+                            <Style TargetType="Button">
+                                <Setter Property="Foreground" Value="White"/>
+                                <Setter Property="Background" Value="Transparent"/>
+                                <Setter Property="BorderBrush" Value="Transparent"/>
+                                <Setter Property="FontWeight" Value="Bold"/>
+                                <Setter Property="FontSize" Value="18"/>
+                                <Setter Property="Cursor" Value="Hand"/>
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="Button">
+                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                                <Style.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Foreground" Value="#FFBB86FC"/>
+                                    </Trigger>
+                                    <Trigger Property="IsPressed" Value="True">
+                                        <Setter Property="Foreground" Value="#B36A89"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+                </Grid>
+            </Border>
+
+
+
+            <!-- Hero slika sa animacijom fade-in -->
+            <Grid Grid.Row="1"  Height="250" HorizontalAlignment="Stretch">
+                <Image x:Name="AccommodationImage"
                    Source="{Binding CurrentBitmapImage}"
                    Stretch="UniformToFill"
                    Opacity="0">
-                <Image.Triggers>
-                    <EventTrigger RoutedEvent="Image.Loaded">
-                        <BeginStoryboard>
-                            <Storyboard>
-                                <DoubleAnimation Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.5"/>
-                            </Storyboard>
-                        </BeginStoryboard>
-                    </EventTrigger>
-                </Image.Triggers>
-            </Image>
+                    <Image.Triggers>
+                        <EventTrigger RoutedEvent="Image.Loaded">
+                            <BeginStoryboard>
+                                <Storyboard>
+                                    <DoubleAnimation Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.5"/>
+                                </Storyboard>
+                            </BeginStoryboard>
+                        </EventTrigger>
+                    </Image.Triggers>
+                </Image>
 
-            <!-- Navigaciona dugmad -->
-            <Button x:Name="PreviousImageButton" Content="&#xE760;"
+                <!-- Navigaciona dugmad -->
+                <Button x:Name="PreviousImageButton" Content="&#xE760;"
                     Style="{StaticResource InteractiveButton}" Foreground="White"
                     FontSize="30" Width="40" Height="40"
                     VerticalAlignment="Center" HorizontalAlignment="Left"
@@ -102,7 +322,7 @@
                     FontFamily="Segoe MDL2 Assets"
                     ToolTip="Prethodna slika"/>
 
-            <Button x:Name="NextImageButton" Content="&#xE761;"
+                <Button x:Name="NextImageButton" Content="&#xE761;"
                     Style="{StaticResource InteractiveButton}" Foreground="White"
                     FontSize="30" Width="40" Height="40"
                     VerticalAlignment="Center" HorizontalAlignment="Right"
@@ -111,304 +331,486 @@
                     FontFamily="Segoe MDL2 Assets"
                     ToolTip="Sledeća slika"/>
 
-            <Button Click="NavigateButton_Click"
-                    Style="{StaticResource InteractiveButton}"
-                    HorizontalAlignment="Left"
-                    VerticalAlignment="Top"
-                    Margin="15,15,0,0"
-                    ToolTip="Nazad"
-                    FontSize="24">
-                <TextBlock FontFamily="Segoe MDL2 Assets"
-                           Text="&#xE72B;"
-                           HorizontalAlignment="Center"
-                           VerticalAlignment="Center"
-                           Foreground="White"/>
-            </Button>
-        </Grid>
+               
+            </Grid>
 
-        <!-- Scrollable sadržaj sa fade-in -->
-        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
-            <Border Background="#F5F5F5" Style="{StaticResource DetailsContainer}">
-                <StackPanel>
-                    <Grid Opacity="0">
-                        <Grid.Triggers>
-                            <EventTrigger RoutedEvent="Grid.Loaded">
-                                <BeginStoryboard>
-                                    <Storyboard>
-                                        <DoubleAnimation Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.4"/>
-                                    </Storyboard>
-                                </BeginStoryboard>
-                            </EventTrigger>
-                        </Grid.Triggers>
+            <!-- Scrollable sadržaj sa fade-in -->
+            <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto">
+                <Border Background="#FDF7F5" Style="{StaticResource DetailsContainer}" Margin="0,-10,0,0">
+                    <StackPanel>
+                        <Grid Opacity="0">
+                            <Grid.Triggers>
+                                <EventTrigger RoutedEvent="Grid.Loaded">
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.4"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </EventTrigger>
+                            </Grid.Triggers>
 
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
-                        </Grid.ColumnDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
 
-                        <TextBlock Text="{Binding Name}" FontWeight="ExtraBold" FontSize="26"  Margin="0,10,0,10"
+                            <TextBlock Text="{Binding Name}" FontWeight="ExtraBold" FontSize="26"  Margin="0,10,0,10"
                                    TextWrapping="Wrap" Grid.Column="0" VerticalAlignment="Center"
                                    Foreground="#333"/>
 
-                        <StackPanel Orientation="Horizontal" Grid.Column="1" VerticalAlignment="Center" Margin="10,0,0,0">
-                            <fa:ImageAwesome Icon="Star" Width="18" Height="18" Foreground="#FFD700"/>
-                            <TextBlock Text="4.5" FontWeight="SemiBold" 
-                                       VerticalAlignment="Center" FontSize="16" Margin="5,0,0,0"/>
-                        </StackPanel>
-                    </Grid>
-
-                    <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
-                        <fa:ImageAwesome Icon="MapMarker" Width="14" Height="14" Foreground="#888" Margin="0,0,5,0" VerticalAlignment="Center" ToolTip="Lokacija"/>
-                        <TextBlock Foreground="#666" FontSize="20">
-                            <TextBlock.Inlines>
-                                <Run Text="{Binding Location.City}" />
-                                <Run Text=", " />
-                                <Run Text="{Binding Location.Country}" />
-                            </TextBlock.Inlines>
-                        </TextBlock>
-                    </StackPanel>
-
-                    <StackPanel Margin="0,15,0,0" >
-                        <TextBlock Text="Ključne karakteristike" FontWeight="Bold" FontSize="22" Margin="0,-20,0,10" Foreground="#333"/>
-
-                        <Grid>
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="Auto"/>
-                            </Grid.RowDefinitions>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto"/>
-                                <ColumnDefinition Width="*"/>
-                            </Grid.ColumnDefinitions>
-
-                            <!-- Tip smeštaja -->
-                            <fa:ImageAwesome Grid.Row="0" Grid.Column="0" Icon="Home" Width="16" Height="16" Foreground="#555" Margin="0,0,10,0" VerticalAlignment="Center" ToolTip="Tip smeštaja">
-                                <fa:ImageAwesome.RenderTransform>
-                                    <TranslateTransform/>
-                                </fa:ImageAwesome.RenderTransform>
-                                <fa:ImageAwesome.Triggers>
-                                    <EventTrigger RoutedEvent="Loaded">
-                                        <BeginStoryboard>
-                                            <Storyboard>
-                                                <DoubleAnimation 
-                                                Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)"
-                                                From="0" To="5" Duration="0:0:0.4"
-                                                AutoReverse="True"
-                                                RepeatBehavior="2x"/>
-                                            </Storyboard>
-                                        </BeginStoryboard>
-                                    </EventTrigger>
-                                </fa:ImageAwesome.Triggers>
-                            </fa:ImageAwesome>
-                            <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding Type.Name, StringFormat='Tip: {0}'}" FontSize="20" Foreground="#444" Margin="0,0,0,5"/>
-
-                            <!-- Maksimalan broj gostiju -->
-                            <fa:ImageAwesome Grid.Row="1" Grid.Column="0" Icon="Users" Width="16" Height="16" Foreground="#555" Margin="0,0,10,0" VerticalAlignment="Center" ToolTip="Maksimalan broj gostiju">
-                                <fa:ImageAwesome.RenderTransform>
-                                    <TranslateTransform/>
-                                </fa:ImageAwesome.RenderTransform>
-                                <fa:ImageAwesome.Triggers>
-                                    <EventTrigger RoutedEvent="Loaded">
-                                        <BeginStoryboard>
-                                            <Storyboard>
-                                                <DoubleAnimation 
-                                                Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)"
-                                                From="0" To="5" Duration="0:0:0.4"
-                                                AutoReverse="True"
-                                                RepeatBehavior="2x"/>           
-                                            </Storyboard>
-                                        </BeginStoryboard>
-                                    </EventTrigger>
-                                </fa:ImageAwesome.Triggers>
-                            </fa:ImageAwesome>
-                            <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding MaxGuests, StringFormat='Maksimalan broj gostiju: {0}'}" FontSize="20" Foreground="#444" Margin="0,0,0,5"/>
-
-                            <!-- Minimalan broj dana -->
-                            <fa:ImageAwesome Grid.Row="2" Grid.Column="0" Icon="Calendar" Width="16" Height="16" Foreground="#555" Margin="0,0,10,0" VerticalAlignment="Center" ToolTip="Minimalan broj dana">
-                                <fa:ImageAwesome.RenderTransform>
-                                    <TranslateTransform/>
-                                </fa:ImageAwesome.RenderTransform>
-                                <fa:ImageAwesome.Triggers>
-                                    <EventTrigger RoutedEvent="Loaded">
-                                        <BeginStoryboard>
-                                            <Storyboard>
-                                                <DoubleAnimation 
-                                                Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)"
-                                                From="0" To="5" Duration="0:0:0.4"
-                                                AutoReverse="True"
-                                                RepeatBehavior="2x"/>       
-                                            </Storyboard>
-                                        </BeginStoryboard>
-                                    </EventTrigger>
-                                </fa:ImageAwesome.Triggers>
-                            </fa:ImageAwesome>
-                            <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding MinDays, StringFormat='Minimalan broj dana za rezervaciju: {0}'}" FontSize="20" Foreground="#444" Margin="0,0,0,5"/>
-
-                            <!-- Rok za otkazivanje -->
-                            <fa:ImageAwesome Grid.Row="3" Grid.Column="0" Icon="ClockOutline" Width="16" Height="16" Foreground="#555" Margin="0,0,10,0" VerticalAlignment="Center" ToolTip="Rok za otkazivanje">
-                                <fa:ImageAwesome.RenderTransform>
-                                    <TranslateTransform/>
-                                </fa:ImageAwesome.RenderTransform>
-                                <fa:ImageAwesome.Triggers>
-                                    <EventTrigger RoutedEvent="Loaded">
-                                        <BeginStoryboard>
-                                            <Storyboard>
-                                                <DoubleAnimation 
-                                                Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)"
-                                                From="0" To="5" Duration="0:0:0.4"
-                                                AutoReverse="True"
-                                                RepeatBehavior="2x"/>
-                                            </Storyboard>
-                                        </BeginStoryboard>
-                                    </EventTrigger>
-                                </fa:ImageAwesome.Triggers>
-                            </fa:ImageAwesome>
-                            <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding CancelDeadline, StringFormat='Rok za otkazivanje: {0}'}" FontSize="20" Foreground="#444"/>
+                            <StackPanel Orientation="Horizontal" Grid.Column="1" VerticalAlignment="Center" Margin="10,0,0,0">
+                                <fa:ImageAwesome Icon="Star" Width="25" Height="25" Foreground="#FFD700"/>
+                                <TextBlock Text="4.5" FontWeight="SemiBold" 
+                                       VerticalAlignment="Center" FontSize="25" Margin="5,0,0,0"/>
+                            </StackPanel>
                         </Grid>
-                        
-                        
-                        
-                        
-                        
-
-                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" >
-
-                            <Button Width="140" Height="45" Cursor="Hand" ToolTip="Obriši smeštaj"
-        Margin="0,100,10,0" Background="#E89CAE" BorderThickness="0"
-        Click="DeleteAccommodation_Click"
-        Focusable="False" IsTabStop="False">
-
-                                <Button.Resources>
-                                    <!-- Zaobljenje ivica dugmeta -->
-                                    <Style TargetType="Border">
-                                        <Setter Property="CornerRadius" Value="15"/>
-                                    </Style>
-                                </Button.Resources>
-
-                                <Grid>
-                                    <!-- Sadržaj dugmeta -->
-                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                                        <fa:ImageAwesome Icon="Trash" Width="20" Height="20" Foreground="White" Margin="0,0,5,0"/>
-                                        <TextBlock Text="Obriši" Foreground="White" FontWeight="Bold" FontSize="16" Margin="0,2,0,0"/>
-                                    </StackPanel>
-
-                                    <!-- Ripple krug -->
-                                    <Ellipse x:Name="RippleCircle" Width="0" Height="0" Fill="#FFFFFFFF" Opacity="0" 
-                 HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                </Grid>
-
-                                <Button.Triggers>
-                                    <EventTrigger RoutedEvent="Button.Click">
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
+                            <fa:ImageAwesome Icon="MapMarker" Width="30" Height="20" Foreground="#555" Margin="0,0,10,0" VerticalAlignment="Center" ToolTip="Lokacija">
+                                <fa:ImageAwesome.RenderTransform>
+                                    <TranslateTransform/>
+                                </fa:ImageAwesome.RenderTransform>
+                                <fa:ImageAwesome.Triggers>
+                                    <EventTrigger RoutedEvent="Loaded">
                                         <BeginStoryboard>
                                             <Storyboard>
-                                                <DoubleAnimation Storyboard.TargetName="RippleCircle"
-                                     Storyboard.TargetProperty="Width"
-                                     From="0" To="200" Duration="0:0:0.4"/>
-                                                <DoubleAnimation Storyboard.TargetName="RippleCircle"
-                                     Storyboard.TargetProperty="Height"
-                                     From="0" To="200" Duration="0:0:0.4"/>
-                                                <DoubleAnimation Storyboard.TargetName="RippleCircle"
-                                     Storyboard.TargetProperty="Opacity"
-                                     From="0.5" To="0" Duration="0:0:0.4"/>
+                                                <DoubleAnimation 
+                                                    Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)"
+                                                    From="0" To="5" Duration="0:0:0.4"
+                                                    AutoReverse="True"
+                                                    RepeatBehavior="2x"/>
                                             </Storyboard>
                                         </BeginStoryboard>
                                     </EventTrigger>
-                                </Button.Triggers>
+                                </fa:ImageAwesome.Triggers>
+                            </fa:ImageAwesome>
 
-                                <Button.Style>
-                                    <Style TargetType="Button">
-                                        <Setter Property="Background" Value="#E89CAE"/>
-                                        <Setter Property="BorderThickness" Value="0"/>
-                                        <Setter Property="Template">
-                                            <Setter.Value>
-                                                <ControlTemplate TargetType="Button">
-                                                    <Border Background="{TemplateBinding Background}" CornerRadius="15">
-                                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                                    </Border>
-                                                </ControlTemplate>
-                                            </Setter.Value>
-                                        </Setter>
-                                    </Style>
-                                </Button.Style>
-                            </Button>
+                            <TextBlock Foreground="#659BB9" FontWeight="Bold" FontStyle="Normal" FontSize="20">
+                                <TextBlock.Inlines>
+                                    <Run Text="{Binding Location.City}" />
+                                    <Run Text=", " />
+                                    <Run Text="{Binding Location.Country}" />
+                                </TextBlock.Inlines>
+                            </TextBlock>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,15,0,0" >
+                            <TextBlock Text="Ključne karakteristike:" FontWeight="Bold" FontSize="22" Margin="0,-20,0,10" Foreground="#333"/>
+
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Rok za otkazivanje -->
+                                <fa:ImageAwesome Grid.Row="1" Grid.Column="0" Icon="ClockOutline" Width="30" Height="20" Foreground="#555" Margin="0,0,10,0" VerticalAlignment="Center" ToolTip="Rok za otkazivanje">
+                                    <fa:ImageAwesome.RenderTransform>
+                                        <TranslateTransform/>
+                                    </fa:ImageAwesome.RenderTransform>
+                                    <fa:ImageAwesome.Triggers>
+                                        <EventTrigger RoutedEvent="Loaded">
+                                            <BeginStoryboard>
+                                                <Storyboard>
+                                                    <DoubleAnimation 
+                            Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)"
+                            From="0" To="5" Duration="0:0:0.4"
+                            AutoReverse="True"
+                            RepeatBehavior="2x"/>
+                                                </Storyboard>
+                                            </BeginStoryboard>
+                                        </EventTrigger>
+                                    </fa:ImageAwesome.Triggers>
+                                </fa:ImageAwesome>
+                                <TextBlock Grid.Row="1" Grid.Column="1" FontSize="20" Foreground="#444">
+                                    <TextBlock.Inlines>
+                                        <Run Text="Rok za otkazivanje: " />
+                                        <Run Text="{Binding CancelDeadline}" FontWeight="Bold" Foreground="#E89CAE"/>
+                                    </TextBlock.Inlines>
+                                </TextBlock>
+
+
+                                <!-- Tip smeštaja -->
+                                <fa:ImageAwesome Grid.Row="0" Grid.Column="0" Icon="Home" Width="30" Height="20" Foreground="#555" Margin="0,0,10,0" VerticalAlignment="Center" ToolTip="Tip smeštaja">
+                                    <fa:ImageAwesome.RenderTransform>
+                                        <TranslateTransform/>
+                                    </fa:ImageAwesome.RenderTransform>
+                                    <fa:ImageAwesome.Triggers>
+                                        <EventTrigger RoutedEvent="Loaded">
+                                            <BeginStoryboard>
+                                                <Storyboard>
+                                                    <DoubleAnimation 
+                            Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)"
+                            From="0" To="5" Duration="0:0:0.4"
+                            AutoReverse="True"
+                            RepeatBehavior="2x"/>
+                                                </Storyboard>
+                                            </BeginStoryboard>
+                                        </EventTrigger>
+                                    </fa:ImageAwesome.Triggers>
+                                </fa:ImageAwesome>
+                                <TextBlock Grid.Row="0" Grid.Column="1" FontSize="20" Foreground="#444">
+                                    <TextBlock.Inlines>
+                                        <Run Text="Tip: " />
+                                        <Run Text="{Binding Type.Name}" FontWeight="Bold" FontStyle="Normal"  Foreground="#659BB9"/>
+                                    </TextBlock.Inlines>
+                                </TextBlock>
 
 
 
-                            <Button Width="160" Height="45" Cursor="Hand" ToolTip="Prikaži statistiku smeštaja"
-            Margin="0,100,10,0" Background="#4DA6FF" BorderThickness="0"
-            Focusable="False" IsTabStop="False">
+                                <!-- Maksimalan broj gostiju -->
+                                <fa:ImageAwesome Grid.Row="2" Grid.Column="0" Icon="Users" Width="30" Height="20" Foreground="#555" Margin="0,0,10,0" VerticalAlignment="Center" ToolTip="Maksimalan broj gostiju">
+                                    <fa:ImageAwesome.RenderTransform>
+                                        <TranslateTransform/>
+                                    </fa:ImageAwesome.RenderTransform>
+                                    <fa:ImageAwesome.Triggers>
+                                        <EventTrigger RoutedEvent="Loaded">
+                                            <BeginStoryboard>
+                                                <Storyboard>
+                                                    <DoubleAnimation 
+Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)"
+From="0" To="5" Duration="0:0:0.4"
+AutoReverse="True"
+RepeatBehavior="2x"/>
+                                                </Storyboard>
+                                            </BeginStoryboard>
+                                        </EventTrigger>
+                                    </fa:ImageAwesome.Triggers>
+                                </fa:ImageAwesome>
+                                <TextBlock Grid.Row="2" Grid.Column="1" FontSize="20" Foreground="#444">
+                                    <TextBlock.Inlines>
+                                        <Run Text="Maksimalan broj gostiju: " />
+                                        <Run Text="{Binding MaxGuests}" FontWeight="Bold" Foreground="#E89CAE"/>
+                                    </TextBlock.Inlines>
+                                </TextBlock>
 
-                                <Grid ClipToBounds="True">
-                                    <!-- Svetleći prsten unutar dugmeta -->
-                                    <Ellipse Width="150" Height="40" StrokeThickness="3" Stroke="#80FFFFFF"
+
+                                <!-- Minimalan broj dana -->
+                                <fa:ImageAwesome Grid.Row="3" Grid.Column="0" Icon="Calendar" Width="30" Height="20" Foreground="#555" Margin="0,0,10,0" VerticalAlignment="Center" ToolTip="Minimalan broj dana">
+                                    <fa:ImageAwesome.RenderTransform>
+                                        <TranslateTransform/>
+                                    </fa:ImageAwesome.RenderTransform>
+                                    <fa:ImageAwesome.Triggers>
+                                        <EventTrigger RoutedEvent="Loaded">
+                                            <BeginStoryboard>
+                                                <Storyboard>
+                                                    <DoubleAnimation 
+Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)"
+From="0" To="5" Duration="0:0:0.4"
+AutoReverse="True"
+RepeatBehavior="2x"/>
+                                                </Storyboard>
+                                            </BeginStoryboard>
+                                        </EventTrigger>
+                                    </fa:ImageAwesome.Triggers>
+                                </fa:ImageAwesome>
+                                <TextBlock Grid.Row="3" Grid.Column="1" FontSize="20" Foreground="#444">
+                                    <TextBlock.Inlines>
+                                        <Run Text="Minimalan broj dana za rezervaciju: " />
+                                        <Run Text="{Binding MinDays}" FontWeight="Bold" Foreground="#E89CAE"/>
+                                    </TextBlock.Inlines>
+                                </TextBlock>
+
+                              
+
+                             
+
+                           
+                                
+                            </Grid>
+
+
+
+
+
+
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,50,0,0" >
+
+                                <!-- Dugme Obriši smeštaj -->
+                                <Button Width="140" Height="45" Cursor="Hand" ToolTip="Obriši smeštaj"
+            Background="#E89CAE" BorderThickness="0"
+            Click="DeleteAccommodation_Click"
+            Focusable="False" IsTabStop="False" Margin="0,0,20,0">
+
+                                    <Button.Resources>
+                                        <!-- Zaobljenje ivica dugmeta -->
+                                        <Style TargetType="Border">
+                                            <Setter Property="CornerRadius" Value="15"/>
+                                        </Style>
+                                    </Button.Resources>
+
+                                    <Grid>
+                                        <!-- Sadržaj dugmeta -->
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                            <fa:ImageAwesome Icon="Trash" Width="20" Height="20" Foreground="White" Margin="0,0,5,0"/>
+                                            <TextBlock Text="Obriši" Foreground="White" FontWeight="Bold" FontSize="16" Margin="0,2,0,0"/>
+                                        </StackPanel>
+
+                                        <!-- Ripple krug -->
+                                        <Ellipse x:Name="RippleCircle" Width="0" Height="0" Fill="#FFFFFFFF" Opacity="0" 
+                     HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Grid>
+
+                                    <Button.Triggers>
+                                        <EventTrigger RoutedEvent="Button.Click">
+                                            <BeginStoryboard>
+                                                <Storyboard>
+                                                    <DoubleAnimation Storyboard.TargetName="RippleCircle"
+                                         Storyboard.TargetProperty="Width"
+                                         From="0" To="200" Duration="0:0:0.4"/>
+                                                    <DoubleAnimation Storyboard.TargetName="RippleCircle"
+                                         Storyboard.TargetProperty="Height"
+                                         From="0" To="200" Duration="0:0:0.4"/>
+                                                    <DoubleAnimation Storyboard.TargetName="RippleCircle"
+                                         Storyboard.TargetProperty="Opacity"
+                                         From="0.5" To="0" Duration="0:0:0.4"/>
+                                                </Storyboard>
+                                            </BeginStoryboard>
+                                        </EventTrigger>
+                                    </Button.Triggers>
+
+                                    <Button.Style>
+                                        <Style TargetType="Button">
+                                            <Setter Property="Background" Value="#E89CAE"/>
+                                            <Setter Property="BorderThickness" Value="0"/>
+                                            <Setter Property="Template">
+                                                <Setter.Value>
+                                                    <ControlTemplate TargetType="Button">
+                                                        <Border Background="{TemplateBinding Background}" CornerRadius="15">
+                                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                        </Border>
+                                                    </ControlTemplate>
+                                                </Setter.Value>
+                                            </Setter>
+                                        </Style>
+                                    </Button.Style>
+                                </Button>
+
+                                <!-- Dugme Statistika -->
+                                <Button Width="160" Height="45" Cursor="Hand" ToolTip="Prikaži statistiku smeštaja"
+            Background="#4DA6FF" BorderThickness="0"
+            Focusable="False" IsTabStop="False" Click="Statistika_Click">
+
+                                    <Grid ClipToBounds="True">
+                                        <!-- Svetleći prsten unutar dugmeta -->
+                                        <Ellipse Width="150" Height="40" StrokeThickness="3" Stroke="#80FFFFFF"
                      HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0.5">
-                                        <Ellipse.RenderTransform>
-                                            <RotateTransform x:Name="GlowRingTransform" CenterX="75" CenterY="20"/>
-                                        </Ellipse.RenderTransform>
-                                    </Ellipse>
+                                            <Ellipse.RenderTransform>
+                                                <RotateTransform x:Name="GlowRingTransform" CenterX="75" CenterY="20"/>
+                                            </Ellipse.RenderTransform>
+                                        </Ellipse>
 
-                                    <!-- Sadržaj dugmeta -->
-                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                                        <TextBlock Text="Statistika" Foreground="White" FontWeight="Bold" FontSize="16" Margin="0,10,0,0"/>
-                                    </StackPanel>
-                                </Grid>
+                                        <!-- Sadržaj dugmeta -->
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                            <TextBlock Text="Statistika" Foreground="White" FontWeight="Bold" FontSize="16" Margin="0,10,0,0"/>
+                                        </StackPanel>
+                                    </Grid>
 
-                                <Button.RenderTransform>
-                                    <ScaleTransform ScaleX="1" ScaleY="1"/>
-                                </Button.RenderTransform>
+                                    <Button.RenderTransform>
+                                        <ScaleTransform ScaleX="1" ScaleY="1"/>
+                                    </Button.RenderTransform>
 
-                                <Button.Triggers>
-                                    <!-- Animacija prstena -->
-                                    <EventTrigger RoutedEvent="Button.Loaded">
-                                        <BeginStoryboard>
-                                            <Storyboard RepeatBehavior="Forever">
-                                                <DoubleAnimation Storyboard.TargetName="GlowRingTransform"
+                                    <Button.Triggers>
+                                        <!-- Animacija prstena -->
+                                        <EventTrigger RoutedEvent="Button.Loaded">
+                                            <BeginStoryboard>
+                                                <Storyboard RepeatBehavior="Forever">
+                                                    <DoubleAnimation Storyboard.TargetName="GlowRingTransform"
                                          Storyboard.TargetProperty="Angle"
                                          From="0" To="360" Duration="0:0:4" RepeatBehavior="Forever"/>
-                                            </Storyboard>
-                                        </BeginStoryboard>
-                                    </EventTrigger>
+                                                </Storyboard>
+                                            </BeginStoryboard>
+                                        </EventTrigger>
 
-                                    <!-- Mali ripple efekat na klik -->
-                                    <EventTrigger RoutedEvent="Button.Click">
-                                        <BeginStoryboard>
-                                            <Storyboard>
-                                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
+                                        <!-- Mali ripple efekat na klik -->
+                                        <EventTrigger RoutedEvent="Button.Click">
+                                            <BeginStoryboard>
+                                                <Storyboard>
+                                                    <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
                                          To="1.05" Duration="0:0:0.1" AutoReverse="True"/>
-                                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
+                                                    <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
                                          To="1.05" Duration="0:0:0.1" AutoReverse="True"/>
-                                            </Storyboard>
-                                        </BeginStoryboard>
-                                    </EventTrigger>
-                                </Button.Triggers>
+                                                </Storyboard>
+                                            </BeginStoryboard>
+                                        </EventTrigger>
+                                    </Button.Triggers>
 
-                                <Button.Style>
-                                    <Style TargetType="Button">
-                                        <Setter Property="Background" Value="#4DA6FF"/>
-                                        <Setter Property="BorderThickness" Value="0"/>
-                                        <Setter Property="Template">
-                                            <Setter.Value>
-                                                <ControlTemplate TargetType="Button">
-                                                    <Border Background="{TemplateBinding Background}" CornerRadius="15">
-                                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                                    </Border>
-                                                </ControlTemplate>
-                                            </Setter.Value>
-                                        </Setter>
-                                    </Style>
-                                </Button.Style>
-                            </Button>
+                                    <Button.Style>
+                                        <Style TargetType="Button">
+                                            <Setter Property="Background" Value="#4DA6FF"/>
+                                            <Setter Property="BorderThickness" Value="0"/>
+                                            <Setter Property="Template">
+                                                <Setter.Value>
+                                                    <ControlTemplate TargetType="Button">
+                                                        <Border Background="{TemplateBinding Background}" CornerRadius="15">
+                                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                        </Border>
+                                                    </ControlTemplate>
+                                                </Setter.Value>
+                                            </Setter>
+                                        </Style>
+                                    </Button.Style>
+                                </Button>
+
+                            </StackPanel>
 
 
 
                         </StackPanel>
-
-
                     </StackPanel>
+                </Border>
+            </ScrollViewer>
+
+        </Grid>
+
+        <Border x:Name="SidebarMenu"
+                Background="#F0F4F8"
+                Width="280"
+                VerticalAlignment="Stretch"
+                HorizontalAlignment="Left"
+                Visibility="Visible"
+                Effect="{StaticResource DropShadowEffect}">
+            <Border.RenderTransform>
+                <TranslateTransform X="-280"/>
+            </Border.RenderTransform>
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <Grid Margin="10" Grid.Row="0" VerticalAlignment="Center">
+                    <Button Content="✕"
+                            FontSize="25"
+                            Width="50" Height="50"
+                            Click="CloseSidebar_Click"
+                            Background="Transparent"
+                            BorderBrush="Transparent"
+                            Foreground="#E89CAE"
+                            FontWeight="Bold"
+                            Cursor="Hand"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"/>
+                </Grid>
+
+                <StackPanel x:Name="SidebarPanel" Grid.Row="1" Margin="10,-40,0,0" VerticalAlignment="Top">
+                    <TextBlock Grid.Row="1" Text="🔽 Navigacija" FontSize="22" FontWeight="Bold" Margin="0,10,0,10" Foreground="#659BB9"/>
+                    <ItemsControl>
+                        <ItemsControl.Resources>
+                            <Style TargetType="Button" x:Key="SidebarMenuButtonStyle">
+                                <Setter Property="Background" Value="Transparent"/>
+                                <Setter Property="Foreground" Value="#444"/>
+                                <Setter Property="HorizontalContentAlignment" Value="Left"/>
+                                <Setter Property="Padding" Value="10 8"/>
+                                <Setter Property="Margin" Value="0 4"/>
+                                <Setter Property="FontSize" Value="16"/>
+                                <Setter Property="Cursor" Value="Hand"/>
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="8" Padding="5">
+                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" >
+                                                    <TextBlock Text="{TemplateBinding Content}" />
+                                                </StackPanel>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="border" Property="Background" Value="white"/>
+                                                    <Setter Property="Foreground" Value="#E89CAE"/>
+                                                </Trigger>
+                                                <Trigger Property="IsPressed" Value="True">
+                                                    <Setter TargetName="border" Property="Background" Value="#E89CAE"/>
+                                                    <Setter Property="Foreground" Value="White"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </ItemsControl.Resources>
+
+                        <Button Content="📝 Ocenjivanje gostiju" Style="{StaticResource SidebarMenuButtonStyle}"  FontSize="21" Click="NavigateButton_Click"  Tag="RateGuests"/>
+                        <Button Content="📅 Zahtevi za pomeranje" Style="{StaticResource SidebarMenuButtonStyle}"  FontSize="21" Click="NavigateButton_Click"  Tag="Requests"/>
+                        <Button Content="🖊️ Forumi" Style="{StaticResource SidebarMenuButtonStyle}" Click="NavigateButton_Click"  Tag="Forum" FontSize="21"/>
+                        <Button Content="🏨 Smeštaji" Style="{StaticResource SidebarMenuButtonStyle}"  FontSize="21" Click="NavigateButton_Click"  Tag="AccommodationView"/>
+                        <Button Content="📈 Predlog sistema" Style="{StaticResource SidebarMenuButtonStyle}"  FontSize="21" Click="NavigateButton_Click"  Tag="SuggestionsWindow"/>
+
+
+                        <TextBlock Text="⚙️ Pomoć" FontSize="22" FontWeight="Bold" Margin="0,10,0,15" Foreground="#659BB9"/>
+
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,10,0,0">
+                            <TextBlock Text="❓ Prikaz pomoći:"
+                                       VerticalAlignment="Center"
+                                       FontSize="21"
+                                       Margin="5,0,-60,10"
+                                       Style="{StaticResource SidebarMenuTextStyle}"/>
+                            <CheckBox x:Name="TooltipSwitch"
+                                      IsChecked="{Binding IsTooltipsEnabled, Mode=TwoWay}"
+                                      Content="Prikaži tooltipe"
+                                      Width="200" Height="35"
+                                      Cursor="Hand"
+                                      FontWeight="SemiBold"
+                                      HorizontalAlignment="Left">
+                                <CheckBox.Template>
+                                    <ControlTemplate TargetType="CheckBox">
+                                        <Grid Width="60" Height="30">
+                                            <Border x:Name="SwitchBackground" CornerRadius="15" Background="#DDD"/>
+                                            <TextBlock x:Name="TextOff" Text="OFF" Foreground="Gray" FontWeight="Bold" FontSize="14"
+                                                       VerticalAlignment="Center" HorizontalAlignment="Left" Margin="30,0,0,0" />
+                                            <TextBlock x:Name="TextOn" Text="ON" Foreground="White" FontWeight="Bold" FontSize="14"
+                                                       VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,30,0" Visibility="Collapsed"/>
+                                            <Ellipse x:Name="SwitchKnob" Width="26" Height="26" Fill="White" Margin="2" HorizontalAlignment="Left"/>
+                                        </Grid>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsChecked" Value="True">
+                                                <Setter TargetName="SwitchBackground" Property="Background" Value="#E89CAE"/>
+                                                <Setter TargetName="SwitchKnob" Property="HorizontalAlignment" Value="Right"/>
+                                                <Setter TargetName="TextOff" Property="Visibility" Value="Collapsed"/>
+                                                <Setter TargetName="TextOn" Property="Visibility" Value="Visible"/>
+                                            </Trigger>
+                                            <Trigger Property="IsChecked" Value="False">
+                                                <Setter TargetName="SwitchBackground" Property="Background" Value="#DDD"/>
+                                                <Setter TargetName="SwitchKnob" Property="HorizontalAlignment" Value="Left"/>
+                                                <Setter TargetName="TextOff" Property="Visibility" Value="Visible"/>
+                                                <Setter TargetName="TextOn" Property="Visibility" Value="Collapsed"/>
+                                            </Trigger>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="SwitchBackground" Property="Background" Value="#E89CAE"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </CheckBox.Template>
+                            </CheckBox>
+                        </StackPanel>
+
+                        <Button Content="📖 Vodič kroz aplikaciju"
+                                Click="NavigateButton_Click" FontSize="21"
+                                Style="{StaticResource SidebarMenuButtonStyle}"
+                                Tag="Help" Margin="0,0,0,15"/>
+                    </ItemsControl>
+
+                    <Button Content="🚪 Odjava" FontSize="21"
+                            Style="{StaticResource SidebarMenuButtonStyle}"
+                            Click="NavigateButton_Click"
+                            VerticalAlignment="Bottom"
+                            Margin="0,30,0,10" Tag="Logout"/>
                 </StackPanel>
-            </Border>
-        </ScrollViewer>
+            </Grid>
+        </Border>
+
+        <Border Background="#659BB9" Height="60" VerticalAlignment="Bottom" Effect="{StaticResource DropShadowEffect}">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Button x:Name="MenuButton" FontSize="18" Content="☰ Meni" Click="MenuButton_Click" Style="{StaticResource ActionButtonStyle}"  Margin="10"/>
+                <Button x:Name="HomeButton" FontSize="18" Content="🏠 Početna" Click="NavigateButton_Click" Style="{StaticResource ActionButtonStyle}"  Tag="Home" Margin="10"/>
+                <Button x:Name="AccommodationButton" FontSize="18" Content="🏨 Smestaj" Click="NavigateButton_Click" Style="{StaticResource ActionButtonStyle}"  Tag="AccommodationView"  Margin="10"/>
+                <Button Content="🖊️ Forumi" FontSize="18" Click="NavigateButton_Click"  Tag="Forum"  Style="{StaticResource ActionButtonStyle}" Margin="10"/>
+            </StackPanel>
+        </Border>
     </Grid>
 </UserControl>

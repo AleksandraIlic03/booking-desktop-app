@@ -54,7 +54,6 @@
                     <ControlTemplate TargetType="ListBoxItem">
                         <Border x:Name="Bd"
                         Background="{TemplateBinding Background}"
-                        CornerRadius="8"
                         Padding="{TemplateBinding Padding}"
                         SnapsToDevicePixels="true">
                             <ContentPresenter HorizontalAlignment="Center"  
@@ -314,21 +313,47 @@
 
 
 
-            <!-- Detalji pomoći -->
             <Border Grid.Column="1" Background="White" CornerRadius="12" 
         Margin="10" Padding="15"
         Effect="{StaticResource DropShadowEffect}">
                 <ScrollViewer x:Name="HelpScrollViewer" VerticalScrollBarVisibility="Auto">
-                    <StackPanel x:Name="HelpContentPanel" Orientation="Vertical" >
-                        <TextBlock Text="Naslov sekcije" FontSize="20" FontWeight="Bold" Foreground="#659BB9" Margin="0,0,0,15"/>
-                        <TextBlock Text="Ovo je detaljan opis funkcionalnosti koje vlasnik ima u aplikaciji. Prikazuje se kontekstualna pomoć na osnovu izabrane teme sa leve strane."
-                       TextWrapping="Wrap" FontSize="14" Foreground="#333" Margin="0,0,0,10"/>
-                        <TextBlock Text="Možete koristiti ovu sekciju da korisnicima objasnite kako da registruju smeštaj, ocenjuju goste i koriste druge opcije sistema."
-                       TextWrapping="Wrap" FontSize="14" Foreground="#333" Margin="0,0,0,10"/>
-                      
+                    <StackPanel x:Name="HelpContentPanel" Orientation="Vertical">
+                        <TextBlock Text="Pomoć i uputstva" FontSize="20" FontWeight="Bold" Foreground="#659BB9" Margin="0,0,0,15"/>
+
+                        <!-- Registracija smeštaja -->
+                        <TextBlock Text="Registracija smeštaja:" FontSize="16" FontWeight="Bold" Foreground="#333" Margin="0,0,0,5"/>
+                        <TextBlock Text="• Unesite naziv, lokaciju, tip, max broj gostiju i minimalan broj dana" TextWrapping="Wrap" Margin="10,0,0,2"/>
+                        <TextBlock Text="• Postavite rok za otkazivanje i dodajte slike" TextWrapping="Wrap" Margin="10,0,0,10"/>
+
+                        <!-- Ocenjivanje gostiju -->
+                        <TextBlock Text="Ocenjivanje gostiju:" FontSize="16" FontWeight="Bold" Foreground="#333" Margin="0,5,0,5"/>
+                        <TextBlock Text="• Ocenjivanje u roku od 5 dana: čistoća, pravila, komentar" TextWrapping="Wrap" Margin="10,0,0,10"/>
+
+                        <!-- Pregled rezervacija -->
+                        <TextBlock Text="Pregled rezervacija:" FontSize="16" FontWeight="Bold" Foreground="#333" Margin="0,5,0,5"/>
+                        <TextBlock Text="• Vlasnik može videti sve rezervacije po datumu i statusu" TextWrapping="Wrap" Margin="10,0,0,2"/>
+                        <TextBlock Text="• Prikaz odobrenih, odbijenih i promenjenih rezervacija" TextWrapping="Wrap" Margin="10,0,0,10"/>
+
+                        <!-- Generisanje izveštaja -->
+                        <TextBlock Text="Generisanje izveštaja:" FontSize="16" FontWeight="Bold" Foreground="#333" Margin="0,5,0,5"/>
+                        <TextBlock Text="• Klikom na dugme 'Generiši izveštaj' na glavnoj stranici" TextWrapping="Wrap" Margin="10,0,0,2"/>
+                        <TextBlock Text="• Sistem generiše PDF sa svim relevantnim podacima o rezervacijama" TextWrapping="Wrap" Margin="10,0,0,10"/>
+
+                        <!-- Statistika i predlozi -->
+                        <TextBlock Text="Statistika i predlozi:" FontSize="16" FontWeight="Bold" Foreground="#333" Margin="0,5,0,5"/>
+                        <TextBlock Text="• Prikaz rezervacija po godinama/mesecima i zauzetosti" TextWrapping="Wrap" Margin="10,0,0,2"/>
+                        <TextBlock Text="• Predlozi za otvaranje ili zatvaranje smeštaja" TextWrapping="Wrap" Margin="10,0,0,10"/>
+
+                        <!-- Forum i komentari -->
+                        <TextBlock Text="Forum i komentari:" FontSize="16" FontWeight="Bold" Foreground="#333" Margin="0,5,0,5"/>
+                        <TextBlock Text="• Obaveštenja o forumima i komentarisanje" TextWrapping="Wrap" Margin="10,0,0,2"/>
+                        <TextBlock Text="• Prijava netačnih komentara gostiju" TextWrapping="Wrap" Margin="10,0,0,2"/>
                     </StackPanel>
                 </ScrollViewer>
             </Border>
+
+
+
         </Grid>
 
 
@@ -409,10 +434,8 @@
                         <Button Content="📝 Ocenjivanje gostiju" Style="{StaticResource SidebarMenuButtonStyle}" Click="RateGuestsButton_Click"/>
                         <Button Content="📅 Zahtevi za pomeranje" Style="{StaticResource SidebarMenuButtonStyle}" Click="RequestsButton_Click"/>
                         <Button Content="💡 Predlozi" Style="{StaticResource SidebarMenuButtonStyle}" Click="SuggestionsButton_Click"/>
-                        <Button Content="➕ Dodaj smeštaj" Style="{StaticResource SidebarMenuButtonStyle}" Click="AddButton_Click"/>
-                        <Button Content="🖊️ Forumi" Style="{StaticResource SidebarMenuButtonStyle}"/>
+                        <Button Content="🖊️ Forumi" Style="{StaticResource SidebarMenuButtonStyle}" Click="ForumButton_Click" />
                         <Button Content="🏨 Smeštaji" Style="{StaticResource SidebarMenuButtonStyle}" Click="AccommodationButton_Click"/>
-                        <Button Content="📄 Generiši izveštaj o ocenama"  Command="{Binding GeneratePdfReportCommand}" Style="{StaticResource SidebarMenuButtonStyle}" Click="GeneratePdfButton_Click"/>
 
                         <TextBlock Text="⚙️ Pomoć" FontSize="18" FontWeight="Bold" Margin="0,10,0,15" Foreground="Black"/>
 
@@ -491,7 +514,7 @@
                 <Button x:Name="MenuButton" Content="☰ Meni" Click="MenuButton_Click" Style="{StaticResource ActionButtonStyle}"  Margin="10"/>
                 <Button x:Name="HomeButton" Content="🏠 Početna" Click="HomeButton_Click" Style="{StaticResource ActionButtonStyle}" Margin="10"/>
                 <Button x:Name="AccommodationButton" Content="🏨 Smestaj" Click="AccommodationButton_Click" Style="{StaticResource ActionButtonStyle}"  Margin="10"/>
-                <Button Content="🖊️ Forumi" Style="{StaticResource ActionButtonStyle}" Margin="10"/>
+                <Button Content="🖊️ Forumi" Style="{StaticResource ActionButtonStyle}" Click="ForumButton_Click" Margin="10"/>
             </StackPanel>
         </Border>
 

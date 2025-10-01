@@ -1,130 +1,179 @@
-﻿using BookingApp.Model.OwnerModel;
-using SkiaSharp;
+﻿using BookingApp.Service.OwnerService;
+using OxyPlot.Axes;
+using OxyPlot;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using OxyPlot.Series;
+using BookingApp.DTO.OwnerDTO;
+using System.Collections.ObjectModel;
+using BookingApp.Repository.GuestRepository;
+using BookingApp.Repository;
+using OxyPlot.Legends;
 
 namespace BookingApp.Service.GuestService
 {
     public class ChartService
     {
-        public byte[] GenerateRatingsPieCharts(IEnumerable<GuestRating> reviews)
+        private readonly AccommodationService _accommodationService = new AccommodationService();
+        private readonly ForumService _forumService = new ForumService();
+        private readonly ReservationService _reservationService = new ReservationService();
+        private ObservableCollection<LocationDTO> MostVisitedPlaces = new();
+        public PlotModel LoadMostVisitedPlaces()
         {
-            if (!reviews.Any()) return null;
+            var accommodations = _accommodationService.GetAll();
+            var reservations = _reservationService.GetAll();
 
-            var cleanlinessCounts = Enumerable.Range(1, 5)
-                                            .GroupJoin(reviews, rating => rating, review => review.Cleanliness,
-                                                       (rating, rGroup) => new { Rating = rating, Count = rGroup.Count() })
-                                            .ToDictionary(x => x.Rating, x => x.Count);
+            var mostVisited = accommodations
+                .Join(
+                    reservations,
+                    a => a.Id,
+                    r => r.AccommodationId,
+                    (a, r) => new { City = a.Location.City, ReservationCount = 1 }
+                )
+                .GroupBy(x => x.City)
+                .Select(g => new { Name = g.Key, Count = g.Sum(x => x.ReservationCount) })
+                .OrderByDescending(x => x.Count)
+                .Take(12)
+                .ToList();
 
-            var ruleRespectCounts = Enumerable.Range(1, 5)
-                                            .GroupJoin(reviews, rating => rating, review => review.RuleRespect,
-                                                       (rating, rGroup) => new { Rating = rating, Count = rGroup.Count() })
-                                            .ToDictionary(x => x.Rating, x => x.Count);
-
-            int width = 800;
-            int height = 500;
-
-            using (var surface = SKSurface.Create(new SKImageInfo(width, height)))
+            var plotModel = new PlotModel
             {
-                var canvas = surface.Canvas;
-                canvas.Clear(SKColors.White);
+                Title = "Most popular Cities",
+                TitleFontSize = 14,
+                TitleFontWeight = FontWeights.Bold,
+                PlotAreaBorderColor = OxyColors.Transparent
+            };
 
-                var colors = new SKColor[]
-                {
-                    new SKColor(126, 13, 9),    // Ocena 1 (tamno crvena)
-                    new SKColor(184, 22, 23),   // Ocena 2 (svetlo crvena)
-                    new SKColor(132, 147, 125), // Ocena 3 (siva)
-                    new SKColor(100, 140, 130), // Ocena 4 (svetlo zelena)
-                    new SKColor(25, 74, 55)     // Ocena 5 (tamno zelena)
-                };
+            var barSeries = new BarSeries
+            {
+                Title = "Reservation",
+                BarWidth = 12,
+                FillColor = OxyColor.FromRgb(255, 183, 77),
+                StrokeThickness = 1,
+                StrokeColor = OxyColors.White
+            };
 
-                DrawSinglePieChart(canvas, cleanlinessCounts, new SKPoint(width / 4, height / 2), 150, "Cleanliness Ratings", colors);
-
-                DrawSinglePieChart(canvas, ruleRespectCounts, new SKPoint(width * 3 / 4, height / 2), 150, "Rule Respect Ratings", colors);
-
-                DrawCombinedLegend(canvas, width, height, colors);
-
-                using (var image = surface.Snapshot())
-                using (var data = image.Encode(SKEncodedImageFormat.Png, 100))
-                {
-                    return data.ToArray();
-                }
+            foreach (var place in mostVisited)
+            {
+                barSeries.Items.Add(new BarItem { Value = place.Count });
             }
+
+            var categoryAxis = new CategoryAxis
+            {
+                Position = AxisPosition.Left,
+                FontSize = 10,
+                AxislineStyle = LineStyle.Solid,
+                AxislineColor = OxyColors.Black,
+                MajorGridlineStyle = LineStyle.None,
+            };
+
+            foreach (var place in mostVisited)
+            {
+                categoryAxis.Labels.Add(place.Name);
+            }
+
+            var valueAxis = new LinearAxis
+            {
+                Position = AxisPosition.Bottom,
+                FontSize = 10,
+                AxislineStyle = LineStyle.Solid,
+                AxislineColor = OxyColors.Black,
+                MinimumPadding = 0,
+                AbsoluteMinimum = 0,
+                MajorGridlineStyle = LineStyle.None
+            };
+
+            plotModel.Series.Add(barSeries);
+            plotModel.Axes.Add(categoryAxis);
+            plotModel.Axes.Add(valueAxis);
+
+            return plotModel;
         }
 
-        private void DrawSinglePieChart(SKCanvas canvas, Dictionary<int, int> data, SKPoint center, float radius, string title, SKColor[] colors)
+        public PlotModel LoadMostPopularForums()
         {
-            float total = data.Values.Sum();
-            float currentAngle = 0;
+            LocationRepository _locationRepository = new LocationRepository();
+            var forums = _forumService.GetAll();
+            var locations = _locationRepository.GetAll();
 
-            var rect = new SKRect(center.X - radius, center.Y - radius, center.X + radius, center.Y + radius);
-
-            int colorIndex = 0;
-            foreach (var entry in data.OrderBy(e => e.Key))
-            {
-                float sweepAngle = (entry.Value / (total == 0 ? 1 : total)) * 360f;
-
-                using (var paint = new SKPaint { Style = SKPaintStyle.Fill, IsAntialias = true, Color = colors[colorIndex % colors.Length] })
-                {
-                    canvas.DrawArc(rect, currentAngle, sweepAngle, true, paint);
-                }
-
-                if (entry.Value > 0)
-                {
-                    float midAngle = currentAngle + sweepAngle / 2;
-                    float textRadius = radius * 0.7f;
-
-                    float textX = center.X + (float)(textRadius * Math.Cos(midAngle * Math.PI / 180f));
-                    float textY = center.Y + (float)(textRadius * Math.Sin(midAngle * Math.PI / 180f));
-
-                    var percentage = (entry.Value / total) * 100;
-                    if (percentage >= 5)
+            var mostPopularForums = forums
+                .Join(
+                    locations,
+                    f => f.LocationId,
+                    l => l.Id,
+                    (f, l) => new
                     {
-                        using (var textPaint = new SKPaint { Color = SKColors.White, TextSize = 18, IsAntialias = true, TextAlign = SKTextAlign.Center })
-                        {
-                            canvas.DrawText($"{percentage:F1}%", textX, textY, textPaint);
-                        }
+                        City = l.City,
+                        Country = l.Country,
+                        CommentCount = f.Comments.Count()
                     }
-                }
+                )
+                .GroupBy(f => new { f.City, f.Country })
+                .Select(g => new
+                {
+                    Location = $"{g.Key.City}",
+                    Count = g.Sum(x => x.CommentCount)
+                })
+                .OrderByDescending(x => x.Count)
+                .Take(12)
+                .ToList();
 
-                currentAngle += sweepAngle;
-                colorIndex++;
-            }
-
-            using (var titlePaint = new SKPaint { Color = SKColors.Black, TextSize = 24, IsAntialias = true, TextAlign = SKTextAlign.Center })
+            var plotModel = new PlotModel
             {
-                canvas.DrawText(title, center.X, center.Y - radius - 20, titlePaint);
+                Title = "Top Forums by Comments",
+                TitleFontSize = 14,
+                TitleFontWeight = FontWeights.Bold,
+                PlotAreaBorderColor = OxyColors.Transparent 
+            };
+
+            var barSeries = new BarSeries
+            {
+                Title = "Comments",
+                BarWidth = 12,
+                FillColor = OxyColor.FromRgb(255, 183, 77),
+                StrokeThickness = 1,
+                StrokeColor = OxyColors.White
+            };
+
+            foreach (var forum in mostPopularForums)
+            {
+                barSeries.Items.Add(new BarItem { Value = forum.Count });
             }
+
+            var categoryAxis = new CategoryAxis
+            {
+                Position = AxisPosition.Left,
+                FontSize = 10,
+                AxislineStyle = LineStyle.Solid, 
+                AxislineColor = OxyColors.Black,
+                MajorGridlineStyle = LineStyle.None, 
+            };
+
+            foreach (var forum in mostPopularForums)
+            {
+                categoryAxis.Labels.Add(forum.Location);
+            }
+
+            var valueAxis = new LinearAxis
+            {
+                Position = AxisPosition.Bottom,
+                FontSize = 10,
+                AxislineStyle = LineStyle.Solid, 
+                AxislineColor = OxyColors.Black,
+                MinimumPadding = 0,
+                AbsoluteMinimum = 0,
+                MajorGridlineStyle = LineStyle.None 
+            };
+
+            plotModel.Series.Add(barSeries);
+            plotModel.Axes.Add(categoryAxis);
+            plotModel.Axes.Add(valueAxis);
+
+            return plotModel;
         }
 
-        private void DrawCombinedLegend(SKCanvas canvas, int width, int height, SKColor[] colors)
-        {
-            float legendY = height - 60;
-            float legendX = width / 2;
-            float lineHeight = 20;
-
-            using (var titlePaint = new SKPaint { Color = SKColors.Black, TextSize = 18, IsAntialias = true, TextAlign = SKTextAlign.Center })
-            {
-                canvas.DrawText("Ratings", legendX, legendY - 20, titlePaint);
-            }
-
-            var legendItems = new List<string> { "Rating 1", "Rating 2", "Rating 3", "Rating 4", "Rating 5" };
-
-            float itemStartX = legendX - (legendItems.Count * 120 / 2);
-            for (int i = 0; i < legendItems.Count; i++)
-            {
-                using (var colorPaint = new SKPaint { Style = SKPaintStyle.Fill, IsAntialias = true, Color = colors[i % colors.Length] })
-                {
-                    canvas.DrawRect(itemStartX + i * 120, legendY, 15, 15, colorPaint);
-                }
-                using (var textPaint = new SKPaint { Color = SKColors.Black, TextSize = 16, IsAntialias = true, TextAlign = SKTextAlign.Left })
-                {
-                    canvas.DrawText(legendItems[i], itemStartX + i * 120 + 20, legendY + 12, textPaint);
-                }
-            }
-        }
     }
 }

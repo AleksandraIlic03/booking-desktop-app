@@ -1,22 +1,11 @@
-﻿using BookingApp.Model;
-using System.Collections.ObjectModel;
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Controls;
-using System.Linq;
-using System.Windows.Input;
-using BookingApp.Model.OwnerModel;
-using BookingApp.Model.GuestModel;
-using BookingApp.Repository.OwnerRepository;
-using System.Collections.Generic;
 using BookingApp.DTO.GuestDTO;
-using System;
 using BookingApp.ViewModels.GuestViewModel;
 using BookingApp.Service.GuestService.Helper;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using BookingApp.Service.OwnerService;
-using System.Diagnostics.Eventing.Reader;
-using Microsoft.VisualBasic.ApplicationServices;
 
 namespace BookingApp.View
 {
@@ -47,44 +36,31 @@ namespace BookingApp.View
                 DataContext = new DisplaySearchAccommodationViewModel(parameters, user);
             ToggleButton_Click();
         }
-        private void GoBack_Click(object sender, RoutedEventArgs e)
-        {
-            if (_hostWindow != null)
-            {
-                _hostWindow.GoBack();
-            }
-        }
-        private void GoForward_Click(object sender, RoutedEventArgs e)
-        {
-            if (_hostWindow != null)
-            {
-                _hostWindow.GoForward();
-            }
-        }
         private void SeeAvailability_Click(object sender, RoutedEventArgs e)
         {
-            AccommodationService accommodationService = new AccommodationService();
-            Button button = sender as Button;
-            if (button != null && button.Tag is AccommodationDTOGuest selectedAccommodation)
+            if (sender is Button button
+                && button.Tag is AccommodationDTOGuest selectedAccommodation
+                && Window.GetWindow(this) is WebHostWindow hostWindow)
             {
-                var hostWindow = Window.GetWindow(this) as WebHostWindow;
-                if (hostWindow != null)
-                {
-                    var acc = accommodationService.GetById(selectedAccommodation.Id);
-                    accommodationService.LoadImages(acc);
+                var accommodationService = new AccommodationService();
+                var acc = accommodationService.GetById(selectedAccommodation.Id);
+                accommodationService.LoadImages(acc);
 
-                    if (LastSearchParameters.AdvanceSearch)
-                    {
-                        var displaySearch = new BookAnytimAnywhere(acc, _user, hostWindow, false, LastSearchParameters);
-                        hostWindow.NavigateTo(displaySearch);
-                    }
-                    else
-                    {
-                        var displaySearch = new BookAccommodationView(acc, _user, hostWindow, false, LastSearchParameters);
-                        hostWindow.NavigateTo(displaySearch);
-                    }
-                }
+                UserControl displaySearch = LastSearchParameters.AdvanceSearch
+                    ? new BookAnytimAnywhere(acc, _user, hostWindow, false, LastSearchParameters)
+                    : new BookAccommodationView(acc, _user, hostWindow, false, LastSearchParameters);
+
+                hostWindow.NavigateTo(displaySearch);
             }
+        }
+
+        private void OpenMyForum_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationHelper.Navigate(this, host => new DisplayMyForumView(_user, host));
+        }
+        private void OpenForum_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationHelper.Navigate(this, host => new DisplayForumsView(_user, host));
         }
         private void ChangeSearch_Click(object sender, RoutedEventArgs e)
         {

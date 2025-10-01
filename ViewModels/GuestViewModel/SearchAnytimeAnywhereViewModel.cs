@@ -1,12 +1,13 @@
 ﻿using BookingApp.DTO.GuestDTO;
+using BookingApp.DTO.OwnerDTO;
 using BookingApp.Model;
 using BookingApp.Model.OwnerModel;
+using BookingApp.Service.GuestService;
 using BookingApp.Service.OwnerService;
 using BookingApp.Utill;
-using BookingApp.Utill.OwnerUtill;
-using BookingApp.View;
-using System;
-using System.Collections.Generic;
+using OxyPlot;
+using OxyPlot.Axes;
+using OxyPlot.Series;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
@@ -19,6 +20,7 @@ namespace BookingApp.ViewModels.GuestViewModel
     class SearchAnytimeAnywhereViewModel : INotifyPropertyChanged
     {
         private readonly AccommodationService _accommodationService = new AccommodationService();
+        private readonly ChartService _chartService = new ChartService();
         private readonly User _user;
         public ObservableCollection<Accommodation> Accommodations = new ObservableCollection<Accommodation>();
         private ObservableCollection<AccommodationDTOGuest> _filteredAccommodations = new();
@@ -30,6 +32,16 @@ namespace BookingApp.ViewModels.GuestViewModel
             {
                 _filteredAccommodations = value;
                 OnPropertyChanged();
+            }
+        }
+        private PlotModel _mostVisitedPlacesPlot;
+        public PlotModel MostVisitedPlacesPlot
+        {
+            get => _mostVisitedPlacesPlot;
+            set
+            {
+                _mostVisitedPlacesPlot = value;
+                OnPropertyChanged(nameof(MostVisitedPlacesPlot));
             }
         }
         private SearchParametersDTO _lastSearchParameters;
@@ -53,6 +65,7 @@ namespace BookingApp.ViewModels.GuestViewModel
             if (parameters.Type != null)
                 LastSearchParameters.Type = char.ToUpper(parameters.Type[0]) + parameters.Type.Substring(1);
             LoadAccommodations();
+            MostVisitedPlacesPlot = _chartService.LoadMostVisitedPlaces();
 
             SearchCommand = new RelayCommand<object>(_ => ApplySearch(LastSearchParameters));
             AddToFavoritesCommand = new RelayCommand<object>(p =>
@@ -61,7 +74,7 @@ namespace BookingApp.ViewModels.GuestViewModel
             });
 
         }
-
+        
         private void AddToFavorites(object parameter)
         {
             if (parameter is AccommodationDTOGuest selectedAccommodation)

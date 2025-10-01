@@ -1,0 +1,301 @@
+﻿<UserControl x:Class="BookingApp.View.CreateForumView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:converters="clr-namespace:BookingApp.Converters"
+             Background="White">
+
+    <UserControl.Resources>
+        <converters:StarFillConverter x:Key="StarFillConverter"/>
+        <Style x:Key="MyScrollBarThumbStyle" TargetType="{x:Type Thumb}">
+            <Setter Property="SnapsToDevicePixels" Value="True" />
+            <Setter Property="OverridesDefaultStyle" Value="true" />
+            <Setter Property="IsTabStop" Value="False" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Thumb}">
+                        <Border CornerRadius="5" 
+                        Background="Gray" 
+                        Opacity="0.7"
+                        Height="{TemplateBinding Height}" 
+                        Width="{TemplateBinding Width}"/>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="MyScrollViewerStyle" TargetType="{x:Type ScrollBar}">
+            <Setter Property="SnapsToDevicePixels" Value="True" />
+            <Setter Property="OverridesDefaultStyle" Value="true" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Width" Value="8"/>
+            <Setter Property="Margin" Value="0,10,0,10"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type ScrollBar}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="0" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="0" />
+                            </Grid.RowDefinitions>
+                            <Track Name="PART_Track" Grid.Row="1" IsDirectionReversed="True">
+                                <Track.Thumb>
+                                    <Thumb Style="{StaticResource MyScrollBarThumbStyle}" />
+                                </Track.Thumb>
+                            </Track>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="{x:Type ScrollViewer}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type ScrollViewer}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="48*" />
+                                <RowDefinition Height="0*"/>
+                                <RowDefinition Height="59*"/>
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <ScrollContentPresenter Grid.Column="0" Grid.Row="0" Margin="0,0,8,0"
+                                            Content="{TemplateBinding Content}" Grid.ColumnSpan="2" Grid.RowSpan="3" />
+                            <ScrollBar Grid.Column="1" Grid.Row="0"
+                               Style="{StaticResource MyScrollViewerStyle}"
+                               HorizontalAlignment="Center"
+                               Name="PART_VerticalScrollBar"
+                               Maximum="{TemplateBinding ScrollableHeight}"
+                               ViewportSize="{TemplateBinding ViewportHeight}"
+                               Value="{TemplateBinding VerticalOffset}"
+                               Visibility="{TemplateBinding ComputedVerticalScrollBarVisibility}" Margin="0,10,0,10" Grid.RowSpan="3"/>
+                            <ScrollBar Grid.Column="0" Grid.Row="2"
+                               Style="{StaticResource MyScrollViewerStyle}"
+                               VerticalAlignment="Top"
+                               Orientation="Horizontal"
+                               Name="PART_HorizontalScrollBar"
+                               Maximum="{TemplateBinding ScrollableWidth}"
+                               ViewportSize="{TemplateBinding ViewportWidth}"
+                               Value="{TemplateBinding HorizontalOffset}"
+                               Visibility="{TemplateBinding ComputedHorizontalScrollBarVisibility}" Grid.ColumnSpan="2" Margin="0,225,0,0"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="40"/>
+            <!-- Title Bar -->
+            <RowDefinition Height="30"/>
+            <!-- Address Bar -->
+            <RowDefinition Height="Auto"/>
+            <!-- Header -->
+            <RowDefinition Height="Auto"/>
+            <!-- Forum -->
+        </Grid.RowDefinitions>
+
+
+        <!-- Title Bar -->
+        <Border Grid.Row="0" Background="#EEE" BorderBrush="Gray" BorderThickness="0,0,0,1">
+            <DockPanel VerticalAlignment="Center" Height="40">
+                <TextBlock Text="BookingApp" 
+           FontSize="18" 
+           FontWeight="Bold" 
+           Foreground="#333" 
+           VerticalAlignment="Center" 
+           Margin="15,0,0,0"/>
+                <Button Content="✕" 
+        Width="30" Height="30" 
+        Margin="0,0,10,0"
+        Background="Transparent"
+        BorderThickness="0"
+        FontSize="14"
+        Foreground="#444"
+        HorizontalAlignment="Right" 
+        VerticalAlignment="Center"
+        Cursor="Hand"
+        Click="Close_Click" 
+        DockPanel.Dock="Right"/>
+            </DockPanel>
+        </Border>
+
+        <!-- Address Bar -->
+        <Border Grid.Row="1" Background="#EEE" BorderBrush="Gray" BorderThickness="0,0,0,1">
+            <DockPanel LastChildFill="True" Margin="10,0">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Content="◀" Width="28" Height="24" Margin="0,0,5,0" Click="GoBack_Click"/>
+                    <Button Content="▶" Width="28" Height="24" Margin="0,0,5,0" Click="GoForward_Click"/>
+                    <Button Content="🔄" Width="28" Height="24" Margin="0,0,5,0" Command="{Binding RefreshCommand}"/>
+                    <TextBox Text=" https://www.bookingapp.com/" 
+             Width="1100" Height="24" 
+             Margin="0,0,5,0" 
+             BorderBrush="#CCC" 
+             BorderThickness="1" 
+             Padding="5,0"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- Header -->
+        <DockPanel Grid.Row="2" Margin="20,15,20,10">
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Top">
+                <TextBlock FontSize="18" FontWeight="Medium" Margin="10,0" VerticalAlignment="Center">
+                </TextBlock>
+                <Button Name="UserMenuButton" 
+            Background="Transparent" 
+            BorderThickness="0" 
+            Padding="5" 
+            Cursor="Hand"
+            Click="UserMenuButton_Click">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="15,0,0,0">
+                        <TextBlock Text="👤" FontSize="18" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                        <TextBlock x:Name="UsernameTextBlock" 
+                   FontWeight="Medium" 
+                   FontSize="16" 
+                   VerticalAlignment="Center" 
+                   Foreground="#333" />
+                    </StackPanel>
+
+                    <Button.ContextMenu>
+                        <ContextMenu x:Name="UserContextMenu">
+                            <MenuItem Header="💬 My forums" Click="OpenMyForum_Click"/>
+                            <MenuItem Header="🚪 Logout" Click="LogOut_Click"/>
+                        </ContextMenu>
+                    </Button.ContextMenu>
+                </Button>
+            </StackPanel>
+
+            <StackPanel Orientation="Vertical">
+                <TextBlock Text="BookingApp" 
+           FontSize="32" 
+           FontWeight="SemiBold" 
+           Foreground="#222" 
+           Margin="40,0,0,10"/>
+                <StackPanel HorizontalAlignment="Left" Orientation="Horizontal" Margin="0,0,0,5">
+                    <RadioButton Content="🏨 Accommodations" Style="{StaticResource HederButton}" Click="Home_Click"  Padding="12,6" Margin="0,0"  Cursor="Hand"/>
+                    <RadioButton Content="📅 MyReservations" Style="{StaticResource HederButton}" FontSize="14" Padding="12,6" Margin="0,0"  Click="YourReservations_Click" Cursor="Hand"/>
+                    <RadioButton Content="⭐ Reviews" Click="Reviews_Click" Style="{StaticResource HederButton}" Padding="12,6" Margin="0,0"   Cursor="Hand"/>
+                    <RadioButton Content="💬 Forum" Click="OpenForum_Click" Style="{StaticResource HederButton}"  Padding="12,6" Margin="0,0"  Cursor="Hand"/>
+                </StackPanel>
+            </StackPanel>
+        </DockPanel>
+
+
+        <!-- Main content -->
+        <Grid Grid.Row="2" Margin="45,150,45,30" Height="530" Grid.RowSpan="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.3*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" CornerRadius="10" BorderThickness="1" Background="#F5F5F5" BorderBrush="#F5F5F5" Padding="20" Margin="0,0,10,0">
+                <Grid Margin="20">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Text="Start a New Forum" FontWeight="SemiBold" FontSize="20" Margin="15,0,0,15"/>
+
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="15,5,0,10">
+                        <TextBlock Text="City: " VerticalAlignment="Center" FontWeight="SemiBold" Margin="0,0,32,0"/>
+                        <TextBox Text="{Binding NewForum.Location.City, UpdateSourceTrigger=PropertyChanged, 
+                Mode=TwoWay}" Height="20" Width="175"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="15,5,0,10">
+                        <TextBlock Text="Country: " VerticalAlignment="Center" FontWeight="SemiBold" Margin="0,0,10,0"/>
+                        <TextBox Text="{Binding NewForum.Location.Country, UpdateSourceTrigger=PropertyChanged, 
+                Mode=TwoWay}" Height="20" Width="175"/>
+                    </StackPanel>
+
+                    <TextBlock Grid.Row="3" Text="First Comment / Questions:" FontWeight="SemiBold" Margin="15,5,0,5"/>
+
+                    <TextBox Grid.Row="4" Text="{Binding NewForum.Comment, UpdateSourceTrigger=PropertyChanged, 
+                Mode=TwoWay }" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Height="100" Margin="15,0,15,15"/>
+
+                    <StackPanel Grid.Row="5">
+                        <Button Content="Create forum" Command="{Binding OpenForumCommand}" 
+                                Background="#00674F" 
+                                FontWeight="SemiBold"
+                                Foreground="White"
+                                HorizontalAlignment="Center" Width="120" Height="30" Margin="0,100,15,0">
+                            <Button.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="5"/>
+                                </Style>
+                            </Button.Resources>
+                        </Button>
+                        <TextBlock Text="{Binding StatusMessage}"
+                            Foreground="DarkGreen"
+                            FontWeight="SemiBold"
+                            Margin="10"
+                            IsEnabled="{Binding IsFormValid}"
+                            FontSize="12"
+                            HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <Border Grid.Column="1" CornerRadius="10"  Padding="20" Margin="10,0,0,0" BorderThickness="1">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" VerticalAlignment="Center"  Margin="0,0,0,10">
+                        <TextBlock Text="Open Forums" FontWeight="SemiBold" FontSize="16" Margin="0,0,50,0" VerticalAlignment="Center"/>
+                        <TextBox Width="250" Height="20"  HorizontalAlignment="Right"
+                             Style="{StaticResource RoundedSearchTextBoxStyle}"
+                             Text="{Binding ForumSearchText, UpdateSourceTrigger=PropertyChanged}"/>
+                    </StackPanel>
+
+                    <ScrollViewer Grid.Row="1" Margin="10" VerticalScrollBarVisibility="Visible">
+                        <StackPanel>
+                            <ItemsControl ItemsSource="{Binding OpenForums}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border CornerRadius="5" Background="#F0F0F0" Padding="10" Margin="10,0,10,10" Height="60">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <StackPanel Grid.Column="0">
+                                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,3">
+                                                        <TextBlock Text="{Binding Location.City}" FontWeight="SemiBold"/>
+                                                        <TextBlock Text=", "/>
+                                                        <TextBlock Text="{Binding Location.Country}" FontWeight="SemiBold"/>
+                                                        <TextBlock Text=" ★" Foreground="Gold" Margin="5,0,0,0"/>
+                                                    </StackPanel>
+                                                    <TextBlock Text="{Binding Creator.Username}" FontStyle="Italic" FontSize="12"/>
+                                                </StackPanel>
+                                                <TextBlock Grid.Column="1" Text="{Binding ReplyCount, StringFormat='Replies: {0}'}" FontSize="12" VerticalAlignment="Center"/>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+        </Grid>
+
+
+    </Grid>
+</UserControl>

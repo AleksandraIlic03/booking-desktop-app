@@ -45,8 +45,10 @@ namespace BookingApp.View
         {"Help",()=>_navigationService.NavigateToHelpView()},
         {"Requests",()=>_navigationService.NavigateToRequestsView()},
         {"RateGuests",()=>_navigationService.NavigateToGuestRatingView()},
+           { "SuggestionsWindow",()=>_navigationService.NavigateToSuggestionView()},
         {"Exit",()=>Window.GetWindow(this)?.Close()},
         {"Logout",()=>{new SignInForm().Show();Window.GetWindow(this)?.Close();}},
+          {"Forum",()=>_navigationService.NavigateToForumView() },
         {"Menu",()=>_sidebarService.Show()},
         {"GeneratePdf",()=>{}}
         };
@@ -61,7 +63,7 @@ namespace BookingApp.View
                 });
             };
             _notificationBellService.Refresh();
-
+            SwitchTab(false);
         }
 
         private void CloseSidebar_Click(object sender, RoutedEventArgs e) => _sidebarService.Hide();
@@ -72,18 +74,40 @@ namespace BookingApp.View
 
         private void SwitchTab(bool showReviews)
         {
+      
             RatingsContent.Visibility = showReviews ? Visibility.Collapsed : Visibility.Visible;
             ReviewsContent.Visibility = showReviews ? Visibility.Visible : Visibility.Collapsed;
-            RatingsTabButton.Background = showReviews ? Brushes.Transparent : (Brush)new BrushConverter().ConvertFromString("#E89CAE");
-            ReviewsTabButton.Background = showReviews ? (Brush)new BrushConverter().ConvertFromString("#E89CAE") : Brushes.Transparent;
-            RatingsTabButton.Foreground = showReviews ? Brushes.Black : Brushes.White;
-            ReviewsTabButton.Foreground = showReviews ? Brushes.White : Brushes.Black;
-            RatingsTabButton.FontWeight = showReviews ? FontWeights.Normal : FontWeights.Bold;
-            ReviewsTabButton.FontWeight = showReviews ? FontWeights.Bold : FontWeights.Normal;
+
+           
+            var activeBackground = new SolidColorBrush(Color.FromRgb(232, 156, 174)); 
+            var activeForeground = Brushes.White;
+            var inactiveBackground = Brushes.Transparent;
+            var inactiveForeground = new SolidColorBrush(Color.FromRgb(232, 156, 174));
+
+            if (showReviews)
+            {
+                ReviewsTabButton.Background = activeBackground;
+                ReviewsTabButton.Foreground = activeForeground;
+
+                RatingsTabButton.Background = inactiveBackground;
+                RatingsTabButton.Foreground = inactiveForeground;
+            }
+            else
+            {
+                RatingsTabButton.Background = activeBackground;
+                RatingsTabButton.Foreground = activeForeground;
+
+                ReviewsTabButton.Background = inactiveBackground;
+                ReviewsTabButton.Foreground = inactiveForeground;
+            }
         }
+
+
 
         private void RatingsTabButton_Click(object sender, RoutedEventArgs e) => SwitchTab(false);
         private void ReviewsTabButton_Click(object sender, RoutedEventArgs e) => SwitchTab(true);
+
+
 
         private void CommentBox_GotFocus(object sender, RoutedEventArgs e)
         {
@@ -120,9 +144,62 @@ namespace BookingApp.View
         private void ShowSuccess(string msg) => MessageBox.Show(msg);
         private void ShowError(string msg) => MessageBox.Show(msg);
 
-      
 
+        private void CancelRatingButton_Click(object sender, RoutedEventArgs e)
+        {
+            var button = (Button)sender;
+            var reservation = button.DataContext as ReservationDTO;
+            if (reservation == null) return;
 
+         
+            reservation.Cleanliness = 0;
+            reservation.RuleRespect = 0;
+            reservation.Comment = string.Empty;
+
+         
+            var expander = FindParent<Expander>(button);
+            if (expander != null) expander.IsExpanded = false;
+
+       
+            var cleanlinessPanel = FindStarsPanel(expander, "CleanlinessStarsPanel");
+            if (cleanlinessPanel != null)
+                UpdateCleanlinessStars(reservation, cleanlinessPanel);
+
+            var ruleRespectPanel = FindStarsPanel(expander, "RuleRespectStarsPanel");
+            if (ruleRespectPanel != null)
+                UpdateRuleRespectStars(reservation, ruleRespectPanel);
+        }
+
+       
+        private Panel FindStarsPanel(DependencyObject parent, string panelName)
+        {
+            if (parent == null) return null;
+
+            for (int i = 0; i < VisualTreeHelper.GetChildrenCount(parent); i++)
+            {
+                var child = VisualTreeHelper.GetChild(parent, i);
+
+                if (child is Panel p && p.Name == panelName)
+                    return p;
+
+                var result = FindStarsPanel(child, panelName);
+                if (result != null) return result;
+            }
+
+            return null;
+        }
+
+        private T FindParent<T>(DependencyObject child) where T : DependencyObject
+        {
+            DependencyObject parent = VisualTreeHelper.GetParent(child);
+            while (parent != null)
+            {
+                if (parent is T tParent)
+                    return tParent;
+                parent = VisualTreeHelper.GetParent(parent);
+            }
+            return null;
+        }
         private void CleanlinessStar_Click(object sender, RoutedEventArgs e)
         {
             if (sender is ToggleButton clickedStar && clickedStar.DataContext is ReservationDTO reservation)
@@ -182,24 +259,19 @@ namespace BookingApp.View
 
 
 
+        private void GenerateReportButton_Click(object sender, RoutedEventArgs e)
+        {
+            _reportsViewModel.GeneratePdfReportCommand.Execute(null);
+        }
+
+
         private void NotificationButton_Click(object sender, RoutedEventArgs e)
         {
 
             (_hostWindow as MobileHostWindow)?.NavigateTo(new NotificationsView(_user, _hostWindow));
         }
 
-        private void UpdateNotificationBadge(int count)
-        {
-            if (count > 0)
-            {
-                NotificationBadge.Visibility = Visibility.Visible;
-                NotificationCountText.Text = count.ToString();
-            }
-            else
-            {
-                NotificationBadge.Visibility = Visibility.Collapsed;
-            }
-        }
+      
 
 
     }
