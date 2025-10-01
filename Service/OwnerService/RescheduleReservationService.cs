@@ -12,19 +12,16 @@ namespace BookingApp.Service.OwnerService
     public class RescheduleReservationService
     {
         private readonly ReservationRepository _reservationRepo;
-
         public RescheduleReservationService(ReservationRepository reservationRepo)
         {
             _reservationRepo = reservationRepo;
         }
-
         public void ApplyReschedule(RescheduleRequestDTO requestDTO)
         {
             var request = requestDTO.ToModel();
             DeleteOverlapping(request);
             UpdateOrCreate(request);
         }
-
         private void DeleteOverlapping(RescheduleRequest request)
         {
             var overlapping = _reservationRepo.GetAll()
@@ -37,7 +34,6 @@ namespace BookingApp.Service.OwnerService
             foreach (var res in overlapping)
                 _reservationRepo.Delete(res);
         }
-
         private void UpdateOrCreate(RescheduleRequest request)
         {
             var original = _reservationRepo.GetById(request.ReservationId);
@@ -61,10 +57,8 @@ namespace BookingApp.Service.OwnerService
                 });
             }
         }
-
         private bool DatesOverlap(DateTime start1, DateTime end1, DateTime start2, DateTime end2)
             => start1 <= end2 && start2 <= end1;
-
         public void Approve(RescheduleRequestDTO requestDTO)
         {
             var request = requestDTO.ToModel();
@@ -75,7 +69,6 @@ namespace BookingApp.Service.OwnerService
             requestDTO.Status = request.Status;
             requestDTO.OwnerComment = request.OwnerComment;
         }
-
         public void Reject(RescheduleRequestDTO requestDTO, string comment)
         {
             var request = requestDTO.ToModel();

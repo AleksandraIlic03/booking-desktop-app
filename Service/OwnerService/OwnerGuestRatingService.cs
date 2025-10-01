@@ -93,8 +93,6 @@ namespace BookingApp.Service.OwnerService
 
             return OwnerReviewViewModel.FromOwnerReview(review);
         }
-
-
         private ReservationDTO MapToDTO(Reservation r)
         {
             var guest = _userRepo.GetById(r.GuestId);

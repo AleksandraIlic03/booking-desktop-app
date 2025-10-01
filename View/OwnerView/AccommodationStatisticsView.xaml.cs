@@ -127,8 +127,7 @@ namespace BookingApp.View
                 _navigationMap[dest].Invoke();
             }
         }
-        private void NotificationButton_Click(object sender, RoutedEventArgs e) =>
-            (_hostWindow as MobileHostWindow)?.NavigateTo(new NotificationsView(_user, _hostWindow));
+        private void NotificationButton_Click(object sender, RoutedEventArgs e) => (_hostWindow as MobileHostWindow)?.NavigateTo(new NotificationsView(_user, _hostWindow));
         private void YearlyStatsTabButton_Click(object sender, RoutedEventArgs e)
         {
             YearlyStatsTabButton.Background = new SolidColorBrush(Color.FromRgb(232, 156, 174));

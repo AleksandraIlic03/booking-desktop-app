@@ -14,7 +14,6 @@ namespace BookingApp.Service.OwnerService
         private readonly string _destDirectory = "../../../Resources/Images/";
         private readonly ImageRepository _imageRepository = new ImageRepository();
         private readonly DispatcherTimer _imageTimer;
-
         public AccommodationImageService()
         {
             _imageTimer = new DispatcherTimer
@@ -22,12 +21,10 @@ namespace BookingApp.Service.OwnerService
                 Interval = TimeSpan.FromSeconds(5)
             };
         }
-
         public ImageDTO SaveImage(string sourceFile, int accommodationId)
         {
             string fileName = Path.GetFileName(sourceFile);
             string destPath = Path.Combine(_destDirectory, fileName);
-
             int counter = 1;
             while (File.Exists(destPath))
             {
@@ -36,22 +33,17 @@ namespace BookingApp.Service.OwnerService
                 destPath = Path.Combine(_destDirectory, $"{nameWithoutExt}_{counter}{ext}");
                 counter++;
             }
-
             File.Copy(sourceFile, destPath, overwrite: false);
-
             var imageEntity = new Model.OwnerModel.Image { Path = destPath.Replace("../../../", ""), AccommodationId = accommodationId };
             var savedImage = _imageRepository.Save(imageEntity);
-
             var imageDto = new ImageDTO
             {
                 Id = savedImage.Id,
                 Path = savedImage.Path,
                 AccommodationId = savedImage.AccommodationId
             };
-
             return imageDto;
         }
-
         public List<ImageDTO> SaveImages(IEnumerable<string> sourceFiles)
         {
             var images = new List<ImageDTO>();
@@ -61,23 +53,19 @@ namespace BookingApp.Service.OwnerService
             }
             return images;
         }
-
         public void DeleteImage(string imagePath)
         {
             _imageRepository.DeleteByPath(imagePath);
         }
-
         public void StartImageRotation(ObservableCollection<AccommodationDTO> accommodations)
         {
             _imageTimer.Tick += (s, e) => RotateImages(accommodations);
             _imageTimer.Start();
         }
-
         public void StopImageRotation()
         {
             _imageTimer.Stop();
         }
-
         private void RotateImages(ObservableCollection<AccommodationDTO> accommodations)
         {
             if (accommodations == null) return;
@@ -91,7 +79,6 @@ namespace BookingApp.Service.OwnerService
                 }
             }
         }
-
         public void ShowNextImage(AccommodationDTO accommodation)
         {
             if (accommodation?.Images == null || accommodation.Images.Count == 0) return;
@@ -99,7 +86,6 @@ namespace BookingApp.Service.OwnerService
             accommodation.UpdateVisibleImages();
             RestartTimer();
         }
-
         public void ShowPreviousImage(AccommodationDTO accommodation)
         {
             if (accommodation?.Images == null || accommodation.Images.Count == 0) return;
@@ -107,7 +93,6 @@ namespace BookingApp.Service.OwnerService
             accommodation.UpdateVisibleImages();
             RestartTimer();
         }
-
         private void RestartTimer()
         {
             _imageTimer.Stop();
