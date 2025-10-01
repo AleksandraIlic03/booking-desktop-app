@@ -1,14 +1,17 @@
 ﻿using BookingApp.Model;
+using BookingApp.Model.GuideModel;
+using HarfBuzzSharp;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows;
 
 namespace BookingApp.DTO.OwnerDTO
 {
-    public class LocationDTO
+    public class LocationDTO : INotifyPropertyChanged
     {
         public int Count { get; set; } = 0;
 
@@ -31,6 +34,7 @@ namespace BookingApp.DTO.OwnerDTO
             get => _country;
             set { _country = value; OnPropertyChanged(nameof(Country)); }
         }
+        public LocationDTO() { }
         public static LocationDTO FromModel(Location location)
         {
             return new LocationDTO
@@ -39,6 +43,18 @@ namespace BookingApp.DTO.OwnerDTO
                 City = location.City,
                 Country = location.Country
             };
+        }
+        
+        public Location ToModel()
+        {
+            return new Location(City, Country)
+            {
+                Id = this.Id
+            };
+        }
+        public override string ToString()
+        {
+            return $"{City}, {Country}";
         }
 
         public static Location FromDTO(LocationDTO location)

@@ -57,6 +57,10 @@ namespace BookingApp.Service
             ValidateField("DurationMinutes",
                 minutes < 0 || minutes >= 60,
                 "Duration minutes must be between 0 and 59");
+
+            ValidateField("DurationTotal",
+                hours == 0 && minutes == 0,
+                "Duration cannot be 00:00");
         }
 
         public void ValidateKeyPoints(int keyPointsCount)
@@ -108,6 +112,10 @@ namespace BookingApp.Service
                     break;
                 case nameof(TourDTO.Duration):
                     ValidateDuration(tour.Duration.Hours, tour.Duration.Minutes);
+                    break;
+                case "City":
+                case "Country":
+                    ValidateLocation(tour.Location?.City, tour.Location?.Country);
                     break;
             }
         }
