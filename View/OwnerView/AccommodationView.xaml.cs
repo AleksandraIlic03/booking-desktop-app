@@ -26,13 +26,14 @@ namespace BookingApp.View
         private readonly System.Collections.Generic.Dictionary<string, Action> _navigationMap;
         private NotificationBellService _notificationBellService;
         private readonly ReportsViewModel _reportsViewModel;
+        private readonly SidebarService _sidebarService;
         public AccommodationView(User user, MobileHostWindow hostWindow)
         {
             InitializeComponent();
             _user = user; _hostWindow = hostWindow;
             _reportsViewModel = new ReportsViewModel(_user);
             DataContext = _reportsViewModel;
-           
+            _sidebarService = new SidebarService(SidebarMenu);
             _service = new AccommodationUIService(_user, _hostWindow, SidebarMenu);
             _navigationMap = new System.Collections.Generic.Dictionary<string, Action>
             {
@@ -41,11 +42,12 @@ namespace BookingApp.View
                 { "RateGuests",()=>_service.Navigation.NavigateToGuestRatingView()},
                 { "RegisterAccommodation",()=>_service.Navigation.NavigateToRegisterAccommodationView()},
                 { "OwnerView",()=>_service.Navigation.NavigateToOwnerView()},
-                   { "SuggestionsWindow",()=>_service.Navigation.NavigateToSuggestionView()},
+                 { "SuggestionsWindow",()=>_service.Navigation.NavigateToSuggestionView()},
                 { "AccommodationView",()=>_service.Navigation.NavigateToAccommodationView()},
                 { "Logout",()=>{ new SignInForm().Show(); Window.GetWindow(this)?.Close(); } },
                   {"Forum",()=>_service.Navigation.NavigateToForumView() },
                 { "Exit",()=>Window.GetWindow(this)?.Close()},
+                 {"Menu", ()=>_sidebarService.Show()},
                 { "Home",()=>_hostWindow.MainContent.Content=new OwnerView(_user,_hostWindow)},
                 { "Suggestions",()=>{} },
                 { "GeneratePdf",()=>{} }

@@ -72,5 +72,38 @@ namespace BookingApp.Service
                 return false;
             }
         }
+
+        public bool HasConflict(int guideId, DateTime newStartTime, TimeSpan newDuration, List<DateTime> startTimes)
+        {
+            var tours = GetToursByGuide(guideId);
+
+            DateTime newEnd = newStartTime.Add(newDuration);
+
+            foreach (var start in startTimes)
+            {
+                DateTime end = start.Add(newDuration);
+
+                if (newStartTime < end && start < newEnd)
+                {
+                    return true;
+                }
+            }
+
+            foreach (var tour in tours)
+            {
+                foreach (var start in tour.StartTimes)
+                {
+                    DateTime end = start.Add(tour.Duration);
+
+                    if (newStartTime < end && start < newEnd)
+                    {
+                        return true;
+                    }
+                }
+            }
+
+            return false;
+        }
+
     }
 }

@@ -1,158 +1,183 @@
-﻿using BookingApp.Model;
-using BookingApp.Model.GuideModel;
-using BookingApp.Repository.GuideRepository;
-using BookingApp.DTO.GuideDTO;
-using System;
-using System.Linq;
+﻿using BookingApp.DTO.GuideDTO;
+using BookingApp.Model;
+using BookingApp.Service.GuideService;
+using BookingApp.Utill;
+using BookingApp.ViewModels;
+using System.ComponentModel;
 using System.Windows;
-using System.Windows.Controls;
 using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Threading;
 
 namespace BookingApp.View
 {
-    public partial class GuideHomeView : Window
+    public partial class GuideHomeView : Window, INotifyPropertyChanged
     {
-        public UserDTO LoggedInUser { get; set; }
+        private readonly GuideHomeViewModel _vm;
 
-        private readonly TourExecutionRepository _executionRepository;
-        private readonly TourRepository _tourRepository;
-
-        public TourExecutionDTO CurrentActiveExecution { get; set; }
+        private string _dateAndTime;
+        public string DateAndTime
+        {
+            get => _dateAndTime;
+            private set
+            {
+                if (_dateAndTime != value)
+                {
+                    _dateAndTime = value;
+                    OnPropertyChanged(nameof(DateAndTime));
+                }
+            }
+        }
 
         public GuideHomeView(UserDTO user)
         {
             InitializeComponent();
-            SetStatusBarClock();
-            LoggedInUser = user;
-            _executionRepository = new TourExecutionRepository();
-            _tourRepository = new TourRepository();
 
-            DataContext = this;
-            ChangeTab(0);
-        }
+            Navigator.Initialize(MainFrame);
 
-        private void SetStatusBarClock()
-        {
-            UpdateClock();
+            _vm = new GuideHomeViewModel(user);
+            DataContext = _vm;
 
-            var timer = new DispatcherTimer(new TimeSpan(0, 0, 1), DispatcherPriority.Normal,
-                (s, e) => UpdateClock(), this.Dispatcher);
-        }
-
-        private void UpdateClock()
-        {
-            this.dateAndTime.Content = DateTime.Now.ToString("HH:mm │ dd.MM.yyyy.");
-        }
-
-        private void HandleTabButtonClick(object sender, RoutedEventArgs e)
-        {
-            if (sender is Button { Tag: string tag } && int.TryParse(tag, out int tabIndex))
+            _vm.OnTabChange += ChangeTab;
+            _vm.OnMinimize += () => this.WindowState = WindowState.Minimized;
+            _vm.OnClose += () => this.Close();
+            _vm.OnResize += () =>
             {
-                ChangeTab(tabIndex);
-            }
-        }
-
-        public void ChangeTab(int tabNum)
-        {
-            var tabActions = new Action[]
-            {
-                LoadScheduledToursTab,
-                LoadTodayToursTab,
-                LoadFinishedToursTab
+                this.WindowState = this.WindowState == WindowState.Maximized
+                    ? WindowState.Normal
+                    : WindowState.Maximized;
             };
 
-            if (tabNum >= 0 && tabNum < tabActions.Length)
-            {
-                tabActions[tabNum]();
-            }
+            _vm.ChangeTabCommand.Execute(0);
         }
-        private void ButtonLogOut(object sender, RoutedEventArgs e)
+
+        private void ChangeTab(int tabNum)
         {
-            if (MessageBox.Show("Are you sure you want to log out?",
-                "LOG OUT", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
-            {
-                new SignInForm().Show();
-                this.Close();
-            }
-        }
-        private void ResetActiveButtons()
-        {
-            var buttons = new[] { B0, B1, B2 };
-            foreach (var button in buttons)
-            {
-                button.Fill = new SolidColorBrush(Colors.Transparent);
-            }
+            if (tabNum == 0)
+                MenuFrame.Navigate(new ToursMenuView());
+            if (tabNum == 1)
+                MenuFrame.Navigate(new RequestsMenuView());
         }
         private void TitleBar_MouseDown(object sender, MouseButtonEventArgs e)
         {
             if (e.ChangedButton == MouseButton.Left)
                 this.DragMove();
         }
-
-        public void ButtonMinimize(object sender, RoutedEventArgs e)
+        private void Window_KeyDown(object sender, KeyEventArgs e)
         {
-            this.WindowState = WindowState.Minimized;
-        }
-
-        public void ButtonClose(object sender, RoutedEventArgs e)
-        {
-            this.Close();
-        }
-
-        public void ButtonResize(object sender, RoutedEventArgs e)
-        {
-            this.WindowState = this.WindowState == WindowState.Maximized
-                ? WindowState.Normal
-                : WindowState.Maximized;
-        }
-
-        private void LoadScheduledToursTab()
-        {
-            SellectedTab.Content = new ScheduledToursView(LoggedInUser);
-            ResetActiveButtons();
-            B0.Fill = SelectedTabBrush();
-        }
-
-        private void LoadTodayToursTab()
-        {
-            ResetActiveButtons();
-            B1.Fill = SelectedTabBrush();
-
-            var execution = GetCurrentActiveExecution();
-
-            if (execution != null)
+            if (e.Key == Key.Escape)
             {
-                CurrentActiveExecution = execution;
-                SellectedTab.Content = new ActiveTourView(LoggedInUser, execution, this);
+                _vm.StartDemoCommand.Execute(null);
             }
-            else
+            if (e.Key == Key.Q && Keyboard.Modifiers == ModifierKeys.Control)
             {
-                SellectedTab.Content = new TodayToursView(LoggedInUser, this);
+                this.Close();
+            }
+            if (e.Key == Key.L && Keyboard.Modifiers == ModifierKeys.Control)
+            {
+                _vm.LogOutCommand.Execute(null);
+            }
+            if (e.Key == Key.F1)
+            {
+                if (MenuFrame.Content is ToursMenuView toursView && toursView.DataContext is ToursMenuViewModel vm)
+                {
+                    vm.ChangeTabCommand.Execute(0);
+                }
+                else
+                {
+                    _vm.ChangeTabCommand.Execute(0);
+                    MenuFrame.Dispatcher.InvokeAsync(() =>
+                    {
+                        if (MenuFrame.Content is ToursMenuView newView && newView.DataContext is ToursMenuViewModel newVm)
+                            newVm.ChangeTabCommand.Execute(0);
+                    });
+                }
+            }
+            if (e.Key == Key.F2)
+            {
+                if (MenuFrame.Content is ToursMenuView toursView && toursView.DataContext is ToursMenuViewModel vm)
+                {
+                    vm.ChangeTabCommand.Execute(1);
+                }
+                else
+                {
+                    _vm.ChangeTabCommand.Execute(0);
+                    MenuFrame.Dispatcher.InvokeAsync(() =>
+                    {
+                        if (MenuFrame.Content is ToursMenuView newView && newView.DataContext is ToursMenuViewModel newVm)
+                            newVm.ChangeTabCommand.Execute(1);
+                    });
+                }
+            }
+            if (e.Key == Key.F3)
+            {
+                if (MenuFrame.Content is ToursMenuView toursView && toursView.DataContext is ToursMenuViewModel vm)
+                {
+                    vm.ChangeTabCommand.Execute(2);
+                }
+                else
+                {
+                    _vm.ChangeTabCommand.Execute(0);
+                    MenuFrame.Dispatcher.InvokeAsync(() =>
+                    {
+                        if (MenuFrame.Content is ToursMenuView newView && newView.DataContext is ToursMenuViewModel newVm)
+                            newVm.ChangeTabCommand.Execute(2);
+                    });
+                }
+            }
+            if (e.Key == Key.F4)
+            {
+                if (MenuFrame.Content is RequestsMenuView requestsView && requestsView.DataContext is RequestsMenuViewModel vm)
+                {
+                    vm.ChangeTabCommand.Execute(0);
+                }
+                else
+                {
+                    _vm.ChangeTabCommand.Execute(1);
+                    MenuFrame.Dispatcher.InvokeAsync(() =>
+                    {
+                        if (MenuFrame.Content is RequestsMenuView newView && newView.DataContext is RequestsMenuViewModel newVm)
+                            newVm.ChangeTabCommand.Execute(0);
+                    });
+                }
+            }
+            if (e.Key == Key.F5)
+            {
+                if (MenuFrame.Content is RequestsMenuView requestsView && requestsView.DataContext is RequestsMenuViewModel vm)
+                {
+                    vm.ChangeTabCommand.Execute(1);
+                }
+                else
+                {
+                    _vm.ChangeTabCommand.Execute(1);
+                    MenuFrame.Dispatcher.InvokeAsync(() =>
+                    {
+                        if (MenuFrame.Content is RequestsMenuView newView && newView.DataContext is RequestsMenuViewModel newVm)
+                            newVm.ChangeTabCommand.Execute(1);
+                    });
+                }
+            }
+            if (e.Key == Key.F6)
+            {
+                if (MenuFrame.Content is RequestsMenuView requestsView && requestsView.DataContext is RequestsMenuViewModel vm)
+                {
+                    vm.ChangeTabCommand.Execute(2);
+                }
+                else
+                {
+                    _vm.ChangeTabCommand.Execute(1);
+                    MenuFrame.Dispatcher.InvokeAsync(() =>
+                    {
+                        if (MenuFrame.Content is RequestsMenuView newView && newView.DataContext is RequestsMenuViewModel newVm)
+                            newVm.ChangeTabCommand.Execute(2);
+                    });
+                }
+            }
+            if (MainFrame.Content is IKeyboardShortcuts shortcutsPage)
+            {
+                shortcutsPage.ExecuteShortcut(e.Key, Keyboard.Modifiers);
             }
         }
-
-        private void LoadFinishedToursTab()
-        {
-            SellectedTab.Content = new FinishedToursView(LoggedInUser, this);
-            ResetActiveButtons();
-            B2.Fill = SelectedTabBrush();
-        }
-
-        private SolidColorBrush SelectedTabBrush()
-        {
-            return new SolidColorBrush(Color.FromRgb(0, 131, 138));
-        }
-
-        private TourExecutionDTO GetCurrentActiveExecution()
-        {
-            var execution = _executionRepository.GetAll().FirstOrDefault(ex => ex.IsActive && _tourRepository.GetById(ex.Tour.Id).GuideId == LoggedInUser.Id);
-            if (execution != null)
-                return new TourExecutionDTO(execution);
-
-            return null;
-        }
-
+        public event PropertyChangedEventHandler PropertyChanged;
+        protected void OnPropertyChanged(string propertyName)
+            => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
     }
 }

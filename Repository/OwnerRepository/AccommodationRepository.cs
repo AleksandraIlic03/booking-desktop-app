@@ -1,4 +1,5 @@
 ﻿using BookingApp.Model.OwnerModel;
+using BookingApp.Model.OwnerModel;
 using BookingApp.Serializer;
 using System;
 using System.Collections.Generic;

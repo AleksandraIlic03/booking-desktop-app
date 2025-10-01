@@ -6,7 +6,24 @@
     xmlns:local="clr-namespace:BookingApp"
     StartupUri="View/SignInForm.xaml">
     <Application.Resources>
+
+
+
+      
+
+
         <ResourceDictionary>
+
+
+
+            <Style TargetType="ToolTip">
+                <Setter Property="Background" Value="#333"/>
+                <Setter Property="Foreground" Value="White"/>
+                <Setter Property="FontSize" Value="14"/>
+                <Setter Property="Padding" Value="8,4"/>
+                <Setter Property="Placement" Value="Mouse"/>
+            </Style>
+
 
             <converters:ImagePathToBitmapConverter x:Key="ImagePathConverter" />
             <converters:StarFillConverter x:Key="StarFillConverter" />
@@ -14,6 +31,14 @@
             <converters:NotNullToVisibilityConverter x:Key="NotNullToVisibilityConverter" />
             <converters:ValueToWidthConverter x:Key="ValueToWidthConverter" />
             <converters:StringNullOrEmptyToVisibilityConverter x:Key="StringNullOrEmptyToVisibilityConverter" />
+            <converters:RelativeToAbsolutePathConverter x:Key="RelativeToAbsolutePathConverter" />
+            <converters:CultureInfoToShortLanguageConverter x:Key="CultureInfoToShortLanguageConverter" />
+            <converters:RelativeToAbsolutePathFirstConverter x:Key="RelativeToAbsolutePathFirstConverter" />
+            <converters:IndexToBooleanConverter x:Key="IndexToBooleanConverter" />
+            <converters:NullToBoolConverter x:Key="NullToBoolConverter" />
+            <converters:StarImageConverter x:Key="StarImageConverter" />
+            <converters:ValidityToTextConverter x:Key="ValidityToTextConverter" />
+            <converters:ValidityToBrushConverter x:Key="ValidityToBrushConverter" />
 
             <Style TargetType="RadioButton" x:Key="FilterButtonStyle">
                 <Setter Property="BorderBrush" Value="#F5F5F5"/>
@@ -192,52 +217,160 @@
             </Style>
 
             <Style x:Key="DefaultLabel" TargetType="Label">
-                <Setter Property="TextElement.FontFamily" Value="Candara Light" />
+                <Setter Property="TextElement.FontFamily" Value="Calibri" />
                 <Setter Property="FontSize" Value="22" />
                 <Setter Property="TextBlock.Foreground" Value="#eeeeee" />
             </Style>
 
+            <Style x:Key="FormLabel" TargetType="Label">
+                <Setter Property="Foreground" Value="#B0B0B0" />
+                <Setter Property="FontSize" Value="13" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+            </Style>
+
+            <Style x:Key="FormTextBox" TargetType="TextBox">
+                <Setter Property="Background" Value="#2C2F33" />
+                <Setter Property="Foreground" Value="#eeeeee" />
+                <Setter Property="BorderBrush" Value="#00ADB5" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="Padding" Value="3" />
+                <Setter Property="FontSize" Value="14" />
+            </Style>
+
+            <Style x:Key="FormComboBox" TargetType="ComboBox">
+                <Setter Property="Foreground" Value="#eeeeee" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ComboBox">
+                            <Grid>
+                                <ToggleButton
+                                    Name="ToggleButton"
+                                    Grid.Column="2"
+                                    Background="#2C2F33"
+                                    BorderBrush="#00ADB5"
+                                    BorderThickness="1"
+                                    ClickMode="Press"
+                                    Focusable="false"
+                                    IsChecked="{Binding Path=IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+                                    <ToggleButton.Template>
+                                        <ControlTemplate TargetType="ToggleButton">
+                                            <Border
+                                                Background="{TemplateBinding Background}"
+                                                BorderBrush="{TemplateBinding BorderBrush}"
+                                                BorderThickness="{TemplateBinding BorderThickness}">
+                                                <Grid>
+                                                    <ContentPresenter
+                                                        Name="ContentSite"
+                                                        Margin="3,3,23,3"
+                                                        HorizontalAlignment="Left"
+                                                        VerticalAlignment="Center"
+                                                        Content="{TemplateBinding Content}"
+                                                        ContentTemplate="{TemplateBinding ContentTemplate}"
+                                                        ContentTemplateSelector="{TemplateBinding ContentTemplateSelector}"
+                                                        IsHitTestVisible="False" />
+                                                    <Path
+                                                        x:Name="Arrow"
+                                                        Margin="0,0,6,0"
+                                                        HorizontalAlignment="Right"
+                                                        VerticalAlignment="Center"
+                                                        Data="M0,0 L0,2 L4,6 L8,2 L8,0 L4,4 z"
+                                                        Fill="#eeeeee" />
+                                                </Grid>
+                                            </Border>
+                                        </ControlTemplate>
+                                    </ToggleButton.Template>
+                                </ToggleButton>
+                                <ContentPresenter
+                                    Name="ContentSite"
+                                    Margin="3,3,23,3"
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center"
+                                    Content="{TemplateBinding SelectionBoxItem}"
+                                    ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                    ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}"
+                                    IsHitTestVisible="False" />
+                                <Popup
+                                    Name="Popup"
+                                    AllowsTransparency="True"
+                                    Focusable="False"
+                                    IsOpen="{TemplateBinding IsDropDownOpen}"
+                                    Placement="Bottom"
+                                    PopupAnimation="Slide">
+                                    <Grid
+                                        Name="DropDown"
+                                        MinWidth="{TemplateBinding ActualWidth}"
+                                        MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                                        SnapsToDevicePixels="True">
+                                        <Border
+                                            x:Name="DropDownBorder"
+                                            Background="#2C2F33"
+                                            BorderBrush="#00ADB5"
+                                            BorderThickness="1" />
+                                        <ScrollViewer Margin="4,6,4,6" SnapsToDevicePixels="True">
+                                            <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Contained" />
+                                        </ScrollViewer>
+                                    </Grid>
+                                </Popup>
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Style.Resources>
+                    <Style TargetType="ComboBoxItem">
+                        <Setter Property="Background" Value="Transparent" />
+                        <Setter Property="Foreground" Value="#eeeeee" />
+                        <Style.Triggers>
+                            <Trigger Property="IsHighlighted" Value="True">
+                                <Setter Property="Background" Value="#00ADB5" />
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </Style.Resources>
+            </Style>
+
             <Style x:Key="NoHoverButtonStyle" TargetType="Button">
-                <Setter Property="OverridesDefaultStyle" Value="True"/>
-                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="OverridesDefaultStyle" Value="True" />
+                <Setter Property="Background" Value="Transparent" />
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="Button">
-                            <Border Background="{TemplateBinding Background}"
-                        BorderBrush="{TemplateBinding BorderBrush}"
-                        BorderThickness="{TemplateBinding BorderThickness}">
-                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            <Border
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
                             </Border>
                         </ControlTemplate>
                     </Setter.Value>
                 </Setter>
                 <Style.Triggers>
                     <Trigger Property="IsMouseOver" Value="True">
-                        <Setter Property="Background" Value="Transparent"/>
+                        <Setter Property="Background" Value="Transparent" />
                     </Trigger>
                     <Trigger Property="IsFocused" Value="True">
-                        <Setter Property="BorderBrush" Value="Transparent"/>
+                        <Setter Property="BorderBrush" Value="Transparent" />
                     </Trigger>
                 </Style.Triggers>
             </Style>
 
             <Style x:Key="RemoveButtonStyle" TargetType="Button">
-                <Setter Property="Background" Value="DarkRed"/>
-                <Setter Property="Foreground" Value="White"/>
-                <Setter Property="FontWeight" Value="Bold"/>
-                <Setter Property="FontSize" Value="13"/>
-                <Setter Property="Width" Value="20"/>
-                <Setter Property="Height" Value="20"/>
-                <Setter Property="Padding" Value="0"/>
-                <Setter Property="Margin" Value="2"/>
-                <Setter Property="HorizontalContentAlignment" Value="Center"/>
-                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                <Setter Property="Background" Value="DarkRed" />
+                <Setter Property="Foreground" Value="White" />
+                <Setter Property="FontWeight" Value="Bold" />
+                <Setter Property="FontSize" Value="13" />
+                <Setter Property="Width" Value="20" />
+                <Setter Property="Height" Value="20" />
+                <Setter Property="Padding" Value="0" />
+                <Setter Property="Margin" Value="2" />
+                <Setter Property="HorizontalContentAlignment" Value="Center" />
+                <Setter Property="VerticalContentAlignment" Value="Center" />
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="Button">
                             <Grid>
-                                <Ellipse Fill="{TemplateBinding Background}"/>
-                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                <Ellipse Fill="{TemplateBinding Background}" />
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
                             </Grid>
                         </ControlTemplate>
                     </Setter.Value>
@@ -245,7 +378,7 @@
             </Style>
 
             <Style x:Key="BoldLabel" TargetType="Label">
-                <Setter Property="TextElement.FontFamily" Value="Candara" />
+                <Setter Property="TextElement.FontFamily" Value="Calibri" />
                 <Setter Property="FontWeight" Value="Bold" />
                 <Setter Property="FontSize" Value="32" />
                 <Setter Property="TextBlock.Foreground" Value="#eeeeee" />
@@ -254,7 +387,7 @@
 
             <Style x:Key="SideMenuButton" TargetType="Button">
                 <Setter Property="Background" Value="Transparent" />
-                <Setter Property="TextElement.FontFamily" Value="Candara Light" />
+                <Setter Property="TextElement.FontFamily" Value="Calibri Light" />
                 <Setter Property="TextBlock.Foreground" Value="#eeeeee" />
                 <Setter Property="Cursor" Value="Hand" />
                 <Setter Property="FontSize" Value="22" />
@@ -268,7 +401,7 @@
 
             <Style x:Key="SideMenuButtonRed" TargetType="Button">
                 <Setter Property="Background" Value="Transparent" />
-                <Setter Property="TextElement.FontFamily" Value="Candara Light" />
+                <Setter Property="TextElement.FontFamily" Value="Calibri Light" />
                 <Setter Property="TextBlock.Foreground" Value="#eeeeee" />
                 <Setter Property="Cursor" Value="Hand" />
                 <Setter Property="FontSize" Value="22" />
@@ -289,12 +422,22 @@
                 <Setter Property="Padding" Value="10,5" />
                 <Setter Property="Margin" Value="5" />
                 <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="Width" Value="130" />
+                <Setter Property="Height" Value="40" />
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="Button">
-                            <Grid Width="130" Height="40">
+                            <Grid>
                                 <Border Background="{TemplateBinding Background}" CornerRadius="8" />
-                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                                <TextBlock
+                                    Margin="0,2,4,0"
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Bottom"
+                                    FontSize="10"
+                                    Foreground="#eeeeee"
+                                    Text="{TemplateBinding Tag}"
+                                    Visibility="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource NullToVisibilityConverter}}" />
                             </Grid>
                         </ControlTemplate>
                     </Setter.Value>
@@ -318,12 +461,22 @@
                 <Setter Property="Padding" Value="10,5" />
                 <Setter Property="Margin" Value="5" />
                 <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="Width" Value="130" />
+                <Setter Property="Height" Value="40" />
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="Button">
-                            <Grid Width="130" Height="40">
+                            <Grid>
                                 <Border Background="{TemplateBinding Background}" CornerRadius="8" />
-                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                                <TextBlock
+                                    Margin="0,2,4,0"
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Bottom"
+                                    FontSize="10"
+                                    Foreground="#eeeeee"
+                                    Text="{TemplateBinding Tag}"
+                                    Visibility="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource NullToVisibilityConverter}}" />
                             </Grid>
                         </ControlTemplate>
                     </Setter.Value>
@@ -352,7 +505,15 @@
                         <ControlTemplate TargetType="Button">
                             <Grid Width="130" Height="40">
                                 <Border Background="{TemplateBinding Background}" CornerRadius="8" />
-                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                                <TextBlock
+                                    Margin="0,2,4,0"
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Bottom"
+                                    FontSize="10"
+                                    Foreground="#eeeeee"
+                                    Text="{TemplateBinding Tag}"
+                                    Visibility="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource NullToVisibilityConverter}}" />
                             </Grid>
                         </ControlTemplate>
                     </Setter.Value>
@@ -521,12 +682,20 @@
             <Style x:Key="DataGridTextBlockStyle" TargetType="TextBlock">
                 <Setter Property="TextWrapping" Value="Wrap" />
                 <Setter Property="VerticalAlignment" Value="Center" />
-                <Setter Property="TextAlignment" Value="Center" />
+                <Setter Property="TextAlignment" Value="Left" />
+                <Setter Property="Margin" Value="3,0,0,0" />
+            </Style>
+
+            <Style x:Key="DataGridTextBlockNumStyle" TargetType="TextBlock">
+                <Setter Property="TextWrapping" Value="Wrap" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="TextAlignment" Value="Right" />
+                <Setter Property="Margin" Value="0,0,3,0" />
             </Style>
 
             <!--  List Box  -->
             <Style x:Key="DarkListBox" TargetType="ListBox">
-                <Setter Property="FontFamily" Value="Candara" />
+                <Setter Property="FontFamily" Value="Calirbi" />
                 <Setter Property="FontSize" Value="18" />
                 <Setter Property="Background" Value="#4a515b" />
                 <Setter Property="Foreground" Value="#eeeeee" />
@@ -556,6 +725,115 @@
                 </Style.Triggers>
             </Style>
 
+            <Style TargetType="ScrollBar">
+                <Setter Property="Background" Value="#393E46" />
+                <Setter Property="Width" Value="10" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ScrollBar">
+                            <Grid x:Name="Bg" Background="{TemplateBinding Background}">
+                                <Track x:Name="PART_Track" IsDirectionReversed="true">
+                                    <Track.DecreaseRepeatButton>
+                                        <RepeatButton
+                                            Command="ScrollBar.LineUpCommand"
+                                            IsEnabled="False"
+                                            Opacity="0" />
+                                    </Track.DecreaseRepeatButton>
+                                    <Track.IncreaseRepeatButton>
+                                        <RepeatButton
+                                            Command="ScrollBar.LineDownCommand"
+                                            IsEnabled="False"
+                                            Opacity="0" />
+                                    </Track.IncreaseRepeatButton>
+                                    <Track.Thumb>
+                                        <Thumb>
+                                            <Thumb.Template>
+                                                <ControlTemplate TargetType="Thumb">
+                                                    <Border
+                                                        Background="#00ADB5"
+                                                        BorderBrush="Transparent"
+                                                        BorderThickness="0"
+                                                        CornerRadius="3" />
+                                                </ControlTemplate>
+                                            </Thumb.Template>
+                                        </Thumb>
+                                    </Track.Thumb>
+                                </Track>
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="HorizontalScrollBarStyle" TargetType="ScrollBar">
+                <Setter Property="Background" Value="#393E46" />
+                <Setter Property="Height" Value="12" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ScrollBar">
+                            <Grid x:Name="Bg" Background="{TemplateBinding Background}">
+                                <Track x:Name="PART_Track" IsDirectionReversed="False">
+                                    <Track.DecreaseRepeatButton>
+                                        <RepeatButton
+                                            Command="ScrollBar.LineLeftCommand"
+                                            IsEnabled="False"
+                                            Opacity="0" />
+                                    </Track.DecreaseRepeatButton>
+                                    <Track.IncreaseRepeatButton>
+                                        <RepeatButton
+                                            Command="ScrollBar.LineRightCommand"
+                                            IsEnabled="False"
+                                            Opacity="0" />
+                                    </Track.IncreaseRepeatButton>
+                                    <Track.Thumb>
+                                        <Thumb>
+                                            <Thumb.Template>
+                                                <ControlTemplate TargetType="Thumb">
+                                                    <Border
+                                                        Background="#00ADB5"
+                                                        BorderBrush="Transparent"
+                                                        BorderThickness="0"
+                                                        CornerRadius="3" />
+                                                </ControlTemplate>
+                                            </Thumb.Template>
+                                        </Thumb>
+                                    </Track.Thumb>
+                                </Track>
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="ImageListBoxStyle" TargetType="ListBox">
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Auto" />
+                <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Disabled" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ListBox">
+                            <Border
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}">
+                                <ScrollViewer Focusable="false">
+                                    <ScrollViewer.Resources>
+                                        <Style BasedOn="{StaticResource HorizontalScrollBarStyle}" TargetType="ScrollBar">
+                                            <Style.Triggers>
+                                                <Trigger Property="Orientation" Value="Vertical">
+                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                </Trigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </ScrollViewer.Resources>
+                                    <ItemsPresenter />
+                                </ScrollViewer>
+                            </Border>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
 
             <ControlTemplate x:Key="BlankButton" TargetType="Button">
                 <Grid>
@@ -564,6 +842,18 @@
                         Height="{TemplateBinding Height}"
                         Background="{TemplateBinding Background}" />
                     <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Grid>
+            </ControlTemplate>
+            <ControlTemplate x:Key="BlankTabButton" TargetType="Button">
+                <Grid>
+                    <Border
+                        Width="{TemplateBinding Width}"
+                        Height="{TemplateBinding Height}"
+                        Background="{TemplateBinding Background}" />
+                    <ContentPresenter
+                        Margin="10,0,0,0"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Center" />
                 </Grid>
             </ControlTemplate>
 

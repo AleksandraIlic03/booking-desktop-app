@@ -1,5 +1,6 @@
 ﻿using BookingApp.Model;
 using BookingApp.Model.GuideModel;
+using BookingApp.DTO.OwnerDTO;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -16,7 +17,7 @@ namespace BookingApp.DTO.GuideDTO
 
         private int _id;
         private string _name;
-        private Location _location;
+        private LocationDTO _location;
         private string _description;
         private CultureInfo _language;
         private int _capacity;
@@ -26,6 +27,8 @@ namespace BookingApp.DTO.GuideDTO
         private ObservableCollection<string> _imagePaths;
         private int _guideId;
         private DateTime? _nextActiveStartTime;
+        private DateTime? _minStartDate;
+        private DateTime? _maxStartDate;
 
         public int Id
         {
@@ -39,7 +42,7 @@ namespace BookingApp.DTO.GuideDTO
             set { _name = value; OnPropertyChanged(); }
         }
 
-        public Location Location
+        public LocationDTO Location
         {
             get => _location;
             set { _location = value; OnPropertyChanged(); }
@@ -122,6 +125,16 @@ namespace BookingApp.DTO.GuideDTO
             get => _nextActiveStartTime;
             set { _nextActiveStartTime = value; OnPropertyChanged(); }
         }
+        public DateTime? MinStartDate
+        {
+            get => _minStartDate;
+            set { _minStartDate = value; OnPropertyChanged(); }
+        }
+        public DateTime? MaxStartDate
+        {
+            get => _maxStartDate;
+            set { _maxStartDate = value; OnPropertyChanged(); }
+        }
 
         public TourDTO() { }
 
@@ -129,7 +142,7 @@ namespace BookingApp.DTO.GuideDTO
         {
             Id = tour.Id;
             Name = tour.Name;
-            Location = tour.Location;
+            Location = LocationDTO.FromModel(tour.Location);
             Description = tour.Description;
             Language = tour.Language;
             Capacity = tour.Capacity;
@@ -145,7 +158,7 @@ namespace BookingApp.DTO.GuideDTO
         {
             return new Tour(
                 Name,
-                Location,
+                Location.ToModel(),
                 Description,
                 Language,
                 Capacity,

@@ -16,7 +16,7 @@ using BookingApp.Model.GuestModel;
 
 namespace BookingApp.Repository.OwnerRepository
 {
-    internal class RescheduleRequestRepository
+    public class RescheduleRequestRepository
     {
 
         private const string FilePath = "../../../Resources/Data/reschedule_requests.csv";

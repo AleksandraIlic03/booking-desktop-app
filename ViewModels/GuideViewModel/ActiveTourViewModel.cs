@@ -5,24 +5,29 @@ using BookingApp.Model.GuideModel;
 using BookingApp.Model.TouristModel;
 using BookingApp.Repository.GuideRepository;
 using BookingApp.Service;
+using BookingApp.Service.GuideService;
 using BookingApp.Utill;
 using BookingApp.View;
+using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Linq;
 using System.Windows;
+using System.Windows.Input;
 
 namespace BookingApp.ViewModels.GuideViewModel
 {
-    public class ActiveTourViewModel
+    public class ActiveTourViewModel : IKeyboardShortcuts
     {
+        private int _currentTouristIndex = -1;
         public ObservableCollection<KeyPointCheckboxDTO> KeyPointCheckboxes { get; set; }
         public ObservableCollection<TouristInfoDTO> Tourists { get; set; }
         public TouristInfoDTO SelectedTourist { get; set; }
+        public IList<TouristInfoDTO> SelectedTourists { get; set; } = new List<TouristInfoDTO>();
         public TourExecutionDTO Execution { get; set; }
-        public UserDTO LoggedInUser { get; set; }
 
         private readonly TourExecutionService _executionService;
-        private readonly GuideHomeView _parentWindow;
         private readonly TourExecutionRepository executionRepo;
 
         public RelayCommand<object> AddTouristCommand { get; }
@@ -30,11 +35,12 @@ namespace BookingApp.ViewModels.GuideViewModel
         public RelayCommand<object> RemoveTouristCommand { get; }
         public RelayCommand<object> FinishTourCommand { get; }
 
-        public ActiveTourViewModel(UserDTO user, TourExecutionDTO execution, GuideHomeView parent)
+        public event Action FocusTouristsGridRequested;
+        public event Action FocusKeyPointsListRequested;
+
+        public ActiveTourViewModel(TourExecutionDTO execution)
         {
-            LoggedInUser = user;
             Execution = execution;
-            _parentWindow = parent;
 
             executionRepo = new TourExecutionRepository();
             var notificationRepo = new Repository.TouristRepository.TouristNotificationRepository();
@@ -59,17 +65,23 @@ namespace BookingApp.ViewModels.GuideViewModel
         private void AddTourist()
         {
             var lastChecked = KeyPointCheckboxes.LastOrDefault(kp => kp.IsChecked)?.KeyPoint;
-            if (SelectedTourist != null && lastChecked != null)
+
+            if (SelectedTourists != null && SelectedTourists.Any() && lastChecked != null)
             {
                 var executionModel = executionRepo.GetById(Execution.Id);
-                var message = _executionService.AddTouristToKeyPoint(executionModel, SelectedTourist.ToModel(), lastChecked.ToModel());
+
+                foreach (var tourist in SelectedTourists)
+                {
+                    _executionService.AddTouristToKeyPoint(executionModel, tourist.ToModel(), lastChecked.ToModel());
+                    Tourists.Remove(tourist);
+                }
+
                 Execution = new TourExecutionDTO(executionModel);
-                Tourists.Remove(SelectedTourist);
-                SelectedTourist = null;
-                MessageBox.Show(message, "Tourist Added", MessageBoxButton.OK, MessageBoxImage.Information);
+                SelectedTourists.Clear();
+                MessageBox.Show("Selected tourists added successfully.", "Tourists Added", MessageBoxButton.OK, MessageBoxImage.Information);
             }
             else
-                MessageBox.Show("Please select a tourist or key point.");
+                MessageBox.Show("Please select one or more tourists and a key point.");
         }
 
         private void AddAllTourists()
@@ -95,9 +107,11 @@ namespace BookingApp.ViewModels.GuideViewModel
             {
                 var removeWindow = new RemoveTouristView(Execution, lastChecked);
                 removeWindow.ShowDialog();
+                var executionModel = executionRepo.GetById(Execution.Id);
                 Tourists.Clear();
-                foreach (var t in _executionService.GetUnassignedTourists(executionRepo.GetById(Execution.Id)))
+                foreach (var t in _executionService.GetUnassignedTourists(executionModel))
                     Tourists.Add(new TouristInfoDTO(t));
+                Execution = new TourExecutionDTO(executionModel);
             }
         }
 
@@ -119,7 +133,53 @@ namespace BookingApp.ViewModels.GuideViewModel
                 : "You have reached the last key point. Tour finished.";
 
             MessageBox.Show(message, "Tour Finished", MessageBoxButton.OK, MessageBoxImage.Information);
-            _parentWindow.SellectedTab.Content = new TodayToursView(LoggedInUser, _parentWindow);
+            Navigator.Navigate(new TodayToursView());
+        }
+        public void CycleTouristSelection()
+        {
+            if (Tourists == null || Tourists.Count == 0)
+                return;
+
+            _currentTouristIndex++;
+            if (_currentTouristIndex >= Tourists.Count)
+                _currentTouristIndex = 0;
+
+            SelectedTourist = Tourists[_currentTouristIndex];
+            SelectedTourists.Clear();
+            SelectedTourists.Add(SelectedTourist);
+
+            FocusTouristsGridRequested?.Invoke();
+        }
+        public void FocusFirstKeyPoint()
+        {
+            FocusKeyPointsListRequested?.Invoke();
+        }
+        public void ExecuteShortcut(Key key, ModifierKeys modifiers)
+        {
+            if ((modifiers & ModifierKeys.Control) == ModifierKeys.Control)
+            {
+                switch (key)
+                {
+                    case Key.D:
+                        if ((modifiers & ModifierKeys.Shift) == ModifierKeys.Shift)
+                            AddAllCommand.Execute(null);
+                        else
+                            AddTouristCommand.Execute(null);
+                        break;
+                    case Key.R:
+                        RemoveTouristCommand.Execute(null);
+                        break;
+                    case Key.F:
+                        FinishTourCommand.Execute(null);
+                        break;
+                    case Key.T:
+                        CycleTouristSelection();
+                        break;
+                    case Key.K:
+                        FocusFirstKeyPoint();
+                        break;
+                }
+            }
         }
     }
 }

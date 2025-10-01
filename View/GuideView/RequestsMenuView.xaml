@@ -1,0 +1,103 @@
+﻿<Page
+    x:Class="BookingApp.View.RequestsMenuView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+    xmlns:local="clr-namespace:BookingApp.View"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="RequestsMenuView"
+    d:DesignHeight="55"
+    d:DesignWidth="840"
+    mc:Ignorable="d">
+
+    <Grid Background="#393E46">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="210" />
+            <ColumnDefinition Width="210" />
+            <ColumnDefinition Width="210" />
+        </Grid.ColumnDefinitions>
+
+        <Rectangle
+            Name="B0"
+            Grid.Column="0"
+            Fill="{Binding Tab0Brush}" />
+        <Rectangle
+            Name="B1"
+            Grid.Column="1"
+            Fill="{Binding Tab1Brush}" />
+        <Rectangle
+            Name="B2"
+            Grid.Column="2"
+            Fill="{Binding Tab2Brush}" />
+
+        <Button
+            Grid.Column="0"
+            Command="{Binding ChangeTabCommand}"
+            CommandParameter="0"
+            Style="{StaticResource SideMenuButton}"
+            Template="{StaticResource BlankButton}">
+            <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                <iconPacks:PackIconMaterial
+                    Width="24"
+                    Height="24"
+                    Margin="0,0,5,0"
+                    VerticalAlignment="Center"
+                    Foreground="#eeeeee"
+                    Kind="MessageOutline" />
+                <Label
+                    VerticalAlignment="Center"
+                    Content="Normal Requests"
+                    FontFamily="Calibri Light"
+                    FontSize="22"
+                    Foreground="#eeeeee" />
+            </StackPanel>
+        </Button>
+
+        <Button
+            Grid.Column="1"
+            Command="{Binding ChangeTabCommand}"
+            CommandParameter="1"
+            Style="{StaticResource SideMenuButton}"
+            Template="{StaticResource BlankButton}">
+            <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                <iconPacks:PackIconMaterial
+                    Width="24"
+                    Height="24"
+                    Margin="0,0,5,0"
+                    VerticalAlignment="Center"
+                    Foreground="#eeeeee"
+                    Kind="MessageCogOutline" />
+                <Label
+                    VerticalAlignment="Center"
+                    Content="Complex Requests"
+                    FontFamily="Calibri Light"
+                    FontSize="22"
+                    Foreground="#eeeeee" />
+            </StackPanel>
+        </Button>
+
+        <Button
+            Grid.Column="2"
+            Command="{Binding ChangeTabCommand}"
+            CommandParameter="2"
+            Style="{StaticResource SideMenuButton}"
+            Template="{StaticResource BlankButton}">
+            <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                <iconPacks:PackIconMaterial
+                    Width="22"
+                    Height="22"
+                    Margin="0,0,5,0"
+                    VerticalAlignment="Center"
+                    Foreground="#eeeeee"
+                    Kind="MessageDraw" />
+                <Label
+                    VerticalAlignment="Center"
+                    Content="Request Statistics"
+                    FontFamily="Calibri Light"
+                    FontSize="22"
+                    Foreground="#eeeeee" />
+            </StackPanel>
+        </Button>
+    </Grid>
+</Page>
