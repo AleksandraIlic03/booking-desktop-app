@@ -54,7 +54,8 @@ namespace BookingApp.ViewModels.GuestViewModel
                 {
                     _newCommentText = value;
                     OnPropertyChanged(nameof(NewCommentText));
-                    ((RelayCommand)AddCommentCommand).RaiseCanExecuteChanged();
+                    //((RelayCommand)AddCommentCommand).RaiseCanExecuteChanged();
+                    ((RelayCommand<object>)AddCommentCommand).RaiseCanExecuteChanged();
                 }
             }
         }
@@ -95,7 +96,8 @@ namespace BookingApp.ViewModels.GuestViewModel
             if (e.PropertyName == nameof(Forum.IsClosed))
             {
                 OnPropertyChanged(nameof(IsCommentingEnabled));
-                ((RelayCommand)AddCommentCommand).RaiseCanExecuteChanged();
+                //((RelayCommand)AddCommentCommand).RaiseCanExecuteChanged();
+                ((RelayCommand<object>)AddCommentCommand).RaiseCanExecuteChanged();
             }
         }
 
@@ -220,7 +222,8 @@ namespace BookingApp.ViewModels.GuestViewModel
                 }
             };
             LoadProfilePhoto();
-            AddCommentCommand = new RelayCommand(_ => AddComment());
+            //AddCommentCommand = new RelayCommand(_ => AddComment());
+            AddCommentCommand = new RelayCommand<object>(_ => AddComment(), _ => IsCommentingEnabled && !string.IsNullOrWhiteSpace(NewCommentText));
 
         }
 
