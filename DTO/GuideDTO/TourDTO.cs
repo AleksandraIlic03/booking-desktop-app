@@ -27,6 +27,8 @@ namespace BookingApp.DTO.GuideDTO
         private ObservableCollection<string> _imagePaths;
         private int _guideId;
         private DateTime? _nextActiveStartTime;
+        private DateTime? _minStartDate;
+        private DateTime? _maxStartDate;
 
         public int Id
         {
@@ -122,6 +124,16 @@ namespace BookingApp.DTO.GuideDTO
         {
             get => _nextActiveStartTime;
             set { _nextActiveStartTime = value; OnPropertyChanged(); }
+        }
+        public DateTime? MinStartDate
+        {
+            get => _minStartDate;
+            set { _minStartDate = value; OnPropertyChanged(); }
+        }
+        public DateTime? MaxStartDate
+        {
+            get => _maxStartDate;
+            set { _maxStartDate = value; OnPropertyChanged(); }
         }
 
         public TourDTO() { }

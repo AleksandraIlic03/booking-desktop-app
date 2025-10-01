@@ -25,7 +25,6 @@ namespace BookingApp.ViewModels
             set { _selectedExecution = value; OnPropertyChanged(nameof(SelectedExecution)); }
         }
 
-        public ObservableCollection<TourDTO> FinishedTours { get; set; } = new();
         public ObservableCollection<TourExecutionDTO> FinishedExecutions { get; set; } = new();
         public ICollectionView FilteredExecutions { get; set; }
 
@@ -71,10 +70,6 @@ namespace BookingApp.ViewModels
             FinishedExecutions.Clear();
             foreach (var exe in executions)
                 FinishedExecutions.Add(exe);
-
-            FinishedTours.Clear();
-            foreach (var t in userTours.Where(t => FinishedExecutions.Any(e => e.Tour.Id == t.Id)))
-                FinishedTours.Add(new TourDTO(t));
 
             FilteredExecutions = CollectionViewSource.GetDefaultView(FinishedExecutions);
         }
