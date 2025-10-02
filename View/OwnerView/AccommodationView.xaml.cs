@@ -12,7 +12,6 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Navigation;
-
 namespace BookingApp.View
 {
     public partial class AccommodationView : UserControl
@@ -97,7 +96,6 @@ namespace BookingApp.View
             dto.InitializeImages();
             return dto;
         }
-     
         private void SearchBox_GotFocus(object sender, RoutedEventArgs e)
         {
             var b = sender as TextBox;
@@ -113,8 +111,6 @@ namespace BookingApp.View
             if (_accommodations == null) return;
             AccommodationListPanel.ItemsSource = _service.Search.FilterAccommodations(_accommodations, SearchBox.Text);
         }
-     
-        private void MenuButton_Click(object sender, RoutedEventArgs e) => _service.Sidebar.Show();
         private void CloseSidebar_Click(object sender, RoutedEventArgs e) => _service.Sidebar.Hide();
         private void NavigateButton_Click(object sender, RoutedEventArgs e)
         {
@@ -139,7 +135,5 @@ namespace BookingApp.View
                 new AccommodationDetailsView(_user, _hostWindow, accommodation)
             );
         }
-
-
     }
 }

@@ -10,7 +10,6 @@ using System.Windows.Controls;
 using BookingApp.ViewModels;
 using System.Windows.Input;
 using System.Windows.Media;
-
 namespace BookingApp.View
 {
     public partial class ForumPageView : UserControl
@@ -22,24 +21,17 @@ namespace BookingApp.View
         private readonly NavigationService _navigationService;
         private readonly Dictionary<string, Action> _navigationMap;
         private NotificationBellService _notificationBellService;
-
         public ForumPageViewModel ViewModel { get; private set; }
-
         public ForumPageView(User user, MobileHostWindow hostWindow)
         {
             InitializeComponent();
-
             _user = user;
             _hostWindow = hostWindow;
-
             ViewModel = new ForumPageViewModel();
-
             this.DataContext = ViewModel;
-
             _reportsViewModel = new ReportsViewModel(_user);
             _sidebarService = new SidebarService(SidebarMenu);
             _navigationService = new NavigationService(_user, _hostWindow);
-
             _navigationMap = new Dictionary<string, Action>
             {
                 { "Back", () => _navigationService.NavigateToOwnerView() },
@@ -56,7 +48,6 @@ namespace BookingApp.View
                 {"Forum",()=> _navigationService.NavigateToOwnerView()},
                 { "GeneratePdf", () => {} }
             };
-
             _notificationBellService = new NotificationBellService(_user.Id);
             _notificationBellService.OnTotalCountChanged += count =>
             {
@@ -67,15 +58,11 @@ namespace BookingApp.View
                 });
             };
             _notificationBellService.Refresh();
-
-          
         }
-
         private void ReportButton_Click(object sender, RoutedEventArgs e)
         {
             MessageBox.Show("Komentar uspešno prijavljen!", "Uspeh", MessageBoxButton.OK, MessageBoxImage.Information);
         }
-
         private void GuestCommentGrid_MouseDown(object sender, MouseButtonEventArgs e)
         {
             if (sender is Grid grid && grid.DataContext is GuestComment comment)
@@ -84,7 +71,6 @@ namespace BookingApp.View
                 vm?.SelectGuestComment(comment);
             }
         }
-
         private void OwnerCommentGrid_MouseDown(object sender, MouseButtonEventArgs e)
         {
             if (sender is Grid grid && grid.DataContext is OwnerComment comment)
@@ -93,10 +79,6 @@ namespace BookingApp.View
                 vm?.SelectOwnerComment(comment);
             }
         }
-
-    
-
-
         private void CommentTextBox_GotFocus(object sender, System.Windows.RoutedEventArgs e)
         {
             TextBox textBox = sender as TextBox;
@@ -106,7 +88,6 @@ namespace BookingApp.View
                 textBox.Foreground = System.Windows.Media.Brushes.Black;
             }
         }
-
         private void CommentTextBox_LostFocus(object sender, System.Windows.RoutedEventArgs e)
         {
             TextBox textBox = sender as TextBox;
@@ -116,23 +97,19 @@ namespace BookingApp.View
                 textBox.Foreground = System.Windows.Media.Brushes.Gray;
             }
         }
-
         private void NavigateButton_Click(object sender, RoutedEventArgs e)
         {
             if (sender is Button btn && btn.Tag is string key && _navigationMap.ContainsKey(key))
                 _navigationMap[key].Invoke();
         }
-
         private void NotificationButton_Click(object sender, RoutedEventArgs e)
         {
             (_hostWindow as MobileHostWindow)?.NavigateTo(new NotificationsView(_user, _hostWindow));
         }
-
         private void MenuButton_Click(object sender, RoutedEventArgs e)
         {
             _sidebarService.Show();
         }
-
         private void CloseSidebar_Click(object sender, RoutedEventArgs e)
         {
             _sidebarService.Hide();
