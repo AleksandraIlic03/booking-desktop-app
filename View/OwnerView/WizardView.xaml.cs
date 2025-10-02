@@ -14,13 +14,9 @@ using System.Windows.Media.Animation;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
-
-
 namespace BookingApp.View
 {
-    /// <summary>
-    /// Interaction logic for WizardView.xaml
-    /// </summary>
+  
     public partial class WizardView : UserControl
     {
         private int _step = 1;
@@ -33,7 +29,6 @@ namespace BookingApp.View
             _hostWindow = hostWindow;
             UpdateStep();
         }
-
         private void Next_Click(object sender, RoutedEventArgs e)
         {
             if (_step < 8)
@@ -42,7 +37,6 @@ namespace BookingApp.View
                 UpdateStep();
             }
         }
-
         private void Back_Click(object sender, RoutedEventArgs e)
         {
             if (_step > 1)
@@ -51,18 +45,15 @@ namespace BookingApp.View
                 UpdateStep();
             }
         }
-
         private void Skip_Click(object sender, RoutedEventArgs e)
         {
             _hostWindow.NavigateTo(new OwnerView(_user, _hostWindow));
         }
-
         private void UpdateStep()
         {
             HideAllSteps();
             ShowStep(GetCurrentStep());
         }
-
         private void HideAllSteps()
         {
             var allSteps = new[] { Step1, Step2, Step3, Step4, Step5, Step6, Step7, Step8 };
@@ -72,7 +63,6 @@ namespace BookingApp.View
                 grid.Visibility = Visibility.Collapsed;
             }
         }
-
         private Grid GetCurrentStep() => _step switch
         {
             1 => Step1,
@@ -85,25 +75,20 @@ namespace BookingApp.View
             8 => Step8,
             _ => Step1
         };
-
         private void ShowStep(Grid step)
         {
             step.Visibility = Visibility.Visible;
             AnimateFade(step, 1);
         }
-
         private void AnimateFade(UIElement element, double targetOpacity)
         {
             var fade = new DoubleAnimation(targetOpacity, TimeSpan.FromMilliseconds(300));
             element.BeginAnimation(UIElement.OpacityProperty, fade);
         }
-
-
         private void Finish_Click(object sender, RoutedEventArgs e)
         {
 
             _hostWindow.NavigateTo(new OwnerView(_user, _hostWindow));
         }
-
     }
 }

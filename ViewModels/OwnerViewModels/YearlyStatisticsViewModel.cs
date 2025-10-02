@@ -20,7 +20,6 @@ namespace BookingApp.ViewModels.OwnerViewModels
         public string[] Labels { get; set; }
         private int startIndex = 0;
         public ObservableCollection<YearStatistics> FilteredStats { get; set; }
-
         private string _filterOption = "Sve";
         public string FilterOption
         {
@@ -32,7 +31,6 @@ namespace BookingApp.ViewModels.OwnerViewModels
                 ApplyFilter();
             }
         }
-
         private int _yearFrom;
         public int YearFrom
         {
@@ -122,7 +120,6 @@ namespace BookingApp.ViewModels.OwnerViewModels
         {
             if (filtered == null)
                 filtered = GetCurrentFilteredYears();
-
             var displayList = filtered.Skip(startIndex).Take(5).ToList();
             SeriesCollection[0].Values = new ChartValues<int>(displayList.Select(y => y.Reservations));
             SeriesCollection[1].Values = new ChartValues<int>(displayList.Select(y => y.Cancellations));

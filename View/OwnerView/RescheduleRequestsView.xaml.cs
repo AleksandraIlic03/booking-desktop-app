@@ -31,17 +31,14 @@ namespace BookingApp.View
         public RescheduleRequestsView(User user, MobileHostWindow hostWindow)
         {
             InitializeComponent();
-
             _user = user;
             _hostWindow = hostWindow;
             _reportsViewModel = new ReportsViewModel(_user);
             DataContext = _reportsViewModel;
             _viewModel = new RescheduleRequestsViewModel();
             DataContext = _viewModel;
-
             _sidebarService = new SidebarService(SidebarMenu);
             _navigationService = new NavigationService(_user, _hostWindow);
-
             _navigationMap = new Dictionary<string, Action>
             {
                 {"Back", ()=> _navigationService.NavigateToOwnerView() },
@@ -57,7 +54,6 @@ namespace BookingApp.View
                 {"Logout", ()=> { new SignInForm().Show(); Window.GetWindow(this)?.Close(); } },
                 {"Menu", ()=> _sidebarService.Show() }
             };
-
             _notificationServiceBell = new NotificationBellService(_user.Id);
             _notificationServiceBell.OnTotalCountChanged += count =>
             {
@@ -69,7 +65,6 @@ namespace BookingApp.View
             };
             _notificationServiceBell.Refresh();
         }
-
         private void NavigationButton_Click(object sender, RoutedEventArgs e)
         {
             if (sender is Button btn && btn.Tag is string key && _navigationMap.ContainsKey(key))
@@ -82,7 +77,6 @@ namespace BookingApp.View
             if ((sender as Button)?.Tag is RescheduleRequestsViewModel.RescheduleRequestDisplay display)
                 _viewModel.ApproveRequest(display);
         }
-
         private void RejectButton_Click(object sender, RoutedEventArgs e)
         {
             MessageBox.Show("Zahtev je uspesno odbijen.", "Informacija",
@@ -90,7 +84,6 @@ namespace BookingApp.View
             if ((sender as Button)?.Tag is RescheduleRequestsViewModel.RescheduleRequestDisplay display)
                 _viewModel.RejectRequest(display);
         }
-
         private void CloseSidebar_Click(object sender, RoutedEventArgs e) => _sidebarService.Hide();
 
         private void NotificationButton_Click(object sender, RoutedEventArgs e)
@@ -98,12 +91,6 @@ namespace BookingApp.View
 
             (_hostWindow as MobileHostWindow)?.NavigateTo(new NotificationsView(_user, _hostWindow));
         }
-
-
-    
-
-
-
         private void UpdateNotificationBadge(int count)
         {
             if (count > 0)

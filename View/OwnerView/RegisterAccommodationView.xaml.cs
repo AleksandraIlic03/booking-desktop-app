@@ -65,7 +65,6 @@ namespace BookingApp.View
                 {"Menu", () => _sidebarService.Show()},
                 {"CloseSidebar", () => _sidebarService.Hide()},
             };
-
             _notificationServiceBell = new NotificationBellService(_user.Id);
             _notificationServiceBell.OnTotalCountChanged += count =>
             {
@@ -76,7 +75,6 @@ namespace BookingApp.View
                 });
             };
             _notificationServiceBell.Refresh();
-
         }
         private void CloseSidebar_Click(object sender, RoutedEventArgs e) => _sidebarService.Hide();
         private void NavigationButton_Click(object sender, RoutedEventArgs e)
@@ -148,8 +146,6 @@ namespace BookingApp.View
 
             (_hostWindow as MobileHostWindow)?.NavigateTo(new NotificationsView(_user, _hostWindow));
         }
-
-
         private void ValidateTextBox(TextBox box, TextBlock errorText)
         {
             if (!Regex.IsMatch(box.Text, @"^[a-zA-Z\s]*$") || string.IsNullOrWhiteSpace(box.Text))
@@ -164,17 +160,14 @@ namespace BookingApp.View
                 box.ClearValue(Border.BorderBrushProperty); 
             }
         }
-
         private void NameBox_TextChanged(object sender, TextChangedEventArgs e)
         {
             ValidateTextBox(NameBox, NameErrorText);
         }
-
         private void CityBox_TextChanged(object sender, TextChangedEventArgs e)
         {
             ValidateTextBox(CityBox, CityErrorText);
         }
-
         private void CountryBox_TextChanged(object sender, TextChangedEventArgs e)
         {
             ValidateTextBox(CountryBox, CountryErrorText);

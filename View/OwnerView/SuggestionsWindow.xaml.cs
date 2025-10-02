@@ -12,21 +12,17 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using System.Windows.Navigation;
 
 namespace BookingApp.View
 {
-    /// <summary>
-    /// Interaction logic for SuggestionsWindow.xaml
-    /// </summary>
     public partial class SuggestionsWindow : UserControl
     {
         private User _user;
         private MobileHostWindow _hostWindow;
         private AccommodationRepository _accommodationRepository;
-
         private NotificationBellService _notificationBellService;
         private readonly ReportsViewModel _reportsViewModel;
-
         private readonly System.Collections.Generic.Dictionary<string, Action> _navigationMap;
         private readonly AccommodationUIService _service;
         private readonly SidebarService _sidebarService;
@@ -37,12 +33,10 @@ namespace BookingApp.View
             _user = user;
             _hostWindow = hostWindow;
             _accommodationRepository = new AccommodationRepository();
-
             _reportsViewModel = new ReportsViewModel(_user);
             this.DataContext = new SuggestionsWindowViewModel();
             _sidebarService = new SidebarService(SidebarMenu);
             _service = new AccommodationUIService(_user, _hostWindow, SidebarMenu);
-
             _navigationMap = new System.Collections.Generic.Dictionary<string, Action>
             {
                 { "Help",()=>_service.Navigation.NavigateToHelpView()},
@@ -59,7 +53,6 @@ namespace BookingApp.View
                 { "Suggestions",()=>{} },
                 { "GeneratePdf",()=>{} }
             };
-
             _notificationBellService = new NotificationBellService(_user.Id);
             _notificationBellService.OnTotalCountChanged += count =>
             {
@@ -71,45 +64,38 @@ namespace BookingApp.View
             };
             _notificationBellService.Refresh();
             OpenAccommodationTabButton_Click(null, null);
-         
         }
-
         private void OpenAccommodationTabButton_Click(object sender, RoutedEventArgs e)
         {
             OpenAccommodationTabButton.Background = new SolidColorBrush(Color.FromRgb(232, 156, 174));
             OpenAccommodationTabButton.Foreground = Brushes.White;
             CloseAccommodationTabButton.Background = Brushes.Transparent;
             CloseAccommodationTabButton.Foreground = new SolidColorBrush(Color.FromRgb(232, 156, 174));
-
             OpenTabPanel.Visibility = Visibility.Visible;
             CloseTabPanel.Visibility = Visibility.Collapsed;
         }
-
         private void CloseAccommodationTabButton_Click(object sender, RoutedEventArgs e)
         {
             CloseAccommodationTabButton.Background = new SolidColorBrush(Color.FromRgb(232, 156, 174));
             CloseAccommodationTabButton.Foreground = Brushes.White;
             OpenAccommodationTabButton.Background = Brushes.Transparent;
             OpenAccommodationTabButton.Foreground = new SolidColorBrush(Color.FromRgb(232, 156, 174));
-
             CloseTabPanel.Visibility = Visibility.Visible;
             OpenTabPanel.Visibility = Visibility.Collapsed;
         }
-
         private void OtvoriSmestaj_Click(object sender, RoutedEventArgs e)
         {
-            (_hostWindow as MobileHostWindow)?.NavigateTo(new RegisterAccommodationView(_user, _hostWindow,null));
-        }
-
-        private void ZatvoriSmestaj_Click(object sender, RoutedEventArgs e)
-        {
+            var newView = new RegisterAccommodationView(_user, _hostWindow, typeof(AccommodationView));
             if (sender is Button btn && btn.DataContext is LocationSuggestion suggestion)
             {
-                MessageBox.Show($"Uspesno ste zatvorili smeštaj: {suggestion.LocationName}", "Informacija", MessageBoxButton.OK, MessageBoxImage.Information);
+                newView.CityBox.Text = suggestion.LocationName;
             }
+             (_hostWindow as MobileHostWindow)?.NavigateTo(newView);
         }
-
-        private void MenuButton_Click(object sender, RoutedEventArgs e) => _service.Sidebar.Show();
+        private void ZatvoriSmestaj_Click(object sender, RoutedEventArgs e)
+        {
+            (_hostWindow as MobileHostWindow)?.NavigateTo(new AccommodationView(_user, _hostWindow));
+        }
         private void CloseSidebar_Click(object sender, RoutedEventArgs e) => _service.Sidebar.Hide();
         private void NavigateButton_Click(object sender, RoutedEventArgs e)
         {
@@ -118,12 +104,9 @@ namespace BookingApp.View
                 _navigationMap[dest].Invoke();
             }
         }
-
         private void NotificationButton_Click(object sender, RoutedEventArgs e)
         {
             (_hostWindow as MobileHostWindow)?.NavigateTo(new NotificationsView(_user, _hostWindow));
         }
     }
-
-    
 }

@@ -19,7 +19,7 @@ using BookingApp.ViewModels.OwnerViewModels;
 using LiveCharts;
 using BookingApp.Repository.GuestRepository;
 using System.Collections.Generic;
-
+using BookingApp.Service.OwnerService.OwnerHelper;
 namespace BookingApp.View
 {
     public partial class AccommodationStatisticsView : UserControl
@@ -36,6 +36,7 @@ namespace BookingApp.View
         private MonthlyStatisticsViewModel MVM => (MonthlyStatisticsViewModel)MonthlyStatsContent.DataContext;
         private ObservableCollection<int> AllYears;
         private ICollectionView _yearsView;
+        private readonly AccommodationStatUIService _accommodationService;
         public AccommodationStatisticsView(User user, MobileHostWindow hostWindow, int accommodationId)
         {
             InitializeComponent();
@@ -47,6 +48,7 @@ namespace BookingApp.View
             _viewModel = new YearlyStatisticsViewModel(statisticsService, accommodationId);
             DataContext = _viewModel;
             _monthlyViewModel = new MonthlyStatisticsViewModel(statisticsService, accommodationId);
+            _accommodationService = new AccommodationStatUIService();
             MonthlyStatsContent.DataContext = _monthlyViewModel;
             YearlyStatsContent.Visibility = Visibility.Visible;
             MonthlyStatsContent.Visibility = Visibility.Collapsed;
@@ -85,38 +87,13 @@ namespace BookingApp.View
         }
         private void LoadAccommodations()
         {
-            var accommodationRepo = new AccommodationRepository();
-            var imageRepo = new ImageRepository();
-            var accommodations = accommodationRepo.GetByOwnerId(_user.Id);
-            var dtoList = accommodations.Select(a =>
-            {
-                var images = imageRepo.GetByAccommodationId(a.Id)
-                                      .Select(img => new ImageDTO { Id = img.Id, Path = img.Path })
-                                      .ToList();
-
-                var dto = new AccommodationDTO
-                {
-                    Id = a.Id,
-                    Name = a.Name,
-                    Location = LocationDTO.FromModel(a.Location),
-                    Type = AccommodationTypeDTO.FromModel(a.Type),
-                    MaxGuests = a.MaxGuests,
-                    MinDays = a.MinReservationDays,
-                    CancelDeadline = a.CancellationDeadLineDays,
-                    Images = images
-                };
-                dto.InitializeImages();
-                return dto;
-            }).ToList();
-
-            _accommodations = new ObservableCollection<AccommodationDTO>(dtoList);
-            _service.Images.StartImageRotation(_accommodations);
+            _accommodations = _accommodationService.LoadAccommodations(_user.Id);
+            _service.Images.StartImageRotation(_accommodationService.LoadAccommodations(_user.Id));
         }
         private void NextYears_Click(object sender, RoutedEventArgs e) => VM.NextYears();
         private void PrevYears_Click(object sender, RoutedEventArgs e) => VM.PrevYears();
         private void NextMonths_Click(object sender, RoutedEventArgs e) => MVM.NextMonths();
         private void PrevMonths_Click(object sender, RoutedEventArgs e) => MVM.PrevMonths();
-
         private void MenuButton_Click(object sender, RoutedEventArgs e) => _service.Sidebar.Show();
         private void CloseSidebar_Click(object sender, RoutedEventArgs e) => _service.Sidebar.Hide();
         private void NavigateButton_Click(object sender, RoutedEventArgs e)
@@ -127,27 +104,18 @@ namespace BookingApp.View
                 _navigationMap[dest].Invoke();
             }
         }
-        private void NotificationButton_Click(object sender, RoutedEventArgs e) =>
-            (_hostWindow as MobileHostWindow)?.NavigateTo(new NotificationsView(_user, _hostWindow));
-        private void YearlyStatsTabButton_Click(object sender, RoutedEventArgs e)
+        private void NotificationButton_Click(object sender, RoutedEventArgs e) => (_hostWindow as MobileHostWindow)?.NavigateTo(new NotificationsView(_user, _hostWindow));
+        private void SetActiveTab(Button active, Button inactive, UIElement activeContent, UIElement inactiveContent)
         {
-            YearlyStatsTabButton.Background = new SolidColorBrush(Color.FromRgb(232, 156, 174));
-            YearlyStatsTabButton.Foreground = Brushes.White;
-            MonthlyStatsTabButton.Background = Brushes.Transparent;
-            MonthlyStatsTabButton.Foreground = new SolidColorBrush(Color.FromRgb(232, 156, 174));
-            YearlyStatsContent.Visibility = Visibility.Visible;
-            MonthlyStatsContent.Visibility = Visibility.Collapsed;
+            active.Background = new SolidColorBrush(Color.FromRgb(232, 156, 174));
+            active.Foreground = Brushes.White;
+            inactive.Background = Brushes.Transparent;
+            inactive.Foreground = new SolidColorBrush(Color.FromRgb(232, 156, 174));
+            activeContent.Visibility = Visibility.Visible;
+            inactiveContent.Visibility = Visibility.Collapsed;
         }
-        private void MonthlyStatsTabButton_Click(object sender, RoutedEventArgs e)
-        {
-            MonthlyStatsTabButton.Background = new SolidColorBrush(Color.FromRgb(232, 156, 174));
-            MonthlyStatsTabButton.Foreground = Brushes.White;
-            YearlyStatsTabButton.Background = Brushes.Transparent;
-            YearlyStatsTabButton.Foreground = new SolidColorBrush(Color.FromRgb(232, 156, 174));
-            MonthlyStatsContent.Visibility = Visibility.Visible;
-            YearlyStatsContent.Visibility = Visibility.Collapsed;
-        }
-    
+        private void YearlyStatsTabButton_Click(object sender, RoutedEventArgs e) => SetActiveTab(YearlyStatsTabButton, MonthlyStatsTabButton, YearlyStatsContent, MonthlyStatsContent);
+        private void MonthlyStatsTabButton_Click(object sender, RoutedEventArgs e) => SetActiveTab(MonthlyStatsTabButton, YearlyStatsTabButton, MonthlyStatsContent, YearlyStatsContent);
         private void NumberValidationTextBox(object sender, TextCompositionEventArgs e)
         {
             e.Handled = !int.TryParse(e.Text, out _);
@@ -159,7 +127,6 @@ namespace BookingApp.View
             else if (MonthlyStatsContent.Visibility == Visibility.Visible)
                 MonthlyScrollViewer?.ScrollToTop();
         }
-
         private void DetaljiButton_Click(object sender, RoutedEventArgs e)
         {
             if (sender is Button btn && btn.DataContext is YearStatistics yearStat)

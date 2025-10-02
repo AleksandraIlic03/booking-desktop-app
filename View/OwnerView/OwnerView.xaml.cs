@@ -16,8 +16,6 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
-
-
 namespace BookingApp.View
 {
     public partial class OwnerView : UserControl
@@ -32,26 +30,17 @@ namespace BookingApp.View
         private Dictionary<string, Action> _navigationMap;
         private NotificationBellService _notificationServiceBell;
         private readonly ReportsViewModel _reportsViewModel;
-
-
         private MainDashboardViewModel _vm;
-
         public OwnerView(User user, MobileHostWindow hostWindow)
         {
             InitializeComponent();
             _user = user;
             _hostWindow = hostWindow;
             _reportsViewModel = new ReportsViewModel(_user);
-
             _reportsViewModel = new ReportsViewModel(_user);
             ReportsButton.DataContext = _reportsViewModel;
-
-
             _vm = new MainDashboardViewModel();
             this.DataContext = _vm;
-          
-
-
             DateTextBlock.Text = DateTime.Now.ToString("dd.MM.yyyy");
              Panel.SetZIndex(SidebarMenu, 100);
              WelcomeTextBlock.Text = $"Dobrodošli, {_user.Username}!";
@@ -99,7 +88,6 @@ namespace BookingApp.View
                 {"GeneratePdf", ()=>{}},
                  {"Forum", ()=>_hostWindow.NavigateTo(new ForumView(_user, _hostWindow))}
             };
-
             _notificationServiceBell = new NotificationBellService(_user.Id);
             _notificationServiceBell.OnTotalCountChanged += count =>
             {
@@ -110,8 +98,6 @@ namespace BookingApp.View
                 });
             };
             _notificationServiceBell.Refresh();
-
-
         }
         private void NavigationButton_Click(object sender, RoutedEventArgs e)
         {
@@ -135,7 +121,6 @@ namespace BookingApp.View
             NeocenjeniGostiCountTextBlock.Text = count.ToString();
             UpdateNotificationBadge(count);
         }
-
         private void LoadRequestCounts() => ZahteviPomeranjeCountTextBlock.Text = new RescheduleRequestRepository().GetByOwnerId(_user.Id).Count(r => r.Status == RequestStatus.Pending).ToString();
         private void ShowUnratedGuestsToast()
         {
@@ -146,13 +131,10 @@ namespace BookingApp.View
         private void NeocenjeniGosti_Click(object sender, RoutedEventArgs e) => (_hostWindow as MobileHostWindow)?.NavigateTo(new GuestRatingView(_user, _hostWindow));
         private void ZahteviPomeranje_Click(object sender, RoutedEventArgs e) => _hostWindow.NavigateTo(new RescheduleRequestsView(_user, _hostWindow)); 
               private void OpenForum_Click(object sender, RoutedEventArgs e) => _hostWindow.NavigateTo(new ForumView(_user, _hostWindow));
-
         private void NotificationButton_Click(object sender, RoutedEventArgs e)
         {
-
             (_hostWindow as MobileHostWindow)?.NavigateTo(new NotificationsView(_user, _hostWindow));
         }
-
         private void UpdateNotificationBadge(int count)
         {
             if (count > 0)
@@ -167,11 +149,7 @@ namespace BookingApp.View
         }
         private void OpenSuggestions_Click(object sender, RoutedEventArgs e)
         {
-            
             _hostWindow.NavigateTo(new SuggestionsWindow(_user, _hostWindow));
-
-           
         }
-
     }
 }

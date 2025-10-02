@@ -10,7 +10,6 @@ using System.Collections.ObjectModel;
 using System.Collections.Generic;
 using System.Windows.Media;
 using System.Windows.Navigation;
-
 namespace BookingApp.View
 {
     public partial class AccommodationDetailsView : UserControl
@@ -18,27 +17,19 @@ namespace BookingApp.View
         private User _user;
         private MobileHostWindow _hostWindow;
         private AccommodationDTO _accommodation;
-
-       
         private AccommodationRepository accommodationRepository = new AccommodationRepository();
         private ImageRepository imageRepository = new ImageRepository();
         private ObservableCollection<AccommodationDTO> _accommodations;   
         private readonly AccommodationUIService _service;
         private readonly Dictionary<string, Action> _navigationMap;
         private NotificationBellService _notificationBellService;
-
         public AccommodationDetailsView(User user, MobileHostWindow hostWindow, AccommodationDTO accommodation)
         {
             InitializeComponent();
-
             _user = user;
             _hostWindow = hostWindow;
             _accommodation = accommodation;
-
-          
             _service = new AccommodationUIService(_user, _hostWindow, SidebarMenu);
-
-           
             _navigationMap = new Dictionary<string, Action>
             {
                 { "Help",()=>_service.Navigation.NavigateToHelpView() },
@@ -58,9 +49,7 @@ namespace BookingApp.View
             };
 
             _accommodation.InitializeImages();
-
             DataContext = _accommodation;
-
             if (_accommodation.CurrentImage != null)
                 AccommodationImage.Source = _accommodation.CurrentBitmapImage;
 
@@ -75,27 +64,22 @@ namespace BookingApp.View
             };
             _notificationBellService.Refresh();
         }
-
         private void MenuButton_Click(object sender, RoutedEventArgs e) => _service.Sidebar.Show();
         private void CloseSidebar_Click(object sender, RoutedEventArgs e) => _service.Sidebar.Hide();
-
         private void PreviousImageButton_Click(object sender, RoutedEventArgs e)
         {
             _accommodation.ShowPreviousImage();
             AccommodationImage.Source = _accommodation.CurrentBitmapImage;
         }
-
         private void NextImageButton_Click(object sender, RoutedEventArgs e)
         {
             _accommodation.ShowNextImage();
             AccommodationImage.Source = _accommodation.CurrentBitmapImage;
         }
-
         private void NotificationButton_Click(object sender, RoutedEventArgs e)
         {
             (_hostWindow as MobileHostWindow)?.NavigateTo(new NotificationsView(_user, _hostWindow));
         }
-
         private void NavigateButton_Click(object sender, RoutedEventArgs e)
         {
             if (sender is Button btn && btn.Tag is string dest && _navigationMap.ContainsKey(dest))
@@ -103,7 +87,6 @@ namespace BookingApp.View
                 _navigationMap[dest].Invoke();
             }
         }
-
         private void DeleteAccommodation_Click(object sender, RoutedEventArgs e)
         {
             if (_accommodation == null) return;
