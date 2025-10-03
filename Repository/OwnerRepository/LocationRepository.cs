@@ -75,6 +75,12 @@ namespace BookingApp.Repository
             }
         }
 
+        public Location GetFullLocationById(int id)
+        {
+            _locations = _serializer.FromCSV(FilePath); 
+            return _locations.FirstOrDefault(l => l.Id == id);
+        }
+
 
     }
 }

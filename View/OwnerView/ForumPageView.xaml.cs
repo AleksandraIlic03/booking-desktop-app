@@ -10,6 +10,7 @@ using System.Windows.Controls;
 using BookingApp.ViewModels;
 using System.Windows.Input;
 using System.Windows.Media;
+using BookingApp.DTO.GuestDTO;
 namespace BookingApp.View
 {
     public partial class ForumPageView : UserControl
@@ -22,12 +23,12 @@ namespace BookingApp.View
         private readonly Dictionary<string, Action> _navigationMap;
         private NotificationBellService _notificationBellService;
         public ForumPageViewModel ViewModel { get; private set; }
-        public ForumPageView(User user, MobileHostWindow hostWindow)
+        public ForumPageView(User user, MobileHostWindow hostWindow, int locationId)
         {
             InitializeComponent();
             _user = user;
             _hostWindow = hostWindow;
-            ViewModel = new ForumPageViewModel();
+            ViewModel = new ForumPageViewModel(locationId, _user);
             this.DataContext = ViewModel;
             _reportsViewModel = new ReportsViewModel(_user);
             _sidebarService = new SidebarService(SidebarMenu);
@@ -45,7 +46,7 @@ namespace BookingApp.View
                 { "Logout", () => { new SignInForm().Show(); Window.GetWindow(this)?.Close(); } },
                    { "SuggestionsWindow",()=>_navigationService.NavigateToSuggestionView()},
                 { "Menu", () => _sidebarService.Show() },
-                {"Forum",()=> _navigationService.NavigateToOwnerView()},
+                {"Forum",()=> _navigationService.NavigateToForumView()},
                 { "GeneratePdf", () => {} }
             };
             _notificationBellService = new NotificationBellService(_user.Id);
@@ -63,22 +64,24 @@ namespace BookingApp.View
         {
             MessageBox.Show("Komentar uspešno prijavljen!", "Uspeh", MessageBoxButton.OK, MessageBoxImage.Information);
         }
-        private void GuestCommentGrid_MouseDown(object sender, MouseButtonEventArgs e)
+        private void CommentGrid_MouseDown(object sender, MouseButtonEventArgs e)
         {
-            if (sender is Grid grid && grid.DataContext is GuestComment comment)
+            if (sender is Grid grid && grid.DataContext is CommentDTO comment)
             {
-                var vm = DataContext as ForumPageViewModel;
-                vm?.SelectGuestComment(comment);
+                foreach (var c in ViewModel.GuestComments) c.IsSelected = false;
+                foreach (var c in ViewModel.OwnerComments) c.IsSelected = false;
+
+                comment.IsSelected = true;
+                if (!comment.IsOwner)
+                    ViewModel.SelectGuestComment(comment);
+
+                // Ako je owner komentar, samo postavi IsSelected = true i eventualno ReplyPrefix
+                if (comment.IsOwner)
+                    ViewModel.ReplyPrefix = $"Odgovor vlasniku {comment.CretorName}: ";
             }
         }
-        private void OwnerCommentGrid_MouseDown(object sender, MouseButtonEventArgs e)
-        {
-            if (sender is Grid grid && grid.DataContext is OwnerComment comment)
-            {
-                var vm = DataContext as ForumPageViewModel;
-                vm?.SelectOwnerComment(comment);
-            }
-        }
+
+
         private void CommentTextBox_GotFocus(object sender, System.Windows.RoutedEventArgs e)
         {
             TextBox textBox = sender as TextBox;

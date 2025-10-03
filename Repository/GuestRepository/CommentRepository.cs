@@ -57,7 +57,7 @@ namespace BookingApp.Repository.GuestRepository
             if (existing != null)
             {
                 existing.Forum = comment.Forum;
-                existing.GuestId = comment.GuestId;
+                existing.AuthorId = comment.AuthorId;
                 existing.Text = comment.Text;
                 existing.CreatedAt = comment.CreatedAt;
                 existing.IsMarkedGuest = comment.IsMarkedGuest;
@@ -71,6 +71,16 @@ namespace BookingApp.Repository.GuestRepository
         public Comment GetById(int id)
         {
             return _comments.FirstOrDefault(r => r.Id == id);
+        }
+
+        public void ReportComment(int commentId)
+        {
+            var comment = GetById(commentId);
+            if (comment != null)
+            {
+                comment.ReportCount++;
+                Save();
+            }
         }
     }
 }

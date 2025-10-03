@@ -44,7 +44,7 @@ namespace BookingApp.Service.GuestService
                 {
                     dto.Cretor.ProfilePhoto = _imageRepository.GetById(dto.Cretor.ProfilePhoto.Id);
                 }
-                comment.IsMarkedGuest = dto.IsMarkedGuest = HasGuestStayedAtLocation(comment.GuestId, locationId);
+                comment.IsMarkedGuest = dto.IsMarkedGuest = HasGuestStayedAtLocation(comment.AuthorId, locationId);
                 _commentRepository.Update(comment);
                 dtos.Add(dto);
             }
@@ -55,7 +55,7 @@ namespace BookingApp.Service.GuestService
         {
             var comment = new Comment
             {
-                GuestId = user.Id,
+                AuthorId = user.Id,
                 Forum = forum,
                 Text = commentText,
                 CreatedAt = DateTime.Now,
@@ -79,6 +79,35 @@ namespace BookingApp.Service.GuestService
 
             return false;
         }
+        public Comment CreateOwnerComment(User owner, Forum forum, string text)
+        {
+            var comment = new Comment
+            {
+                AuthorId = owner.Id,
+                Forum = forum,
+                Text = text,
+                CreatedAt = DateTime.Now,
+                IsMarkedOwner = true 
+            };
 
+            _commentRepository.Add(comment);
+            return comment;
+        }
+        public bool DoesOwnerHaveAccommodationAtLocation(User owner, Location location)
+        {
+            var accommodationRepo = new AccommodationRepository();
+            var allAccommodations = accommodationRepo.GetAll();
+
+            return allAccommodations.Any(a =>
+                a.OwnerId == owner.Id &&
+                a.Location != null &&
+                a.Location.Id == location.Id
+            );
+        }
+        public void ReportComment(Comment comment)
+        {
+            comment.ReportCount++;
+            _commentRepository.Update(comment);
+        }
     }
 }

@@ -65,23 +65,6 @@ namespace BookingApp.Repository.OwnerRepository
             }
         }
 
-
-        public void Delete(Accommodation accommodation)
-        {
-            _accommodations = _serializer.FromCSV(FilePath);
-            Accommodation found = _accommodations.Find(a => a.Id == accommodation.Id);
-            if (found != null)
-            {
-                _accommodations.Remove(found);
-                _serializer.ToCSV(FilePath, _accommodations);
-
-                _imageRepository.DeleteByAccommodationId(found.Id);
-               
-                _typeRepository.DeleteIfUnused(found.Type);
-                _locationRepository.DeleteIfUnused(found.Location);
-            }
-        }
-
         public Accommodation GetById(int id)
         {
             _accommodations = _serializer.FromCSV(FilePath);
@@ -92,7 +75,6 @@ namespace BookingApp.Repository.OwnerRepository
         {
             return GetAll().Where(acc => acc.OwnerId == ownerId).ToList();
         }
-
         private int NextId()
         {
             _accommodations = _serializer.FromCSV(FilePath);
@@ -109,7 +91,6 @@ namespace BookingApp.Repository.OwnerRepository
             var accommodation = _accommodations.FirstOrDefault(a => a.Id == parsedId);
             return accommodation != null ? accommodation.Name : "Nepoznato";
         }
-
 
         public int GetIdByName(string name)
         {

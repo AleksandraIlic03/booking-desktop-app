@@ -91,7 +91,7 @@ namespace BookingApp.ViewModels.GuestViewModel
             {
                 var newComment = new Comment
                 {
-                    GuestId = Creator.Id,
+                    AuthorId = Creator.Id,
                     Forum = _forumModel,
                     Text = NewCommentText,
                     CreatedAt = DateTime.Now,

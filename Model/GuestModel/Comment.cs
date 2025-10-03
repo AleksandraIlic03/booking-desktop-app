@@ -9,12 +9,12 @@ namespace BookingApp.Model.GuestModel
     {
         public int Id { get; set; }
         public Forum Forum { get; set; }
-        public int GuestId { get; set; }
+        public int AuthorId { get; set; }
         public string Text { get; set; }
         public DateTime CreatedAt { get; set; }
         public bool IsMarkedGuest { get; set; } = false;
         public bool IsMarkedOwner { get; set; } = false;
-
+        public int ReportCount { get; set; } = 0;
 
         public string[] ToCSV()
         {
@@ -22,11 +22,12 @@ namespace BookingApp.Model.GuestModel
             {
                 Id.ToString(),
                 Forum.Id.ToString(),
-                GuestId.ToString(),
+                AuthorId.ToString(),
                 Text.Replace("\r\n", "\\n").Replace("\n", "\\n"),
                 CreatedAt.ToString("yyyy-MM-dd"),
                 IsMarkedGuest.ToString(),
-                IsMarkedOwner.ToString()
+                IsMarkedOwner.ToString(),
+                ReportCount.ToString()
             };
         }
 
@@ -35,11 +36,15 @@ namespace BookingApp.Model.GuestModel
             Id = int.Parse(values[0]);
             int forumId = int.Parse(values[1]);
             Forum = new Forum { Id = forumId };
-            GuestId = int.Parse(values[2]);
+            AuthorId = int.Parse(values[2]);
             Text = values[3].Replace("\\n", "\r\n");
             CreatedAt = DateTime.Parse(values[4]);
             IsMarkedGuest = bool.Parse(values[5]);
             IsMarkedOwner = bool.Parse(values[6]);
+            if (values.Length > 7)
+                ReportCount = int.Parse(values[7]);
+            else
+                ReportCount = 0;
         }
     }
 }

@@ -351,7 +351,7 @@
 
 
             <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Hidden" Background="#FDF7F5" Margin="0,0,0,-10">
-                <ItemsControl ItemsSource="{Binding ForumPostsView}" Margin="20,0,20,20">
+                <ItemsControl  x:Name="ForumPostsItemsControl" ItemsSource="{Binding ForumPostsView}" Margin="20,0,20,20">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
                             <Border CornerRadius="12"  Style="{StaticResource ForumCardStyle}"

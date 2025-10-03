@@ -3,10 +3,11 @@ using BookingApp.Model;
 using System;
 using BookingApp.Repository;
 using PdfSharp.Snippets;
+using System.ComponentModel;
 
 namespace BookingApp.DTO.GuestDTO
 {
-    public class CommentDTO
+    public class CommentDTO : INotifyPropertyChanged
     {
         public int Id { get; set; }
         public ForumDTO Forum { get; set; }
@@ -21,17 +22,27 @@ namespace BookingApp.DTO.GuestDTO
 
         public bool IsOwner { get; set; }
 
+        public string RepliedToGuestName { get; set; } 
+        private bool _isSelected;
+        public bool IsSelected
+        {
+            get => _isSelected;
+            set { _isSelected = value; OnPropertyChanged(nameof(IsSelected)); }
+        }
+
+        public int ReportCount { get; set; }
         public Comment FromDTO()
         {
             return new Comment
             {
                 Id = this.Id,
                 Forum = this.Forum.FromDTO(),
-                GuestId = this.CretorId,
+                AuthorId = this.CretorId,
                 Text = this.Text,
                 CreatedAt = this.CreatedAt,
                 IsMarkedGuest = this.IsMarkedGuest,
-                IsMarkedOwner = this.IsMarkedOwner
+                IsMarkedOwner = this.IsMarkedOwner,
+                ReportCount = this.ReportCount
             };
         }
         public static CommentDTO FromModel(Comment comment)
@@ -39,23 +50,28 @@ namespace BookingApp.DTO.GuestDTO
             if (comment == null) return null;
 
             UserRepository userRepository = new UserRepository();
-            var creator = userRepository.GetById(comment.GuestId);
+            var creator = userRepository.GetById(comment.AuthorId);
 
             return new CommentDTO
             {
                 Id = comment.Id,
                 Forum = comment.Forum == null
                     ? null
-                    : new ForumDTO { Id = comment.Forum.Id }, 
-                CretorId = comment.GuestId,
+                    : new ForumDTO { Id = comment.Forum.Id },
+                CretorId = comment.AuthorId,
                 Cretor = creator,
+                CretorName = creator?.Username ?? "Nepoznat",
                 Text = comment.Text,
                 CreatedAt = comment.CreatedAt,
-                CreatorRole = creator?.Role,  
+                CreatorRole = creator?.Role,
                 IsMarkedGuest = comment.IsMarkedGuest,
-                IsMarkedOwner = comment.IsMarkedOwner
+                IsMarkedOwner = comment.IsMarkedOwner,
+                ReportCount = comment.ReportCount
             };
         }
 
+
+        public event PropertyChangedEventHandler PropertyChanged;
+        protected void OnPropertyChanged(string prop) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(prop));
     }
 }

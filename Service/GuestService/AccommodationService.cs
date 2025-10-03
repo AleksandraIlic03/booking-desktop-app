@@ -70,7 +70,20 @@ namespace BookingApp.Service.OwnerService
                 UpdateAccommodationRating(a.Id);
             }
 
-            return _accommodationRepository.GetAll(); // vrati ažuriranu listu iz baze
+            return _accommodationRepository.GetAll(); 
+        }
+        public List<Accommodation> GetAllWithUpdatedRatings()
+        {
+            var all = _accommodationRepository.GetAll();
+            foreach (var a in all)
+            {
+                UpdateAccommodationRating(a.Id);
+            }
+            return _accommodationRepository.GetAll();
+        }
+        public List<Accommodation> GetByOwnerId(int ownerId)
+        {
+            return _accommodationRepository.GetByOwnerId(ownerId);
         }
         public void ToggleFavorite(int accommodationId)
         {

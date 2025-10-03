@@ -69,8 +69,15 @@ namespace BookingApp.View
         }
         private void OpenForumButton_Click(object sender, RoutedEventArgs e)
         {
-            (_hostWindow as MobileHostWindow)?.NavigateTo(new ForumPageView(_user, _hostWindow));
+            if ((sender as Button)?.DataContext is ForumPostItemViewModel selectedForum)
+            {
+                (_hostWindow as MobileHostWindow)?.NavigateTo(
+                    new ForumPageView(_user, _hostWindow, selectedForum.ForumId)
+                );
+            }
         }
+
+
         private void SearchBox_GotFocus(object sender, RoutedEventArgs e)
         {
             if (SearchBox.Text == "Unesite lokaciju")
