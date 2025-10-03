@@ -99,7 +99,5 @@ namespace BookingApp.Repository.OwnerRepository
             return accommodation != null ? accommodation.Id : 0;
         }
 
-
-
     }
 }

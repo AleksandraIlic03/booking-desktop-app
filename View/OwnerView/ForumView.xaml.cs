@@ -21,7 +21,6 @@ namespace BookingApp.View
         private readonly Dictionary<string, Action> _navigationMap;
         private NotificationBellService _notificationBellService;
         private ObservableCollection<ForumPostDTO> _forumPosts;
-
         public ForumView(User user, MobileHostWindow hostWindow)
         {
             InitializeComponent();
@@ -60,7 +59,6 @@ namespace BookingApp.View
             _notificationBellService.Refresh();
             LoadForumPosts();
         }
-
         private void LoadForumPosts()
         {
             _forumPosts = new ObservableCollection<ForumPostDTO>();
@@ -76,8 +74,6 @@ namespace BookingApp.View
                 );
             }
         }
-
-
         private void SearchBox_GotFocus(object sender, RoutedEventArgs e)
         {
             if (SearchBox.Text == "Unesite lokaciju")

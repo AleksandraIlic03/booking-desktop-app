@@ -104,9 +104,13 @@ namespace BookingApp.Service.GuestService
                 a.Location.Id == location.Id
             );
         }
-        public void ReportComment(Comment comment)
+        public void ReportComment(Comment comment, int ownerId)
         {
             comment.ReportCount++;
+            if (!comment.ReportedByOwnerIds.Contains(ownerId))
+            {
+                comment.ReportedByOwnerIds.Add(ownerId);
+            }
             _commentRepository.Update(comment);
         }
     }

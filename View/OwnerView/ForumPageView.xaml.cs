@@ -60,28 +60,6 @@ namespace BookingApp.View
             };
             _notificationBellService.Refresh();
         }
-        private void ReportButton_Click(object sender, RoutedEventArgs e)
-        {
-            MessageBox.Show("Komentar uspešno prijavljen!", "Uspeh", MessageBoxButton.OK, MessageBoxImage.Information);
-        }
-        private void CommentGrid_MouseDown(object sender, MouseButtonEventArgs e)
-        {
-            if (sender is Grid grid && grid.DataContext is CommentDTO comment)
-            {
-                foreach (var c in ViewModel.GuestComments) c.IsSelected = false;
-                foreach (var c in ViewModel.OwnerComments) c.IsSelected = false;
-
-                comment.IsSelected = true;
-                if (!comment.IsOwner)
-                    ViewModel.SelectGuestComment(comment);
-
-                // Ako je owner komentar, samo postavi IsSelected = true i eventualno ReplyPrefix
-                if (comment.IsOwner)
-                    ViewModel.ReplyPrefix = $"Odgovor vlasniku {comment.CretorName}: ";
-            }
-        }
-
-
         private void CommentTextBox_GotFocus(object sender, System.Windows.RoutedEventArgs e)
         {
             TextBox textBox = sender as TextBox;
@@ -108,10 +86,6 @@ namespace BookingApp.View
         private void NotificationButton_Click(object sender, RoutedEventArgs e)
         {
             (_hostWindow as MobileHostWindow)?.NavigateTo(new NotificationsView(_user, _hostWindow));
-        }
-        private void MenuButton_Click(object sender, RoutedEventArgs e)
-        {
-            _sidebarService.Show();
         }
         private void CloseSidebar_Click(object sender, RoutedEventArgs e)
         {

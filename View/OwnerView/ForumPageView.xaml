@@ -419,7 +419,7 @@
                                             Background="#659BB9"
                                             Foreground="White"
                                             Padding="10,6"
-                                             Click="ReportButton_Click"
+                                            
                                             FontSize="12"
                                             FontWeight="Medium"
                                             BorderThickness="0">

@@ -10,6 +10,7 @@ using BookingApp.Repository.OwnerRepository;
 using System.Windows;
 using BookingApp.Repository;
 using BookingApp.Repository.GuestRepository;
+using System;
 namespace BookingApp.ViewModels
 {
     public class ForumPageViewModel : INotifyPropertyChanged
@@ -57,14 +58,33 @@ namespace BookingApp.ViewModels
             });
             ReportCommentCommand = new RelayCommand(obj =>
             {
-                if (obj is CommentDTO comment)
+                if (obj is CommentDTO commentToReport)
                 {
-                    if (!comment.IsMarkedGuest && !comment.IsMarkedOwner)
+                    var originalComment = _commentService.GetById(commentToReport.Id);
+                    if (originalComment == null) return;
+
+                    if (originalComment.ReportedByOwnerIds != null && originalComment.ReportedByOwnerIds.Contains(_loggedInOwner.Id))
                     {
-                        _commentService.ReportComment(comment.FromDTO());
-                        comment.ReportCount++;
-                        comment.IsMarkedGuest = true; // ili logika za owner
+                        MessageBox.Show("Već ste prijavili ovaj komentar.");
+                        return;
                     }
+
+                    if (originalComment.IsMarkedOwner)
+                    {
+                        MessageBox.Show("Ne možete prijaviti komentar vlasnika.");
+                        return;
+                    }
+                    bool guestWasHere = HasGuestVisitedLocation(originalComment.AuthorId, _forumLocationId);
+
+                    if (guestWasHere)
+                    {
+                        MessageBox.Show("Gost je zaista boravio na ovoj lokaciji – komentar se ne može prijaviti.");
+                        return;
+                    }
+
+                    _commentService.ReportComment(originalComment, _loggedInOwner.Id);
+                    commentToReport.ReportCount++;
+                    MessageBox.Show($"Komentar korisnika {commentToReport.CretorName} je prijavljen. Trenutno prijava: {commentToReport.ReportCount}.");
                 }
             });
             PostCommentCommand = new RelayCommand(obj =>
@@ -105,6 +125,41 @@ namespace BookingApp.ViewModels
                 ReplyPrefix = string.Empty;
             });
         }
+        private bool HasGuestVisitedLocation(int guestId, int locationId)
+        {
+            var reservationsRepo = new ReservationRepository();
+            var accommodationsRepo = new AccommodationRepository();
+            var guestReservations = reservationsRepo.GetAll()
+                .Where(r => r.GuestId == guestId)
+                .ToList();
+            var forum = _forumRepository.GetAll().FirstOrDefault(f => f.Location.Id == locationId);
+            if (forum == null) return false;
+            var forumLocation = _locationRepository.GetFullLocationById(forum.Location.Id);
+            if (forumLocation == null) return false;
+            foreach (var r in guestReservations)
+            {
+                var acc = accommodationsRepo.GetById(r.AccommodationId);
+
+                if (acc == null)
+                {
+                    Console.WriteLine($"Upozorenje: Rezervacija {r.Id} referencira nepostojeći smeštaj ({r.AccommodationId})");
+                    continue;
+                }
+
+                if (acc.Location == null)
+                {
+                    Console.WriteLine($"Upozorenje: Smeštaj {acc.Id} ({acc.Name}) nema postavljenu lokaciju!");
+                    continue;
+                }
+
+                if (acc.Location.Id == forumLocation.Id)
+                {
+                    return true; 
+                }
+            }
+
+            return false;
+        }
         private void LoadComments(int locationId)
         {
             var allComments = _commentService.GetAll();
@@ -116,10 +171,21 @@ namespace BookingApp.ViewModels
                 var dto = CommentDTO.FromModel(comment);
                 dto.IsSelected = false;
 
-                if (dto.IsMarkedOwner)
-                    OwnerComments.Add(dto);
-                else
+                if (!dto.IsMarkedOwner)
+                {
+                    bool guestWasHere = HasGuestVisitedLocation(comment.AuthorId, locationId);
+
+                    if (!guestWasHere)
+                    {
+                        dto.NotVisited = "Nije bio na lokaciji!";
+                    }
+
                     GuestComments.Add(dto);
+                }
+                else
+                {
+                    OwnerComments.Add(dto);
+                }
             }
         }
         public void SelectGuestComment(CommentDTO comment)

@@ -13,8 +13,6 @@ namespace BookingApp.DTO.OwnerDTO
 {
     public class LocationDTO : INotifyPropertyChanged
     {
-        public int Count { get; set; } = 0;
-
         private int _id;
         public int Id
         {
@@ -37,6 +35,16 @@ namespace BookingApp.DTO.OwnerDTO
         public LocationDTO() { }
         public static LocationDTO FromModel(Location location)
         {
+            if (location == null)
+            {
+                return new LocationDTO
+                {
+                    Id = 0,
+                    City = "Nepoznata lokacija",
+                    Country = ""
+                };
+            }
+
             return new LocationDTO
             {
                 Id = location.Id,
@@ -44,19 +52,13 @@ namespace BookingApp.DTO.OwnerDTO
                 Country = location.Country
             };
         }
-        public string CityAndCountry => $"{City}, {Country}";
 
-        
         public Location ToModel()
         {
             return new Location(City, Country)
             {
                 Id = this.Id
             };
-        }
-        public override string ToString()
-        {
-            return $"{City}, {Country}";
         }
 
         public static Location FromDTO(LocationDTO location)
