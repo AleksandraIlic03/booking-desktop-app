@@ -1,20 +1,27 @@
-﻿using BookingApp.DTO.GuideDTO;
-using BookingApp.Service.GuideService;
-using BookingApp.Utill;
-using BookingApp.View;
-using System;
+﻿using System;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using BookingApp.DTO.GuideDTO;
+using BookingApp.DTO.TouristDTO;
+using BookingApp.Model.TouristModel;
+using BookingApp.Repository.TouristRepository;
+using BookingApp.Service.GuideService;
+using BookingApp.Utill;
+using BookingApp.View;
 
 namespace BookingApp.ViewModels.GuideViewModel
 {
     public class ComplexRequestsViewModel : INotifyPropertyChanged
     {
         private ComplexTourRequestDTO _selectedComplexRequest;
+
+        private readonly ComplexTourRequestRepository _requestRepository;
+        private readonly ComplexRequestPartRepository _partRepository;
 
         public ObservableCollection<ComplexTourRequestDTO> ComplexRequests { get; set; }
 
@@ -37,7 +44,17 @@ namespace BookingApp.ViewModels.GuideViewModel
 
         public ComplexRequestsViewModel()
         {
-            ComplexRequests = ComplexTourRequestDTO.CreateMockList();
+            _requestRepository = new ComplexTourRequestRepository();
+            _partRepository = new ComplexRequestPartRepository();
+            var pendingRequests = _requestRepository.GetByStatus(
+                Model.TouristModel.TourRequestStatus.Pending
+            );
+
+            ComplexRequests = new ObservableCollection<ComplexTourRequestDTO>(
+                pendingRequests
+                    .Select(r => ComplexTourRequestDTO.FromModel(r))
+                    .OrderBy(r => r.CreatedAt)
+            );
 
             OpenCommand = new RelayCommand<object>(
                 _ => OpenSelectedRequest(),
@@ -49,19 +66,27 @@ namespace BookingApp.ViewModels.GuideViewModel
         {
             if (SelectedComplexRequest != null)
             {
-                var complexRequestPartPage = new ComplexRequestPartView(
-                    new ObservableCollection<TourRequestDTO>(SelectedComplexRequest.SubRequests)
+                var subrequests = SelectedComplexRequest
+                    .PartIds.Select(id => _partRepository.GetById(id))
+                    .Where(sr => sr != null)
+                    .ToList();
+
+                var subrequestDtos = new ObservableCollection<ComplexRequestPartDTO>(
+                    subrequests.Select(ComplexRequestPartDTO.FromModel)
                 );
+                var complexRequestPartPage = new ComplexRequestPartView(subrequestDtos);
 
                 Navigator.Navigate(complexRequestPartPage);
             }
         }
 
         public event PropertyChangedEventHandler PropertyChanged;
+
         protected void OnPropertyChanged([CallerMemberName] string name = null)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
         }
+
         public void FocusListAndSelectFirst()
         {
             FocusListRequested?.Invoke();

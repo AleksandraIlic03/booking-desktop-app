@@ -1,6 +1,8 @@
-﻿using BookingApp.Utill;
+﻿using BookingApp.DTO.TouristDTO;
+using BookingApp.Utill;
 using BookingApp.ViewModels.GuideViewModel;
 using System;
+using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -11,11 +13,11 @@ namespace BookingApp.View
     {
         public PossibleDatesViewModel VM => DataContext as PossibleDatesViewModel;
 
-        public PossibleDatesView(DateTime startDate, DateTime endDate)
+        public PossibleDatesView(DateTime startDate, DateTime endDate, List<ComplexRequestPartDTO> otherAcceptedParts)
         {
             InitializeComponent();
 
-            DataContext = new PossibleDatesViewModel(startDate, endDate);
+            DataContext = new PossibleDatesViewModel(startDate, endDate, otherAcceptedParts);
 
             VM.RequestClose = () => this.DialogResult = true;
 

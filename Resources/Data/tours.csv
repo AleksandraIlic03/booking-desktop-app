@@ -23,3 +23,6 @@
 25|Ime ture|Banjaluka^BiH|opis ture|en|12|1^druga;2^druga;3^treca|03.10.2025 12:00|02:00:00|Resources\Images\Tours\Belgrade3_1.jpg|8
 26|tura|Beograd^Srbija|Obilazak Kalemegdana i Knez Mihailove ulice|sr|20|1^prva;2^dad|27.09.2025 12:00|01:00:00||8
 27|ime ture|Novi Sad^Srbija|NEKI OPIS ZA TURU BLA BLA|sr|10|1^1;2^2|10.10.2025 12:00;11.10.2025 12:00|01:00:00||4
+28|tura|grad^drzava|wadefsrgdtrfed|en|12|1^1;2^2|15.10.2025 10:00;17.10.2025 10:00;20.10.2025 10:00|06:00:00||4
+29|tura kompleksnog zahtjeva|Beograd^Srbija|OPIS OPIS |sr|11|1^1;2^2|20.10.2025 18:00|02:00:00||4
+30|ime kompleksne ture test|Novi Sad^Srbija|OPIS OPIS |sr|22|1^1;2^2;3^3;4^4|20.10.2025 12:00|04:00:00||8

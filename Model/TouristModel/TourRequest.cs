@@ -1,5 +1,4 @@
-﻿using BookingApp.Model.GuideModel;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
@@ -16,6 +15,7 @@ namespace BookingApp.Model.TouristModel
     public class TourRequest : ISerializable
     {
         public int Id { get; set; }
+        public DateTime CreatedAt { get; set; }
         public Location Location { get; set; }
         public string Description { get; set; }
         public CultureInfo Language { get; set; }
@@ -29,6 +29,7 @@ namespace BookingApp.Model.TouristModel
         public TourRequest(int id, Location location, string description, CultureInfo language, int capacity, DateTime startDateRange, DateTime endDateRange, TourRequestStatus status, List<TouristInfo> tourists)
         {
             Id = id;
+            CreatedAt = DateTime.Now;
             Location = location;
             Description = description;
             Language = language;
@@ -44,6 +45,7 @@ namespace BookingApp.Model.TouristModel
             string[] csvValues =
                 {
                     Id.ToString(),
+                    CreatedAt.ToString("dd.MM.yyyy HH:mm"),
                     $"{Location.City}^{Location.Country}",
                     Description,
                     Language.Name,
@@ -59,18 +61,19 @@ namespace BookingApp.Model.TouristModel
         public void FromCSV(string[] values)
         {
             Id = Convert.ToInt32(values[0]);
-            var parts = values[1].Split('^');
+            CreatedAt = DateTime.ParseExact(values[1], "dd.MM.yyyy HH:mm", System.Globalization.CultureInfo.InvariantCulture);
+            var parts = values[2].Split('^');
             Location = new Location(parts[0], parts[1]);
-            Description = values[2];
-            Language = CultureInfo.GetCultureInfo(values[3]);
-            Capacity = Convert.ToInt32(values[4]);
-            StartDateRange = DateTime.ParseExact(values[5], "dd.MM.yyyy HH:mm", System.Globalization.CultureInfo.InvariantCulture);
-            EndDateRange = DateTime.ParseExact(values[6], "dd.MM.yyyy HH:mm", System.Globalization.CultureInfo.InvariantCulture);
-            Status = Enum.Parse<TourRequestStatus>(values[7]);
+            Description = values[3];
+            Language = CultureInfo.GetCultureInfo(values[4]);
+            Capacity = Convert.ToInt32(values[5]);
+            StartDateRange = DateTime.ParseExact(values[6], "dd.MM.yyyy HH:mm", System.Globalization.CultureInfo.InvariantCulture);
+            EndDateRange = DateTime.ParseExact(values[7], "dd.MM.yyyy HH:mm", System.Globalization.CultureInfo.InvariantCulture);
+            Status = Enum.Parse<TourRequestStatus>(values[8]);
 
-            Tourists = string.IsNullOrWhiteSpace(values[8])
+            Tourists = string.IsNullOrWhiteSpace(values[9])
                 ? new List<TouristInfo>()
-                : values[8].Split(';').Select(TouristInfo.FromCSV).ToList();
+                : values[9].Split(';').Select(TouristInfo.FromCSV).ToList();
         }
     }
 }

@@ -1,10 +1,7 @@
 ﻿using BookingApp.DTO.GuideDTO;
 using BookingApp.DTO.OwnerDTO;
 using BookingApp.DTO.TouristDTO;
-using BookingApp.Model;
-using BookingApp.Model.GuideModel;
 using BookingApp.Model.TouristModel;
-using BookingApp.Repository.OwnerRepository;
 using BookingApp.Repository.TouristRepository;
 using BookingApp.Utill;
 using BookingApp.View;
@@ -56,11 +53,11 @@ namespace BookingApp.ViewModels.GuideViewModel
             var pendingRequests = _tourRequestRepository.GetByStatus(BookingApp.Model.TouristModel.TourRequestStatus.Pending);
 
             TourRequests = new ObservableCollection<BookingApp.DTO.TouristDTO.TourRequestDTO>(
-                pendingRequests.Select(r => BookingApp.DTO.TouristDTO.TourRequestDTO.FromModel(r)).OrderByDescending(r => r.StartDateRange)
+                pendingRequests.Select(r => BookingApp.DTO.TouristDTO.TourRequestDTO.FromModel(r)).OrderBy(r => r.CreatedAt)
             );
 
             _allRequests = new ObservableCollection<BookingApp.DTO.TouristDTO.TourRequestDTO>(
-                pendingRequests.Select(r => BookingApp.DTO.TouristDTO.TourRequestDTO.FromModel(r)).OrderByDescending(r => r.StartDateRange)
+                pendingRequests.Select(r => BookingApp.DTO.TouristDTO.TourRequestDTO.FromModel(r)).OrderBy(r => r.CreatedAt)
             );
         }
 

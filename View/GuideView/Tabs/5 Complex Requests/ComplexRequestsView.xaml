@@ -86,7 +86,7 @@
                                     Foreground="#B0B0B0"
                                     Style="{StaticResource BoldLabel}" />
                                 <Label
-                                    Content="{Binding Name}"
+                                    Content="{Binding Title}"
                                     FontSize="18"
                                     Style="{StaticResource BoldLabel}" />
                             </StackPanel>

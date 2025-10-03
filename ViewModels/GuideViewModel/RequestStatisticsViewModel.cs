@@ -1,6 +1,9 @@
 ﻿using BookingApp.DTO.GuideDTO;
+using BookingApp.DTO.TouristDTO;
 using BookingApp.DTO.OwnerDTO;
 using BookingApp.Model;
+using BookingApp.Model.TouristModel;
+using BookingApp.Repository.TouristRepository;
 using BookingApp.Utill;
 using BookingApp.View;
 using System;
@@ -68,11 +71,13 @@ namespace BookingApp.ViewModels.GuideViewModel
         public ObservableCollection<CultureInfo> Languages { get; set; }
         public ObservableCollection<string> Years { get; set; }
 
-        private ObservableCollection<TourRequestDTO> _allRequests;
-        public ObservableCollection<TourRequestDTO> FilteredRequests { get; set; }
+        private ObservableCollection<BookingApp.DTO.TouristDTO.TourRequestDTO> _allRequests;
+        public ObservableCollection<BookingApp.DTO.TouristDTO.TourRequestDTO> FilteredRequests { get; set; }
 
-        private TourRequestDTO _selectedRequest;
-        public TourRequestDTO SelectedRequest
+        private readonly TourRequestRepository _tourRequestRepository;
+
+        private BookingApp.DTO.TouristDTO.TourRequestDTO _selectedRequest;
+        public BookingApp.DTO.TouristDTO.TourRequestDTO SelectedRequest
         {
             get => _selectedRequest;
             set { _selectedRequest = value; OnPropertyChanged(nameof(SelectedRequest)); UpdateDetail(); }
@@ -116,10 +121,12 @@ namespace BookingApp.ViewModels.GuideViewModel
 
         public RequestStatisticsViewModel()
         {
-            // Load mock data
-            _allRequests = TourRequestDTO.CreateLargeMockList();
+            _tourRequestRepository = new TourRequestRepository();
+            _allRequests = new ObservableCollection<BookingApp.DTO.TouristDTO.TourRequestDTO>(
+                _tourRequestRepository.GetAll().Select(r => BookingApp.DTO.TouristDTO.TourRequestDTO.FromModel(r)).OrderByDescending(r => r.StartDateRange)
+            );
             CalculateStatistics();
-            FilteredRequests = new ObservableCollection<TourRequestDTO>(_allRequests);
+            FilteredRequests = new ObservableCollection<BookingApp.DTO.TouristDTO.TourRequestDTO>(_allRequests);
 
             Languages = new ObservableCollection<CultureInfo>(
                 CultureInfo.GetCultures(CultureTypes.SpecificCultures)
@@ -131,8 +138,7 @@ namespace BookingApp.ViewModels.GuideViewModel
             Years = new ObservableCollection<string>();
             Years.Add("All time");
             foreach (var y in _allRequests
-                .Where(r => r.StartDateRange.HasValue)
-                .Select(r => r.StartDateRange.Value.Year)
+                .Select(r => r.CreatedAt.Year)
                 .Distinct()
                 .OrderByDescending(y => y))
             {
@@ -151,7 +157,7 @@ namespace BookingApp.ViewModels.GuideViewModel
         private void CalculateStatistics()
         {
             var lastYearRequests = _allRequests
-                .Where(r => r.StartDateRange.HasValue && r.StartDateRange.Value >= DateTime.Now.AddYears(-1))
+                .Where(r => r.CreatedAt >= DateTime.Now.AddYears(-1))
                 .ToList();
 
             var popularLoc = lastYearRequests
@@ -193,8 +199,8 @@ namespace BookingApp.ViewModels.GuideViewModel
             if (SelectedYear.HasValue)
             {
                 var monthly = filtered
-                    .Where(r => r.StartDateRange.HasValue && r.StartDateRange.Value.Year == SelectedYear.Value)
-                    .GroupBy(r => r.StartDateRange.Value.Month)
+                    .Where(r => r.CreatedAt.Year == SelectedYear.Value)
+                    .GroupBy(r => r.CreatedAt.Month)
                     .OrderBy(g => g.Key)
                     .Select(g => new RequestStatsRow
                     {
@@ -208,8 +214,7 @@ namespace BookingApp.ViewModels.GuideViewModel
             else
             {
                 var yearly = filtered
-                    .Where(r => r.StartDateRange.HasValue)
-                    .GroupBy(r => r.StartDateRange.Value.Year)
+                    .GroupBy(r => r.CreatedAt.Year)
                     .OrderBy(g => g.Key)
                     .Select(g => new RequestStatsRow
                     {

@@ -1,4 +1,4 @@
-﻿using BookingApp.DTO.GuideDTO;
+﻿using BookingApp.Model.TouristModel;
 using System;
 using System.Globalization;
 using System.Windows.Data;

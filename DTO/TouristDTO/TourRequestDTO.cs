@@ -9,12 +9,12 @@ using System.Runtime.CompilerServices;
 
 namespace BookingApp.DTO.TouristDTO
 {
-
     public class TourRequestDTO : INotifyPropertyChanged
     {
         public event PropertyChangedEventHandler PropertyChanged;
 
         private int _id;
+        private DateTime _createdAt;
         private LocationDTO _location;
         private string _description;
         private CultureInfo _language;
@@ -28,6 +28,11 @@ namespace BookingApp.DTO.TouristDTO
         {
             get => _id;
             set { _id = value; OnPropertyChanged(); }
+        }
+        public DateTime CreatedAt
+        {
+            get => _createdAt;
+            set { _createdAt = value; OnPropertyChanged(); }
         }
 
         public LocationDTO Location
@@ -89,6 +94,7 @@ namespace BookingApp.DTO.TouristDTO
                               TourRequestStatus status, ObservableCollection<TouristInfoDTO> tourists)
         {
             Id = id;
+            CreatedAt = DateTime.Now;
             Location = location;
             Description = description;
             Language = language;
@@ -107,6 +113,7 @@ namespace BookingApp.DTO.TouristDTO
             return new TourRequestDTO
             {
                 Id = model.Id,
+                CreatedAt = model.CreatedAt,
                 Location = LocationDTO.FromModel(model.Location),
                 Description = model.Description,
                 Language = model.Language,
@@ -124,6 +131,7 @@ namespace BookingApp.DTO.TouristDTO
             return new TourRequest
             {
                 Id = this.Id,
+                CreatedAt = this.CreatedAt,
                 Location = this.Location.ToModel(),
                 Description = this.Description,
                 Language = this.Language,

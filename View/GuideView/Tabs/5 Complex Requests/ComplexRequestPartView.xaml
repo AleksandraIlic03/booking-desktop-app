@@ -84,10 +84,10 @@
             HorizontalContentAlignment="Stretch"
             Background="Transparent"
             BorderBrush="Transparent"
-            ItemsSource="{Binding TourRequests}"
+            ItemsSource="{Binding RequestParts}"
             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
             ScrollViewer.VerticalScrollBarVisibility="Auto"
-            SelectedItem="{Binding SelectedRequest}"
+            SelectedItem="{Binding SelectedPart}"
             VirtualizingStackPanel.ScrollUnit="Pixel">
             <ListBox.ItemTemplate>
                 <DataTemplate>

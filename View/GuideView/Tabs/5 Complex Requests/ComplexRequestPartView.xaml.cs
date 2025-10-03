@@ -1,4 +1,5 @@
 ﻿using BookingApp.DTO.GuideDTO;
+using BookingApp.DTO.TouristDTO;
 using BookingApp.Utill;
 using BookingApp.ViewModels.GuideViewModel;
 using System;
@@ -22,7 +23,7 @@ namespace BookingApp.View
     public partial class ComplexRequestPartView : Page, IKeyboardShortcuts
     {
         private readonly ComplexRequestPartViewModel _vm;
-        public ComplexRequestPartView(ObservableCollection<TourRequestDTO> subRequests)
+        public ComplexRequestPartView(ObservableCollection<ComplexRequestPartDTO> subRequests)
         {
             InitializeComponent();
             _vm = new ComplexRequestPartViewModel(subRequests);
