@@ -1,22 +1,22 @@
-﻿using BookingApp.DTO.GuideDTO;
-using BookingApp.Model;
-using BookingApp.Utill;
-using BookingApp.Service;
-using System;
+﻿using System;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Globalization;
 using System.Linq;
-using Microsoft.Win32;
+using BookingApp.DTO.GuideDTO;
 using BookingApp.DTO.OwnerDTO;
+using BookingApp.Model;
+using BookingApp.Service;
 using BookingApp.Service.GuideService;
+using BookingApp.Utill;
+using Microsoft.Win32;
 
 namespace BookingApp.ViewModels
 {
     public class TourFormViewModel : INotifyPropertyChanged
     {
         public TourDTO Tour { get; set; }
-        public bool IsReadOnly { get; set; }
+        public bool IsEnabled { get; set; }
         public TourDTO CreatedTour { get; private set; }
         public ObservableCollection<CultureInfo> Languages { get; set; }
 
@@ -24,56 +24,88 @@ namespace BookingApp.ViewModels
         public string NewKeyPoint
         {
             get => _newKeyPoint;
-            set { _newKeyPoint = value; OnPropertyChanged(); }
+            set
+            {
+                _newKeyPoint = value;
+                OnPropertyChanged();
+            }
         }
 
         private DateTime? _newDate = DateTime.Today;
         public DateTime? NewDate
         {
             get => _newDate;
-            set { _newDate = value; OnPropertyChanged(); }
+            set
+            {
+                _newDate = value;
+                OnPropertyChanged();
+            }
         }
 
         private string _newHour;
         public string NewHour
         {
             get => _newHour;
-            set { _newHour = value; OnPropertyChanged(); }
+            set
+            {
+                _newHour = value;
+                OnPropertyChanged();
+            }
         }
 
         private string _newMinute;
         public string NewMinute
         {
             get => _newMinute;
-            set { _newMinute = value; OnPropertyChanged(); }
+            set
+            {
+                _newMinute = value;
+                OnPropertyChanged();
+            }
         }
 
         private string _newImagePath;
         public string NewImagePath
         {
             get => _newImagePath;
-            set { _newImagePath = value; OnPropertyChanged(); }
+            set
+            {
+                _newImagePath = value;
+                OnPropertyChanged();
+            }
         }
 
         private KeyPointDTO _selectedKeyPoint;
         public KeyPointDTO SelectedKeyPoint
         {
             get => _selectedKeyPoint;
-            set { _selectedKeyPoint = value; OnPropertyChanged(); }
+            set
+            {
+                _selectedKeyPoint = value;
+                OnPropertyChanged();
+            }
         }
 
         private DateTime _selectedStartTime;
         public DateTime SelectedStartTime
         {
             get => _selectedStartTime;
-            set { _selectedStartTime = value; OnPropertyChanged(); }
+            set
+            {
+                _selectedStartTime = value;
+                OnPropertyChanged();
+            }
         }
 
         private string _selectedImage;
         public string SelectedImage
         {
             get => _selectedImage;
-            set { _selectedImage = value; OnPropertyChanged(); }
+            set
+            {
+                _selectedImage = value;
+                OnPropertyChanged();
+            }
         }
 
         // Commands
@@ -98,9 +130,9 @@ namespace BookingApp.ViewModels
         private TourService _tourService;
         private TourValidationService _validationService;
 
-        public TourFormViewModel(TourDTO existingTour = null)
+        public TourFormViewModel(TourDTO existingTour = null, bool isEnabled = true)
         {
-            IsReadOnly = false;
+            IsEnabled = isEnabled;
             Tour = existingTour ?? CreateEmptyTour(GuideSession.LoggedInUser.Id);
             Tour.GuideId = GuideSession.LoggedInUser.Id;
             Initialize();
@@ -113,11 +145,7 @@ namespace BookingApp.ViewModels
 
             LoadLanguages();
             InitializeCommands();
-
-            if (!IsReadOnly)
-            {
-                SetupValidation();
-            }
+            SetupValidation();
         }
 
         private TourDTO CreateEmptyTour(int guideId)
@@ -130,14 +158,15 @@ namespace BookingApp.ViewModels
                 ImagePaths = new ObservableCollection<string>(),
                 Location = new LocationDTO(),
                 Language = CultureInfo.GetCultureInfo("en"),
-                Duration = new TimeSpan(1, 0, 0)
+                Duration = new TimeSpan(1, 0, 0),
             };
         }
 
         private void LoadLanguages()
         {
             Languages = new ObservableCollection<CultureInfo>(
-                CultureInfo.GetCultures(CultureTypes.SpecificCultures)
+                CultureInfo
+                    .GetCultures(CultureTypes.SpecificCultures)
                     .GroupBy(c => c.TwoLetterISOLanguageName)
                     .Select(g => g.First())
                     .OrderBy(c => c.EnglishName)
@@ -148,10 +177,16 @@ namespace BookingApp.ViewModels
         private void SetupValidation()
         {
             _validationService.ValidationErrorOccurred += (fieldName, error) =>
-        ValidationErrorOccurred?.Invoke(fieldName, error);
+                ValidationErrorOccurred?.Invoke(fieldName, error);
 
             Tour.PropertyChanged += (s, e) =>
+            {
                 _validationService.ValidateProperty(Tour, e.PropertyName);
+                if (e.PropertyName == nameof(Tour.Duration))
+                {
+                    CheckConflictsForAllStartTimes();
+                }
+            };
 
             if (Tour.Location != null)
             {
@@ -170,21 +205,25 @@ namespace BookingApp.ViewModels
             BrowseImageCommand = new RelayCommand<object>(_ => BrowseImage());
             SaveCommand = new RelayCommand<object>(_ => Save());
             CancelCommand = new RelayCommand<object>(_ => CloseRequested?.Invoke(false));
-            FocusKeyPointsCommand = new RelayCommand<object>(_ => FocusListRequested?.Invoke("KeyPoints"));
-            FocusStartTimesCommand = new RelayCommand<object>(_ => FocusListRequested?.Invoke("StartTimes"));
-            FocusImagesCommand = new RelayCommand<object>(_ => FocusListRequested?.Invoke("Images"));
-
+            FocusKeyPointsCommand = new RelayCommand<object>(_ =>
+                FocusListRequested?.Invoke("KeyPoints")
+            );
+            FocusStartTimesCommand = new RelayCommand<object>(_ =>
+                FocusListRequested?.Invoke("StartTimes")
+            );
+            FocusImagesCommand = new RelayCommand<object>(_ =>
+                FocusListRequested?.Invoke("Images")
+            );
         }
 
         private void AddKeyPoint()
         {
-            if (string.IsNullOrWhiteSpace(NewKeyPoint)) return;
+            if (string.IsNullOrWhiteSpace(NewKeyPoint))
+                return;
 
-            Tour.KeyPoints.Add(new KeyPointDTO
-            {
-                Order = Tour.KeyPoints.Count + 1,
-                Name = NewKeyPoint
-            });
+            Tour.KeyPoints.Add(
+                new KeyPointDTO { Order = Tour.KeyPoints.Count + 1, Name = NewKeyPoint }
+            );
 
             NewKeyPoint = "";
             _validationService.ValidateKeyPoints(Tour.KeyPoints.Count);
@@ -208,24 +247,35 @@ namespace BookingApp.ViewModels
 
         private void AddStartTime()
         {
-            if (!NewDate.HasValue ||
-                !int.TryParse(NewHour, out int h) ||
-                !int.TryParse(NewMinute, out int m)) return;
+            if (
+                !NewDate.HasValue
+                || !int.TryParse(NewHour, out int h)
+                || !int.TryParse(NewMinute, out int m)
+            )
+                return;
 
-            if (h < 0 || h > 23 || m < 0 || m > 59) return;
+            if (h < 0 || h > 23 || m < 0 || m > 59)
+                return;
 
             var dateTime = NewDate.Value.Date.AddHours(h).AddMinutes(m);
-            if (dateTime < DateTime.Now) return;
+            if (dateTime < DateTime.Now)
+                return;
 
-            if (_tourService.HasConflict(Tour.GuideId, dateTime, Tour.Duration, Tour.StartTimes.ToList()))
+            if (_tourService.HasConflict(dateTime, Tour.Duration, Tour.StartTimes.ToList()))
             {
-                ValidationErrorOccurred?.Invoke("StartTimes", "Guide already has a tour at this time!");
+                ValidationErrorOccurred?.Invoke(
+                    "StartTimes",
+                    "Guide already has a tour at this time!"
+                );
                 return;
             }
 
             if (dateTime < Tour.MinStartDate || dateTime > Tour.MaxStartDate)
             {
-                ValidationErrorOccurred?.Invoke("StartTimes", $"Start time must be between {Tour.MinStartDate:dd.MM.yyyy} and {Tour.MaxStartDate:dd.MM.yyyy}");
+                ValidationErrorOccurred?.Invoke(
+                    "StartTimes",
+                    $"Start time must be between {Tour.MinStartDate:dd.MM.yyyy} and {Tour.MaxStartDate:dd.MM.yyyy}"
+                );
                 return;
             }
 
@@ -251,7 +301,7 @@ namespace BookingApp.ViewModels
             var dlg = new OpenFileDialog
             {
                 Filter = "Image Files|*.jpg;*.jpeg;*.png;*.bmp;*.gif|All Files|*.*",
-                Multiselect = true
+                Multiselect = true,
             };
 
             if (dlg.ShowDialog() == true)
@@ -275,7 +325,8 @@ namespace BookingApp.ViewModels
 
         private void Save()
         {
-            if (!_validationService.ValidateAllFields(Tour)) return;
+            if (!_validationService.ValidateAllFields(Tour))
+                return;
 
             CopyImagesToProject();
 
@@ -287,7 +338,8 @@ namespace BookingApp.ViewModels
         private void CopyImagesToProject()
         {
             string projectDir = System.IO.Path.GetFullPath(
-                System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\..\..\"));
+                System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\..\..\")
+            );
 
             string imagesDir = System.IO.Path.Combine(projectDir, "Resources", "Images", "Tours");
             if (!System.IO.Directory.Exists(imagesDir))
@@ -319,7 +371,23 @@ namespace BookingApp.ViewModels
             OnPropertyChanged(nameof(Tour.ImagePaths));
         }
 
-        protected void OnPropertyChanged([System.Runtime.CompilerServices.CallerMemberName] string propertyName = null)
+        private void CheckConflictsForAllStartTimes()
+        {
+            foreach (var startTime in Tour.StartTimes.ToList())
+            {
+                if (_tourService.HasConflict(startTime, Tour.Duration, Tour.StartTimes.Where(x => x != startTime).ToList()))
+                {
+                    ValidationErrorOccurred?.Invoke("Duration",
+                        $"Duration change caused conflict for start time: {startTime:dd.MM.yyyy HH:mm}");
+                    return;
+                }
+            }
+        }
+
+
+        protected void OnPropertyChanged(
+            [System.Runtime.CompilerServices.CallerMemberName] string propertyName = null
+        )
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }

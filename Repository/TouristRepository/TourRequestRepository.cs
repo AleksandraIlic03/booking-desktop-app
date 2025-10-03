@@ -61,6 +61,7 @@ namespace BookingApp.Repository.TouristRepository
 
         public List<TourRequest> GetByStatus(TourRequestStatus status)
         {
+            _tour_requests = _serializer.FromCSV(FilePath);
             return _tour_requests.Where(r => r.Status == status).ToList();
         }
     }

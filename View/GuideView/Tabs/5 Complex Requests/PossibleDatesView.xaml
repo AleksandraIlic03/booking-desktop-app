@@ -36,6 +36,30 @@
             FontSize="22"
             Style="{StaticResource BoldLabel}" />
 
+        <StackPanel
+            Grid.Row="1"
+            Margin="0,0,0,10"
+            HorizontalAlignment="Center"
+            Orientation="Horizontal">
+            <Label Style="{StaticResource FormLabel}" Target="{Binding ElementName=HourBox}">
+                <AccessText Text="_Duration (h:m):" />
+            </Label>
+            <TextBox
+                x:Name="HourBox"
+                Width="40"
+                Style="{StaticResource FormTextBox}"
+                Text="{Binding DurationHours, UpdateSourceTrigger=PropertyChanged}" />
+            <Label
+                Margin="3,0"
+                Content=":"
+                Style="{StaticResource FormLabel}" />
+            <TextBox
+                x:Name="MinuteBox"
+                Width="40"
+                Style="{StaticResource FormTextBox}"
+                Text="{Binding DurationMinutes, UpdateSourceTrigger=PropertyChanged}" />
+        </StackPanel>
+
         <ListBox
             x:Name="ListBoxStartTimes"
             Grid.Row="2"

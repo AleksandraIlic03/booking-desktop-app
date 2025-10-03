@@ -67,6 +67,7 @@
                     <TextBox
                         x:Name="HourBox"
                         Width="40"
+                        IsEnabled="{Binding IsEnabled}"
                         Style="{StaticResource FormTextBox}"
                         Text="{Binding Tour.DurationHours, UpdateSourceTrigger=PropertyChanged}" />
                     <Label
@@ -76,6 +77,7 @@
                     <TextBox
                         x:Name="MinuteBox"
                         Width="40"
+                        IsEnabled="{Binding IsEnabled}"
                         Style="{StaticResource FormTextBox}"
                         Text="{Binding Tour.DurationMinutes, UpdateSourceTrigger=PropertyChanged}" />
                 </StackPanel>
@@ -229,12 +231,14 @@
                 Height="28"
                 Command="{Binding AddStartTimeCommand}"
                 Content="Add(Ctrl+T)"
+                IsEnabled="{Binding IsEnabled}"
                 Style="{StaticResource StandardButton}" />
             <Button
                 Width="90"
                 Height="28"
                 Command="{Binding RemoveStartTimeCommand}"
                 Content="Remove(Del)"
+                IsEnabled="{Binding IsEnabled}"
                 Style="{StaticResource StandardRedButton}" />
         </StackPanel>
         <ListBox
