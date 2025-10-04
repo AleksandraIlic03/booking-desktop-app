@@ -12,30 +12,15 @@ namespace BookingApp.View.TouristView
         public SpecialRequestForm(UserDTO user)
         {
             InitializeComponent();
-            Title = "Special Tour Request Form";
             _viewModel = new SpecialRequestFormViewModel(user);
             DataContext = _viewModel;
         }
 
         private void Back_Click(object sender, RoutedEventArgs e)
         {
-            var specialRequestsWindow = new SpecialRequestsWindow(_viewModel.LoggedInUser);
-            specialRequestsWindow.Show();
             Close();
         }
 
-        private void Home_Click(object sender, RoutedEventArgs e)
-        {
-            var touristHome = new TouristHome(_viewModel.LoggedInUser);
-            touristHome.Show();
-            Close();
-        }
-
-        private void Notifications_Click(object sender, RoutedEventArgs e)
-        {
-            var notificationWindow = new TouristNotificationWindow();
-            notificationWindow.Show();
-        }
 
         private void AddTourist_Click(object sender, RoutedEventArgs e) => _viewModel.AddTourist();
         private void RemoveTourist_Click(object sender, RoutedEventArgs e) => _viewModel.RemoveTourist();

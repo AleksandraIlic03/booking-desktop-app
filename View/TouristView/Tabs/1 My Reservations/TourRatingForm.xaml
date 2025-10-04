@@ -1,0 +1,133 @@
+﻿<Window x:Class="BookingApp.View.TourRatingForm"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:BookingApp.View"
+        xmlns:ns="clr-namespace:BookingApp.Localization"
+        mc:Ignorable="d"
+        Title="{ns:Loc TourRate}" Height="650" Width="420"
+        WindowStartupLocation="CenterOwner">
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibility"/>
+    </Window.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="10">
+            <TextBlock Text="{ns:Loc TourRate}" 
+               FontSize="22" 
+               FontWeight="Bold"
+               HorizontalAlignment="Center"
+               Margin="0,0,0,20"/>
+
+            <TextBlock Text="{ns:Loc SelectAStar}" 
+               FontSize="16"
+               Foreground="Gray"
+               HorizontalAlignment="Left"
+               Margin="0,0,0,15"/>
+
+            <Grid Margin="0,5">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="150"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="{ns:Loc GuideKnowledge}"  Width="150" VerticalAlignment="Center" Grid.Column="0" FontSize="18"/>
+                <StackPanel x:Name="GuideKnowledgePanel" Orientation="Horizontal" Margin="0,5" Grid.Column="1">
+                    <Image Width="35" Height="35" MouseLeftButtonDown="Star_Click"/>
+                    <Image Width="35" Height="35" MouseLeftButtonDown="Star_Click"/>
+                    <Image Width="35" Height="35" MouseLeftButtonDown="Star_Click"/>
+                    <Image Width="35" Height="35" MouseLeftButtonDown="Star_Click"/>
+                    <Image Width="35" Height="35" MouseLeftButtonDown="Star_Click"/>
+                </StackPanel>
+            </Grid>
+
+            <Grid Margin="0,5">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="150"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Text="{ns:Loc GuideLanguage}"  Width="150" VerticalAlignment="Center" Grid.Column="0" FontSize="18"/>
+                <StackPanel x:Name="GuideLanguagePanel" Orientation="Horizontal" Margin="0,5" Grid.Column="1">
+                    <Image Width="35" Height="35" MouseLeftButtonDown="Star_Click"/>
+                    <Image Width="35" Height="35" MouseLeftButtonDown="Star_Click"/>
+                    <Image Width="35" Height="35" MouseLeftButtonDown="Star_Click"/>
+                    <Image Width="35" Height="35" MouseLeftButtonDown="Star_Click"/>
+                    <Image Width="35" Height="35" MouseLeftButtonDown="Star_Click"/>
+                </StackPanel>
+            </Grid>
+
+            <Grid Margin="0,5">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="150"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Text="{ns:Loc TourLike}"  
+                    VerticalAlignment="Center"
+                    Grid.Column="0"
+                    FontSize="18"/>
+
+                <StackPanel x:Name="TourLikeabilityPanel" 
+                    Orientation="Horizontal" 
+                    Grid.Column="1"
+                    HorizontalAlignment="Left">
+                    <Image Width="35" Height="35" MouseLeftButtonDown="Star_Click"/>
+                    <Image Width="35" Height="35" MouseLeftButtonDown="Star_Click"/>
+                    <Image Width="35" Height="35" MouseLeftButtonDown="Star_Click"/>
+                    <Image Width="35" Height="35" MouseLeftButtonDown="Star_Click"/>
+                    <Image Width="35" Height="35" MouseLeftButtonDown="Star_Click"/>
+                </StackPanel>
+            </Grid>
+
+            <TextBlock Text="{ns:Loc AdditionalComment}"  Margin="0,15,0,5"/>
+            <TextBox Name="CommentsBox" AcceptsReturn="True" Height="72" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"/>
+
+            <GroupBox Header="{ns:Loc UploadImages}" Margin="0,15,0,0">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,10">
+                        <Label Content="{ns:Loc SelectImages}" VerticalAlignment="Center"/>
+                        <Button Content="{ns:Loc Browse}"
+                            Width="100" Height="30" Margin="10,0,0,0"
+                            Background="#4CAF50" Foreground="White"
+                            FontWeight="Bold" BorderThickness="0"
+                            Cursor="Hand"
+                            Click="Browse_Click"/>
+                    </StackPanel>
+
+                    <ScrollViewer Height="100" VerticalScrollBarVisibility="Auto">
+                        <ItemsControl Name="PicturesPanel">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel Orientation="Horizontal"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Margin="5">
+                                        <Image Source="{Binding}" 
+                                           Width="100" Height="100"
+                                           Stretch="UniformToFill"
+                                           Margin="0,0,0,5"
+                                           Cursor="Hand"/>
+                                        <Button Content="{ns:Loc Remove}"
+                                            Width="100" Height="25"
+                                            Background="#E53935"
+                                            Foreground="White"
+                                            FontWeight="Bold"
+                                            BorderThickness="0"
+                                            Cursor="Hand"
+                                            Click="Remove_Click"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </StackPanel>
+            </GroupBox>
+
+            <Button Content="{ns:Loc LeaveRating}" Height="40" Margin="0,20,0,0" Click="Submit_Click" Width="200"
+                            FontWeight="Bold" BorderThickness="0"/>
+        </StackPanel>
+    </ScrollViewer>
+</Window>

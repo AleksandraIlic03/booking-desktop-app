@@ -1,0 +1,87 @@
+﻿<Page x:Class="BookingApp.View.TouristView.SpecialRequestsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:local="clr-namespace:BookingApp.View.TouristView"
+      xmlns:converters="clr-namespace:BookingApp.Converters"
+      xmlns:ns="clr-namespace:BookingApp.Localization"
+      mc:Ignorable="d">
+
+    <Page.Resources>
+        <converters:DateTimeToStringConverter x:Key="DateTimeToStringConverter"/>
+    </Page.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TabControl Grid.Row="0" Margin="10">
+            <TabItem Header="{ns:Loc TourRequests}" FontSize="16">
+                <DataGrid x:Name="TourRequestsGrid" AutoGenerateColumns="False" CanUserAddRows="False" ItemsSource="{Binding SpecialRequests}" 
+                          SelectedItem="{Binding SelectedRequest, Mode=TwoWay}" IsReadOnly="True" RowHeight="30">
+                    <DataGrid.CellStyle>
+                        <Style TargetType="DataGridCell">
+                            <Setter Property="VerticalContentAlignment" Value="Center"/>
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                            <Setter Property="TextBlock.TextAlignment" Value="Left"/>
+                            <Setter Property="FontSize" Value="16"/>
+                        </Style>
+                    </DataGrid.CellStyle>
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="{ns:Loc Location}" Binding="{Binding Destination}" Width="*"/>
+                        <DataGridTextColumn Header="{ns:Loc Language}" Binding="{Binding Language.DisplayName}" Width="*"/>
+                        <DataGridTextColumn Header="{ns:Loc EarliestDate2}" Binding="{Binding EarliestDate, StringFormat='dd/MM/yyyy'}" Width="*"/>
+                        <DataGridTextColumn Header="{ns:Loc LatestDate2}" Binding="{Binding LatestDate, StringFormat='dd/MM/yyyy'}" Width="*"/>
+                        <DataGridTextColumn Header="{ns:Loc Status}" Binding="{Binding Status}" Width="*"/>
+                        <DataGridTemplateColumn Header="{ns:Loc TimeOfTour}" Width="150">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding TourDate, Converter={StaticResource DateTimeToStringConverter}}" Width="Auto"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+            <TabItem Header="{ns:Loc ComplexTourRequests}" FontSize="16">
+                <DataGrid x:Name="ComplexTourRequestsGrid" AutoGenerateColumns="False" CanUserAddRows="False" ItemsSource="{Binding ComplexRequests}" RowHeight="30">
+                    <DataGrid.CellStyle>
+                        <Style TargetType="DataGridCell">
+                            <Setter Property="VerticalContentAlignment" Value="Center"/>
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                            <Setter Property="TextBlock.TextAlignment" Value="Left"/>
+                            <Setter Property="FontSize" Value="16"/>
+                        </Style>
+                    </DataGrid.CellStyle>
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="{ns:Loc Name}" Binding="{Binding Name}" Width="*"/>
+                        <DataGridTextColumn Header="{ns:Loc Status}" Binding="{Binding Status}" Width="*"/>
+                        <DataGridTemplateColumn Header="{ns:Loc TimeOfTour}" Width="*">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding TimeOfTour}" Width="150"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Header="{ns:Loc TrackStatus}" Width="*">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button Content="{ns:Loc TrackStatus}" Width="150" Height="22" Click="TrackStatus_Click" FontSize="15"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+        </TabControl>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
+            <Button x:Name="RequestTourButton" Content="{ns:Loc RequestTour}" Padding="10,5" Click="RequestTour_Click" Margin="10" Width="200" Height="60" FontSize="18" FontWeight="Bold"/>
+            <Button x:Name="RequestComplexTourButton" Content="{ns:Loc RequestComplexTour}" Padding="10,5" Click="ComplexTour_Click" Margin="10" Width="200" FontSize="17" FontWeight="Bold"/>
+            <Button x:Name="ViewStatisticsButton" Content="{ns:Loc ViewStatistics}" Padding="10,5" Margin="10" Width="200" FontSize="18" FontWeight="Bold" Click="Statistics_Click"/>
+        </StackPanel>
+    </Grid>
+</Page>

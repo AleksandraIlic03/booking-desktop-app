@@ -16,7 +16,7 @@ namespace BookingApp.View
             InitializeComponent();
             _vm = new TourReservationViewModel(selected);
             DataContext = _vm;
-            Title = $"Reserve tour: {selected.Name}";
+            //Title = $"Reserve tour: {selected.Name}";
         }
 
         private void AddTourist_Click(object sender, RoutedEventArgs e) => _vm.AddTourist();
@@ -26,7 +26,7 @@ namespace BookingApp.View
         {
             bool reserved = _vm.ReserveTour((country, excludedTour) =>
             {
-                if (Owner is TourSearch parentWindow && parentWindow.DataContext is TourSearchViewModel vm)
+                if (Owner is TouristHome parentWindow && parentWindow.DataContext is TourSearchViewModel vm)
                 {
                     vm.SearchAltTours(country, excludedTour);
                     Close();

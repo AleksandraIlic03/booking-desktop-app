@@ -18,18 +18,20 @@ using System.Windows.Shapes;
 namespace BookingApp.View.TouristView
 {
     /// <summary>
-    /// Interaction logic for TouristNotificationWindow.xaml
+    /// Interaction logic for TouristNotificationPage.xaml
     /// </summary>
-    public partial class TouristNotificationWindow : Window
+    public partial class TouristNotificationPage : Page
     {
         public ObservableCollection<TouristNotification> Notifications { get; set; }
         private readonly TouristNotificationRepository _repository;
-        public TouristNotificationWindow()
+        public TouristNotificationPage()
         {
             InitializeComponent();
             this.DataContext = this;
             _repository = new TouristNotificationRepository();
-            Notifications = new ObservableCollection<TouristNotification> (_repository.GetAll());
+            Notifications = new ObservableCollection<TouristNotification>(
+                _repository.GetAll().AsEnumerable().Reverse()
+            );
         }
     }
 }

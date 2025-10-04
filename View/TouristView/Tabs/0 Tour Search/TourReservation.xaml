@@ -4,8 +4,10 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:BookingApp.View"
+        xmlns:ns="clr-namespace:BookingApp.Localization"
         mc:Ignorable="d"
-        Title="TourReservation" Height="500" Width="700">
+        Title="{ns:Loc TourReservations}" Height="500" Width="750"
+        WindowStartupLocation="CenterOwner">
     <Grid Margin="10">
         <Grid.RowDefinitions>
             <RowDefinition Height="80"/>
@@ -17,38 +19,40 @@
             <RowDefinition Height="40"/>
         </Grid.RowDefinitions>
 
-        <!-- Tour Info -->
         <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
-            <StackPanel Margin="10" Width="150">
-                <TextBlock Text="Tour Name" FontWeight="Bold"/>
+            <StackPanel Margin="10" Width="120">
+                <TextBlock Text="{ns:Loc TourName}" FontWeight="Bold"/>
                 <TextBlock Text="{Binding SelectedTour.Name}"/>
             </StackPanel>
-            <StackPanel Margin="10" Width="150">
-                <TextBlock Text="Location" FontWeight="Bold"/>
+            <StackPanel Margin="10" Width="120">
+                <TextBlock Text="{ns:Loc Location}" FontWeight="Bold"/>
                 <TextBlock Text="{Binding SelectedTour.Location}"/>
             </StackPanel>
-            <StackPanel Margin="10" Width="150">
-                <TextBlock Text="Language" FontWeight="Bold"/>
+            <StackPanel Margin="10" Width="120">
+                <TextBlock Text="{ns:Loc Language}" FontWeight="Bold"/>
                 <TextBlock Text="{Binding SelectedTour.Language.DisplayName}" />
             </StackPanel>
-            <StackPanel Margin="10" Width="150">
-                <TextBlock Text="Capacity" FontWeight="Bold"/>
+            <StackPanel Margin="10" Width="120">
+                <TextBlock Text="{ns:Loc TourLength}" FontWeight="Bold"/>
+                <TextBlock Text="{Binding SelectedTour.Duration}"/>
+            </StackPanel>
+            <StackPanel Margin="10" Width="120">
+                <TextBlock Text="{ns:Loc TourCapacity}" FontWeight="Bold"/>
                 <TextBlock Text="{Binding SelectedTour.Capacity}"/>
             </StackPanel>
         </StackPanel>
 
-        <!-- Description and Key Points -->
         <Grid Grid.Row="1" Margin="0,0,0,10" Grid.RowSpan="3">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
-            <GroupBox Header="Description" Margin="5">
+            <GroupBox Header="{ns:Loc Description}" Margin="5">
                 <ScrollViewer>
                     <TextBlock TextWrapping="Wrap" Text="{Binding SelectedTour.Description}" Margin="5"/>
                 </ScrollViewer>
             </GroupBox>
-            <GroupBox Header="Key Points" Margin="5" Grid.Column="1">
+            <GroupBox Header="{ns:Loc KeyPoints}" Margin="5" Grid.Column="1">
                 <ScrollViewer>
                     <ItemsControl ItemsSource="{Binding SelectedTour.KeyPoints}">
                         <ItemsControl.ItemTemplate>
@@ -60,34 +64,32 @@
                 </ScrollViewer>
             </GroupBox>
         </Grid>
-
-        <!-- Tourist Info Entry -->
         <StackPanel Grid.Row="4" Orientation="Horizontal" Margin="0,0,0,10">
             <StackPanel Margin="5">
-                <TextBlock Text="First Name"/>
+                <TextBlock Text="{ns:Loc FirstName}"/>
                 <TextBox Text="{Binding FirstName, UpdateSourceTrigger=PropertyChanged}" Width="120"/>
             </StackPanel>
             <StackPanel Margin="5">
-                <TextBlock Text="Last Name"/>
+                <TextBlock Text="{ns:Loc LastName}"/>
                 <TextBox Text="{Binding LastName, UpdateSourceTrigger=PropertyChanged}" Width="120"/>
             </StackPanel>
             <StackPanel Margin="5">
-                <TextBlock Text="Phone"/>
+                <TextBlock Text="{ns:Loc Phone}"/>
                 <TextBox Text="{Binding PhoneNumber, UpdateSourceTrigger=PropertyChanged}" Width="120"/>
             </StackPanel>
             <StackPanel Margin="5">
-                <TextBlock Text="Age"/>
+                <TextBlock Text="{ns:Loc Age}"/>
                 <TextBox Text="{Binding Age, UpdateSourceTrigger=PropertyChanged}" Width="60"/>
             </StackPanel>
-            <Button Content="Add Tourist" Margin="10,0" Padding="10,5"
+            <Button Content="{ns:Loc AddTourist}" Margin="10,0" Padding="10,5"
                     Click="AddTourist_Click"/>
-            <Button Content="Remove Tourist" Margin="10,0" Padding="5,5"
+            <Button Content="{ns:Loc RemoveTourist}" Margin="10,0" Padding="5,5"
                     Click="RemoveTourist_Click"/>
         </StackPanel>
 
         <!-- Tourist List + Reserve -->
         <StackPanel Grid.Row="5">
-            <TextBlock Text="Tourists:" FontWeight="Bold" />
+            <TextBlock Text="{ns:Loc Tourists}" FontWeight="Bold" />
 
             <DataGrid ItemsSource="{Binding Tourists}"
                 AutoGenerateColumns="False"
@@ -96,10 +98,10 @@
                 SelectionMode="Single"
                 SelectedItem="{Binding SelectedTourist, Mode=TwoWay}">
                 <DataGrid.Columns>
-                    <DataGridTextColumn Header="First name" Binding="{Binding FirstName}" Width="*"/>
-                    <DataGridTextColumn Header="Last name" Binding="{Binding LastName}" Width="*"/>
-                    <DataGridTextColumn Header="Phone" Binding="{Binding PhoneNumber}" Width="*"/>
-                    <DataGridTextColumn Header="Age" Binding="{Binding Age}" Width="100"/>
+                    <DataGridTextColumn Header="{ns:Loc FirstName}" Binding="{Binding FirstName}" Width="*"/>
+                    <DataGridTextColumn Header="{ns:Loc LastName}" Binding="{Binding LastName}" Width="*"/>
+                    <DataGridTextColumn Header="{ns:Loc Phone}" Binding="{Binding PhoneNumber}" Width="*"/>
+                    <DataGridTextColumn Header="{ns:Loc Age}" Binding="{Binding Age}" Width="100"/>
                 </DataGrid.Columns>
             </DataGrid>
 
@@ -111,7 +113,7 @@
             </Grid.ColumnDefinitions>
             <ComboBox   ItemsSource="{Binding AvailableDates}" 
                         SelectedItem="{Binding SelectedDate, Mode=TwoWay}" Grid.Column="0" Margin="105,10,73,0" />
-            <Button Content="Reserve" HorizontalAlignment="Center" Padding="15,5" Margin="0,10,0,0"
+            <Button Content="{ns:Loc Reserve}" HorizontalAlignment="Center" Padding="15,5" Margin="0,10,0,0"
             Click="ReserveTour_Click" Grid.Column="1"/>
         </Grid>
     </Grid>

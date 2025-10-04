@@ -1,5 +1,6 @@
 ﻿using BookingApp.DTO.GuideDTO;
 using BookingApp.DTO.TouristDTO;
+using BookingApp.Localization;
 using BookingApp.Model;
 using BookingApp.Model.GuideModel;
 using BookingApp.Model.TouristModel;
@@ -58,13 +59,13 @@ namespace BookingApp.ViewModels.TouristViewModel
                 string.IsNullOrWhiteSpace(PhoneNumber) ||
                 string.IsNullOrWhiteSpace(Age))
             {
-                MessageBox.Show("Please fill in all fields.");
+                MessageBox.Show(TranslationSource.Instance["FillFields"]);
                 return;
             }
 
             if (!long.TryParse(PhoneNumber, out _) || !int.TryParse(Age, out _))
             {
-                MessageBox.Show("Phone number and age must be numeric.");
+                MessageBox.Show(TranslationSource.Instance["MustBeNumeric"]);
                 return;
             }
 
@@ -84,7 +85,7 @@ namespace BookingApp.ViewModels.TouristViewModel
         {
             if (Tourists.Count == 0)
             {
-                MessageBox.Show("Please add at least one tourist.");
+                MessageBox.Show(TranslationSource.Instance["LeastOneTourist"]);
                 return false;
             }
 
@@ -95,7 +96,7 @@ namespace BookingApp.ViewModels.TouristViewModel
                 SelectedTour.Id, Tourists.Select(t => t.ToModel()).ToList(), SelectedDate, Tourists.Count);
 
             _repository.Save(reservation);
-            MessageBox.Show("Tour reserved successfully!");
+            MessageBox.Show(TranslationSource.Instance["SuccessReservation"]);
             return true;
         }
 
@@ -103,7 +104,7 @@ namespace BookingApp.ViewModels.TouristViewModel
         {
             if (Tourists.Count > SelectedTour.Capacity)
             {
-                MessageBox.Show($"Cannot reserve for more than {SelectedTour.Capacity} tourists.");
+                MessageBox.Show(string.Format(TranslationSource.Instance["CannotReserveMoreThan"], SelectedTour.Capacity));
                 return false;
             }
 
@@ -114,7 +115,7 @@ namespace BookingApp.ViewModels.TouristViewModel
 
             if (touristCount == SelectedTour.Capacity)
             {
-                MessageBox.Show("The selected date is fully booked. Here are other tours in the area.");
+                MessageBox.Show(TranslationSource.Instance["FullyBookedTour"]);
                 showAlternatives?.Invoke(SelectedTour.Location.Country, SelectedTour.ToModel());
                 return false;
             }
@@ -122,7 +123,7 @@ namespace BookingApp.ViewModels.TouristViewModel
             if (touristCount + Tourists.Count > SelectedTour.Capacity)
             {
                 int spotsLeft = SelectedTour.Capacity - touristCount;
-                MessageBox.Show($"Not enough space. Spots left: {spotsLeft}");
+                MessageBox.Show(string.Format(TranslationSource.Instance["NotEnoughSpace"], spotsLeft));
                 return false;
             }
 

@@ -1,0 +1,62 @@
+﻿<Window x:Class="BookingApp.View.TouristView.TourInfoTracker"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:ns="clr-namespace:BookingApp.Localization"
+        xmlns:local="clr-namespace:BookingApp.View.TouristView"
+        mc:Ignorable="d"
+        Title="{ns:Loc TourInfoTracker}" Height="600" Width="750"
+        WindowStartupLocation="CenterOwner">
+
+    <StackPanel Margin="10">
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+            <StackPanel Margin="10" Width="120">
+                <TextBlock Text="{ns:Loc TourName}" FontWeight="Bold"/>
+                <TextBlock Text="{Binding SelectedTour.Name}"/>
+            </StackPanel>
+            <StackPanel Margin="10" Width="120">
+                <TextBlock Text="{ns:Loc Location}" FontWeight="Bold"/>
+                <TextBlock Text="{Binding SelectedTour.Location}"/>
+            </StackPanel>
+            <StackPanel Margin="10" Width="120">
+                <TextBlock Text="{ns:Loc Language}" FontWeight="Bold"/>
+                <TextBlock Text="{Binding SelectedTour.Language.DisplayName}" />
+            </StackPanel>
+            <StackPanel Margin="10" Width="120">
+                <TextBlock Text="{ns:Loc TourLength}" FontWeight="Bold"/>
+                <TextBlock Text="{Binding SelectedTour.Duration}"/>
+            </StackPanel>
+            <StackPanel Margin="10" Width="120">
+                <TextBlock Text="{ns:Loc TourCapacity}" FontWeight="Bold"/>
+                <TextBlock Text="{Binding SelectedTour.Capacity}"/>
+            </StackPanel>
+        </StackPanel>
+
+        <!-- Description and Key Points -->
+        <Grid Grid.Row="1" Margin="0,0,0,10" Grid.RowSpan="3">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <GroupBox Header="{ns:Loc Description}" Margin="5" Width="700">
+                <ScrollViewer>
+                    <TextBlock TextWrapping="Wrap" Text="{Binding SelectedTour.Description}" Margin="5"/>
+                </ScrollViewer>
+            </GroupBox>
+            
+        </Grid>
+        <TextBlock Text="{ns:Loc PastKeyPoints}" FontWeight="Bold" Margin="10"/>
+        <DataGrid x:Name="PastKeyPointsGrid" AutoGenerateColumns="False" ItemsSource="{Binding PastKeyPoints}" Height="100" CanUserAddRows="False" Width="208">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="{ns:Loc Name}" Binding="{Binding Name}" Width="200" />
+            </DataGrid.Columns>
+        </DataGrid>
+        <TextBlock Text="{ns:Loc UpcomingKeyPoints}" FontWeight="Bold" Margin="10"/>
+        <DataGrid x:Name="UpcomingKeyPointsGrid" AutoGenerateColumns="False" ItemsSource="{Binding UpcomingKeyPoints}" Height="100" CanUserAddRows="False" Width="208" >
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="{ns:Loc Name}" Binding="{Binding Name}" Width="200" />
+            </DataGrid.Columns>
+        </DataGrid>
+        <Button Content="{ns:Loc Close}" FontSize="18" Height="50" Width="120" Click="CloseButton_Click" HorizontalAlignment="Center" Margin="0,20,0,0"/>
+    </StackPanel>
+</Window>
