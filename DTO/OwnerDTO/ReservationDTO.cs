@@ -31,7 +31,6 @@ namespace BookingApp.Model
                 }
             }
         }
-
         private int _ruleRespect;
         public int RuleRespect
         {
@@ -45,7 +44,6 @@ namespace BookingApp.Model
                 }
             }
         }
-
         private string _comment;
         public string Comment
         {
@@ -59,14 +57,11 @@ namespace BookingApp.Model
                 }
             }
         }
-
         public event PropertyChangedEventHandler? PropertyChanged;
         protected void OnPropertyChanged(string propertyName)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
-
-
         public int CleanlinessIndex
         {
             get => Cleanliness > 0 ? Cleanliness - 1 : -1;
@@ -80,7 +75,6 @@ namespace BookingApp.Model
                 }
             }
         }
-
         public int RuleRespectIndex
         {
             get => RuleRespect > 0 ? RuleRespect - 1 : -1;

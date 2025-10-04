@@ -498,7 +498,7 @@ d:DesignHeight="750" d:DesignWidth="430">
                     MaxWidth="1000" Effect="{StaticResource DropShadowEffect}">
                         <Grid>
                             <!-- Dugme za zatvaranje u gornjem desnom uglu -->
-                            <Button Content="✖"
+                <Button  x:Name="ToastCloseButton" Content="✖"
                         Width="24" Height="24"
                         FontSize="14"
                         FontWeight="Bold"
@@ -530,10 +530,10 @@ d:DesignHeight="750" d:DesignWidth="430">
         HorizontalAlignment="Center" VerticalAlignment="Top"
         Margin="10,200,10,0" Padding="10" Visibility="Collapsed"
         MaxWidth="1000" Effect="{StaticResource DropShadowEffect}"
-        MouseEnter="ForumToastNotification_MouseEnter"
-        MouseLeave="ForumToastNotification_MouseLeave">
+        
+       >
             <Grid>
-                <Button Content="✖"
+                <Button Content="✖" x:Name="ForumToastCloseButton"
                 Width="24" Height="24"
                 FontSize="14"
                 FontWeight="Bold"
@@ -543,7 +543,7 @@ d:DesignHeight="750" d:DesignWidth="430">
                 HorizontalAlignment="Right"
                 VerticalAlignment="Top"
                 Cursor="Hand"
-                Click="ForumToastCloseButton_Click"
+              
                 Padding="0"
                 Margin="0,-10,-10,0"/>
 

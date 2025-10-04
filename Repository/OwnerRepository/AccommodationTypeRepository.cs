@@ -34,17 +34,12 @@ namespace BookingApp.Repository.OwnerRepository
             _serializer.ToCSV(FilePath, _types);
             return type;
         }
-
-       
-
         public void Delete(AccommodationType type)
         {
             _types = _serializer.FromCSV(FilePath);
             _types.RemoveAll(t => t.Id == type.Id);
             _serializer.ToCSV(FilePath, _types);
         }
-
-      
 
         private int NextId()
         {
@@ -66,7 +61,6 @@ namespace BookingApp.Repository.OwnerRepository
                 Delete(typeToDelete);
             }
         }
-
         public AccommodationType GetOrCreateByName(string name)
         {
             var type = GetAll().FirstOrDefault(t => t.Name == name);

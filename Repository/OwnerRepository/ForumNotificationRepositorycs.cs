@@ -25,12 +25,6 @@ namespace BookingApp.Repository.OwnerRepository
             _serializer.ToCSV(FilePath, _notifications);
         }
 
-        public IEnumerable<ForumNotification> GetAll()
-        {
-            _notifications = _serializer.FromCSV(FilePath);
-            return _notifications;
-        }
-
         public IEnumerable<ForumNotification> GetByOwnerId(int ownerId)
         {
             _notifications = _serializer.FromCSV(FilePath);

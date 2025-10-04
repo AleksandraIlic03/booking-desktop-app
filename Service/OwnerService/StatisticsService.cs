@@ -19,13 +19,8 @@ namespace BookingApp.Service
         }
         public List<YearStatistics> GetYearlyStats(int accommodationId)
         {
-            var reservations = _reservationRepo.GetAll()
-                .Where(r => r.AccommodationId == accommodationId)
-                .ToList();
-
-            return reservations
-                .GroupBy(r => r.StartDate.Year)
-                .Select(g => new YearStatistics
+            var reservations = _reservationRepo.GetAll().Where(r => r.AccommodationId == accommodationId) .ToList();
+            return reservations.GroupBy(r => r.StartDate.Year).Select(g => new YearStatistics
                 {
                     Year = g.Key,
                     Reservations = g.Count(),
@@ -39,9 +34,7 @@ namespace BookingApp.Service
         }
         public List<MonthStatistics> GetMonthlyStats(int accommodationId, int year)
         {
-            var reservations = _reservationRepo.GetAll()
-                .Where(r => r.AccommodationId == accommodationId && r.StartDate.Year == year)
-                .ToList();
+            var reservations = _reservationRepo.GetAll().Where(r => r.AccommodationId == accommodationId && r.StartDate.Year == year) .ToList();
             return reservations
              .GroupBy(r => r.StartDate.Month)
              .Select(g => new MonthStatistics
@@ -58,11 +51,7 @@ namespace BookingApp.Service
              .OrderBy(m => DateTime.ParseExact(m.Month, "MMMM", null).Month)
              .ToList();
         }
-        public YearStatistics GetMostOccupiedYear(int accommodationId)
-        {
-            var yearlyStats = GetYearlyStats(accommodationId);
-            return yearlyStats.OrderByDescending(y => y.OccupancyRate).FirstOrDefault();
-        }
+      
         public MonthStatistics GetMostOccupiedMonth(int accommodationId, int year)
         {
             var monthlyStats = GetMonthlyStats(accommodationId, year);
@@ -70,9 +59,7 @@ namespace BookingApp.Service
         }
         private double CalculateYearlyOccupancy(int accommodationId, int year)
         {
-            var reservations = _reservationRepo.GetAll()
-                .Where(r => r.AccommodationId == accommodationId && r.StartDate.Year == year)
-                .ToList();
+            var reservations = _reservationRepo.GetAll().Where(r => r.AccommodationId == accommodationId && r.StartDate.Year == year).ToList();
             var occupiedDays = reservations
                 .SelectMany(r => r.ReservedDates)
                 .Where(d => d.Year == year)

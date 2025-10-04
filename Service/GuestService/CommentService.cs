@@ -9,7 +9,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-
 namespace BookingApp.Service.GuestService
 {
     internal class CommentService
@@ -18,12 +17,10 @@ namespace BookingApp.Service.GuestService
         private readonly ReservationService _reservationService = new ReservationService();
         private readonly ImageRepository _imageRepository = new ImageRepository();
         private readonly AccommodationService _accommodationService = new AccommodationService();
-
         public IEnumerable<Comment> GetAll()
         {
             return _commentRepository.GetAll();
         }
-
         public Comment GetById(int id)
         {
             return _commentRepository.GetById(id);
@@ -98,11 +95,35 @@ namespace BookingApp.Service.GuestService
             var accommodationRepo = new AccommodationRepository();
             var allAccommodations = accommodationRepo.GetAll();
 
-            return allAccommodations.Any(a =>
+            var ownerAccs = allAccommodations.Where(a => a.OwnerId == owner.Id).ToList();
+
+            System.Diagnostics.Debug.WriteLine($"===== DEBUG =====");
+            System.Diagnostics.Debug.WriteLine($"Vlasnik: {owner.Username} (ID: {owner.Id})");
+            System.Diagnostics.Debug.WriteLine($"Tražena lokacija: {location.City}, {location.Country} (ID: {location.Id})");
+            System.Diagnostics.Debug.WriteLine($"Broj smeštaja vlasnika: {ownerAccs.Count}");
+
+            foreach (var acc in ownerAccs)
+            {
+                if (acc.Location != null)
+                {
+                    System.Diagnostics.Debug.WriteLine($"  Smeštaj '{acc.Name}': {acc.Location.City}, {acc.Location.Country} (ID: {acc.Location.Id})");
+                }
+                else
+                {
+                    System.Diagnostics.Debug.WriteLine($"  Smeštaj '{acc.Name}': Location je NULL!");
+                }
+            }
+
+            bool result = allAccommodations.Any(a =>
                 a.OwnerId == owner.Id &&
                 a.Location != null &&
                 a.Location.Id == location.Id
             );
+
+            System.Diagnostics.Debug.WriteLine($"Rezultat: {result}");
+            System.Diagnostics.Debug.WriteLine($"=================");
+
+            return result;
         }
         public void ReportComment(Comment comment, int ownerId)
         {

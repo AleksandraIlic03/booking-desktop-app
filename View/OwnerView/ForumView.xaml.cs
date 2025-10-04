@@ -27,7 +27,7 @@ namespace BookingApp.View
             _user = user;
             _hostWindow = hostWindow;
             _reportsViewModel = new ReportsViewModel(_user);
-            this.DataContext = new ForumViewModel();
+            this.DataContext = new ForumViewModel(_user);
             _sidebarService = new SidebarService(SidebarMenu);
             _navigationService = new NavigationService(_user, _hostWindow);
             _navigationMap = new Dictionary<string, Action>
@@ -116,20 +116,7 @@ namespace BookingApp.View
         {
             (_hostWindow as MobileHostWindow)?.NavigateTo(new NotificationsView(_user, _hostWindow));
         }
-        private void SendForumMessage(string message)
-        {
-            if (string.IsNullOrWhiteSpace(message)) return;
-
-            var newPost = new ForumPostDTO
-            {
-                Author = _user.Username,
-                Message = message,
-                Date = DateTime.Now
-            };
-
-            _forumPosts.Add(newPost);
-
-        }
+      
     }
     public class ForumPostDTO
     {

@@ -9,7 +9,6 @@ using System.Collections.Generic;
 using System.Linq;
 using BookingApp.Service.OwnerService;
 namespace BookingApp.Service.GuestService
-
 {
     class ForumService
     {
@@ -18,8 +17,6 @@ namespace BookingApp.Service.GuestService
         private readonly ImageRepository _imageRepository = new ImageRepository();
         private readonly NotificationService _notificationService = new NotificationService(); 
         private readonly ForumNotificationService _forumNotificationService;
-
-
         public ForumService()
         {
            
@@ -68,7 +65,6 @@ namespace BookingApp.Service.GuestService
             _forumRepository.Update(forum);
             return forum;
         }
-
         public Forum CreateForumWithComment(User creator, Location location, string commentText)
         {
             var forum = new Forum

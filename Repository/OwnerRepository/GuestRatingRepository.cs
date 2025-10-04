@@ -27,8 +27,6 @@ namespace BookingApp.Repository.OwnerRepository
             return _guestRatings;
         }
 
-      
-
         public GuestRating Save(GuestRating guestRating)
         {
             guestRating.Id = NextId();

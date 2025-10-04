@@ -8,6 +8,7 @@ using System.Linq;
 using System.Windows.Data;
 using System.Windows.Input;
 using BookingApp.Repository;
+using System.Collections.Generic;
 namespace BookingApp.ViewModels
 {
     public class ForumViewModel
@@ -15,18 +16,18 @@ namespace BookingApp.ViewModels
         private readonly ForumRepository _forumRepository;
         private readonly CommentRepository _commentRepository;
         private readonly LocationRepository _locationRepository;
-
+        private readonly User _loggedInUser;
         public ObservableCollection<ForumPostItemViewModel> ForumPosts { get; set; }
         public ICollectionView ForumPostsView { get; }
         public ICommand OpenForumCommand { get; }
-        public ForumViewModel()
+        public ForumViewModel(User loggedInUser)
         {
+            _loggedInUser = loggedInUser;
             _forumRepository = new ForumRepository();
             _commentRepository = new CommentRepository();
             _locationRepository = new LocationRepository();
             ForumPosts = new ObservableCollection<ForumPostItemViewModel>();
             LoadData();
-            OpenForumCommand = new RelayCommand(OpenForum);
             ForumPostsView = CollectionViewSource.GetDefaultView(ForumPosts);
         }
         private void LoadData()
@@ -35,52 +36,71 @@ namespace BookingApp.ViewModels
             var forums = _forumRepository.GetAll();
             var comments = _commentRepository.GetAll();
             var locations = _locationRepository.GetAll();
-            var userRepo = new UserRepository(); 
-
+            var userRepo = new UserRepository();
             foreach (var forum in forums)
             {
-                forum.Location = forum.Location != null
-                    ? locations.FirstOrDefault(l => l.Id == forum.Location.Id)
-                    : null;
-                var forumComments = comments.Where(c => c.Forum.Id == forum.Id).ToList();
-                var ownerComments = forumComments.Where(c => c.IsMarkedOwner).ToList();
-                var guestComments = forumComments.Where(c => !c.IsMarkedOwner).ToList();
-                string status = (ownerComments.Count >= 10 && guestComments.Count >= 20) ? "KORISTAN" : "";
-                var forumVM = new ForumPostItemViewModel
-                {
-                    ForumId = forum.Id,                   
-                    LocationId = forum.Location?.Id ?? 0,
-                    Status = status,
-                    Location = forum.Location != null
-                        ? $"{forum.Location.City}, {forum.Location.Country}"
-                        : "Nepoznata lokacija",
-                    OwnerComments = ownerComments.Count,
-                    GuestComments = guestComments.Count,
-                    CommentText = forum.IsClosed ? "Omogućen samo pregled" : "Možete ostaviti komentar."
-                };
-                foreach (var c in guestComments)
-                {
-                    var user = userRepo.GetById(c.AuthorId);
-                    forumVM.GuestCommentsList.Add(new CommentItemViewModel
-                    {
-                        CommentText = c.Text,
-                        OwnerName = user?.Username ?? "Nepoznat",
-                        IsOwnerComment = false
-                    });
-                }
-                foreach (var c in ownerComments)
-                {
-                    var user = userRepo.GetById(c.AuthorId);
-                    forumVM.OwnerCommentsList.Add(new CommentItemViewModel
-                    {
-                        CommentText = c.Text,
-                        OwnerName = user?.Username ?? "Nepoznat",
-                        IsOwnerComment = true
-                    });
-                }
+                var forumVM = CreateForumPostViewModel(forum, comments, locations, userRepo);
                 ForumPosts.Add(forumVM);
             }
         }
+        private ForumPostItemViewModel CreateForumPostViewModel(Forum forum, List<Comment> comments, List<Location> locations, UserRepository userRepo)
+        {
+            forum.Location = forum.Location != null ? locations.FirstOrDefault(l => l.Id == forum.Location.Id) : null;
+            var forumComments = comments.Where(c => c.Forum.Id == forum.Id).ToList();
+            var ownerComments = forumComments.Where(c => c.IsMarkedOwner).ToList();
+            var guestComments = forumComments.Where(c => !c.IsMarkedOwner).ToList();
+            string status = (ownerComments.Count >= 10 && guestComments.Count >= 20) ? "KORISTAN" : "";
+            string commentText = GetCommentText(forum);
+            var forumVM = new ForumPostItemViewModel
+            {
+                ForumId = forum.Id,
+                LocationId = forum.Location?.Id ?? 0,
+                Status = status,
+                Location = forum.Location != null ? $"{forum.Location.City}, {forum.Location.Country}" : "Nepoznata lokacija",
+                OwnerComments = ownerComments.Count,
+                GuestComments = guestComments.Count,
+                CommentText = commentText
+            };
+
+            AddCommentsToForumVM(forumVM, guestComments, false, userRepo);
+            AddCommentsToForumVM(forumVM, ownerComments, true, userRepo);
+            return forumVM;
+        }
+        private string GetCommentText(Forum forum)
+        {
+            if (forum.IsClosed)
+                return "Omogućen samo pregled";
+
+            // Proveri da li vlasnik ima smeštaj na lokaciji foruma
+            if (forum.Location != null && _loggedInUser != null)
+            {
+                var commentService = new BookingApp.Service.GuestService.CommentService();
+                bool hasAccommodation = commentService.DoesOwnerHaveAccommodationAtLocation(_loggedInUser, forum.Location);
+
+                if (!hasAccommodation)
+                    return $"Nemate smeštaj u lokaciji {forum.Location.City}";
+            }
+
+            return "Možete ostaviti komentar.";
+        }
+        private void AddCommentsToForumVM(ForumPostItemViewModel forumVM, List<Comment> comments, bool isOwner, UserRepository userRepo)
+        {
+            foreach (var c in comments)
+            {
+                var user = userRepo.GetById(c.AuthorId);
+                var commentVM = new CommentItemViewModel
+                {
+                    CommentText = c.Text,
+                    OwnerName = user?.Username ?? "Nepoznat",
+                    IsOwnerComment = isOwner
+                };
+                if (isOwner)
+                    forumVM.OwnerCommentsList.Add(commentVM);
+                else
+                    forumVM.GuestCommentsList.Add(commentVM);
+            }
+        }
+
         public void FilterByLocation(string searchText)
         {
             if (string.IsNullOrWhiteSpace(searchText))
@@ -97,13 +117,6 @@ namespace BookingApp.ViewModels
                 };
             }
             ForumPostsView.Refresh();
-        }
-        private void OpenForum(object parameter)
-        {
-            if (parameter is ForumPostItemViewModel post)
-            {
-               
-            }
         }
     }
     public class ForumPostItemViewModel

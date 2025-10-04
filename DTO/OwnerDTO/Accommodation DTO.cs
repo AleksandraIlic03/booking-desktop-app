@@ -8,7 +8,6 @@ using System.ComponentModel;
 using System.IO;
 using System.Linq;
 using System.Windows.Media.Imaging;
-
 public class AccommodationDTO : INotifyPropertyChanged
 {
     public int Id { get; set; }
@@ -43,7 +42,6 @@ public class AccommodationDTO : INotifyPropertyChanged
             }
         }
     }
-
     private AccommodationTypeDTO _type = new AccommodationTypeDTO();
     public AccommodationTypeDTO Type
     {
@@ -58,7 +56,6 @@ public class AccommodationDTO : INotifyPropertyChanged
         }
     }
     public string[] ImagePaths { get; set; } = new string[0];
-
     public void ShowNextImage() => CurrentImageIndex++;
     public void ShowPreviousImage() => CurrentImageIndex--;
 
@@ -157,7 +154,6 @@ public class AccommodationDTO : INotifyPropertyChanged
             return LoadBitmapImage();
         }
     }
-
     private BitmapImage _currentBitmapImage;
     public BitmapImage CurrentBitmapImage0
     {

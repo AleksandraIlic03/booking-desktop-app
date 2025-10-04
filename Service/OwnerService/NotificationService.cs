@@ -9,7 +9,8 @@ using System.Linq;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-
+using System.Windows.Controls;
+using System.Windows;
 namespace BookingApp.Service.OwnerService
 {
     public class NotificationService
@@ -95,8 +96,31 @@ namespace BookingApp.Service.OwnerService
                 })
                 .ToList();
         }
-        
+        public void BindToUI(Border toast, TextBlock messageText, Button closeButton)
+        {
+            OnShowToast += message => Application.Current.Dispatcher.Invoke(() =>
+            {
+                messageText.Text = message;
+                toast.Visibility = Visibility.Visible;
+            });
 
+            OnHideToast += () => Application.Current.Dispatcher.Invoke(() =>
+            {
+                toast.Visibility = Visibility.Collapsed;
+            });
 
+            toast.MouseEnter += (s, e) => SetMouseOver(true);
+            toast.MouseLeave += (s, e) => SetMouseOver(false);
+
+            closeButton.Click += (s, e) => CancelHide();
+        }
+        public async Task ShowUnratedGuestsToast(int ownerId)
+        {
+            var ungraded = GetUnratedGuestStays(ownerId);
+            if (!ungraded.Any()) return;
+
+            string message = BuildUnratedGuestsMessage(ungraded);
+            await ShowToastAsync(message);
+        }
     }
 }

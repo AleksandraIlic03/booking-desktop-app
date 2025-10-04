@@ -30,17 +30,10 @@ namespace BookingApp.Service.OwnerService
         {
             var accommodationRepo = new AccommodationRepository();
             if (forum.Location == null) return;
-            var owners = accommodationRepo.GetAll()
-                .Where(a => a.Location != null && a.Location.Id == forum.Location.Id) 
-                .Select(a => a.OwnerId)
-                .Distinct()
-                .ToList();
-
+            var owners = accommodationRepo.GetAll() .Where(a => a.Location != null && a.Location.Id == forum.Location.Id)  .Select(a => a.OwnerId) .Distinct()  .ToList();
             string message = $"Otvoren je novi forum za lokaciju {forum.Location.City}, {forum.Location.Country}.";
-
             foreach (var ownerId in owners)
             {
-               
                 var notification = new ForumNotificationDTO
                 {
                     OwnerId = ownerId,
@@ -52,19 +45,7 @@ namespace BookingApp.Service.OwnerService
                 OnNewForumForOwner?.Invoke(ownerId, message);
             }
         }
-        public ForumNotification CreateNotification(int ownerId, string message)
-        {
-            var notification = new ForumNotification
-            {
-                OwnerId = ownerId,
-                Message = message,
-                CreatedAt = DateTime.Now,
-                IsRead = false
-            };
-
-            _notificationRepository.Add(notification);
-            return notification;
-        }
+      
         public IEnumerable<ForumNotificationDTO> GetNotificationsForOwner(int ownerId)
         {
             return _repository.GetByOwnerId(ownerId)
