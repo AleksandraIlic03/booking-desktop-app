@@ -1,4 +1,5 @@
-﻿using BookingApp.Model; 
+﻿using BookingApp.DTO.GuestDTO;
+using BookingApp.Model; 
 using BookingApp.Repository;
 using BookingApp.Repository.GuestRepository;
 using BookingApp.Repository.OwnerRepository;
@@ -94,6 +95,8 @@ namespace BookingApp.Service.OwnerService
                 })
                 .ToList();
         }
+        
+
 
     }
 }

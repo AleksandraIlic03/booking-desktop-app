@@ -17,7 +17,7 @@ namespace BookingApp.Service.GuestService
         private static string GetDateError(AccommodationReservationDTO dto)
         {
             var today = DateTime.Today;
-            var start = dto.StartDate;
+            var start = dto.StartDate; 
             var end = dto.EndDate;
             int nights = dto.NumberOfNights;
             var minDays = dto.Accommodation.MinDays;

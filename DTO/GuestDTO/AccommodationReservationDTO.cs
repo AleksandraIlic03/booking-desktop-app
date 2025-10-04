@@ -12,7 +12,9 @@ namespace BookingApp.DTO.GuestDTO
         public class AccommodationReservationDTO : INotifyPropertyChanged
         {
             public int Id { get; set; }
+            public string CancelMessage { get; set; }
             public int GuestId { get; set; }
+            public int OwnerId { get; set; }
 
             private AccommodationDTOGuest _accommodation;
             public AccommodationDTOGuest Accommodation
@@ -74,6 +76,7 @@ namespace BookingApp.DTO.GuestDTO
             {
                 Id = reservation.Id,
                 GuestId = reservation.GuestId,
+                OwnerId = accommodation.OwnerId,
                 Accommodation = AccommodationDTOGuest.FromModel(accommodation),
                 StartDate = reservation.StartDate,
                 EndDate = reservation.EndDate,

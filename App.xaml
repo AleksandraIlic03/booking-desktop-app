@@ -39,6 +39,8 @@
             <converters:StarImageConverter x:Key="StarImageConverter" />
             <converters:ValidityToTextConverter x:Key="ValidityToTextConverter" />
             <converters:ValidityToBrushConverter x:Key="ValidityToBrushConverter" />
+            <converters:StringToVisibilityConverter x:Key="StringToVisibilityConverter" />
+
 
             <Style TargetType="RadioButton" x:Key="FilterButtonStyle">
                 <Setter Property="BorderBrush" Value="#F5F5F5"/>

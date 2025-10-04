@@ -199,7 +199,7 @@
         <!-- Filter Dugmad -->
         <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="40,0,70,0">
             <StackPanel Grid.Row="0" HorizontalAlignment="Right" Orientation="Horizontal" Margin="0,10,300,0">
-                <TextBlock Text="Are you sure you want to close the forum?"
+                <TextBlock Text="Are you sure you want to cancel reservation?"
                    Foreground="DarkRed"
                    FontWeight="SemiBold"
                    FontSize="14"
@@ -365,6 +365,7 @@
                                         Cursor="Hand"
                                         BorderThickness="0"
                                         IsEnabled="{Binding CanCancel}"
+                                            ToolTip="{Binding CancelMessage}"
                                             Command="{Binding DataContext.CancelReservationCommand, RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}}"
                                             CommandParameter="{Binding}">
                                         <Button.Resources>
