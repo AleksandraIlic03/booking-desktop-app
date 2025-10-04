@@ -4,6 +4,7 @@ using BookingApp.Model.OwnerModel;
 using BookingApp.Repository;
 using BookingApp.Repository.GuestRepository;
 using BookingApp.Repository.OwnerRepository;
+using BookingApp.Service.GuestService;
 using BookingApp.Service.OwnerService;
 using BookingApp.ViewModels;
 using BookingApp.ViewModels.OwnerViewModels;
@@ -11,6 +12,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
@@ -31,6 +33,11 @@ namespace BookingApp.View
         private NotificationBellService _notificationServiceBell;
         private readonly ReportsViewModel _reportsViewModel;
         private MainDashboardViewModel _vm;
+
+        private CancellationTokenSource _forumToastCts = null;
+        private bool _isMouseOverForumToast = false;
+        private const int ForumDisplayDurationMs = 7000;
+        private ForumNotificationService _forumNotificationService;
         public OwnerView(User user, MobileHostWindow hostWindow)
         {
             InitializeComponent();
@@ -98,6 +105,116 @@ namespace BookingApp.View
                 });
             };
             _notificationServiceBell.Refresh();
+
+
+            var forumService = new ForumService();
+            var forumNotificationService = forumService.GetNotificationService();
+            _forumNotificationService = forumNotificationService;
+            if (forumNotificationService != null)
+            {
+                forumNotificationService.OnNewForumForOwner += (ownerId, message) =>
+                {
+                    if (ownerId == _user.Id)
+                    {
+                        Dispatcher.Invoke(() =>
+                        {
+                            ForumToastMessageText.Text = message;
+                            ForumToastNotification.Visibility = Visibility.Visible;
+                            ScheduleForumToastHide();
+                        });
+                    }
+                };
+
+              
+                LoadUnreadForumNotifications(forumNotificationService);
+            }
+           
+
+        }
+        private void LoadUnreadForumNotifications(ForumNotificationService forumNotificationService)
+        {
+            var unreadNotifications = forumNotificationService.GetNotificationsForOwner(_user.Id)
+                                      .Where(n => !n.IsRead)
+                                      .OrderByDescending(n => n.CreatedAt)
+                                      .ToList();
+
+            if (unreadNotifications.Any())
+            {
+              
+                string combinedMessage;
+
+                if (unreadNotifications.Count == 1)
+                {
+                    combinedMessage = unreadNotifications.First().Message;
+                }
+                else
+                {
+                    var sb = new System.Text.StringBuilder();
+                    sb.AppendLine($"Imate {unreadNotifications.Count} nova foruma:");
+                    sb.AppendLine();
+
+                    foreach (var notif in unreadNotifications)
+                    {
+                       
+                        var locationPart = notif.Message.Replace("Otvoren je novi forum za lokaciju ", "");
+                        sb.AppendLine($"• {locationPart}");
+                    }
+
+                    combinedMessage = sb.ToString();
+                }
+
+                Dispatcher.InvokeAsync(() =>
+                {
+                    ForumToastMessageText.Text = combinedMessage;
+                    ForumToastNotification.Visibility = Visibility.Visible;
+                    ScheduleForumToastHide();
+                });
+            }
+        }
+        private async void ScheduleForumToastHide()
+        {
+            _forumToastCts?.Cancel();
+            _forumToastCts = new CancellationTokenSource();
+
+            try
+            {
+                await Task.Delay(ForumDisplayDurationMs, _forumToastCts.Token);
+                while (_isMouseOverForumToast)
+                {
+                    await Task.Delay(500);
+                }
+
+                Dispatcher.Invoke(() =>
+                {
+                    ForumToastNotification.Visibility = Visibility.Collapsed;
+                });
+            }
+            catch (TaskCanceledException) { }
+        }
+        private void ForumToastNotification_MouseEnter(object sender, MouseEventArgs e)
+        {
+            _isMouseOverForumToast = true;
+            _forumToastCts?.Cancel(); 
+        }
+
+        private async void ForumToastNotification_MouseLeave(object sender, MouseEventArgs e)
+        {
+            _isMouseOverForumToast = false;
+
+           
+            await Task.Delay(500);
+
+            if (!_isMouseOverForumToast) 
+            {
+                ScheduleForumToastHide();
+            }
+        }
+
+        private void ForumToastCloseButton_Click(object sender, RoutedEventArgs e)
+        {
+            _forumToastCts?.Cancel(); 
+            ForumToastNotification.Visibility = Visibility.Collapsed;
+            MarkAllForumNotificationsAsRead();
         }
         private void NavigationButton_Click(object sender, RoutedEventArgs e)
         {
@@ -129,8 +246,12 @@ namespace BookingApp.View
             _ = _notificationService.ShowToastAsync(_notificationService.BuildUnratedGuestsMessage(ungraded));
         }
         private void NeocenjeniGosti_Click(object sender, RoutedEventArgs e) => (_hostWindow as MobileHostWindow)?.NavigateTo(new GuestRatingView(_user, _hostWindow));
-        private void ZahteviPomeranje_Click(object sender, RoutedEventArgs e) => _hostWindow.NavigateTo(new RescheduleRequestsView(_user, _hostWindow)); 
-              private void OpenForum_Click(object sender, RoutedEventArgs e) => _hostWindow.NavigateTo(new ForumView(_user, _hostWindow));
+        private void ZahteviPomeranje_Click(object sender, RoutedEventArgs e) => _hostWindow.NavigateTo(new RescheduleRequestsView(_user, _hostWindow));
+        private void OpenForum_Click(object sender, RoutedEventArgs e)
+        {
+            MarkAllForumNotificationsAsRead();
+            _hostWindow.NavigateTo(new ForumView(_user, _hostWindow));
+        }
         private void NotificationButton_Click(object sender, RoutedEventArgs e)
         {
             (_hostWindow as MobileHostWindow)?.NavigateTo(new NotificationsView(_user, _hostWindow));
@@ -150,6 +271,19 @@ namespace BookingApp.View
         private void OpenSuggestions_Click(object sender, RoutedEventArgs e)
         {
             _hostWindow.NavigateTo(new SuggestionsWindow(_user, _hostWindow));
+        }
+
+        private void MarkAllForumNotificationsAsRead()
+        {
+            if (_forumNotificationService == null) return;
+
+            var unreadNotifications = _forumNotificationService.GetNotificationsForOwner(_user.Id)
+                                                               .Where(n => !n.IsRead);
+
+            foreach (var notification in unreadNotifications)
+            {
+                _forumNotificationService.MarkAsRead(notification.Id);
+            }
         }
     }
 }

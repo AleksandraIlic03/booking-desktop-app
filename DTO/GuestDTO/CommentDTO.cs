@@ -20,8 +20,6 @@ namespace BookingApp.DTO.GuestDTO
         public bool IsMarkedGuest { get; set; }
         public bool IsMarkedOwner { get; set; }
 
-        public bool IsOwner { get; set; }
-
         public string NotVisited { get; set; } = string.Empty;
         public string RepliedToGuestName { get; set; }  
         private bool _isSelected;
@@ -40,12 +38,10 @@ namespace BookingApp.DTO.GuestDTO
                 if (_reportCount != value)
                 {
                     _reportCount = value;
-                    OnPropertyChanged(nameof(ReportCount)); // Ključno obaveštenje
+                    OnPropertyChanged(nameof(ReportCount)); 
                 }
             }
         }
-
-     
         public Comment FromDTO()
         {
             return new Comment
@@ -84,8 +80,6 @@ namespace BookingApp.DTO.GuestDTO
                 ReportCount = comment.ReportCount
             };
         }
-
-
         public event PropertyChangedEventHandler PropertyChanged;
         protected void OnPropertyChanged(string prop) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(prop));
     }

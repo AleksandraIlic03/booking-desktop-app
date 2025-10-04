@@ -172,19 +172,5 @@ public class AccommodationDTO : INotifyPropertyChanged
             _currentBitmapImage = value; OnPropertyChanged(nameof(CurrentBitmapImage0));
         }
     }
-    public static AccommodationDTO FromModel(Accommodation acc)
-    {
-        return new AccommodationDTO
-        {
-            Id = acc.Id,
-            Name = acc.Name,
-            CurrentBitmapImage0 = acc.CurrentBitmapImage,
-            Location = LocationDTO.FromModel(acc.Location),
-            Type = AccommodationTypeDTO.FromModel(acc.Type),
-            MaxGuests = acc.MaxGuests,
-            MinDays = acc.MinReservationDays,
-            IsFavorite = acc.IsFavorite,
-            Rating = acc.Rating
-        };
-    }
+ 
 }

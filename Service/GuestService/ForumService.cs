@@ -3,17 +3,28 @@ using BookingApp.Model;
 using BookingApp.Model.GuestModel;
 using BookingApp.Repository.GuestRepository;
 using BookingApp.Repository.OwnerRepository;
+using BookingApp.Service.OwnerService;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-
+using BookingApp.Service.OwnerService;
 namespace BookingApp.Service.GuestService
+
 {
     class ForumService
     {
         private readonly ForumRepository _forumRepository = new ForumRepository();
         private readonly CommentService _commentService = new CommentService();
         private readonly ImageRepository _imageRepository = new ImageRepository();
+        private readonly NotificationService _notificationService = new NotificationService(); 
+        private readonly ForumNotificationService _forumNotificationService;
+
+
+        public ForumService()
+        {
+           
+            _forumNotificationService = new ForumNotificationService(_notificationService);
+        }
         public IEnumerable<Forum> GetAll()
         {
             return _forumRepository.GetAll();
@@ -28,7 +39,10 @@ namespace BookingApp.Service.GuestService
         {
             _forumRepository.Add(forum);
         }
-
+        public ForumNotificationService GetNotificationService()
+        {
+            return _forumNotificationService;
+        }
         public void Update(Forum forum)
         {
             _forumRepository.Update(forum);
@@ -71,7 +85,7 @@ namespace BookingApp.Service.GuestService
             forum.Comments.Add(initialComment);
 
             _forumRepository.Update(forum);
-
+            _forumNotificationService.NotifyOwnersAboutNewForum(forum);
             return forum;
         }
         public IEnumerable<(Forum forum, int commentCount)> GetOpenForumsWithCommentCounts()

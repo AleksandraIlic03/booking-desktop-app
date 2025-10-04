@@ -16,6 +16,7 @@ namespace BookingApp.View
         public List<string> Topics { get; set; }
         private NotificationBellService _notificationBellService;
         private readonly ReportsViewModel _reportsViewModel;
+      
         public HelpView(User user, MobileHostWindow hostWindow)
         {
             InitializeComponent();

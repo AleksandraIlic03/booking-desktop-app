@@ -12,7 +12,7 @@ using System.Threading.Tasks;
 
 namespace BookingApp.Service.OwnerService
 {
-    internal class NotificationService
+    public class NotificationService
     {
         private CancellationTokenSource? _hideToastCts = null;
         private bool _isMouseOverToast = false;

@@ -23,6 +23,7 @@ namespace BookingApp.View
         private readonly AccommodationUIService _service;
         private readonly Dictionary<string, Action> _navigationMap;
         private NotificationBellService _notificationBellService;
+     
         public AccommodationDetailsView(User user, MobileHostWindow hostWindow, AccommodationDTO accommodation)
         {
             InitializeComponent();

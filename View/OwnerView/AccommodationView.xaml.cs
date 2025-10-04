@@ -26,6 +26,7 @@ namespace BookingApp.View
         private NotificationBellService _notificationBellService;
         private readonly ReportsViewModel _reportsViewModel;
         private readonly SidebarService _sidebarService;
+      
         public AccommodationView(User user, MobileHostWindow hostWindow)
         {
             InitializeComponent();

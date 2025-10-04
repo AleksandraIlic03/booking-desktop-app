@@ -373,14 +373,14 @@ d:DesignHeight="750" d:DesignWidth="430">
                     <Button Background="#E89CAE" Click="OpenSuggestions_Click" Style="{StaticResource CardButtonStyle}">
                         <StackPanel VerticalAlignment="Center"  Margin="0,-20,0,20">
                             <TextBlock Text="Predlozi sistema" FontWeight="Bold" Foreground="White" FontSize="15" HorizontalAlignment="Center" Margin="0,40,0,5"/>
-                            <TextBlock Text="2" FontSize="28" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
+                            <TextBlock Text="0" FontSize="28" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
                         </StackPanel>
                     </Button>
 
                     <Button Background="#E89CAE" Click="OpenForum_Click" Style="{StaticResource CardButtonStyle}">
                         <StackPanel VerticalAlignment="Center"  Margin="0,-20,0,20">
                             <TextBlock Text="Novi forumi" FontWeight="Bold" Foreground="White" FontSize="15" HorizontalAlignment="Center" Margin="0,40,0,5"/>
-                            <TextBlock Text="1" FontSize="28" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
+                            <TextBlock x:Name="NoviForumiCountTextBlock" Text="0" FontSize="28" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
                         </StackPanel>
                     </Button>
                 </UniformGrid>
@@ -494,7 +494,7 @@ d:DesignHeight="750" d:DesignWidth="430">
                     <!-- Toast notifikacija -->
         <Border x:Name="ToastNotification" Grid.RowSpan="4" Background="White" CornerRadius="10" Grid.ZIndex="10"
                     HorizontalAlignment="Center" VerticalAlignment="Top"
-                    Margin="10,50,10,0" Padding="10" Visibility="Collapsed"
+                    Margin="10,70,10,0" Padding="10" Visibility="Collapsed"
                     MaxWidth="1000" Effect="{StaticResource DropShadowEffect}">
                         <Grid>
                             <!-- Dugme za zatvaranje u gornjem desnom uglu -->
@@ -526,12 +526,47 @@ d:DesignHeight="750" d:DesignWidth="430">
                         </Grid>
                     </Border>
 
-        
-        
-        
-        
+        <Border x:Name="ForumToastNotification" Grid.RowSpan="4" Background="White" CornerRadius="10" Grid.ZIndex="10"
+        HorizontalAlignment="Center" VerticalAlignment="Top"
+        Margin="10,200,10,0" Padding="10" Visibility="Collapsed"
+        MaxWidth="1000" Effect="{StaticResource DropShadowEffect}"
+        MouseEnter="ForumToastNotification_MouseEnter"
+        MouseLeave="ForumToastNotification_MouseLeave">
+            <Grid>
+                <Button Content="✖"
+                Width="24" Height="24"
+                FontSize="14"
+                FontWeight="Bold"
+                Background="Transparent"
+                BorderBrush="Transparent"
+                Foreground="#E89CAE"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Top"
+                Cursor="Hand"
+                Click="ForumToastCloseButton_Click"
+                Padding="0"
+                Margin="0,-10,-10,0"/>
 
-   
+                <StackPanel Orientation="Vertical" Margin="0,5,0,0">
+                    <TextBlock x:Name="ForumToastMessageText" TextWrapping="Wrap"
+                       FontSize="13" Foreground="Black" />
+
+                    <Button x:Name="OpenForumButton"
+                    Content="🔔 Pogledajte novi forum!"
+                    Click="OpenForum_Click"
+                    Margin="0,5,0,0"
+                    FontSize="12" Padding="5"
+                    HorizontalAlignment="Right"
+                    Background="#659BB9" Foreground="White"
+                    BorderThickness="0" Cursor="Hand"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+
+
+
+
     </Grid>
     
     

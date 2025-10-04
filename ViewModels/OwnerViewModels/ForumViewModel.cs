@@ -15,6 +15,7 @@ namespace BookingApp.ViewModels
         private readonly ForumRepository _forumRepository;
         private readonly CommentRepository _commentRepository;
         private readonly LocationRepository _locationRepository;
+
         public ObservableCollection<ForumPostItemViewModel> ForumPosts { get; set; }
         public ICollectionView ForumPostsView { get; }
         public ICommand OpenForumCommand { get; }
@@ -101,6 +102,7 @@ namespace BookingApp.ViewModels
         {
             if (parameter is ForumPostItemViewModel post)
             {
+               
             }
         }
     }
