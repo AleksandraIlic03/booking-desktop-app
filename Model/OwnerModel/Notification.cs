@@ -15,8 +15,8 @@ namespace BookingApp.Model.OwnerModel
         public int ReservationId { get; set; }      // Za koji boravak je obaveštenje 
 
         public string Message { get; set; }
-        public DateTime SentDate { get; set; }
-        public bool IsRead { get; set; }
+        public DateTime SentDate { get; set; } = DateTime.Now;
+        public bool IsRead { get; set; } = false;
 
         public Notification() { }
 
@@ -28,6 +28,7 @@ namespace BookingApp.Model.OwnerModel
             SentDate = sentDate;
             IsRead = isRead;
         }
+        
 
         public string[] ToCSV()
         {

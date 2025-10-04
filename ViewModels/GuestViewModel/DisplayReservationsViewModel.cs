@@ -4,16 +4,17 @@ using System.Linq;
 using System.Collections.ObjectModel;
 using BookingApp.DTO.GuestDTO;
 using BookingApp.Service.GuestService;
-using BookingApp.Repository.OwnerRepository;
 using BookingApp.Model;
-using BookingApp.Model.GuestModel;
 using System.ComponentModel;
 using BookingApp.Service.OwnerService;
-using System.Windows;
-using BookingApp.Repository.GuestRepository;
 using System.Windows.Input;
 using BookingApp.Utill;
-using BookingApp.Utill.OwnerUtill;
+using BookingApp.Model.GuestModel;
+using BookingApp.Model.OwnerModel;
+using BookingApp.Repository.OwnerRepository;
+using static iText.StyledXmlParser.Jsoup.Select.Evaluator;
+using System.Threading;
+using System.Windows.Forms;
 
 namespace BookingApp.ViewModels.GuestViewModel
 {
@@ -25,7 +26,8 @@ namespace BookingApp.ViewModels.GuestViewModel
         public ObservableCollection<AccommodationReservationDTO> OngoingReservations { get; set; } = new();
 
         private AccommodationService _accommodationService = new AccommodationService();
-        private ReservationService _reservationService = new ReservationService();
+        private DisplayReservationService _reservationService = new DisplayReservationService();
+        private RestrictionService _restrictionService = new RestrictionService();
 
         private readonly User _user;
         private AccommodationReservationDTO _selectedReservation;
@@ -49,7 +51,6 @@ namespace BookingApp.ViewModels.GuestViewModel
         {
             _user = user;
 
-
             CancelReservationCommand = new RelayCommand<AccommodationReservationDTO>(CancelReservation);
             ConfirmCancelReservationCommand = new RelayCommand<object>(_ => ConfirmCancelReservation());
             CancelCReservationCommand = new RelayCommand<object>(_ => CancelCReservation());
@@ -63,14 +64,12 @@ namespace BookingApp.ViewModels.GuestViewModel
 
             var reservations = _reservationService.GetReservationsByGuestId(_user.Id);
             var accommodations = _accommodationService.GetAll().ToDictionary(a => a.Id);
-
+           
             var categorized = _reservationService.CategorizeReservationsByStatus(reservations, accommodations);
 
             foreach (var r in categorized["Past"]) PastReservations.Add(r);
             foreach (var r in categorized["Upcoming"]) UpcomingReservations.Add(r);
             foreach (var r in categorized["Ongoing"]) OngoingReservations.Add(r);
-
-
         }
 
         private void ClearReservations()
@@ -84,11 +83,7 @@ namespace BookingApp.ViewModels.GuestViewModel
         {
             AllReservations.Clear();
             foreach (var r in reservations.OrderByDescending(r => r.Id))
-            {
                 AllReservations.Add(r);
-            }
-            //AllReservations[0].CanCancel = false;
-
             OnPropertyChanged(nameof(AllReservations));
         }
         private void CancelReservation(AccommodationReservationDTO reservationDTO)
@@ -102,6 +97,8 @@ namespace BookingApp.ViewModels.GuestViewModel
             if (_selectedReservation != null)
             {
                 var res  = _reservationService.GetById(_selectedReservation.Id);
+                res.IsCancel = true;
+                _reservationService.Update(res);
                 if (res != null)
                 {
                     UpcomingReservations.Remove(_selectedReservation);
@@ -109,6 +106,7 @@ namespace BookingApp.ViewModels.GuestViewModel
                     ShowAll();
                 }
             }
+            
             _selectedReservation = null;
             IsConfirmationVisible = false;
         }

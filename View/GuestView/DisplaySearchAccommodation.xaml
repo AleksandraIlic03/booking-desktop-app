@@ -6,6 +6,7 @@
              Height="800" Width="1200">
 
     <UserControl.Resources>
+
         <Style x:Key="MyScrollBarThumbStyle" TargetType="{x:Type Thumb}">
             <Setter Property="SnapsToDevicePixels" Value="True" />
             <Setter Property="OverridesDefaultStyle" Value="true" />
@@ -190,7 +191,22 @@ Click="UserMenuButton_Click">
         <!-- Search -->
         <Grid Grid.Row="3" Margin="20,5">
             <StackPanel>
-                <!-- Search -->
+                <Grid Margin="0,0,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <!-- TextBlock -->
+                        <ColumnDefinition Width="Auto" />
+                        <!-- Button -->
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="{Binding StatusMessage}" 
+               Foreground="Red" 
+               FontWeight="Bold" 
+               Margin="20,5,0,5"
+               HorizontalAlignment="Center"
+               VerticalAlignment="Center"
+               Grid.Column="0"/>
+
+                    <!-- Search -->
                 <Button Content="Change search" 
                     Click="ChangeSearch_Click" 
                     Margin="0,0,70,0" 
@@ -209,7 +225,9 @@ Click="UserMenuButton_Click">
                         </Style>
                     </Button.Resources>
                 </Button>
-                
+                </Grid>
+
+
                 <Grid Height="120">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="962*"/>
@@ -316,7 +334,10 @@ Click="UserMenuButton_Click">
 
 
                                 </StackPanel>
+
                             </StackPanel>
+                            
+
                         </Border>
                     </StackPanel>
 
@@ -404,7 +425,8 @@ Command="{Binding SearchCommand}"
                 <Grid Margin="5">
                     <ScrollViewer Grid.Column="0"
                       VerticalScrollBarVisibility="Auto"
-                      HorizontalAlignment="Left">
+                      HorizontalAlignment="Left"
+                                   Visibility="{Binding StatusMessage, Converter={StaticResource StringToVisibilityConverter}}">
 
                         <ItemsControl ItemsSource="{Binding FilteredAccommodations}" HorizontalContentAlignment="Stretch"  FlowDirection="LeftToRight">
                             <ItemsControl.ItemTemplate>
@@ -509,22 +531,24 @@ Command="{Binding SearchCommand}"
 
                                                 <!-- Dugme dole -->
                                                 <Button Grid.Row="2"
-                                    Content="See availability ➤"
-                                    Width="130" Height="32"
-                                    Margin="0,10,20,10"
-                                    Background="#2c6848" Foreground="White"
-                                    FontWeight="SemiBold"
-                                    BorderThickness="0"
-                                    Cursor="Hand"
-                                    HorizontalAlignment="Center"
-                                    Click="SeeAvailability_Click"
-                                    Tag="{Binding}">
+        Content="See availability ➤"
+        Width="130" Height="32"
+        Margin="0,10,20,10"
+        Background="#2c6848" Foreground="White"
+        FontWeight="SemiBold"
+        BorderThickness="0"
+        Cursor="Hand"
+        HorizontalAlignment="Center"
+        Click="SeeAvailability_Click"
+        Tag="{Binding}"
+        IsEnabled="{Binding IsSeeAvailabilityEnabled}">
                                                     <Button.Resources>
                                                         <Style TargetType="Border">
                                                             <Setter Property="CornerRadius" Value="5"/>
                                                         </Style>
                                                     </Button.Resources>
                                                 </Button>
+
                                             </Grid>
 
                                         </Grid>

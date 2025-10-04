@@ -5,7 +5,6 @@ using BookingApp.Repository.GuestRepository;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using BookingApp.Model;
 using BookingApp.Service.OwnerService;
 
 namespace BookingApp.Service.GuestService
@@ -14,7 +13,13 @@ namespace BookingApp.Service.GuestService
     {
         private readonly IReservationRepository _reservationRepository = new ReservationRepository();
         private readonly AccommodationService _accommodationService = new AccommodationService();
-        private readonly OwnerReviewRepository _reviewRepository = new OwnerReviewRepository();
+        public List<Reservation> GetForAccommodation(int accommodationId)
+        {
+
+            return _reservationRepository.GetAll()
+                .Where(r => r.AccommodationId == accommodationId)
+                .ToList();
+        }
         public List<Reservation> GetReservationsByGuestId(int guestId)
         {
             return _reservationRepository.GetAll().Where(r => r.GuestId == guestId).ToList();
@@ -29,6 +34,7 @@ namespace BookingApp.Service.GuestService
             _accommodationService.LoadImages(acc);
             return acc;
         }
+        
         public List<Reservation> GetAll()
         {
             return _reservationRepository.GetAll();
@@ -41,15 +47,39 @@ namespace BookingApp.Service.GuestService
         }
         public bool IsAvailable(AccommodationDTOGuest accommodation, DateTime startDate, int numberOfNights)
         {
-            var existingReservations = _reservationRepository.GetForAccommodation(accommodation.Id);
+            var existingReservations = GetForAccommodation(accommodation.Id);
 
             var requestedDates = Enumerable.Range(0, numberOfNights)
                                            .Select(i => startDate.AddDays(i))
                                            .ToHashSet();
 
-            return !existingReservations.Any(reservation =>
-                reservation.ReservedDates.Any(requestedDates.Contains));
+            return !existingReservations
+                .Where(r => !r.IsCancel)  // samo aktivne rezervacije blokiraju dane
+                .Any(reservation => reservation.ReservedDates.Any(requestedDates.Contains));
         }
+        public bool HasAvailableTerm(int accommodationId, DateTime searchStart, DateTime searchEnd, int stayLength)
+        {
+            if (stayLength <= 0)
+                return false;
+
+            var existingReservations = GetForAccommodation(accommodationId)
+                .Where(r => !r.IsCancel)
+                .ToList();
+
+            for (DateTime current = searchStart; current.AddDays(stayLength) <= searchEnd; current = current.AddDays(1))
+            {
+                var requestedDates = Enumerable.Range(0, stayLength)
+                                               .Select(i => current.AddDays(i))
+                                               .ToHashSet();
+
+                bool overlaps = existingReservations.Any(r => r.ReservedDates.Any(requestedDates.Contains));
+                if (!overlaps)
+                    return true; 
+            }
+
+            return false; 
+        }
+
         public bool MakeReservation(AccommodationReservationDTO dto)
         {
             _reservationRepository.Add(AccommodationReservationDTO.FromDTO(dto));
@@ -73,58 +103,25 @@ namespace BookingApp.Service.GuestService
 
             return availableDates;
         }
-        public Dictionary<string, List<AccommodationReservationDTO>>
-        CategorizeReservationsByStatus(IEnumerable<Reservation> reservations, Dictionary<int, Accommodation> accommodations)
+        public (bool IsValid, string ErrorMessage) ValidateSearchParameters(SearchParametersDTO parameters)
         {
-            var categorized = new Dictionary<string, List<AccommodationReservationDTO>>
+            if (parameters.Guests <= 0)
+                return (false, "Please enter the number of guests.");
+
+            if (parameters.Days <= 0)
+                return (false, "Please enter the number of nights.");
+
+            if (parameters.StartDate != default && parameters.EndDate != default)
             {
-                { "Past", new List<AccommodationReservationDTO>() },
-                { "Upcoming", new List<AccommodationReservationDTO>() },
-                { "Ongoing", new List<AccommodationReservationDTO>() }
-            };
+                if (parameters.StartDate > parameters.EndDate)
+                    return (false, "Start date cannot be after end date.");
 
-            foreach (var reservation in reservations)
-            {
-                if (!accommodations.TryGetValue(reservation.AccommodationId, out var accommodation))
-                    continue;
-
-                _accommodationService.LoadImages(accommodation);
-                var dto = AccommodationReservationDTO.From(reservation, accommodation);
-                dto.CanCancel = true;
-
-                var status = GetReservationStatus(reservation);
-                if (status != null)
-                {
-                    dto.Status = status;
-                    categorized[status].Add(dto);
-                }
+                if ((parameters.EndDate - parameters.StartDate).Days < parameters.Days)
+                    return (false, "Number of nights cannot exceed the selected date range.");
             }
 
-            return categorized;
+            return (true, string.Empty);
         }
-
-        public Reservation GetById(int id)
-        {
-            return _reservationRepository.GetById(id);
-        }
-
-        public void Delete(Reservation r)
-        {
-            _reservationRepository.Delete(r);
-        }
-
-        private string? GetReservationStatus(Reservation reservation)
-        {
-            if (reservation.EndDate < DateTime.Now && _reviewRepository.GetByReservationId(reservation.Id) == null)
-                return (DateTime.Now - reservation.EndDate).TotalDays <= 5 ? "Past" : null;
-
-            if (reservation.StartDate > DateTime.Now)
-                return "Upcoming";
-
-            if(reservation.EndDate > DateTime.Now)
-                return "Ongoing";
-
-            return null;
-        }
+        
     }
 }

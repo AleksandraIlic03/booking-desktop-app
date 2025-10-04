@@ -21,6 +21,7 @@ namespace BookingApp.ViewModels.GuestViewModel
     class DisplaySearchAccommodationViewModel : INotifyPropertyChanged
     {
         private readonly AccommodationService _accommodationService = new AccommodationService();
+        private readonly SearchService _searchService = new SearchService();
         private readonly User _user;
         public ObservableCollection<Accommodation> Accommodations = new ObservableCollection<Accommodation>();
         private ObservableCollection<AccommodationDTOGuest> _filteredAccommodations = new();
@@ -78,10 +79,8 @@ namespace BookingApp.ViewModels.GuestViewModel
         {
             if (parameter is AccommodationDTOGuest selectedAccommodation)
             {
+                _accommodationService.ToggleFavorite(selectedAccommodation.Id);
                 selectedAccommodation.IsFavorite = !selectedAccommodation.IsFavorite;
-                var acc = _accommodationService.GetById(selectedAccommodation.Id);
-                acc.IsFavorite = !acc.IsFavorite;
-                _accommodationService.Update(acc);
             }
         }
 
@@ -100,44 +99,13 @@ namespace BookingApp.ViewModels.GuestViewModel
         }
         public void ApplySearch(SearchParametersDTO parameters)
         {
-            var filtered = Accommodations
-                .Where(a => Matches(x => x.Name, a, parameters.Name))
-                .Where(a => Matches(x => x.Location?.City, a, parameters.City))
-                .Where(a => Matches(x => x.Location?.Country, a, parameters.Country))
-                .Where(a => Matches(x => x.Type?.Name, a, parameters.Type))
-                .Where(a => MatchesGuests(a, parameters.Guests))
-                .Where(a => MatchesDays(a, parameters.Days))
-                .ToList();
+            var filtered = _searchService.Search(Accommodations, parameters);
 
             FilteredAccommodations.Clear();
             foreach (var acc in filtered)
                 FilteredAccommodations.Add(AccommodationDTOGuest.FromModel(acc));
         }
-        private bool Matches<T>(Func<Accommodation, T> selector, Accommodation a, T value)
-        {
-            if (EqualityComparer<T>.Default.Equals(value, default))
-                return true;
-
-            var selected = selector(a);
-
-            if (typeof(T) == typeof(string))
-            {
-                string SafeToLower(string s) => s?.ToLower() ?? "";
-                return string.IsNullOrEmpty(SafeToLower(value as string)) || SafeToLower(selected as string).Contains(SafeToLower(value as string));
-            }
-
-            return EqualityComparer<T>.Default.Equals(selected, value);
-        }
-        private bool MatchesGuests(Accommodation a, int guests) =>
-            guests == 0 || guests <= a.MaxGuests;
-        private bool MatchesDays(Accommodation a, int days) =>
-            days == 0 || days >= a.MinReservationDays;
-        public void Refresh()
-        {
-            LastSearchParameters = new SearchParametersDTO();
-            FilteredAccommodations.Clear();
-        }
-
+        
         public event PropertyChangedEventHandler PropertyChanged;
         protected void OnPropertyChanged([CallerMemberName] string name = null) =>
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
