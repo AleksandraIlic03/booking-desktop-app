@@ -11,7 +11,7 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
-
+using System.Windows.Navigation;
 namespace BookingApp.View
 {
     public partial class AccommodationView : UserControl
@@ -25,13 +25,14 @@ namespace BookingApp.View
         private readonly System.Collections.Generic.Dictionary<string, Action> _navigationMap;
         private NotificationBellService _notificationBellService;
         private readonly ReportsViewModel _reportsViewModel;
+        private readonly SidebarService _sidebarService;
         public AccommodationView(User user, MobileHostWindow hostWindow)
         {
             InitializeComponent();
             _user = user; _hostWindow = hostWindow;
             _reportsViewModel = new ReportsViewModel(_user);
             DataContext = _reportsViewModel;
-           
+            _sidebarService = new SidebarService(SidebarMenu);
             _service = new AccommodationUIService(_user, _hostWindow, SidebarMenu);
             _navigationMap = new System.Collections.Generic.Dictionary<string, Action>
             {
@@ -40,9 +41,12 @@ namespace BookingApp.View
                 { "RateGuests",()=>_service.Navigation.NavigateToGuestRatingView()},
                 { "RegisterAccommodation",()=>_service.Navigation.NavigateToRegisterAccommodationView()},
                 { "OwnerView",()=>_service.Navigation.NavigateToOwnerView()},
+                 { "SuggestionsWindow",()=>_service.Navigation.NavigateToSuggestionView()},
                 { "AccommodationView",()=>_service.Navigation.NavigateToAccommodationView()},
                 { "Logout",()=>{ new SignInForm().Show(); Window.GetWindow(this)?.Close(); } },
+                  {"Forum",()=>_service.Navigation.NavigateToForumView() },
                 { "Exit",()=>Window.GetWindow(this)?.Close()},
+                 {"Menu", ()=>_sidebarService.Show()},
                 { "Home",()=>_hostWindow.MainContent.Content=new OwnerView(_user,_hostWindow)},
                 { "Suggestions",()=>{} },
                 { "GeneratePdf",()=>{} }
@@ -92,15 +96,6 @@ namespace BookingApp.View
             dto.InitializeImages();
             return dto;
         }
-        private void DeleteAccommodation_Click(object sender, RoutedEventArgs e)
-        {
-            var a = (sender as Button)?.DataContext as AccommodationDTO;
-            if (a != null)
-            {
-                accommodationRepository.DeleteById(a.Id); 
-                LoadAccommodations();
-            }
-        }
         private void SearchBox_GotFocus(object sender, RoutedEventArgs e)
         {
             var b = sender as TextBox;
@@ -116,18 +111,6 @@ namespace BookingApp.View
             if (_accommodations == null) return;
             AccommodationListPanel.ItemsSource = _service.Search.FilterAccommodations(_accommodations, SearchBox.Text);
         }
-        private void PreviousImage_Click(object sender, RoutedEventArgs e)
-        {
-            if ((sender as Button)?.Tag is AccommodationDTO dto)
-                dto.ShowPreviousImage();
-        }
-
-        private void NextImage_Click(object sender, RoutedEventArgs e)
-        {
-            if ((sender as Button)?.Tag is AccommodationDTO dto)
-                dto.ShowNextImage();
-        }
-        private void MenuButton_Click(object sender, RoutedEventArgs e) => _service.Sidebar.Show();
         private void CloseSidebar_Click(object sender, RoutedEventArgs e) => _service.Sidebar.Hide();
         private void NavigateButton_Click(object sender, RoutedEventArgs e)
         {
@@ -144,16 +127,13 @@ namespace BookingApp.View
         }
         private void DetailsButton_Click(object sender, RoutedEventArgs e)
         {
-            // Dobavi DTO smeštaja koji je kliknut
-            var accommodation = (sender as Button)?.DataContext as AccommodationDTO;
+              var accommodation = (sender as Button)?.DataContext as AccommodationDTO;
             if (accommodation == null) return;
 
-            // Navigiraj na detalje prosleđujući DTO
+         
             (_hostWindow as MobileHostWindow)?.NavigateTo(
                 new AccommodationDetailsView(_user, _hostWindow, accommodation)
             );
         }
-
-
     }
 }

@@ -40,12 +40,19 @@ namespace BookingApp.ViewModels.OwnerViewModels
             OwnerReviews = new ObservableCollection<OwnerReviewViewModel>(reviews);
             OnPropertyChanged(nameof(OwnerReviews));
         }
-        public void SaveRating(ReservationDTO dto)
+        public OwnerReviewViewModel SaveRating(ReservationDTO dto)
         {
-            _service.SaveGuestRating(_user, dto);
+            var reviewVm = _service.SaveGuestRating(_user, dto);
+
+          
             PendingReservations.Remove(dto);
             OnPropertyChanged(nameof(PendingReservations));
-            LoadReviewedReservations();
+
+           
+            if (reviewVm != null)
+                OwnerReviews.Add(reviewVm);
+
+            return reviewVm;
         }
         public event PropertyChangedEventHandler PropertyChanged;
         private void OnPropertyChanged(string name) =>

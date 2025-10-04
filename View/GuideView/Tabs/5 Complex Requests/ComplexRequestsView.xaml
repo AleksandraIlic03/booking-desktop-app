@@ -1,0 +1,116 @@
+﻿<Page
+    x:Class="BookingApp.View.ComplexRequestsView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+    xmlns:local="clr-namespace:BookingApp.View"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="ComplexRequestsView"
+    d:DesignHeight="550"
+    d:DesignWidth="840"
+    mc:Ignorable="d">
+
+    <Grid Background="#393E46">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="55" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel
+            Grid.Row="0"
+            Margin="30,0,0,0"
+            VerticalAlignment="Center"
+            Orientation="Horizontal">
+            <Label
+                Content="Complex Requests"
+                FontSize="22"
+                Style="{StaticResource BoldLabel}" />
+        </StackPanel>
+
+        <StackPanel
+            Grid.Row="1"
+            Margin="35,0"
+            Orientation="Horizontal">
+
+            <Button
+                HorizontalContentAlignment="Left"
+                Command="{Binding OpenCommand}"
+                Style="{StaticResource StandardButton}"
+                Tag="Ctrl+O">
+                <StackPanel Orientation="Horizontal">
+                    <iconPacks:PackIconMaterial
+                        Width="18"
+                        Height="18"
+                        Margin="10,0,5,0"
+                        VerticalAlignment="Center"
+                        Foreground="#eeeeee"
+                        Kind="OpenInApp" />
+                    <Label
+                        Content="Open"
+                        FontSize="16"
+                        Foreground="#eeeeee" />
+                </StackPanel>
+            </Button>
+
+        </StackPanel>
+
+        <ListBox
+            x:Name="ComplexRequestsListBox"
+            Grid.Row="2"
+            Margin="20"
+            HorizontalContentAlignment="Stretch"
+            Background="Transparent"
+            BorderBrush="Transparent"
+            ItemsSource="{Binding ComplexRequests}"
+            ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+            ScrollViewer.VerticalScrollBarVisibility="Auto"
+            SelectedItem="{Binding SelectedComplexRequest}"
+            VirtualizingStackPanel.ScrollUnit="Pixel">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Border
+                        Padding="10"
+                        HorizontalAlignment="Stretch"
+                        Background="#4a515b"
+                        BorderThickness="1"
+                        CornerRadius="10">
+
+                        <StackPanel>
+                            <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                                <Label
+                                    Margin="0,0,20,0"
+                                    Content="Complex Request Name:"
+                                    FontSize="18"
+                                    Foreground="#B0B0B0"
+                                    Style="{StaticResource BoldLabel}" />
+                                <Label
+                                    Content="{Binding Title}"
+                                    FontSize="18"
+                                    Style="{StaticResource BoldLabel}" />
+                            </StackPanel>
+                            <StackPanel Margin="20,0,20,0">
+                                <Label
+                                    Content="Description:"
+                                    FontSize="18"
+                                    Foreground="#B0B0B0"
+                                    Style="{StaticResource DefaultLabel}" />
+                                <TextBlock
+                                    Height="100"
+                                    Padding="5"
+                                    Background="#333842"
+                                    FontSize="14"
+                                    Foreground="White"
+                                    Text="{Binding Description}"
+                                    TextWrapping="Wrap" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+
+    </Grid>
+</Page>

@@ -1,81 +1,63 @@
 ﻿using BookingApp.Service.OwnerService;
-using OxyPlot.Axes;
 using OxyPlot;
-using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using OxyPlot.Series;
-using BookingApp.DTO.OwnerDTO;
-using System.Collections.ObjectModel;
+using BookingApp.Repository;
+using System.Collections.Generic;
 
 namespace BookingApp.Service.GuestService
 {
     public class ChartService
     {
-        private readonly AccommodationService _accommodationService = new AccommodationService();
-        private readonly ReservationService _reservationService = new ReservationService();
-        private ObservableCollection<LocationDTO> MostVisitedPlaces = new();
+        private readonly AccommodationService _accommodationService = new();
+        private readonly ForumService _forumService = new();
+        private readonly ReservationService _reservationService = new();
+        private readonly LocationRepository _locationRepository = new();
+        private readonly ChartBuilder _chartBuilder = new();
+
         public PlotModel LoadMostVisitedPlaces()
+        {
+            var data = GetMostVisitedPlaces(12);
+            return _chartBuilder.BuildBarChart("Most popular Cities", data.Select(d => d.Name).ToList(), data.Select(d => d.Count).ToList());
+        }
+
+        public PlotModel LoadMostPopularForums()
+        {
+            var data = GetMostPopularForums(12);
+            return _chartBuilder.BuildBarChart("Top Forums by Comments", data.Select(d => d.Location).ToList(), data.Select(d => d.Count).ToList());
+        }
+
+        private List<(string Name, int Count)> GetMostVisitedPlaces(int top)
         {
             var accommodations = _accommodationService.GetAll();
             var reservations = _reservationService.GetAll();
 
-            var mostVisited = accommodations
-                .Join(
-                    reservations,
-                    a => a.Id,
-                    r => r.AccommodationId,
-                    (a, r) => new { City = a.Location.City, ReservationCount = 1 }
-                )
-                .GroupBy(x => x.City)
-                .Select(g => new { Name = g.Key, Count = g.Sum(x => x.ReservationCount) })
+            return accommodations
+                .Join(reservations,
+                      a => a.Id,
+                      r => r.AccommodationId,
+                      (a, r) => a.Location.City)
+                .GroupBy(city => city)
+                .Select(g => (Name: g.Key, Count: g.Count()))
                 .OrderByDescending(x => x.Count)
-                .Take(12)
+                .Take(top)
                 .ToList();
+        }
 
-            var plotModel = new PlotModel
-            {
-                Title = "Top cities by reservations",
-                TitleFontSize = 13
-            };
+        private List<(string Location, int Count)> GetMostPopularForums(int top)
+        {
+            var forums = _forumService.GetAll();
+            var locations = _locationRepository.GetAll();
 
-            var barSeries = new BarSeries
-            {
-                Title = "Reservations",
-                BarWidth = 8,
-                FillColor = OxyColor.FromRgb(23, 104, 83),
-            };
-
-            foreach (var place in mostVisited)
-            {
-                barSeries.Items.Add(new BarItem { Value = place.Count });
-            }
-
-            var categoryAxis = new CategoryAxis
-            {
-                Position = AxisPosition.Left,
-                FontSize = 10,
-            };
-
-            foreach (var place in mostVisited)
-            {
-                categoryAxis.Labels.Add(place.Name);
-            }
-
-            var valueAxis = new LinearAxis
-            {
-                Position = AxisPosition.Bottom,
-                FontSize = 10,
-            };
-
-            plotModel.Series.Add(barSeries);
-            plotModel.Axes.Add(categoryAxis);
-            plotModel.Axes.Add(valueAxis);
-
-
-            return plotModel;
+            return forums
+                .Join(locations,
+                      f => f.Location.Id,
+                      l => l.Id,
+                      (f, l) => new { Location = l.City, CommentCount = f.Comments.Count })
+                .GroupBy(f => f.Location)
+                .Select(g => (Location: g.Key, Count: g.Sum(x => x.CommentCount)))
+                .OrderByDescending(x => x.Count)
+                .Take(top)
+                .ToList();
         }
     }
 }

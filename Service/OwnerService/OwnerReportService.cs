@@ -12,7 +12,6 @@ namespace BookingApp.Service.OwnerService
         private readonly AccommodationRepository _accRepo;
         private readonly OwnerReviewRepository _reviewsRepo;
         private readonly ReservationRepository _reservationsRepo;
-
         public OwnerReportService(
             AccommodationRepository accRepo,
             OwnerReviewRepository reviewsRepo,
@@ -22,7 +21,6 @@ namespace BookingApp.Service.OwnerService
             _reviewsRepo = reviewsRepo;
             _reservationsRepo = reservationsRepo;
         }
-
         public List<AccommodationAverageRatingReportItemDTO> GetAverageRatingsForOwner(int ownerId)
         {
             var accommodations = _accRepo.GetByOwnerId(ownerId);

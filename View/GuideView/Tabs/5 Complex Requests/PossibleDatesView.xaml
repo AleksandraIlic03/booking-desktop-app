@@ -1,0 +1,124 @@
+﻿<Window
+    x:Class="BookingApp.View.PossibleDatesView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+    xmlns:local="clr-namespace:BookingApp.View"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="PossibleDatesView"
+    Width="500"
+    Height="400"
+    Background="#393E46"
+    mc:Ignorable="d">
+
+    <Window.InputBindings>
+        <KeyBinding Key="Escape" Command="{Binding CloseCommand}" />
+        <KeyBinding
+            Key="Enter"
+            Command="{Binding AcceptCommand}"
+            Modifiers="Control" />
+    </Window.InputBindings>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Label
+            Grid.Row="0"
+            Margin="0,0,0,20"
+            HorizontalAlignment="Center"
+            Content="Pick Date For New Tour"
+            FontSize="22"
+            Style="{StaticResource BoldLabel}" />
+
+        <StackPanel
+            Grid.Row="1"
+            Margin="0,0,0,10"
+            HorizontalAlignment="Center"
+            Orientation="Horizontal">
+            <Label Style="{StaticResource FormLabel}" Target="{Binding ElementName=HourBox}">
+                <AccessText Text="_Duration (h:m):" />
+            </Label>
+            <TextBox
+                x:Name="HourBox"
+                Width="40"
+                Style="{StaticResource FormTextBox}"
+                Text="{Binding DurationHours, UpdateSourceTrigger=PropertyChanged}" />
+            <Label
+                Margin="3,0"
+                Content=":"
+                Style="{StaticResource FormLabel}" />
+            <TextBox
+                x:Name="MinuteBox"
+                Width="40"
+                Style="{StaticResource FormTextBox}"
+                Text="{Binding DurationMinutes, UpdateSourceTrigger=PropertyChanged}" />
+        </StackPanel>
+
+        <ListBox
+            x:Name="ListBoxStartTimes"
+            Grid.Row="2"
+            Background="#2F3349"
+            BorderBrush="#4A90E2"
+            BorderThickness="1"
+            Foreground="White"
+            ItemsSource="{Binding PossibleStartTimes}"
+            SelectedItem="{Binding SelectedStartTime}">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Padding="10,5" Text="{Binding StringFormat={}{0:dd/MM/yyyy - HH:mm}}" />
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <StackPanel
+            Grid.Row="3"
+            Margin="0,10,0,0"
+            HorizontalAlignment="Center"
+            Orientation="Horizontal">
+            <Button
+                HorizontalContentAlignment="Left"
+                Command="{Binding AcceptCommand}"
+                Style="{StaticResource StandardButton}"
+                Tag="Ctrl+Enter">
+                <StackPanel Orientation="Horizontal">
+                    <iconPacks:PackIconMaterial
+                        Width="18"
+                        Height="18"
+                        Margin="10,0,5,0"
+                        VerticalAlignment="Center"
+                        Foreground="#eeeeee"
+                        Kind="Pencil" />
+                    <Label
+                        Content="Pick"
+                        FontSize="16"
+                        Foreground="#eeeeee" />
+                </StackPanel>
+            </Button>
+            <Button
+                HorizontalContentAlignment="Left"
+                Command="{Binding CloseCommand}"
+                Style="{StaticResource StandardGrayButton}"
+                Tag="Esc">
+                <StackPanel Orientation="Horizontal">
+                    <iconPacks:PackIconMaterial
+                        Width="18"
+                        Height="18"
+                        Margin="10,0,5,0"
+                        VerticalAlignment="Center"
+                        Foreground="#eeeeee"
+                        Kind="CloseBoxOutline" />
+                    <Label
+                        Content="Close"
+                        FontSize="16"
+                        Foreground="#eeeeee" />
+                </StackPanel>
+            </Button>
+        </StackPanel>
+    </Grid>
+</Window>

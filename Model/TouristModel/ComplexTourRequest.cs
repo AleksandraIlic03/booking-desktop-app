@@ -1,46 +1,66 @@
-﻿using BookingApp.Serializer;
-using System;
+﻿using System;
 using System.Collections.Generic;
+using System.Linq;
+using BookingApp.Serializer;
 
 namespace BookingApp.Model.TouristModel
 {
-    public enum ComplexTourStatus
-    {
-        Pending,
-        Accepted,
-        Invalid
-    }
-
     public class ComplexTourRequest : ISerializable
     {
         public int Id { get; set; }
-
-        public List<SpecialTourRequest> Parts { get; set; } = new List<SpecialTourRequest>();
-
-        public ComplexTourStatus Status { get; set; }
-
+        public string Title { get; set; }
         public DateTime CreatedAt { get; set; }
-
-        public int TouristId { get; set; }
-
+        public List<TouristInfo> Tourists { get; set; }
+        public List<int> PartIds { get; set; }
+        public TourRequestStatus Status { get; set; }
+        public string Description { get; set; }
+        public ComplexTourRequest()
+        {
+            Tourists = new List<TouristInfo>();
+            PartIds = new List<int>();
+        }
+        public ComplexTourRequest(int id, string title, TourRequestStatus status, List<TouristInfo> tourists, List<int> partIds, string description)
+        {
+            Id = id;
+            Title = title;
+            CreatedAt = DateTime.Now;
+            Status = status;
+            Tourists = tourists;
+            PartIds = partIds;
+            Description = description;
+        }
         public string[] ToCSV()
         {
-            return new string[]
-            {
-                Id.ToString(),
-                TouristId.ToString(),
-                Status.ToString(),
-                CreatedAt.ToString("o"),
-                string.Join(";", Parts.ConvertAll(p => p.Id.ToString()))
-            };
+            string[] csvValues =
+                {
+                    Id.ToString(),
+                    Title,
+                    CreatedAt.ToString("dd.MM.yyyy HH:mm"),
+                    Status.ToString(),
+                    string.Join(";", Tourists.Select(t => t.ToCSV())),
+                    string.Join(";", PartIds),
+                    Description
+                };
+            return csvValues;
         }
 
         public void FromCSV(string[] values)
         {
-            Id = int.Parse(values[0]);
-            TouristId = int.Parse(values[1]);
-            Status = Enum.Parse<ComplexTourStatus>(values[2]);
-            CreatedAt = DateTime.Parse(values[3]);
+            Id = Convert.ToInt32(values[0]);
+            Title = values[1];
+            CreatedAt = DateTime.ParseExact(values[2], "dd.MM.yyyy HH:mm", System.Globalization.CultureInfo.InvariantCulture);
+            Status = Enum.Parse<TourRequestStatus>(values[3]);
+
+            Tourists = string.IsNullOrWhiteSpace(values[4])
+                ? new List<TouristInfo>()
+                : values[4].Split(';').Select(TouristInfo.FromCSV).ToList();
+
+            PartIds = string.IsNullOrWhiteSpace(values[5])
+                ? new List<int>()
+                : values[5].Split(';').Select(int.Parse).ToList();
+
+            Description = values[6];
         }
+
     }
 }

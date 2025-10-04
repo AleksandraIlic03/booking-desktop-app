@@ -20,6 +20,7 @@ namespace BookingApp.Service.OwnerService
 
         public Accommodation LoadImages(Accommodation accommodation)
         {
+            if (accommodation == null) return null;
             accommodation.Images = _imageRepository.GetByAccommodationId(accommodation.Id);
             accommodation.CurrentImageIndex = 0;
             return accommodation;
@@ -71,6 +72,13 @@ namespace BookingApp.Service.OwnerService
 
             return _accommodationRepository.GetAll(); // vrati ažuriranu listu iz baze
         }
+        public void ToggleFavorite(int accommodationId)
+        {
+            var acc = GetById(accommodationId);
+            acc.IsFavorite = !acc.IsFavorite;
+            Update(acc);
+        }
+
 
     }
 }

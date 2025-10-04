@@ -28,11 +28,19 @@ namespace BookingApp.View
             _user = user;
             _hostWindow = hostWindow;
             LastSearch = parameters;
+            UsernameTextBlock.Text = $"{_user.Username}";
 
             this.DataContext = new BookAccommodationViewModel(accommodation, user, last);
             _selectedAccommodation = AccommodationDTOGuest.FromModel(accommodation);
         }
-
+        private void OpenForum_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationHelper.Navigate(this, host => new DisplayForumsView(_user, host));
+        }
+        private void OpenMyForum_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationHelper.Navigate(this, host => new DisplayMyForumView(_user, host));
+        }
         private void LastSearch_Click(object sender, RoutedEventArgs e)
         {
             NavigationHelper.Navigate(this, host => new DisplaySearchAccommodation(_user, host, LastSearch));

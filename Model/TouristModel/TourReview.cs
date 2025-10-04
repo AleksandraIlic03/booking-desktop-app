@@ -21,6 +21,19 @@ namespace BookingApp.Model.TouristModel
         public string Comment { get; set; }
         public string ImagePath { get; set; } = string.Empty; // Optional field for image path
         public bool IsValid { get; set; }
+        public List<string> ImagePaths
+        { 
+            get 
+            {
+                if (string.IsNullOrEmpty(ImagePath))
+                    return new List<string>();
+                return ImagePath.Split(';').ToList(); 
+            } 
+            set 
+            {
+                ImagePath = string.Join(";", value);
+            }
+        }
 
         public TourReview(int executionId, TouristInfo tourist, KeyPoint joinedAt,
             int guideKnowledge, int guideLanguage, int tourInteresstingness, string comment,string imagePath, bool isValid)

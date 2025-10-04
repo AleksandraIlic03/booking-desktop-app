@@ -56,11 +56,17 @@ namespace BookingApp.Repository.GuestRepository
             var existing = _comments.FirstOrDefault(r => r.Id == comment.Id);
             if (existing != null)
             {
-                _comments.Remove(existing);
-                _comments.Add(comment);
+                existing.Forum = comment.Forum;
+                existing.GuestId = comment.GuestId;
+                existing.Text = comment.Text;
+                existing.CreatedAt = comment.CreatedAt;
+                existing.IsMarkedGuest = comment.IsMarkedGuest;
+                existing.IsMarkedOwner = comment.IsMarkedOwner;
+
                 Save();
             }
         }
+
 
         public Comment GetById(int id)
         {

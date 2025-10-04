@@ -12,7 +12,9 @@ namespace BookingApp.DTO.GuestDTO
         public class AccommodationReservationDTO : INotifyPropertyChanged
         {
             public int Id { get; set; }
+            public string CancelMessage { get; set; }
             public int GuestId { get; set; }
+            public int OwnerId { get; set; }
 
             private AccommodationDTOGuest _accommodation;
             public AccommodationDTOGuest Accommodation
@@ -53,7 +55,20 @@ namespace BookingApp.DTO.GuestDTO
                 }
             }
 
-             public int Count { get; set; } = 0;
+            private bool _canCancel;
+            public bool CanCancel
+            {
+                get => _canCancel;
+                set
+                {
+                    if (_canCancel != value)
+                    {
+                        _canCancel = value;
+                        OnPropertyChanged(nameof(CanCancel));
+                    }
+                }
+            }
+        public int Count { get; set; } = 0;
 
         public static AccommodationReservationDTO From(Reservation reservation, Accommodation accommodation)
         {
@@ -61,6 +76,7 @@ namespace BookingApp.DTO.GuestDTO
             {
                 Id = reservation.Id,
                 GuestId = reservation.GuestId,
+                OwnerId = accommodation.OwnerId,
                 Accommodation = AccommodationDTOGuest.FromModel(accommodation),
                 StartDate = reservation.StartDate,
                 EndDate = reservation.EndDate,
@@ -74,6 +90,7 @@ namespace BookingApp.DTO.GuestDTO
         {
             return new Reservation
             {
+                Id = reservationDTO.Id,
                 GuestId = reservationDTO.GuestId,
                 AccommodationId = reservationDTO.Accommodation.Id,
                 StartDate = reservationDTO.StartDate,

@@ -9,6 +9,30 @@
     <UserControl.Resources>
         <converters:ImagePathToBitmapConverter x:Key="ImagePathToBitmapConverter"/>
         <converters:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+        <Style x:Key="ImageNavButton" TargetType="Button">
+            <Setter Property="Width" Value="36"/>
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                            CornerRadius="18"
+                            Effect="{StaticResource ButtonDropShadow}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#E0E0E0" />
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="False">
+                                <Setter Property="Background" Value="Transparent" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        
         <DropShadowEffect x:Key="ButtonDropShadow"
                       Color="#BBBBBB"
                       Direction="270"
@@ -45,6 +69,117 @@
             </Style.Triggers>
         </Style>
 
+        <Style TargetType="RadioButton" x:Key="FilterButtonStyle">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Margin" Value="0,5"/>
+            <Setter Property="Width" Value="80"/>
+            <Setter Property="Height" Value="35"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="5">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#4CAF50"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#E0E0E0"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="MyScrollBarThumbStyle" TargetType="{x:Type Thumb}">
+            <Setter Property="SnapsToDevicePixels" Value="True" />
+            <Setter Property="OverridesDefaultStyle" Value="true" />
+            <Setter Property="IsTabStop" Value="False" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Thumb}">
+                        <Border CornerRadius="5" 
+                Background="Gray" 
+                Opacity="0.7"
+                Height="{TemplateBinding Height}" 
+                Width="{TemplateBinding Width}"/>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="MyScrollViewerStyle" TargetType="{x:Type ScrollBar}">
+            <Setter Property="SnapsToDevicePixels" Value="True" />
+            <Setter Property="OverridesDefaultStyle" Value="true" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Width" Value="8"/>
+            <Setter Property="Margin" Value="0,10,0,10"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type ScrollBar}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="0" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="0" />
+                            </Grid.RowDefinitions>
+                            <Track Name="PART_Track" Grid.Row="1" IsDirectionReversed="True">
+                                <Track.Thumb>
+                                    <Thumb Style="{StaticResource MyScrollBarThumbStyle}" />
+                                </Track.Thumb>
+                            </Track>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="{x:Type ScrollViewer}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type ScrollViewer}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="48*" />
+                                <RowDefinition Height="0*"/>
+                                <RowDefinition Height="59*"/>
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <ScrollContentPresenter Grid.Column="0" Grid.Row="0" Margin="0,0,8,0"
+                                    Content="{TemplateBinding Content}" Grid.ColumnSpan="2" Grid.RowSpan="3" />
+                            <ScrollBar Grid.Column="1" Grid.Row="0"
+                       Style="{StaticResource MyScrollViewerStyle}"
+                       HorizontalAlignment="Center"
+                       Name="PART_VerticalScrollBar"
+                       Maximum="{TemplateBinding ScrollableHeight}"
+                       ViewportSize="{TemplateBinding ViewportHeight}"
+                       Value="{TemplateBinding VerticalOffset}"
+                       Visibility="{TemplateBinding ComputedVerticalScrollBarVisibility}" Margin="0,10,0,10" Grid.RowSpan="3"/>
+                            <ScrollBar Grid.Column="0" Grid.Row="2"
+                       Style="{StaticResource MyScrollViewerStyle}"
+                       VerticalAlignment="Top"
+                       Orientation="Horizontal"
+                       Name="PART_HorizontalScrollBar"
+                       Maximum="{TemplateBinding ScrollableWidth}"
+                       ViewportSize="{TemplateBinding ViewportWidth}"
+                       Value="{TemplateBinding HorizontalOffset}"
+                       Visibility="{TemplateBinding ComputedHorizontalScrollBarVisibility}" Grid.ColumnSpan="2" Margin="0,225,0,0"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
     </UserControl.Resources>
 
     <Grid>
@@ -57,48 +192,68 @@
         </Grid.RowDefinitions>
 
         <!-- Title Bar -->
-        <Border Grid.Row="0" Background="#F8F8F8" BorderBrush="Gray" BorderThickness="0,0,0,1">
+        <Border Grid.Row="0" Background="#EEE" BorderBrush="Gray" BorderThickness="0,0,0,1">
             <DockPanel VerticalAlignment="Center" Height="40">
-                <TextBlock Text="BookingApp" FontSize="18" FontWeight="Bold" Foreground="#333" VerticalAlignment="Center" Margin="15,0,0,0"/>
-                <Button Content="✕" Width="30" Height="30" Margin="0,0,10,0"
-                        Background="Transparent" BorderThickness="0" FontSize="14" Foreground="#444"
-                        HorizontalAlignment="Right" VerticalAlignment="Center" Cursor="Hand"
-                        Click="Close_Click" DockPanel.Dock="Right"/>
+                <TextBlock Text="BookingApp" 
+                   FontSize="18" 
+                   FontWeight="Bold" 
+                   Foreground="#333" 
+                   VerticalAlignment="Center" 
+                   Margin="15,0,0,0"/>
+                <Button Content="✕" 
+                Width="30" Height="30" 
+                Margin="0,0,10,0"
+                Background="Transparent"
+                BorderThickness="0"
+                FontSize="14"
+                Foreground="#444"
+                HorizontalAlignment="Right" 
+                VerticalAlignment="Center"
+                Cursor="Hand"
+                Click="Close_Click" 
+                DockPanel.Dock="Right"/>
             </DockPanel>
         </Border>
 
         <!-- Address Bar -->
-        <Border Grid.Row="1" Background="#FAFAFA" BorderBrush="#DDD" BorderThickness="0,0,0,1">
+        <Border Grid.Row="1" Background="#EEE" BorderBrush="Gray" BorderThickness="0,0,0,1">
             <DockPanel LastChildFill="True" Margin="10,0">
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                     <Button Content="◀" Width="28" Height="24" Margin="0,0,5,0" Click="GoBack_Click"/>
                     <Button Content="▶" Width="28" Height="24" Margin="0,0,5,0" Click="GoForward_Click"/>
                     <Button Content="🔄" Width="28" Height="24" Margin="0,0,5,0" Command="{Binding RefreshCommand}"/>
-                    <TextBox Text="https://www.bookingapp.com/" Width="1100" Height="24" Margin="0,0,5,0" BorderBrush="#CCC" BorderThickness="1" Padding="5,0"/>
+                    <TextBox x:Name="UrlTextBox" Text="https://www.bookingapp.com/" 
+                     Width="1100" Height="24" 
+                     Margin="0,0,5,0" 
+                     BorderBrush="#CCC" 
+                     BorderThickness="1" 
+                     Padding="5,0"/>
                 </StackPanel>
             </DockPanel>
         </Border>
+
 
         <!-- Header -->
         <DockPanel Grid.Row="2" Margin="20,15,20,10">
             <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Top">
                 <Button Name="UserMenuButton" 
-                    Background="Transparent" 
-                    BorderThickness="0" 
-                    Padding="5" 
-                    Cursor="Hand"
-                    Click="UserMenuButton_Click">
+            Background="Transparent" 
+            BorderThickness="0" 
+            Padding="5" 
+            Cursor="Hand"
+            Click="UserMenuButton_Click">
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="15,0,0,0">
                         <TextBlock Text="👤" FontSize="18" VerticalAlignment="Center" Margin="0,0,5,0"/>
                         <TextBlock x:Name="UsernameTextBlock" 
-                           FontWeight="Medium" 
-                           FontSize="16" 
-                           VerticalAlignment="Center" 
-                           Foreground="#333" />
+                       FontWeight="Medium" 
+                       FontSize="16" 
+                       VerticalAlignment="Center" 
+                       Foreground="#333" />
                     </StackPanel>
 
                     <Button.ContextMenu>
                         <ContextMenu x:Name="UserContextMenu">
+                            <MenuItem Header="💬 My forums" Click="OpenMyForum_Click"/>
                             <MenuItem Header="🚪 Logout" Click="LogOut_Click"/>
                         </ContextMenu>
                     </Button.ContextMenu>
@@ -106,18 +261,21 @@
             </StackPanel>
 
             <StackPanel Orientation="Vertical">
-                <TextBlock Text="BookingApp" FontSize="32" FontWeight="SemiBold" Foreground="#222" Margin="40,0,0,10"/>
-                <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
-                    <Button Content="🏨 Accommodations" Click="Home_Click" FontSize="16" Padding="12,6" Margin="5,0" Background="#EEE" BorderThickness="0" Cursor="Hand"/>
-                    <Button Content="📅 MyReservations" FontSize="16" Padding="12,6" Margin="5,0" Background="#EEE" BorderThickness="0" Click="YourReservations_Click" Cursor="Hand"/>
-                    <Button Content="⭐ Reviews" Click="Reviews_Click" FontSize="16" Padding="12,6" Margin="5,0" Background="#EEE" BorderThickness="0" Cursor="Hand"/>
-                    <Button Content="💬 Forum" FontSize="16" Padding="12,6" Margin="5,0" Background="#EEE" BorderThickness="0" Cursor="Hand"/>
+                <TextBlock Text="BookingApp" 
+                   FontSize="32" 
+                   FontWeight="SemiBold" 
+                   Foreground="#222" 
+                   Margin="40,0,0,10"/>
+                <StackPanel HorizontalAlignment="Left" Orientation="Horizontal" Margin="0,0,0,5">
+                    <RadioButton Content="🗂️ Home" Style="{StaticResource HederButton}" Click="Home_Click"  Padding="12,6" Margin="0,0"  Cursor="Hand"/>
+                    <RadioButton Content="📅 MyReservations" Style="{StaticResource HederButton}" Padding="12,6" Margin="0,0"  Click="YourReservations_Click" Cursor="Hand"/>
+                    <RadioButton Content="⭐ Reviews" Click="Reviews_Click" Style="{StaticResource HederButton}" Padding="12,6" Margin="0,0"   Cursor="Hand"/>
+                    <RadioButton Content="💬 Forum" Click="OpenForum_Click" Style="{StaticResource HederButton}"  Padding="12,6" Margin="0,0"  Cursor="Hand"/>
                 </StackPanel>
             </StackPanel>
         </DockPanel>
 
-        <!-- Search Section -->
-        <Grid Grid.Row="3" Margin="20,5,20,20" Grid.RowSpan="2">
+        <Grid Grid.Row="3" Margin="10,0,15,20" Grid.RowSpan="2">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="2*"/>
                 <ColumnDefinition Width="1.2*"/>
@@ -125,39 +283,31 @@
 
             <StackPanel Grid.Column="0">
 
-                <Button Click="LastSearch_Click"
-                Background="Transparent"
-                BorderThickness="0"
-                Cursor="Hand"
-                HorizontalAlignment="Left"
-                Height="52">
 
-                    <Border Background="Transparent"
-                    CornerRadius="5"
-                    Padding="15"
-                    BorderBrush="Black"
-                    Width="200"
-                    BorderThickness="1">
-                        <TextBlock Text=" Back on last search "
-                       Foreground="Black"
-                       FontSize="14"
-                       FontWeight="SemiBold"
-                       VerticalAlignment="Center"
-                       HorizontalAlignment="Center"/>
-                    </Border>
-                </Button>
 
                 <!-- Left side: Accommodation info + images -->
-                <StackPanel Grid.Column="0" Margin="-30,20,40,0">
-                    <TextBlock Text="{Binding CurrentReservation.Accommodation.Name}" FontSize="22" FontWeight="Bold" Margin="50,0,0,10"/>
-                    <Border Background="#AAFFFFFF" Padding="10" CornerRadius="5" Width="590" BorderBrush="#DDDDDD" BorderThickness="1">
+                <StackPanel Grid.Column="0" Margin="0,20,40,0">
+                    
+                    <TextBlock Text="Book your stay" FontSize="24" HorizontalAlignment="Center" FontWeight="Bold" Margin="20,20,0,20"/>
+
+                    <!-- Naziv smeštaja -->
+                    <TextBlock Text="{Binding CurrentReservation.Accommodation.Name}" 
+               FontSize="20" 
+               FontWeight="Bold" 
+               Margin="25,0,0,15"
+               Foreground="#222"/>
+
+                    <!-- Slike i navigacija -->
+                    <Border Background="White" Padding="10" CornerRadius="10" Width="600" 
+            BorderBrush="#DDD" BorderThickness="1" Margin="0,0,40,15" 
+            Effect="{DynamicResource ShadowEffect}">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
 
                             <ItemsControl Grid.Column="0" ItemsSource="{Binding CurrentReservation.Accommodation.VisibleImages}"
-                                  HorizontalAlignment="Center" VerticalAlignment="Center">
+                          HorizontalAlignment="Center" VerticalAlignment="Center">
                                 <ItemsControl.ItemsPanel>
                                     <ItemsPanelTemplate>
                                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center"/>
@@ -165,187 +315,214 @@
                                 </ItemsControl.ItemsPanel>
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
-                                        <Border Width="190" Height="160"
-                                        CornerRadius="3"
-                                        BorderBrush="Gray"
-                                        BorderThickness="1"
-                                        SnapsToDevicePixels="True"
-                                        ClipToBounds="True"
-                                        Margin="1">
+                                        <Border Width="200" Height="160"
+                                CornerRadius="8"
+                                BorderBrush="#CCC"
+                                BorderThickness="1"
+                                Margin="3"
+                                SnapsToDevicePixels="True"
+                                ClipToBounds="True">
                                             <Image Source="{Binding Converter={StaticResource ImagePathToBitmapConverter}}"
-                                           Stretch="UniformToFill"/>
+                                   Stretch="UniformToFill"/>
                                         </Border>
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>
 
-                            <Button Content="&#x25C0;" Style="{StaticResource CircleNavArrowButton}"
-                            Command="{Binding PreviousImagesCommand}"
-                            Grid.Column="0"
-                            HorizontalAlignment="Left"
-                            VerticalAlignment="Center"
-                            Margin="15,0,0,0"
-                            Panel.ZIndex="1"/>
+                            <!-- Navigaciona dugmad -->
+                            <Button Content="&#x25C0;" 
+                    Style="{StaticResource CircleNavArrowButton}"
+                    Command="{Binding PreviousImagesCommand}"
+                    Grid.Column="0"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"
+                    Margin="10,0,0,0"
+                    Panel.ZIndex="1"/>
 
-                            <Button Content="&#x25B6;" Style="{StaticResource CircleNavArrowButton}"
-                            Command="{Binding NextImagesCommand}"
-                            Grid.Column="0"
-                            HorizontalAlignment="Right"
-                            VerticalAlignment="Center"
-                            Margin="0,0,15,0"
-                            Panel.ZIndex="1"/>
+                            <Button Content="&#x25B6;" 
+                    Style="{StaticResource CircleNavArrowButton}"
+                    Command="{Binding NextImagesCommand}"
+                    Grid.Column="0"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center"
+                    Margin="0,0,10,0"
+                    Panel.ZIndex="1"/>
                         </Grid>
                     </Border>
 
-
-                    <TextBlock FontSize="16" FontWeight="SemiBold" Margin="40,0,0,5">
-                        <Run Text="{Binding CurrentReservation.Accommodation.Location.City}" /><Run Text=", " /><Run Text="{Binding CurrentReservation.Accommodation.Location.Country}" />
+                    <!-- Lokacija -->
+                    <TextBlock FontSize="18" FontWeight="SemiBold" Margin="25,0,0,3" Foreground="#333">
+        <Run Text="{Binding CurrentReservation.Accommodation.Location.City}" />
+        <Run Text=", " />
+        <Run Text="{Binding CurrentReservation.Accommodation.Location.Country}" />
                     </TextBlock>
-                    <TextBlock FontSize="14" Foreground="Gray" Margin="40,0,0,2"><Run Text="{Binding CurrentReservation.Accommodation.Type.Name}" /></TextBlock>
-                    <StackPanel Orientation="Horizontal" Margin="40,5,0,0">
-                        <TextBlock FontSize="13" Foreground="Gray" Margin="0,0,15,0">
-                            <Run Text="📅 Minimum stay: " /><Run Text="{Binding CurrentReservation.Accommodation.MinReservationDays}" /><Run Text=" nights"/>
+
+                    <!-- Tip smeštaja -->
+                    <TextBlock FontSize="14" Foreground="Gray" Margin="25,0,0,3">
+        <Run Text="{Binding CurrentReservation.Accommodation.Type.Name}" />
+                    </TextBlock>
+
+                    <!-- Info o min. noćenju i max gostima -->
+                    <StackPanel Orientation="Horizontal" Margin="25,0,0,20">
+                        <TextBlock FontSize="13" Foreground="Gray" Margin="0,0,20,0">
+            <Run Text="📅 Minimum stay: " />
+            <Run Text="{Binding CurrentReservation.Accommodation.MinDays}" />
+            <Run Text=" nights"/>
                         </TextBlock>
                         <TextBlock FontSize="13" Foreground="Gray">
-                            <Run Text="👥 Max guests: " /><Run Text="{Binding MaxGuests}" />
+            <Run Text="👥 Max guests: " />
+            <Run Text="{Binding CurrentReservation.Accommodation.MaxGuests}" />
                         </TextBlock>
                     </StackPanel>
+
+                    <!-- Dugme za povratak na poslednju pretragu -->
+                    <Button Click="LastSearch_Click" Style="{StaticResource NoHoverButtonStyle}"
+                    Margin="0,100,0,0"
+                    HorizontalAlignment="Center"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    Cursor="Hand"
+                    Height="52">
+                        <Border  Background="#FFB74D"
+                        CornerRadius="10"
+                        Padding="15"
+                        BorderBrush="white"
+                        BorderThickness="1">
+                            <TextBlock Text="⮜ Back on last search"
+                        Foreground="White"
+                        FontSize="14"
+                        FontWeight="SemiBold"
+                        VerticalAlignment="Center"
+                        HorizontalAlignment="Center"/>
+                        </Border>
+                    </Button>
+
                 </StackPanel>
             </StackPanel>
 
-            <Border Background="White" Padding="15" CornerRadius="15" BorderBrush="#DDDDDD" BorderThickness="1" Grid.ColumnSpan="2" Margin="659,20,10,20" Height="500" >
+            <Border Background="#F5F5F5" Padding="15" CornerRadius="15" BorderBrush="#DDDDDD" BorderThickness="1" Grid.ColumnSpan="2" Margin="659,0,10,94" >
                 <StackPanel>
 
-                    <!-- Select Dates -->
-                    <TextBlock Text="Select Dates" FontSize="14" FontWeight="Bold" Margin="20,0,0,6"/>
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                        </Grid.RowDefinitions>
+                    <Border Background="White" Padding="15" CornerRadius="10" BorderBrush="#E0E0E0" BorderThickness="1" Margin="0,0,0,10">
+                        <StackPanel>
+                            <TextBlock Text="Select Dates" FontSize="14" FontWeight="Bold" Margin="0,0,0,6"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
 
-                        <Grid Margin="20">
-                            <!-- Definišemo kolone -->
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto"/>
-                                <!-- za labelu -->
-                                <ColumnDefinition Width="31*"/>
-                                <ColumnDefinition Width="59*"/>
-                                <!-- za DatePicker -->
-                            </Grid.ColumnDefinitions>
+                                <TextBlock Text="📅 From" VerticalAlignment="Center" Grid.Row="0" Grid.Column="0" Margin="0,0,6,0" FontSize="12"/>
+                                <DatePicker SelectedDate="{Binding CurrentReservation.StartDate}" Grid.Row="0" Grid.Column="1" Margin="0,0,0,6"/>
 
-                            <!-- Definišemo redove -->
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto"/>
-                                <!-- prvi red -->
-                                <RowDefinition Height="Auto"/>
-                                <!-- drugi red -->
-                            </Grid.RowDefinitions>
+                                <TextBlock Text="📅 To" VerticalAlignment="Center" Grid.Row="1" Grid.Column="0" Margin="0,0,6,0" FontSize="12"/>
+                                <DatePicker SelectedDate="{Binding CurrentReservation.EndDate}" Grid.Row="1" Grid.Column="1"/>
+                            </Grid>
+                            <TextBlock FontStyle="Italic" FontSize="11" Foreground="Gray" HorizontalAlignment="Right" Margin="0,3,0,0">
+                    <Run Text="Minimum stay: " />
+                    <Run Text="{Binding CurrentReservation.Accommodation.MinDays}" />
+                            </TextBlock>
+                            <TextBlock Text="Number of Nights" FontWeight="Bold" HorizontalAlignment="Center" FontSize="12" Margin="0,0,0,2"/>
+                            <TextBox Text="{Binding CurrentReservation.NumberOfNights}" Width="45" Margin="0,2,0,4" HorizontalAlignment="Center" Height="20"/>
+                            <Button Content="Check Dates ➤" Command="{Binding CheckDatesCommand}" Height="25" Width="140" Background="#FFB74D" FontSize="13" Foreground="White" FontWeight="SemiBold" BorderThickness="0" Cursor="Hand" Margin="0,4,0,8">
+                                <Button.Resources>
+                                    <Style TargetType="Border">
+                                        <Setter Property="CornerRadius" Value="5"/>
+                                    </Style>
+                                </Button.Resources>
+                            </Button>
+                        </StackPanel>
+                    </Border>
 
-                            <!-- From -->
-                            <TextBlock Text="📅 From" VerticalAlignment="Center" Grid.Column="0" Margin="0,0,6,0" FontSize="12"/>
-                            <DatePicker SelectedDate="{Binding CurrentReservation.StartDate}" Grid.Row="0" Width="180" Height="24" Grid.ColumnSpan="3" Margin="53,0,0,0"/>
-
-                            <!-- To -->
-                            <TextBlock Text="📅 To" VerticalAlignment="Top" Grid.Row="1" Grid.Column="0" Margin="0,10,6,0" FontSize="12"/>
-                            <DatePicker SelectedDate="{Binding CurrentReservation.EndDate}" Grid.Row="1" Width="180" Height="24" Margin="53,6,0,0" Grid.ColumnSpan="3"/>
-                        </Grid>
-
-                        <TextBlock FontStyle="Italic" FontSize="11" Grid.Row="2" Grid.Column="1" Foreground="Gray" HorizontalAlignment="Center" Margin="0,3,0,0">
-                                <Run Text="Minimum stay: " />
-                                <Run Text="{Binding CurrentReservation.Accommodation.MinReservationDays}" />
-                        </TextBlock>
-                    </Grid>
-
-                    <!-- Number of Nights -->
-                    <TextBlock Text="Number of Nights" FontWeight="Bold" HorizontalAlignment="Center" FontSize="12" Margin="6,4,6,2"/>
-                    <TextBox Text="{Binding CurrentReservation.NumberOfNights}" Width="45" Margin="0,2,0,4" HorizontalAlignment="Center" Height="20"/>
-
-                    <!-- Check Dates -->
-                    <Button Content="Check Dates ➤" Command="{Binding CheckDatesCommand}" Height="26" Width="140" Background="#FFB74D" Foreground="White" FontWeight="Bold" BorderThickness="0" Cursor="Hand" Margin="0,4,0,8"/>
-
-                    <!-- Available Dates -->
-                    <ListBox ItemsSource="{Binding AvailableDateRanges}"
+                    <Border Background="White" Padding="15" CornerRadius="10" BorderBrush="#E0E0E0" BorderThickness="1" Margin="0,0,0,10">
+                        <StackPanel>
+                            <TextBlock Text="Available Dates" FontSize="14" FontWeight="Bold" Margin="0,0,0,6"/>
+                            <ListBox ItemsSource="{Binding AvailableDateRanges}"
                            Height="128"
                            Width="250"
+                           Margin="0,0,0,0"
                            SelectedItem="{Binding CurrentReservation.SelectedDate, Mode=TwoWay}"
                            BorderThickness="0"
                            Background="Transparent">
 
-                        <ListBox.ItemContainerStyle>
-                            <Style TargetType="ListBoxItem">
-                                <Setter Property="Padding" Value="0"/>
-                                <Setter Property="Margin" Value="1"/>
-                                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
-                                <Setter Property="VerticalContentAlignment" Value="Center"/>
-                                <Setter Property="BorderThickness" Value="0"/>
-                                <Setter Property="Background" Value="Transparent"/>
-                                <Setter Property="Focusable" Value="False"/>
-                            </Style>
-                        </ListBox.ItemContainerStyle>
+                                <ListBox.ItemContainerStyle>
+                                    <Style TargetType="ListBoxItem">
+                                        <Setter Property="Padding" Value="0"/>
+                                        <Setter Property="Margin" Value="1"/>
+                                        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                        <Setter Property="VerticalContentAlignment" Value="Center"/>
+                                        <Setter Property="BorderThickness" Value="0"/>
+                                        <Setter Property="Background" Value="Transparent"/>
+                                        <Setter Property="Focusable" Value="False"/>
+                                    </Style>
+                                </ListBox.ItemContainerStyle>
 
-                        <ListBox.ItemTemplate>
-                            <DataTemplate>
-                                <Button Content="{Binding}"
-                                      Command="{Binding DataContext.SelectAvailableDateCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
-                                      CommandParameter="{Binding}"
-                                      Padding="10"
-                                      FontWeight="SemiBold"
-                                      FontSize="14"
-                                      HorizontalContentAlignment="Center"
-                                      Cursor="Hand">
-                                    <Button.Template>
-                                        <ControlTemplate TargetType="Button">
-                                            <Border x:Name="border"
-                                                  Height="40"
-                                                  CornerRadius="8"
-                                                  BorderThickness="1"
-                                                  BorderBrush="Black"
-                                                  Background="White"
-                                                  SnapsToDevicePixels="True">
-                                                <ContentPresenter HorizontalAlignment="Center"
-                                                        VerticalAlignment="Center"/>
-                                            </Border>
-                                            <ControlTemplate.Triggers>
-                                                <Trigger Property="IsMouseOver" Value="True">
-                                                    <Setter TargetName="border" Property="Background" Value="#E6F0FA"/>
-                                                </Trigger>
-                                                <Trigger Property="IsPressed" Value="True">
-                                                    <Setter TargetName="border" Property="Background" Value="#CCE0F5"/>
-                                                </Trigger>
-                                                <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType=ListBoxItem}, Path=IsSelected}" Value="True">
-                                                    <Setter TargetName="border" Property="Background" Value="LightBlue"/>
-                                                    <Setter TargetName="border" Property="BorderBrush" Value="Blue"/>
-                                                    <Setter Property="Foreground" Value="Blue"/>
-                                                </DataTrigger>
-                                            </ControlTemplate.Triggers>
-                                        </ControlTemplate>
-                                    </Button.Template>
-                                </Button>
-                            </DataTemplate>
-                        </ListBox.ItemTemplate>
-                    </ListBox>
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <Button Content="{Binding}"
+                                          Command="{Binding DataContext.SelectAvailableDateCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                          CommandParameter="{Binding}"
+                                          Padding="10"
+                                          FontWeight="SemiBold"
+                                          FontSize="14"
+                                          HorizontalContentAlignment="Center"
+                                          Cursor="Hand">
+                                                <Button.Template>
+                                                <ControlTemplate TargetType="Button">
+                                                    <Border x:Name="border"
+                                                      Height="40"
+                                                      CornerRadius="8"
+                                                      BorderThickness="1"
+                                                      BorderBrush="Black"
+                                                      Background="White"
+                                                      SnapsToDevicePixels="True">
+                                                        <ContentPresenter HorizontalAlignment="Center"
+                                                            VerticalAlignment="Center"/>
+                                                    </Border>
+                                                    <ControlTemplate.Triggers>
+                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                            <Setter TargetName="border" Property="Background" Value="#E6F0FA"/>
+                                                        </Trigger>
+                                                        <Trigger Property="IsPressed" Value="True">
+                                                            <Setter TargetName="border" Property="Background" Value="#CCE0F5"/>
+                                                        </Trigger>
+                                                        <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType=ListBoxItem}, Path=IsSelected}" Value="True">
+                                                            <Setter TargetName="border" Property="Background" Value="#aaFFB74D"/>
+                                                            <Setter TargetName="border" Property="BorderBrush" Value="Black"/>
+                                                            <Setter Property="Foreground" Value="#000000"/>
+                                                        </DataTrigger>
+                                                    </ControlTemplate.Triggers>
+                                                </ControlTemplate>
+                                            </Button.Template>
+                                        </Button>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </StackPanel>
+                    </Border>
 
-                    <!-- Reservation Section -->
-                    <StackPanel x:Name="ReservationSection" Margin="0,0,0,0" >
-                        <TextBlock Text="Number of Guests" FontWeight="Bold" HorizontalAlignment="Center" FontSize="12" Margin="0,0,0,2"/>
-                        <TextBox Text="{Binding CurrentReservation.NumberOfGuests}" Width="45" Margin="0,2,0,4" HorizontalAlignment="Center" Height="20"/>
-                        <TextBlock FontStyle="Italic" FontSize="11" Foreground="Gray" HorizontalAlignment="Center" Margin="0,0,0,6">
+                    <Border Background="White" Padding="15" CornerRadius="10" BorderBrush="#E0E0E0" BorderThickness="1" Margin="0,0,0,0" Height="126">
+                        <StackPanel x:Name="ReservationSection">
+                            <TextBlock Text="Number of Guests" FontWeight="Bold" HorizontalAlignment="Center" FontSize="12" Margin="0,0,0,2"/>
+                            <TextBox Text="{Binding CurrentReservation.NumberOfGuests}" Width="45" Margin="0,2,0,4" HorizontalAlignment="Center" Height="20"/>
+                            <TextBlock FontStyle="Italic" FontSize="11" Foreground="Gray" HorizontalAlignment="Center" Margin="0,0,0,6">
                                 <Run Text="Maximum allowed: " /><Run Text="{Binding CurrentReservation.Accommodation.MaxGuests}" />
-                        </TextBlock>
+                            </TextBlock>
+                            <Button Content="Confirm Reservation ➤" Command="{Binding ConfirmReservationCommand}" Width="160" Height="28" Background="#00674F" Foreground="White" FontWeight="SemiBold" BorderThickness="0" HorizontalAlignment="Center">
+                                <Button.Resources>
+                                    <Style TargetType="Border">
+                                        <Setter Property="CornerRadius" Value="5"/>
+                                    </Style>
+                                </Button.Resources>
+                            </Button>
+                        </StackPanel>
+                    </Border>
 
-                        <Button Content="Confirm Reservation ➤" Command="{Binding ConfirmReservationCommand}" Width="160" Height="28" Background="CadetBlue" Foreground="White" FontWeight="Bold" BorderThickness="0" HorizontalAlignment="Center"/>
-
-
-                    </StackPanel>
-
-                    <StackPanel x:Name="MessageSection" Margin="0,10,0,0" Orientation="Horizontal" HorizontalAlignment="Center">
-                        <!-- Messages -->
+                    <StackPanel x:Name="MessageSection" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,5,0,0">
                         <TextBlock Text="{Binding ErrorMessage}" Foreground="DarkRed"/>
                         <TextBlock Text="{Binding SuccessMessage}" Foreground="DarkOliveGreen"/>
                     </StackPanel>

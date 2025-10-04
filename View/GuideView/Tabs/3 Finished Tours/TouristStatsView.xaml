@@ -1,0 +1,98 @@
+﻿<Window
+    x:Class="BookingApp.View.TouristStatsView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:BookingApp.View"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="Tourist Age Statistics"
+    Background="#393E46"
+    ResizeMode="NoResize"
+    SizeToContent="WidthAndHeight"
+    WindowStartupLocation="CenterOwner"
+    mc:Ignorable="d">
+
+    <Window.InputBindings>
+        <KeyBinding Key="Escape" Command="{Binding CloseCommand}" />
+    </Window.InputBindings>
+
+    <StackPanel Margin="20">
+        <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+            <Label
+                Content="Tour Name:"
+                FontSize="18"
+                Foreground="#B0B0B0"
+                Style="{StaticResource DefaultLabel}" />
+            <Label
+                Margin="10,0,0,0"
+                Content="{Binding Execution.Tour.Name}"
+                FontSize="18"
+                Style="{StaticResource DefaultLabel}" />
+        </StackPanel>
+
+        <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+            <Label
+                Content="Location:"
+                FontSize="18"
+                Foreground="#B0B0B0"
+                Style="{StaticResource DefaultLabel}" />
+            <Label
+                Margin="10,0,0,0"
+                Content="{Binding Execution.Tour.Location}"
+                FontSize="18"
+                Style="{StaticResource DefaultLabel}" />
+        </StackPanel>
+
+        <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+            <Label
+                Content="Language:"
+                FontSize="18"
+                Foreground="#B0B0B0"
+                Style="{StaticResource DefaultLabel}" />
+            <Label
+                Margin="10,0,0,0"
+                Content="{Binding Execution.Tour.Language, Converter={StaticResource CultureInfoToShortLanguageConverter}}"
+                FontSize="18"
+                Style="{StaticResource DefaultLabel}" />
+        </StackPanel>
+
+        <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+            <Label
+                Content="Tourist under 18:"
+                FontSize="18"
+                Foreground="#B0B0B0"
+                Style="{StaticResource DefaultLabel}" />
+            <Label
+                Margin="10,0,0,0"
+                Content="{Binding Under18}"
+                FontSize="18"
+                Style="{StaticResource DefaultLabel}" />
+        </StackPanel>
+
+        <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+            <Label
+                Content="Tourist between 18 and 50:"
+                FontSize="18"
+                Foreground="#B0B0B0"
+                Style="{StaticResource DefaultLabel}" />
+            <Label
+                Margin="10,0,0,0"
+                Content="{Binding Between18And50}"
+                FontSize="18"
+                Style="{StaticResource DefaultLabel}" />
+        </StackPanel>
+
+        <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+            <Label
+                Content="Tourist over 50:"
+                FontSize="18"
+                Foreground="#B0B0B0"
+                Style="{StaticResource DefaultLabel}" />
+            <Label
+                Margin="10,0,0,0"
+                Content="{Binding Over50}"
+                FontSize="18"
+                Style="{StaticResource DefaultLabel}" />
+        </StackPanel>
+    </StackPanel>
+</Window>

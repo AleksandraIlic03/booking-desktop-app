@@ -150,7 +150,7 @@
 
     </UserControl.Resources>
 
-    <Grid Background="White" >
+    <Grid Background="#FDF7F5" >
         
      
 
@@ -177,7 +177,7 @@
   <!-- Back dugme -->
         <Button Click="NavigationButton_Click" Tag="Back"
                 Style="{StaticResource MinimalButtonStyle}"
-                VerticalAlignment="Center"
+                VerticalAlignment="Center" Margin="0,10,0,0"
                 ToolTip="Nazad"
                 FontSize="20">
             <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE72B;" />
@@ -185,8 +185,8 @@
 
         <!-- Naslov -->
         <TextBlock Grid.Column="1"
-                   Text="Ocenjivanje gostiju i recenzije"
-                   Foreground="White" FontWeight="Bold" FontSize="16"
+                   Text="Pomeranje rezeracija" Margin="18,10,0,0"
+                   Foreground="White" FontWeight="Bold" FontSize="20"
                    VerticalAlignment="Center"
                    HorizontalAlignment="Center"/>
 
@@ -235,66 +235,258 @@
             </Grid>
         </Border>
 
-        <ScrollViewer  Margin="10,70,10,70"
-              VerticalScrollBarVisibility="Hidden"
-              HorizontalScrollBarVisibility="Disabled"
-              PanningMode="VerticalOnly">
+        <ScrollViewer Margin="10,70,10,70"
+        VerticalScrollBarVisibility="Hidden"
+        HorizontalScrollBarVisibility="Disabled"
+        PanningMode="VerticalOnly">
             <ItemsControl x:Name="RequestsItemsControl" ItemsSource="{Binding RescheduleRequests}">
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate>
-                        <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="8" Margin="0,0,0,15" Padding="10" Background="White" MinWidth="350">
-                            <StackPanel>
-                                <!-- Gornji red: Gost + Smeštaj levo, Status desno -->
-                                <Grid Margin="0,0,0,10">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="Auto" />
-                                    </Grid.ColumnDefinitions>
+                <ItemsControl.Resources>
+                    <!-- Definišemo stilove i animacije -->
+                    <Style x:Key="AnimatedBorder" TargetType="Border">
+                        <Setter Property="RenderTransform">
+                            <Setter.Value>
+                                <TranslateTransform Y="0"/>
+                            </Setter.Value>
+                        </Setter>
+                        <Style.Triggers>
+                            <EventTrigger RoutedEvent="Loaded">
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" 
+                                               From="30" To="0" Duration="0:0:0.5" 
+                                            />
+                                        <DoubleAnimation Storyboard.TargetProperty="Opacity" 
+                                               From="0" To="1" Duration="0:0:0.5"/>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </EventTrigger>
+                            <EventTrigger RoutedEvent="MouseEnter">
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" 
+                                               To="-3" Duration="0:0:0.3" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </EventTrigger>
+                            <EventTrigger RoutedEvent="MouseLeave">
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" 
+                                               To="0" Duration="0:0:0.3"/>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </EventTrigger>
+                        </Style.Triggers>
+                    </Style>
 
-                                    <StackPanel Grid.Column="0">
-                                        <TextBlock Text="{Binding GuestName, StringFormat=Gost: {0}}" FontWeight="Bold"/>
-                                        <TextBlock Text="{Binding AccommodationName, StringFormat=Smeštaj: {0}}" FontWeight="Bold" Margin="0,5,0,0"/>
-                                    </StackPanel>
+                    <Style x:Key="StatusBadge" TargetType="Border">
+                        <Setter Property="CornerRadius" Value="15"/>
+                        <Setter Property="Padding" Value="12,6"/>
+                        <Setter Property="Background" Value="{Binding NewDatesStatusColor}"/>
+                        <Style.Triggers>
+                            <EventTrigger RoutedEvent="Loaded">
+                                <BeginStoryboard>
+                                    <Storyboard RepeatBehavior="Forever">
+                                        <DoubleAnimation Storyboard.TargetProperty="Opacity"
+                                     From="0.8" To="1" Duration="0:0:1"
+                                     AutoReverse="True"/>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </EventTrigger>
+                        </Style.Triggers>
+                    </Style>
 
-                                    <TextBlock Grid.Column="1" Text="{Binding NewDatesStatus}" FontWeight="Bold" HorizontalAlignment="Right" VerticalAlignment="Top" Foreground="{Binding NewDatesStatusColor}"/>
-                                </Grid>
+                    <Style x:Key="AnimatedButton" TargetType="Button">
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Button">
+                                    <Border x:Name="border"  
+                                    Background="{TemplateBinding Background}" 
+                                    CornerRadius="8" 
+                                    Padding="12,8">
+                                        <Border.RenderTransform>
+                                            <ScaleTransform ScaleX="1" ScaleY="1"/>
+                                        </Border.RenderTransform >
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                            <TextBlock x:Name="icon" FontFamily="Segoe MDL2 Assets" 
+                                             VerticalAlignment="Center" Margin="0,0,5,0"/>
+                                            <ContentPresenter HorizontalAlignment="Center" 
+                                                    VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="Content" Value="Odobri" >
+                                            <Setter TargetName="icon" Property="Text" Value="&#xE8FB;"/>
+                                            <!-- Checkmark icon -->
+                                        </Trigger>
+                                        <Trigger Property="Content" Value="Odbij">
+                                            <Setter TargetName="icon" Property="Text" Value="&#xE711;"/>
+                                            <!-- Cancel icon -->
+                                        </Trigger>
+                                        <EventTrigger RoutedEvent="MouseEnter">
+                                            <BeginStoryboard>
+                                                <Storyboard>
+                                                    <DoubleAnimation Storyboard.TargetName="border" 
+                                                           Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" 
+                                                           To="1.05" Duration="0:0:0.2"/>
+                                                    <DoubleAnimation Storyboard.TargetName="border" 
+                                                           Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" 
+                                                           To="1.05" Duration="0:0:0.2"/>
+                                                </Storyboard>
+                                            </BeginStoryboard>
+                                        </EventTrigger>
+                                        <EventTrigger RoutedEvent="MouseLeave">
+                                            <BeginStoryboard>
+                                                <Storyboard>
+                                                    <DoubleAnimation Storyboard.TargetName="border" 
+                                                           Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" 
+                                                           To="1" Duration="0:0:0.2"/>
+                                                    <DoubleAnimation Storyboard.TargetName="border" 
+                                                           Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" 
+                                                           To="1" Duration="0:0:0.2"/>
+                                                </Storyboard>
+                                            </BeginStoryboard>
+                                        </EventTrigger>
+                                        <Trigger Property="IsPressed" Value="True">
+                                            <Setter TargetName="border" Property="RenderTransform">
+                                                <Setter.Value>
+                                                    <ScaleTransform ScaleX="0.95" ScaleY="0.95"/>
+                                                </Setter.Value>
+                                            </Setter>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </ItemsControl.Resources>
 
-                                <!-- Stari datumi u jednom redu -->
-                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,0,0,2">
-                                    <TextBlock Text="Stari datumi: " FontWeight="Bold" />
-                                    <TextBlock Text="{Binding OldStartDate, StringFormat={}{0:dd.MM}}" FontWeight="Bold" />
-                                    <TextBlock Text=" – " FontWeight="Bold" Margin="2,0"/>
-                                    <TextBlock Text="{Binding OldEndDate, StringFormat={}{0:dd.MM}}" FontWeight="Bold" />
+              <ItemsControl.ItemTemplate>
+    <DataTemplate>
+        <Border BorderBrush="#E89CAE" BorderThickness="3" CornerRadius="8"
+                Margin="0,0,0,8" Padding="10" Background="#FDF7F5"
+                MinWidth="200" Style="{StaticResource AnimatedBorder}">
+            <Border.Effect>
+                <DropShadowEffect Color="Gray" Direction="270" ShadowDepth="2"
+                                  BlurRadius="6" Opacity="0.15"/>
+            </Border.Effect>
+
+            <StackPanel>
+                <!-- Status indicator bar -->
+                <Border Height="2" CornerRadius="1" Margin="-10,-10,-10,8">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                            <GradientStop Color="{Binding NewDatesStatusColor}" Offset="0"/>
+                            <GradientStop Color="Transparent" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+                </Border>
+
+                <!-- Header info -->
+                <Grid Margin="0,0,0,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0">
+                        <!-- Guest name -->
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,2">
+                            <TextBlock Text="👤" FontSize="18" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                                            <TextBlock Text="Gost:" FontSize="18" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                                            <TextBlock Text="{Binding GuestName}" FontWeight="Bold" FontSize="18"
+                                       Foreground="#333"/>
+                        </StackPanel>
+                        <!-- Accommodation -->
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="🏠" FontSize="18" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                                            <TextBlock Text="Smeštaj:" FontSize="18" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                                            <TextBlock Text="{Binding AccommodationName}" FontWeight="SemiBold"
+                                       Foreground="#666" FontSize="18"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- Status badge -->
+                    <Border Grid.Column="1" Style="{StaticResource StatusBadge}" 
+                            Padding="6,3" CornerRadius="12">
+                        <TextBlock Text="{Binding NewDatesStatus}" FontWeight="SemiBold" Height="30" Width="113" 
+                                   Foreground="White" FontSize="18"  Margin="10,0,-10,0"/>
+                    </Border>
+                </Grid>
+
+                <!-- Date comparison -->
+                <Border Background="#F0F4F8" CornerRadius="6" Padding="8" Margin="0,0,0,8">
+                    <StackPanel>
+                        <!-- Old dates -->
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                            <TextBlock Text="❌" FontSize="18" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                            <TextBlock Text="Stari datum:" FontWeight="SemiBold" Foreground="#FF6B6B"
+                                       VerticalAlignment="Center" Margin="0,0,4,0" FontSize="18"/>
+                            <Border Background="#FFE5E5" CornerRadius="3" Padding="4,2">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding OldStartDate, StringFormat={}{0:dd.MM}}"
+                                               FontWeight="Bold" Foreground="#FF6B6B" FontSize="18"/>
+                                    <TextBlock Text="–" FontWeight="Bold" Margin="2,0" Foreground="#FF6B6B" FontSize="18"/>
+                                    <TextBlock Text="{Binding OldEndDate, StringFormat={}{0:dd.MM}}"
+                                               FontWeight="Bold" Foreground="#FF6B6B" FontSize="18"/>
                                 </StackPanel>
+                            </Border>
+                        </StackPanel>
 
-                                <!-- Novi datumi u jednom redu -->
-                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,0,0,10">
-                                    <TextBlock Text="Novi datumi: " FontWeight="Bold" />
-                                    <TextBlock Text="{Binding NewStartDate, StringFormat={}{0:dd.MM}}" FontWeight="Bold" />
-                                    <TextBlock Text=" – " FontWeight="Bold" Margin="2,0"/>
-                                    <TextBlock Text="{Binding NewEndDate, StringFormat={}{0:dd.MM}}" FontWeight="Bold" />
+                        <!-- New dates -->
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                            <TextBlock Text="✅" FontSize="18" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                                            <TextBlock Text="Novi datum:" FontWeight="SemiBold" FontSize="18" Foreground="#4CAF50"
+                                       VerticalAlignment="Center" Margin="0,0,4,0"/>
+                            <Border Background="#E8F5E8" CornerRadius="3" Padding="4,2">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding NewStartDate, StringFormat={}{0:dd.MM}}"
+                                               FontWeight="Bold" Foreground="#4CAF50" FontSize="18"/>
+                                    <TextBlock Text="–" FontWeight="Bold" Margin="2,0" Foreground="#4CAF50" FontSize="18"/>
+                                    <TextBlock Text="{Binding NewEndDate, StringFormat={}{0:dd.MM}}"
+                                               FontWeight="Bold" Foreground="#4CAF50" FontSize="18"/>
                                 </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
 
-                                <!-- Ostatak tvoje forme -->
-                                <TextBox Text="{Binding OwnerComment, Mode=TwoWay}" Height="60" TextWrapping="Wrap" AcceptsReturn="True" Margin="0,0,0,10" Style="{StaticResource InputFieldStyle}" />
+                <!-- Comment section -->
+                <Border Background="#F8F9FA" CornerRadius="6" Padding="6" Margin="0,0,0,8">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,3">
+                            <TextBlock Text="💬" FontSize="18" VerticalAlignment="Center" Margin="0,0,3,0"/>
+                            <TextBlock Text="Komentar:" FontWeight="SemiBold" Foreground="#666" FontSize="17"/>
+                        </StackPanel>
+                        <TextBox Text="{Binding OwnerComment, Mode=TwoWay}" Height="50"
+                                 TextWrapping="Wrap" 
+                                 BorderThickness="1" BorderBrush="#DDD" Padding="4"
+                                 Background="White" FontSize="18"/>
+                    </StackPanel>
+                </Border>
 
-                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                                    <Button Content="Odobri" Width="80" Click="ApproveButton_Click" Background="#FFFCEF" Tag="{Binding}" Margin="0,0,15,0" />
-                                    <Button Content="Odbij" Width="80" Click="RejectButton_Click"  Background="#E89CAE" Tag="{Binding}" />
-                                </StackPanel>
-                            </StackPanel>
-                        </Border>
-
-
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
+                <!-- Action buttons -->
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                    <Button Content="✓ ✗ Odbij" Height="32" Width="90" Click="ApproveButton_Click"
+                            Background="#E89CAE" Foreground="White" Tag="{Binding}"
+                            Margin="0,0,8,0" Style="{StaticResource AnimatedButton}"
+                            FontSize="12" FontWeight="SemiBold"/>
+                                    <Button Content="✓ Odobri" Width="90" Height="32" Click="RejectButton_Click"
+                            Background="#4CAF50" Foreground="White" Tag="{Binding}"
+                            Style="{StaticResource AnimatedButton}"
+                            FontSize="12" FontWeight="SemiBold"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </DataTemplate>
+</ItemsControl.ItemTemplate>
             </ItemsControl>
         </ScrollViewer>
 
 
         <!-- Sidebar meni -->
         <Border x:Name="SidebarMenu"
-        Background="White"
+        Background="#F0F4F8"
         Width="280"
         Height="690"
         VerticalAlignment="Top"
@@ -333,7 +525,7 @@
 
 
 
-                    <TextBlock  Text="🔽 Navigacija" FontSize="21" FontWeight="Bold" Margin="0,80,0,10" Foreground="Black"/>
+                    <TextBlock  Text="🔽 Navigacija" FontSize="22" FontWeight="Bold" Margin="0,80,0,10" Foreground="#659BB9"/>
 
                     <ItemsControl>
                         <ItemsControl.Resources>
@@ -371,13 +563,11 @@
 
                         <Button Content="📝 Ocenjivanje gostiju" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21" Click="NavigationButton_Click"   Tag="RateGuests"/>
                         <Button Content="📅 Zahtevi za pomeranje" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21" Click="NavigationButton_Click"  Tag="Requests"/>
-                        <Button Content="💡 Predlozi" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21" Click="NavigationButton_Click" Tag="Suggestions"/>
-                        <Button Content="➕ Dodaj smeštaj" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21" Click="NavigationButton_Click"  Tag="Add"/>
-                        <Button Content="🖊️ Forumi" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21"/>
+                        <Button Content="🖊️ Forumi" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21" Click="NavigationButton_Click"  Tag="Forum"/>
                         <Button Content="🏨 Smeštaji" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21" Click="NavigationButton_Click"  Tag="Accommodation"/>
-                        <Button Content="📄 Izveštaj o ocenama" Style="{StaticResource SidebarMenuButtonStyle}"  Command="{Binding GeneratePdfReportCommand}" FontSize="21" Click="NavigationButton_Click"  Tag="GeneratePdf"/>
+                        <Button Content="📈 Predlog sistema" Style="{StaticResource SidebarMenuButtonStyle}"  FontSize="21" Click="NavigationButton_Click"  Tag="SuggestionsWindow"/>
 
-                        <TextBlock Text="⚙️ Pomoć" FontSize="21" FontWeight="Bold" Margin="0,10,0,15" Foreground="Black"/>
+                        <TextBlock Text="⚙️ Pomoć" FontSize="22" FontWeight="Bold" Margin="0,10,0,15" Foreground="#659BB9"/>
 
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,10,0,0">
 
@@ -451,10 +641,10 @@
         <!-- DONJI ACTION BAR --> 
         <Border Background="#659BB9"  Height="61" VerticalAlignment="Bottom" Effect="{StaticResource DropShadowEffect}">
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
-                <Button x:Name="MenuButton" Content="☰ Meni" Click="NavigationButton_Click" Tag="Menu" Style="{StaticResource ActionButtonStyle}"  Margin="10"/>
-                <Button x:Name="HomeButton" Content="🏠 Početna" Click="NavigationButton_Click" Style="{StaticResource ActionButtonStyle}"  Tag="Home" Margin="10"/>
-                <Button x:Name="AccommodationButton" Content="🏨 Smestaj" Click="NavigationButton_Click" Style="{StaticResource ActionButtonStyle}"  Tag="Accommodation"  Margin="10"/>
-                <Button Content="🖊️ Forumi" Style="{StaticResource ActionButtonStyle}" Margin="10"/>
+                <Button x:Name="MenuButton" FontSize="18" Content="☰ Meni" Tag="Menu" Click="NavigationButton_Click" Style="{StaticResource ActionButtonStyle}" Margin="10"/>
+                <Button x:Name="HomeButton" FontSize="18" Content="🏠 Početna" Tag="Home" Click="NavigationButton_Click" Style="{StaticResource ActionButtonStyle}" Margin="10"/>
+                <Button x:Name="AccommodationButton" FontSize="18" Content="🏨 Smestaj" Tag="Accommodation" Click="NavigationButton_Click" Style="{StaticResource ActionButtonStyle}" Margin="10"/>
+                <Button Content="🖊️ Forumi" FontSize="18" Tag="Forum" Click="NavigationButton_Click" Style="{StaticResource ActionButtonStyle}" Margin="10"/>
             </StackPanel>
         </Border>
         

@@ -1,140 +1,118 @@
 ﻿using BookingApp.DTO.GuestDTO;
-using BookingApp.Model;
-using BookingApp.Repository.GuestRepository;
-using BookingApp.Repository;
-using BookingApp.Utill;
 using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Input;
-using BookingApp.DTO.OwnerDTO;
 using System.ComponentModel;
 using BookingApp.Service.GuestService;
-using BookingApp.Service.OwnerService;
 using BookingApp.Model.GuestModel;
-using BookingApp.Model.OwnerModel;
-using System.Windows;
+using BookingApp.Repository.OwnerRepository;
+using User = BookingApp.Model.User;
+using BookingApp.Utill.GuestUtill;
 
 namespace BookingApp.ViewModels.GuestViewModel
 {
     public class OpenForumViewModel : INotifyPropertyChanged
     {
-        public ICommand CreateForumCommand { get; }
+        private readonly CommentService _commentService = new CommentService();
+        private readonly ForumService _forumService = new ForumService();
+        private readonly ImageRepository _imageRepository = new ImageRepository();
+        private User Creator;
+        private Forum _forumModel;
+        public string CreatorUsername => Creator.Username;
+        public string CreatorPhotoPath => Creator.ProfilePhoto.Path;
 
-        private User _user;
-        private readonly ForumRepository _forumRepository = new ForumRepository();
-        private readonly CommentRepository _commentRepository = new CommentRepository();
-        private readonly UserRepository _userRepository = new UserRepository();
-        private readonly LocationRepository _locationRepository = new LocationRepository();
-        public ObservableCollection<ForumDTO> OpenForums { get; set; } = new ObservableCollection<ForumDTO>();
-        private readonly ObservableCollection<ForumDTO> _allForums = new ObservableCollection<ForumDTO>();
-
-        private ForumDTO _newForum;
-        public ForumDTO NewForum
+        private string _newCommentText;
+        public string NewCommentText
         {
-            get => _newForum;
+            get => _newCommentText;
             set
             {
-                _newForum = value;
-                OnPropertyChanged(nameof(NewForum));
+                if (_newCommentText != value)
+                {
+                    _newCommentText = value;
+                    OnPropertyChanged(nameof(NewCommentText));
+                }
             }
         }
-        public ICommand OpenForumCommand => new RelayCommand<object>(_ => Submit());
-        public ICommand AddCommentCommand => new RelayCommand<object>(_ => AddComment());
-
-        public OpenForumViewModel(User user)
+        private ForumDTO _currentForum;
+        public ForumDTO CurrentForum
         {
-            _user = user;
-            NewForum = new ForumDTO();
-            OpenForums = new ObservableCollection<ForumDTO>();
-            _allForums = new ObservableCollection<ForumDTO>();
-            NewForum = new ForumDTO();
-            NewForum.Creator = user;
-
-            LoadForums();
+            get => _currentForum;
+            set
+            {
+                if (_currentForum != value)
+                {
+                    if (_currentForum != null)
+                    {
+                        _currentForum.PropertyChanged -= OnForumPropertyChanged;
+                    }
+                    _currentForum = value;
+                    OnPropertyChanged(nameof(CurrentForum));
+                    if (_currentForum != null)
+                    {
+                        _currentForum.PropertyChanged += OnForumPropertyChanged;
+                    }
+                }
+            }
         }
-        private Comment AddComment()
+        public bool IsCommentingEnabled => CurrentForum != null && !CurrentForum.IsClosed;
+        private void OnForumPropertyChanged(object sender, PropertyChangedEventArgs e)
         {
-            var newComment = new Comment
+            if (e.PropertyName == nameof(Forum.IsClosed))
             {
-                GuestId = _user.Id, 
-                ForumId = NewForum.Id,
-                Text = NewForum.Comment,
-                CreatedAt = DateTime.Now
-            };
-
-            _commentRepository.Add(newComment);
-
-            return newComment;
-            //LoadForums(); - posle da osvezimo forume
-
+                OnPropertyChanged(nameof(IsCommentingEnabled));
+            }
         }
-        public void LoadForums()
+
+        public ICommand AddCommentCommand { get; }
+
+        public OpenForumViewModel(User user, int forumId)
         {
-            OpenForums.Clear();
-            var forums = _forumRepository.GetAll();
-            var comments = _commentRepository.GetAll().ToList();
+            _forumModel = _forumService.GetById(forumId);
+            CurrentForum = ForumDTO.FromModel(_forumModel, 1);
+            Creator = user;
+            Creator.ProfilePhoto = _imageRepository.GetById(Creator.ProfilePhoto.Id);
 
-            foreach (var forum in forums)
-            {
-                var replyCount = comments.Count(c => c.ForumId == forum.Id);
-                OpenForums.Add(ForumDTO.FromModel(forum, replyCount));
-
-            }
+            AddCommentCommand = new RelayCommand(_ => AddComment());
+            LoadComments();
         }
-
-        private void Submit()
+        public void LoadComments()
         {
-            if (string.IsNullOrEmpty(NewForum.Location.City) || string.IsNullOrEmpty(NewForum.Comment))
-            {
-                return;
-            }
-
-            var existingLocation = _locationRepository.GetAll()
-                                                      .FirstOrDefault(l => l.City == NewForum.Location.City && l.Country == NewForum.Location.Country);
-
-            if (existingLocation == null)
-            {
-                var newLocation = LocationDTO.FromDTO(NewForum.Location);
-                _locationRepository.Save(newLocation);
-                NewForum.Location = LocationDTO.FromModel(newLocation);
-            }
-            else
-            {
-                // If it exists, use the existing one.
-                NewForum.Location = LocationDTO.FromModel(existingLocation);
-            }
-
-
-            // Set the Location on the DTO BEFORE converting to a model
-
-            // Now, convert the DTO to a model. The correct Location.Id will be used.
-            var forumToSave = NewForum.FromDTO();
-            forumToSave.CreatedAt = DateTime.Now; // Set creation date in the model
-
-            // Save the forum first to get an ID for the comment
-            _forumRepository.Add(forumToSave);
-
-            // Assign the newly created forum's ID to the DTO for the comment
-            NewForum.Id = forumToSave.Id;
-            forumToSave.Comments.Add(AddComment());
-            _forumRepository.Update(forumToSave);
-
-
-            MessageBox.Show("Forum created successfully!");
-            // You may also want to refresh the view or clear the form
-            // ResetForm();
+            var comments = _commentService.GetAll()
+                                          .Where(c => c.Forum.Id == CurrentForum.Id)
+                                          .ToList();
+            var commentDTOs = _commentService.MapCommentsToDTOs(comments, CurrentForum.Location.Id);
+            CurrentForum.Comments.RefreshWith(commentDTOs);
         }
 
+        private void AddComment()
+        {
+            if (!string.IsNullOrWhiteSpace(NewCommentText))
+            {
+                var newComment = new Comment
+                {
+                    GuestId = Creator.Id,
+                    Forum = _forumModel,
+                    Text = NewCommentText,
+                    CreatedAt = DateTime.Now,
+                    IsMarkedGuest = _commentService.HasGuestStayedAtLocation(Creator.Id, _forumModel.Location.Id)
+                };
+                _commentService.Add(newComment);
+
+                var comments = _commentService.GetAll().Where(c => c.Forum.Id == CurrentForum.Id)
+                                                       .ToList(); _forumModel.Comments.Add(newComment);
+                _forumModel = _forumService.UpdateForumMarkedStatus(_forumModel, comments);
+                CurrentForum.IsMarked = _forumModel.IsMarked;
+
+                LoadComments();
+                NewCommentText = string.Empty;
+            }
+        }
 
         public event PropertyChangedEventHandler PropertyChanged;
         protected void OnPropertyChanged(string propertyName)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
-
     }
 }

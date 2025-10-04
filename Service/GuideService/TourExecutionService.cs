@@ -89,7 +89,6 @@ namespace BookingApp.Service
             }
         }
 
-        // 🚀 Sad vraća DTO-ove
         public ObservableCollection<KeyPointCheckboxDTO> InitializeKeyPointCheckboxes(
             TourExecution execution,
             Action<bool> onLastKeyPointChecked)
@@ -113,8 +112,6 @@ namespace BookingApp.Service
 
             return checkboxes;
         }
-
-        // Radi direktno nad DTO
         private void SetupCheckbox(
             KeyPointCheckboxDTO checkbox,
             int index,

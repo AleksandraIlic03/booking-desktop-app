@@ -9,7 +9,6 @@ namespace BookingApp.Service.OwnerService
 {
     internal class AccommodationSearchService
     {
-
         public IEnumerable<AccommodationDTO> FilterAccommodations(IEnumerable<AccommodationDTO> accommodations, string query)
         {
             if (accommodations == null) return new List<AccommodationDTO>();
@@ -21,7 +20,5 @@ namespace BookingApp.Service.OwnerService
                 ($"{a.Name} {a.City}".ToLower().Contains(query))
             ).ToList();
         }
-
-
     }
 }

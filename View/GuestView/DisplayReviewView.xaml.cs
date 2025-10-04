@@ -10,7 +10,6 @@ namespace BookingApp.View
     public partial class DisplayReviewView : UserControl
     {
         private DisplayReviewViewModel _viewModel;
-
         private User _user;
         private WebHostWindow _hostWindow;
         public DisplayReviewView(User user, WebHostWindow hostWindow)
@@ -18,7 +17,6 @@ namespace BookingApp.View
             InitializeComponent();
 
             _viewModel = new DisplayReviewViewModel(user);
-
             _user = user;
             _hostWindow = hostWindow;
             UsernameTextBlock.Text = $"{_user.Username}";
@@ -26,7 +24,6 @@ namespace BookingApp.View
             DataContext = _viewModel;
 
         }
-
         private void GoBack_Click(object sender, RoutedEventArgs e)
         {
             if (_hostWindow != null)
@@ -43,22 +40,25 @@ namespace BookingApp.View
             }
         }
         private void Close_Click(object sender, RoutedEventArgs e) => Window.GetWindow(this)?.Close();
-
         private void LeaveReview_Click(object sender, RoutedEventArgs e)
         {
-            var button = sender as Button;
-            if (button == null) return;
-
-            var review = button.DataContext as GuestReviewDTO;
-            if (review == null) return;
-
-            var hostWindow = Window.GetWindow(this) as WebHostWindow;
-            if (hostWindow != null)
+            if (sender is Button button
+                && button.DataContext is GuestReviewDTO review
+                && Window.GetWindow(this) is WebHostWindow hostWindow)
             {
-                // prosleđuje se Id rezervacije
                 var leaveReviewView = new LeaveReviewView(_user, review.Reservation.Id, hostWindow);
                 hostWindow.NavigateTo(leaveReviewView);
             }
+        }
+
+        private void OpenForum_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationHelper.Navigate(this, host => new DisplayForumsView(_user, host));
+        }
+
+        private void OpenMyForum_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationHelper.Navigate(this, host => new DisplayMyForumView(_user, host));
         }
         private void ShowAll_Click(object sender, RoutedEventArgs e)
         {
@@ -98,7 +98,6 @@ namespace BookingApp.View
             UserContextMenu.Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom;
             UserContextMenu.IsOpen = true;
         }
-
         private void LogOut_Click(object sender, RoutedEventArgs e)
         {
             var signInForm = new SignInForm();
@@ -106,7 +105,6 @@ namespace BookingApp.View
 
             Window.GetWindow(this)?.Close();
         }
-
 
     }
 }

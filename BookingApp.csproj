@@ -16,6 +16,7 @@
    
   <ItemGroup>
     <None Remove="Resources\Images\add.png" />
+    <None Remove="Resources\Images\city_placeholder.png" />
     <None Remove="Resources\Images\close.png" />
     <None Remove="Resources\Images\delete.png" />
     <None Remove="Resources\Images\edit.png" />
@@ -25,14 +26,23 @@
     <None Remove="Resources\Images\max_window.png" />
     <None Remove="Resources\Images\minimize.png" />
     <None Remove="Resources\Images\noviSad.jpg" />
+    <None Remove="Resources\Images\parchment.png" />
     <None Remove="Resources\Images\star.png" />
+    <None Remove="Resources\Images\todaytour.png" />
+    <None Remove="Resources\Images\tourschedule.png" />
+    <None Remove="Resources\Images\tourschedule1.png" />
+    <None Remove="Resources\Images\tourschedule2.png" />
+    <None Remove="Resources\Images\tourschedule3.png" />
     <None Remove="Resources\Images\view.png" />
+    <None Remove="Resources\logo.png" />
+    <None Remove="Videos\Step1.mp4" />
   </ItemGroup>
 
   <ItemGroup>
     <Content Include="Resources\Images\add.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+    <Resource Include="Resources\Images\city_placeholder.png" />
     <Resource Include="Resources\Images\empty_star.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
@@ -40,6 +50,9 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Resources\Images\gray_star.png" />
+    <Resource Include="Resources\Images\map.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
     <Resource Include="Resources\Images\minimize.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
@@ -52,7 +65,28 @@
     <Resource Include="Resources\Images\max_window.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
+    <Resource Include="Resources\Images\parchment.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
     <Resource Include="Resources\Images\star.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\todaytour.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\tourschedule.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\tourschedule1.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\tourschedule2.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\tourschedule3.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\logo.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Content Include="Resources\Images\edit.png">
@@ -64,13 +98,22 @@
   </ItemGroup>
 
   <ItemGroup>
+    <None Include="ViewModels\GuestViewModel\DisplayForumsViewModel.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="ControlzEx" Version="7.0.1" />
     <PackageReference Include="Extended.Wpf.Toolkit" Version="5.0.0" />
     <PackageReference Include="FontAwesome.WPF" Version="4.7.0.9" />
+    <PackageReference Include="itext7" Version="9.3.0" />
+    <PackageReference Include="LiveCharts.Wpf" Version="0.9.7" />
+    <PackageReference Include="LiveChartsCore.SkiaSharpView.WPF" Version="2.0.0-rc6.1" />
     <PackageReference Include="LiveChartsCore.SkiaSharpView.WPF" Version="2.0.0-rc6.1" />
 
     <PackageReference Include="MahApps.Metro" Version="2.4.11" />
    <PackageReference Include="iTextSharp" Version="5.5.13.3" />
+   <PackageReference Include="MahApps.Metro.IconPacks" Version="6.1.0" />
+   <PackageReference Include="OxyPlot.Core" Version="2.2.0" />
    <PackageReference Include="OxyPlot.Wpf" Version="2.2.0" />
 
     <PackageReference Include="PdfSharp-MigraDoc-GDI" Version="6.2.1" />
@@ -89,9 +132,18 @@
   <ItemGroup>
     <None Update="Resources\Data\tours.csv">
       <Generator>MSBuild:Compile</Generator>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </None>
     <None Update="Resources\Data\tour_reservations.csv">
       <Generator>MSBuild:Compile</Generator>
     </None>
+  </ItemGroup>
+
+  <ItemGroup>
+
+    <Page Update="View\GuestView\OpenForumView.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+
   </ItemGroup>
 </Project>

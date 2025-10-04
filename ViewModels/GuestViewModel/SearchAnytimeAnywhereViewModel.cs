@@ -1,18 +1,14 @@
 ﻿using BookingApp.DTO.GuestDTO;
-using BookingApp.DTO.OwnerDTO;
 using BookingApp.Model;
 using BookingApp.Model.OwnerModel;
 using BookingApp.Service.GuestService;
 using BookingApp.Service.OwnerService;
 using BookingApp.Utill;
 using OxyPlot;
-using OxyPlot.Axes;
-using OxyPlot.Series;
+using System;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
-using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Windows;
 using System.Windows.Input;
 
 namespace BookingApp.ViewModels.GuestViewModel
@@ -20,8 +16,9 @@ namespace BookingApp.ViewModels.GuestViewModel
     class SearchAnytimeAnywhereViewModel : INotifyPropertyChanged
     {
         private readonly AccommodationService _accommodationService = new AccommodationService();
+        private readonly ReservationService _reservationService = new ReservationService();
+        private readonly SearchService _serviceSearch = new SearchService();
         private readonly ChartService _chartService = new ChartService();
-        private readonly User _user;
         public ObservableCollection<Accommodation> Accommodations = new ObservableCollection<Accommodation>();
         private ObservableCollection<AccommodationDTOGuest> _filteredAccommodations = new();
 
@@ -34,6 +31,17 @@ namespace BookingApp.ViewModels.GuestViewModel
                 OnPropertyChanged();
             }
         }
+        private string _statusMessage;
+        public string StatusMessage
+        {
+            get => _statusMessage;
+            set
+            {
+                _statusMessage = value;
+                OnPropertyChanged(nameof(StatusMessage));
+            }
+        }
+
         private PlotModel _mostVisitedPlacesPlot;
         public PlotModel MostVisitedPlacesPlot
         {
@@ -51,6 +59,7 @@ namespace BookingApp.ViewModels.GuestViewModel
             set
             {
                 _lastSearchParameters = value;
+                StatusMessage = string.Empty;
                 OnPropertyChanged(nameof(LastSearchParameters));
             }
         }
@@ -60,7 +69,6 @@ namespace BookingApp.ViewModels.GuestViewModel
 
         public SearchAnytimeAnywhereViewModel(SearchParametersDTO parameters, User user)
         {
-            _user = user;
             LastSearchParameters = parameters;
             if (parameters.Type != null)
                 LastSearchParameters.Type = char.ToUpper(parameters.Type[0]) + parameters.Type.Substring(1);
@@ -72,17 +80,13 @@ namespace BookingApp.ViewModels.GuestViewModel
             {
                 AddToFavorites(p);
             });
-
         }
-        
         private void AddToFavorites(object parameter)
         {
             if (parameter is AccommodationDTOGuest selectedAccommodation)
             {
+                _accommodationService.ToggleFavorite(selectedAccommodation.Id);
                 selectedAccommodation.IsFavorite = !selectedAccommodation.IsFavorite;
-                var acc = _accommodationService.GetById(selectedAccommodation.Id);
-                acc.IsFavorite = !acc.IsFavorite;
-                _accommodationService.Update(acc);
             }
         }
         public void LoadAccommodations()
@@ -95,31 +99,31 @@ namespace BookingApp.ViewModels.GuestViewModel
                 Accommodations.Add(accommodation);
             }
             ApplySearch(LastSearchParameters);
-
             OnPropertyChanged(nameof(FilteredAccommodations));
         }
-        
+
         public void ApplySearch(SearchParametersDTO parameters)
         {
-            var filtered = Accommodations
-                .Where(a => MatchesGuests(a, parameters.Guests))
-                .Where(a => MatchesDays(a, parameters.Days))
-                .ToList();
+            var validation = _reservationService.ValidateSearchParameters(parameters);
+            if (!validation.IsValid)
+            {
+                StatusMessage = validation.ErrorMessage;
+                return;
+            }
+            StatusMessage = string.Empty;
 
-            FilteredAccommodations.Clear();
-            foreach (var acc in filtered)
-                FilteredAccommodations.Add(AccommodationDTOGuest.FromModel(acc));
+            try
+            {
+                var filtered = _serviceSearch.SearchAA(Accommodations, parameters);
+                FilteredAccommodations.Clear();
+                foreach (var acc in filtered)
+                    FilteredAccommodations.Add(AccommodationDTOGuest.FromModel(acc));
+            }
+            catch (ArgumentException ex)
+            {
+                StatusMessage = ex.Message;
+            }
         }
-        private bool MatchesGuests(Accommodation a, int guests) =>
-            guests == 0 || guests <= a.MaxGuests;
-        private bool MatchesDays(Accommodation a, int days) =>
-            days == 0 || days >= a.MinReservationDays;
-        public void Refresh()
-        {
-            LastSearchParameters = new SearchParametersDTO();
-            FilteredAccommodations.Clear();
-        }
-
         public event PropertyChangedEventHandler PropertyChanged;
         protected void OnPropertyChanged([CallerMemberName] string name = null) =>
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));

@@ -16,7 +16,6 @@ namespace BookingApp.Service.OwnerService
         public AccommodationImageService Images { get; }
         public NavigationService Navigation { get; }
         public SidebarService Sidebar { get; }
-
         public AccommodationUIService(User user, MobileHostWindow hostWindow, FrameworkElement sidebarMenu)
         {
             Search = new AccommodationSearchService();

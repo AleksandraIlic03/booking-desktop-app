@@ -5,6 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
                xmlns:fa="clr-namespace:FontAwesome.WPF;assembly=FontAwesome.WPF"   
              xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
+             xmlns:local="clr-namespace:BookingApp"
              mc:Ignorable="d"
              d:DesignHeight="750" d:DesignWidth="430">
 
@@ -32,47 +33,68 @@
                     <Setter Property="Foreground" Value="#F6D4E8"/>
                 </Trigger>
                 <Trigger Property="IsPressed" Value="True">
-                    <Setter Property="Foreground" Value="#FF6200EE"/>
+                    <Setter Property="Foreground" Value="#E89CAE"/>
                 </Trigger>
             </Style.Triggers>
         </Style>
 
-        <!-- Stil za TextBox -->
         <Style x:Key="InputFieldStyle" TargetType="TextBox">
-            <Setter Property="Height" Value="40"/>
-            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="Height" Value="45"/>
+            <Setter Property="Padding" Value="10,0,10,0"/>
             <Setter Property="FontSize" Value="14"/>
-            <Setter Property="Background" Value="#F0F0F0"/>
-            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#E89CAE"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="SnapsToDevicePixels" Value="True"/>
             <Setter Property="Template">
                 <Setter.Value>
-                    <ControlTemplate TargetType="{x:Type TextBoxBase}">
+                    <ControlTemplate TargetType="{x:Type TextBox}">
                         <Border x:Name="border"
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
-                        CornerRadius="8">
-                            <ScrollViewer x:Name="PART_ContentHost"
-                                  Focusable="False"
-                                  HorizontalScrollBarVisibility="Hidden"
-                                  VerticalScrollBarVisibility="Hidden"/>
+                        CornerRadius="10">
+                            <Grid>
+                                <TextBlock x:Name="PlaceholderText"
+                                   Text="{TemplateBinding Tag}"
+                                   Foreground="#999999"
+                                   VerticalAlignment="Center"
+                                   Padding="10,0,0,0"
+                                   FontWeight="SemiBold"
+                                   IsHitTestVisible="False"/>
+
+                                <ScrollViewer x:Name="PART_ContentHost"
+                                      Focusable="False"
+                                      HorizontalScrollBarVisibility="Hidden"
+                                      VerticalScrollBarVisibility="Hidden"
+                                      Margin="10,0,0,0"/>
+                            </Grid>
                         </Border>
                         <ControlTemplate.Triggers>
+                            <Trigger Property="IsFocused" Value="True">
+                                <Setter TargetName="PlaceholderText" Property="Visibility" Value="Hidden"/>
+                                <Setter TargetName="border" Property="BorderBrush" Value="#E89CAE"/>
+                                <Setter TargetName="border" Property="Effect">
+                                    <Setter.Value>
+                                        <DropShadowEffect Color="#E89CAE" ShadowDepth="0" BlurRadius="8" Opacity="1"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+
                             <Trigger Property="IsMouseOver" Value="True">
                                 <Setter TargetName="border" Property="BorderBrush" Value="#E89CAE"/>
-                                <Setter TargetName="border" Property="BorderThickness" Value="1"/>
-                            </Trigger>
-                            <Trigger Property="IsFocused" Value="True">
-                                <Setter TargetName="border" Property="BorderBrush" Value="#659BB9"/>
-                                <Setter TargetName="border" Property="BorderThickness" Value="1"/>
+                                <Setter TargetName="border" Property="Effect">
+                                    <Setter.Value>
+                                        <DropShadowEffect Color="#E89CAE" ShadowDepth="0" BlurRadius="5" Opacity="0.8"/>
+                                    </Setter.Value>
+                                </Setter>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
         </Style>
-
 
         <Style x:Key="ConfirmButtonStyle" TargetType="Button">
             <Setter Property="Background" Value="Transparent"/>
@@ -150,8 +172,8 @@
 
         <Style TargetType="ComboBox" x:Key="ModernComboBoxStyle">
             <Setter Property="Height" Value="40"/>
-            <Setter Property="Background" Value="White"/>
-            <Setter Property="BorderBrush" Value="#E0E0E0"/>
+            <Setter Property="Background" Value="#E89CAE"/>
+            <Setter Property="BorderBrush" Value="#F0F4F8"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
             <Setter Property="Padding" Value="10,0,0,0"/>
@@ -173,6 +195,7 @@
                             CornerRadius="10"/>
 
                             <ContentPresenter Grid.Column="0"
+                                             
                                       IsHitTestVisible="False"
                                       Margin="{TemplateBinding Padding}"
                                       HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
@@ -222,6 +245,12 @@
                 </Setter.Value>
             </Setter>
         </Style>
+        
+        
+        
+        
+        
+        
         <Style x:Key="ComboBoxToggleButtonStyle" TargetType="ToggleButton">
             <Setter Property="Template">
                 <Setter.Value>
@@ -237,7 +266,7 @@
         <Style x:Key="NumericInputFieldStyle" TargetType="TextBox" BasedOn="{StaticResource InputFieldStyle}">
             <Setter Property="Padding" Value="10, 5"/>
             <Setter Property="Background" Value="White"/>
-            <Setter Property="BorderBrush" Value="#659BB9"/>
+            <Setter Property="BorderBrush" Value="#E89CAE"/>
             <Setter Property="BorderThickness" Value="1"/>
 
             <Setter Property="FontWeight" Value="SemiBold"/>
@@ -390,6 +419,156 @@
                 </Setter.Value>
             </Setter>
         </Style>
+
+        <Style x:Key="AnimatedButtonStylee" TargetType="Button">
+            <Style.Resources>
+                <DropShadowEffect x:Key="ButtonDropShadowEffect"
+                          Color="#000000"
+                          Direction="315"
+                          ShadowDepth="3"
+                          BlurRadius="6"
+                          Opacity="0.15"/>
+            </Style.Resources>
+
+            <Setter Property="Background" Value="#E89CAE"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Padding" Value="15,12"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                        CornerRadius="20"
+                        Background="{TemplateBinding Background}"
+                        Effect="{StaticResource ButtonDropShadowEffect}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#F2A8B9"/>
+                                <Setter TargetName="border" Property="Effect">
+                                    <Setter.Value>
+                                        <DropShadowEffect BlurRadius="12" ShadowDepth="4" Opacity="0.25"
+                                                  Color="#000000" Direction="315"/>
+                                    </Setter.Value>
+                                </Setter>
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1.05" Duration="0:0:0.1"/>
+                                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1.05" Duration="0:0:0.1"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.EnterActions>
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1.0" Duration="0:0:0.1"/>
+                                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1.0" Duration="0:0:0.1"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.ExitActions>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#D88C9E"/>
+                                <Setter Property="Effect">
+                                    <Setter.Value>
+                                        <DropShadowEffect BlurRadius="5" ShadowDepth="1" Opacity="0.1"
+                                                  Color="#000000" Direction="315"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="RenderTransform">
+                <Setter.Value>
+                    <ScaleTransform/>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
+        </Style>
+
+        <DropShadowEffect x:Key="ButtonDropShadowEffect" BlurRadius="8" ShadowDepth="3" Opacity="0.15" Color="Black"/>
+
+
+
+
+
+        <Style x:Key="AnimatedButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#E89CAE"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Padding" Value="15,12"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid>
+                            <Border x:Name="border"
+                            CornerRadius="20"
+                            Background="{TemplateBinding Background}"
+                            Effect="{StaticResource ButtonDropShadowEffect}"
+                            RenderTransformOrigin="0.5,0.5">
+                                <Border.RenderTransform>
+                                    <ScaleTransform x:Name="ScaleTransform"/>
+                                </Border.RenderTransform>
+                            </Border>
+
+                            <Border x:Name="ShineEffect"
+                            CornerRadius="20"
+                            Background="{Binding Path=Background, RelativeSource={RelativeSource Mode=TemplatedParent}}"
+                            Opacity="0"
+                            RenderTransformOrigin="0.5,0.5"
+                            RenderTransform="{Binding ElementName=border, Path=RenderTransform}">
+                                <Border.Effect>
+                                    <BlurEffect Radius="25"/>
+                                </Border.Effect>
+                            </Border>
+
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Grid>
+
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#D88C9E"/>
+                                <Setter Property="Effect">
+                                    <Setter.Value>
+                                        <DropShadowEffect BlurRadius="5" ShadowDepth="1" Opacity="0.1"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+
+                            <EventTrigger RoutedEvent="Button.Click">
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="ScaleTransform" Storyboard.TargetProperty="ScaleX" From="1" To="1.05" Duration="0:0:0.1" AutoReverse="True"/>
+                                        <DoubleAnimation Storyboard.TargetName="ScaleTransform" Storyboard.TargetProperty="ScaleY" From="1" To="1.05" Duration="0:0:0.1" AutoReverse="True"/>
+
+                                        <DoubleAnimation Storyboard.TargetName="ShineEffect" Storyboard.TargetProperty="Opacity" From="0" To="0.7" Duration="0:0:0.2"/>
+                                        <DoubleAnimation Storyboard.TargetName="ShineEffect" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" From="1" To="1.2" Duration="0:0:0.2" AutoReverse="True"/>
+                                        <DoubleAnimation Storyboard.TargetName="ShineEffect" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" From="1" To="1.2" Duration="0:0:0.2" AutoReverse="True"/>
+                                        <DoubleAnimation Storyboard.TargetName="ShineEffect" Storyboard.TargetProperty="Opacity" To="0" BeginTime="0:0:0.2" Duration="0:0:0.3"/>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </EventTrigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+
+
+
+
+
     </UserControl.Resources>
 
 
@@ -419,6 +598,7 @@
                         Background="Transparent"
                         BorderBrush="Transparent"
                         Cursor="Hand"
+                         Tag="Accommodation"
                         VerticalAlignment="Center"
                         FontWeight="Bold"
                         FontSize="20"
@@ -428,11 +608,11 @@
                 </Button>
 
                 <TextBlock Grid.Column="1"
-                           x:Name="DateTextBlock"
+                           x:Name="DateTextBlock" Margin="50,0,0,0"
                            Text="Registruj novi smeštaj"
                            Foreground="White"
                            FontWeight="Bold"
-                           FontSize="16"
+                           FontSize="20"
                            VerticalAlignment="Center"
                            HorizontalAlignment="Center"/>
 
@@ -480,112 +660,216 @@
                         FontSize="18"
                         VerticalAlignment="Center"
                         Cursor="Hand"
-                        ToolTip="Izlaz iz aplikacije"
+                         ToolTipService.IsEnabled="{x:Static local:App.AreTooltipsEnabled}"
+                ToolTip="Zatvori sidebar"
                         Width="30"/>
             </Grid>
         </Border>
 
-        <ScrollViewer VerticalScrollBarVisibility="Hidden" Margin="10,80,10,70">
+
+
+
+
+
+
+
+
+
+
+
+
+
+        <ScrollViewer VerticalScrollBarVisibility="Hidden" Margin="10,80,10,70" Background="#FDF7F5">
             <StackPanel HorizontalAlignment="Center" Width="400">
-                <TextBlock Text="Naziv smeštaja:" FontWeight="Bold" Margin="0,0,0,2"/>
+                <TextBlock Text="Naziv smeštaja:" FontWeight="Bold" Margin="0,0,0,2" FontSize="14"/>
                 <TextBox x:Name="NameBox" Style="{StaticResource InputFieldStyle}"
-                         Margin="0,0,0,5"
-                         ToolTip="Unesite naziv smeštaja"/>
+             Margin="0,0,0,2"
+             ToolTip="Unesite naziv smeštaja"
+             TextChanged="NameBox_TextChanged"/>
+                <TextBlock x:Name="NameErrorText" Foreground="Red" FontSize="12"  Margin="0,0,0,5" Visibility="Collapsed"/>
 
-                <TextBlock Text="Grad:" FontWeight="Bold" Margin="0,0,0,2"/>
+                <!-- Grad -->
+                <TextBlock Text="Grad:" FontWeight="Bold" FontSize="14" Margin="0,0,0,2"/>
                 <TextBox x:Name="CityBox" Style="{StaticResource InputFieldStyle}"
-                         Margin="0,0,0,5"
-                         ToolTip="Unesite grad"/>
+             Margin="0,0,0,2"
+             ToolTip="Unesite grad"
+             TextChanged="CityBox_TextChanged"/>
+                <TextBlock x:Name="CityErrorText" Foreground="Red" FontSize="12" Margin="0,0,0,5" Visibility="Collapsed"/>
 
-                <TextBlock Text="Država:" FontWeight="Bold" Margin="0,0,0,2"/>
+                <!-- Država -->
+                <TextBlock Text="Država:" FontSize="14" FontWeight="Bold" Margin="0,0,0,2"/>
                 <TextBox x:Name="CountryBox" Style="{StaticResource InputFieldStyle}"
-                         Margin="0,0,0,5"
-                         ToolTip="Unesite državu"/>
-
-                <TextBlock Text="Tip smeštaja:" FontWeight="Bold" Margin="0,0,0,2"/>
+             Margin="0,0,0,2"
+             ToolTip="Unesite državu"
+             TextChanged="CountryBox_TextChanged"/>
+                <TextBlock x:Name="CountryErrorText" Foreground="Red" FontSize="12" Margin="0,0,0,5" Visibility="Collapsed"/>
+                <TextBlock Text="Tip smeštaja:" FontSize="14" FontWeight="Bold" Margin="0,0,0,2"/>
                 <ComboBox x:Name="TypeCombo"
                           Style="{StaticResource ModernComboBoxStyle}"
-                          Margin="0,0,0,5"
+                          Margin="0,0,0,5" FontSize="16"
                           ToolTip="Izaberite tip smeštaja">
                     <ComboBoxItem Content="Apartman"/>
                     <ComboBoxItem Content="Kuća"/>
                     <ComboBoxItem Content="Koliba"/>
                 </ComboBox>
 
-                <TextBlock Text="Maksimalan broj gostiju:" FontWeight="Bold" Margin="0,0,0,2"/>
+                <TextBlock Text="Maksimalan broj gostiju:" FontSize="14" FontWeight="Bold" Margin="0,0,0,2"/>
                 <xctk:IntegerUpDown x:Name="MaxGuestsBox"
                                      Style="{StaticResource CustomNumericUpDownStyle}"
                                      Minimum="1" Maximum="100" Value="1"
                                      Margin="0,0,0,5"
                                      ToolTip="Maksimalan broj gostiju" />
 
-                <TextBlock Text="Minimalan broj dana za rezervaciju:" FontWeight="Bold" Margin="0,0,0,2"/>
+                <TextBlock Text="Minimalan broj dana za rezervaciju:"  FontSize="14" FontWeight="Bold" Margin="0,0,0,2"/>
                 <xctk:IntegerUpDown x:Name="MinDaysBox"
                                      Style="{StaticResource CustomNumericUpDownStyle}"
                                      Minimum="1" Maximum="365" Value="1"
                                      Margin="0,0,0,5"
                                      ToolTip="Minimalan broj dana za rezervaciju"/>
 
-                <TextBlock Text="Rok za otkazivanje (broj dana pre rezervacije):" FontWeight="Bold" Margin="0,0,0,2"/>
+                <TextBlock Text="Rok za otkazivanje:" FontSize="14" FontWeight="Bold" Margin="0,0,0,2"/>
                 <xctk:IntegerUpDown x:Name="CancelDeadlineBox"
                                      Style="{StaticResource CustomNumericUpDownStyle}"
                                      Minimum="1" Maximum="30" Value="1"
                                      Margin="0,0,0,5"
                                      ToolTip="Broj dana do otkazivanja (podrazumevano 1 dan)"/>
 
-                <TextBlock Text="Slike:" FontWeight="Bold" Margin="0,10,0,4"/>
-                <!-- Preview thumbnails -->
-                <ItemsControl ItemsSource="{Binding SelectedImages}">
-                    <ItemsControl.ItemsPanel>
-                        <ItemsPanelTemplate>
-                            <WrapPanel Orientation="Horizontal" />
-                        </ItemsPanelTemplate>
-                    </ItemsControl.ItemsPanel>
+             
 
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate>
-                            <Grid Margin="6">
-                                <Border CornerRadius="6" BorderBrush="#DDD" BorderThickness="1" Width="120" Height="90" Background="#FFF">
-                                    <Image Stretch="UniformToFill"
-                           Source="{Binding Converter={StaticResource ImagePathConverter}}"
-                           Width="120" Height="90"/>
-                                </Border>
+                <Border Background="White"
+        CornerRadius="12"
+        BorderBrush="#DDD"
+        BorderThickness="1"
+        Padding="12"
+        Margin="0,10,0,10" >
+                    <StackPanel>
+                        <TextBlock Text="📸 Slike smeštaja" 
+                   FontWeight="Bold" 
+                   FontSize="16" 
+                   Margin="10,0,0,8"
+                   Foreground="#333"/>
 
-                                <!-- mali 'x' za uklanjanje -->
-                                <Button Content="✕"
-                        Width="22" Height="22"
-                        FontSize="12"
-                        VerticalAlignment="Top" HorizontalAlignment="Right"
-                        Margin="-8,-8,0,0"
-                        Command="{Binding DataContext.RemoveImageCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
-                        CommandParameter="{Binding}"
-                        Background="#E74C3C" Foreground="White"/>
-                            </Grid>
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
+                        <!-- Preview thumbnails -->
+                        <ItemsControl ItemsSource="{Binding SelectedImages}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <!-- uniformnije slaganje, kao grid -->
+                                    <WrapPanel Orientation="Horizontal" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
 
-                <!-- Dodaj slike dugme -->
-                <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
-                    <Border CornerRadius="10" Background="#E89CAE" Margin="0,0,0,0" Width="120">
-                        <Button Content="📁 Dodaj slike"
-                Click="SelectImages_Click"
-                Background="Transparent" Foreground="White"
-                FontWeight="Bold"
-                BorderBrush="{x:Null}" Height="34"
-                Cursor="Hand" />
-                    </Border>
-                    <TextBlock Text=" (možeš dodati više slika)" VerticalAlignment="Center" Margin="10,0,0,0" Foreground="#666"/>
-                </StackPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="6">
+                                        <!-- thumbnail sa senkom -->
+                                        <Border CornerRadius="10" 
+                                BorderBrush="#CCC" 
+                                BorderThickness="1" 
+                                Width="120" Height="90" 
+                                Background="#FFF"
+                                >
+                                            <Border.Effect>
+                                                <DropShadowEffect BlurRadius="8" ShadowDepth="2" Opacity="0.2"/>
+                                            </Border.Effect>
+                                            <Image Stretch="UniformToFill"
+                                   Source="{Binding Converter={StaticResource ImagePathConverter}}"
+                                   Width="120" Height="90"/>
+                                        </Border>
 
-                <Border CornerRadius="20" Background="#E89CAE" Margin="0,15,0,0">
+                                        <!-- 'x' dugme u kružiću -->
+                                        <Button Content="✕"
+                                Width="24" Height="24"
+                                FontSize="14"
+                                VerticalAlignment="Top" HorizontalAlignment="Right"
+                                Margin="-10,-10,0,0"
+                                Background="#E74C3C" Foreground="White"
+                                BorderThickness="0"
+                                Cursor="Hand"
+                                ToolTip="Ukloni ovu sliku"
+                                Command="{Binding DataContext.RemoveImageCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                CommandParameter="{Binding}">
+                                            <Button.Style>
+                                                <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                                                    <Setter Property="Opacity" Value="0.8"/>
+                                                    <Style.Triggers>
+                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                            <Setter Property="Opacity" Value="1"/>
+                                                            <Setter Property="RenderTransform">
+                                                                <Setter.Value>
+                                                                    <ScaleTransform ScaleX="1.1" ScaleY="1.1"/>
+                                                                </Setter.Value>
+                                                            </Setter>
+                                                        </Trigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Button.Style>
+                                        </Button>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <!-- Dodaj slike dugme -->
+                        <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                            
+
+                            <Button Click="SelectImages_Click" 
+                    Cursor="Hand"
+                    Padding="14,8"
+                          Height="40"           
+                    Background="#E89CAE"
+                    Foreground="White"
+                    FontWeight="Bold"
+                    BorderBrush="{x:Null}"
+                    FontSize="14"
+                                      Style="{StaticResource AnimatedButtonStyle}"
+                    Content="📁 Dodaj slike"
+                    Width="180" >
+                                
+                                
+                                
+                                
+                                
+                                <Button.Effect>
+                                    <DropShadowEffect BlurRadius="6" ShadowDepth="1" Opacity="0.3"/>
+                                </Button.Effect>
+                            </Button>
+
+                            <TextBlock Text=" (možeš dodati više slika)" 
+                       VerticalAlignment="Center" 
+                       Margin="10,0,0,0" 
+                       Foreground="#666"/>
+                        </StackPanel>
+                        
+                        
+                        
+                    </StackPanel>
+                </Border>
+
+
+
+
+
+                <Border CornerRadius="20" Background="#E89CAE" Margin="50,10,50,10">
                     <Button Content="✅ Potvrdi registraciju"
-                            Click="Submit_Click"
-                            Style="{StaticResource ConfirmButtonStyle}"/>
+                            Click="Submit_Click" Height="40"
+                          Style="{StaticResource AnimatedButtonStylee}"/>
                 </Border>
 
             </StackPanel>
+      
+            
         </ScrollViewer>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
 
         <Border x:Name="SidebarMenu"
                 Background="White"
@@ -612,6 +896,8 @@
                             Foreground="#E89CAE"
                             FontWeight="Bold"
                             Cursor="Hand"
+                             ToolTipService.IsEnabled="{x:Static local:App.AreTooltipsEnabled}" 
+                             ToolTip="Ukloni ovu sliku"
                             HorizontalAlignment="Right"
                             VerticalAlignment="Center"/>
                 </Grid>
@@ -653,10 +939,8 @@
                         <Button Content="📝 Ocenjivanje gostiju" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21" Click="NavigationButton_Click" Tag="RateGuests"/>
                         <Button Content="📅 Zahtevi za pomeranje" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21" Click="NavigationButton_Click" Tag="Requests"/>
                         <Button Content="💡 Predlozi" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21" Click="NavigationButton_Click" Tag="Suggestions"/>
-                        <Button Content="➕ Dodaj smeštaj" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21" Click="NavigationButton_Click" Tag="Add"/>
                         <Button Content="🖊️ Forumi" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21"/>
                         <Button Content="🏨 Smeštaji" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21" Click="NavigationButton_Click" Tag="Accommodation"/>
-                        <Button Content="📄 Izveštaj o ocenama" Style="{StaticResource SidebarMenuButtonStyle}" FontSize="21" Click="NavigationButton_Click" Tag="GeneratePdf"/>
                         <TextBlock Text="⚙️ Pomoć" FontSize="21" FontWeight="Bold" Margin="0,10,0,15" Foreground="Black"/>
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,10,0,0">
                             <TextBlock Text="❓ Prikaz pomoći:"
@@ -717,10 +1001,10 @@
 
         <Border Background="#659BB9" Height="60" VerticalAlignment="Bottom" Effect="{StaticResource DropShadowEffect}">
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
-                <Button x:Name="MenuButton" Content="☰ Meni" Click="NavigationButton_Click" Tag="Menu" Style="{StaticResource ActionButtonStyle}" Margin="10"/>
-                <Button x:Name="HomeButton" Content="🏠 Početna" Click="NavigationButton_Click" Style="{StaticResource ActionButtonStyle}" Tag="Home" Margin="10"/>
-                <Button x:Name="AccommodationButton" Content="🏨 Smestaj"  Click="NavigationButton_Click" Style="{StaticResource ActionButtonStyle}" Tag="Accommodation" Margin="10"/>
-                <Button Content="🖊️ Forumi" Style="{StaticResource ActionButtonStyle}" Margin="10"/>
+                <Button x:Name="MenuButton"  FontSize="18" Content="☰ Meni" Click="NavigationButton_Click" Tag="Menu" Style="{StaticResource ActionButtonStyle}" Margin="10"/>
+                <Button x:Name="HomeButton"  FontSize="18" Content="🏠 Početna" Click="NavigationButton_Click" Style="{StaticResource ActionButtonStyle}" Tag="Home" Margin="10"/>
+                <Button x:Name="AccommodationButton" FontSize="18" Content="🏨 Smestaj"  Click="NavigationButton_Click" Style="{StaticResource ActionButtonStyle}" Tag="Accommodation" Margin="10"/>
+                <Button Content="🖊️ Forumi"  FontSize="18" Style="{StaticResource ActionButtonStyle}" Margin="10"/>
             </StackPanel>
         </Border>
 
