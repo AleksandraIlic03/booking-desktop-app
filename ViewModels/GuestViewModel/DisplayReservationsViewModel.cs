@@ -9,12 +9,6 @@ using System.ComponentModel;
 using BookingApp.Service.OwnerService;
 using System.Windows.Input;
 using BookingApp.Utill;
-using BookingApp.Model.GuestModel;
-using BookingApp.Model.OwnerModel;
-using BookingApp.Repository.OwnerRepository;
-using static iText.StyledXmlParser.Jsoup.Select.Evaluator;
-using System.Threading;
-using System.Windows.Forms;
 
 namespace BookingApp.ViewModels.GuestViewModel
 {
@@ -26,8 +20,9 @@ namespace BookingApp.ViewModels.GuestViewModel
         public ObservableCollection<AccommodationReservationDTO> OngoingReservations { get; set; } = new();
 
         private AccommodationService _accommodationService = new AccommodationService();
+        private readonly NotificationService _notificationService = new NotificationService();
         private DisplayReservationService _reservationService = new DisplayReservationService();
-        private RestrictionService _restrictionService = new RestrictionService();
+        private readonly CancelNotificationService _cancelNotificationService;
 
         private readonly User _user;
         private AccommodationReservationDTO _selectedReservation;
@@ -54,7 +49,7 @@ namespace BookingApp.ViewModels.GuestViewModel
             CancelReservationCommand = new RelayCommand<AccommodationReservationDTO>(CancelReservation);
             ConfirmCancelReservationCommand = new RelayCommand<object>(_ => ConfirmCancelReservation());
             CancelCReservationCommand = new RelayCommand<object>(_ => CancelCReservation());
-
+            _cancelNotificationService = new CancelNotificationService(_notificationService);
             LoadReservations();
             ShowAll();
         }
@@ -103,6 +98,7 @@ namespace BookingApp.ViewModels.GuestViewModel
                 {
                     UpcomingReservations.Remove(_selectedReservation);
                     AllReservations.Remove(_selectedReservation);
+                    _cancelNotificationService.NotifyOwnersAboutCancelReservation(res);
                     ShowAll();
                 }
             }

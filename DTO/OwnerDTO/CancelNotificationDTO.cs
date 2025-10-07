@@ -1,14 +1,9 @@
 ﻿using BookingApp.Model.OwnerModel;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace BookingApp.DTO.OwnerDTO
 {
-    public class NotificationDTO
+    public class CancelNotificationDTO
     {
         public int Id { get; set; }
         public int OwnerId { get; set; }
@@ -17,7 +12,7 @@ namespace BookingApp.DTO.OwnerDTO
         public DateTime SentDate { get; set; }
         public bool IsRead { get; set; }
 
-        public static NotificationDTO FromModel(Notification notification) => new NotificationDTO
+        public static CancelNotificationDTO FromModel(CancelNotification notification) => new CancelNotificationDTO
         {
             Id = notification.Id,
             OwnerId = notification.OwnerId,
@@ -27,14 +22,16 @@ namespace BookingApp.DTO.OwnerDTO
             IsRead = notification.IsRead
         };
 
-        public Notification ToModel() => new Notification
+        public BookingApp.Model.OwnerModel.CancelNotification ToModel()
         {
-            Id = this.Id,
-            OwnerId = this.OwnerId,
-            ReservationId = this.ReservationId,
-            Message = this.Message,
-            SentDate = this.SentDate,
-            IsRead = this.IsRead
-        };
+            return new BookingApp.Model.OwnerModel.CancelNotification
+            {
+                Id = this.Id,
+                OwnerId = this.OwnerId,
+                Message = this.Message,
+                SentDate = this.SentDate,
+                IsRead = this.IsRead
+            };
+        }
     }
 }

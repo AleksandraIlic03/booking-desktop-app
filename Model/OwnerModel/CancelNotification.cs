@@ -7,7 +7,7 @@ using BookingApp.Serializer;
 
 namespace BookingApp.Model.OwnerModel
 {
-    public class Notification : ISerializable
+    public class CancelNotification : ISerializable
     {
         public int Id { get; set; }
 
@@ -18,9 +18,9 @@ namespace BookingApp.Model.OwnerModel
         public DateTime SentDate { get; set; } = DateTime.Now;
         public bool IsRead { get; set; } = false;
 
-        public Notification() { }
+        public CancelNotification() { }
 
-        public Notification(int ownerId, int reservationId, string message, DateTime sentDate, bool isRead)
+        public CancelNotification(int ownerId, int reservationId, string message, DateTime sentDate, bool isRead)
         {
             OwnerId = ownerId;
             ReservationId = reservationId;

@@ -19,7 +19,6 @@ namespace BookingApp.Service.GuestService
         private readonly ForumNotificationService _forumNotificationService;
         public ForumService()
         {
-           
             _forumNotificationService = new ForumNotificationService(_notificationService);
         }
         public IEnumerable<Forum> GetAll()

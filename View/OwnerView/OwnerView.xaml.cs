@@ -35,6 +35,8 @@ namespace BookingApp.View
         private readonly ReportsViewModel _reportsViewModel;
         private MainDashboardViewModel _vm;
         private ForumToastService _forumToastService;
+        private CancelToastService _cancelToastService;
+
         public OwnerView(User user, MobileHostWindow hostWindow)
         {
             InitializeComponent();
@@ -89,6 +91,11 @@ namespace BookingApp.View
             _forumToastService = new ForumToastService(forumNotificationService);
             _forumToastService.BindToUI(ForumToastNotification, ForumToastMessageText, ForumToastCloseButton, _user.Id);
             _forumToastService.ShowUnreadNotifications(_user.Id);
+
+            var cancelNotificationService = new CancelNotificationService(_notificationService);
+            _cancelToastService = new CancelToastService(cancelNotificationService);
+            _cancelToastService.BindToUI(CancelToastNotification, CancelToastMessageText, CancelToastCloseButton, _user.Id);
+            _cancelToastService.ShowUnreadNotifications(_user.Id);
         }
         private void NavigationButton_Click(object sender, RoutedEventArgs e)
         {
