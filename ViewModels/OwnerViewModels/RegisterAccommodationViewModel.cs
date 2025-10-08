@@ -11,16 +11,13 @@ using System.IO;
 using System.Linq;
 using System.Windows.Input;
 using BookingApp.Utill.OwnerUtill;
-
 namespace BookingApp.ViewModels.OwnerViewModels
 {
-    internal class RegisterAccommodationViewModel
+    public class RegisterAccommodationViewModel
     {
         private readonly User _user;
         private readonly RegisterFormValidator _validator;
-
         public ObservableCollection<string> SelectedImages { get; } = new ObservableCollection<string>();
-
         public ICommand RemoveImageCommand { get; }
         public RegisterAccommodationViewModel(User user)
         {
@@ -44,7 +41,6 @@ namespace BookingApp.ViewModels.OwnerViewModels
                     SelectedImages.Add(abs);
             }
         }
-
         public bool Submit(AccommodationDTO dto, out string errorMessage)
         {
             errorMessage = string.Empty;
@@ -56,26 +52,43 @@ namespace BookingApp.ViewModels.OwnerViewModels
             dto.MaxGuests = maxGuests;
             dto.MinDays = minDays;
             dto.CancelDeadline = Math.Max(dto.CancelDeadline, 1);
-            var copiedPaths = CopyImagesToProject(SelectedImages.ToArray());
-            dto.ImagePaths = copiedPaths;
+            dto.ImagePaths = CopyImages(SelectedImages.ToArray());
             var savedAccommodation = SaveAccommodation(dto);
             SaveImages(dto.ImagePaths, savedAccommodation.Id);
             return true;
         }
+
+        private string CopySingleImage(string file, string destFolder, string relFolder)
+        {
+            try
+            {
+                string fileName = Path.GetFileName(file);
+                string destPath = Path.Combine(destFolder, fileName);
+
+                if (!File.Exists(destPath))
+                    File.Copy(file, destPath);
+
+                return Path.Combine(relFolder, fileName).Replace("\\", "/");
+            }
+            catch
+            {
+                return null;
+            }
+        }
         private bool ValidateDTO(AccommodationDTO dto, out int maxGuests, out int minDays)
         {
-            return _validator.TryValidateAccommodationForm(
-                dto.Name,
-                dto.City,
-                dto.Country,
-                dto.MaxGuests.ToString(),
-                dto.MinDays.ToString(),
-                dto.Type?.Name == "Apartman",
-                dto.Type?.Name == "Kuća",
-                dto.Type?.Name == "Koliba",
-                out maxGuests,
-                out minDays
-            );
+            var formData = new RegisterFormValidator.AccommodationFormData
+            {
+                Name = dto.Name,
+                City = dto.City,
+                Country = dto.Country,
+                MaxGuestsText = dto.MaxGuests.ToString(),
+                MinDaysText = dto.MinDays.ToString(),
+                IsApartment = dto.Type?.Name == "Apartman",
+                IsHouse = dto.Type?.Name == "Kuća",
+                IsCabin = dto.Type?.Name == "Koliba"
+            };
+            return _validator.TryValidateAccommodationForm(formData, out maxGuests, out minDays);
         }
         private Accommodation SaveAccommodation(AccommodationDTO dto)
         {
@@ -89,7 +102,6 @@ namespace BookingApp.ViewModels.OwnerViewModels
                 CancellationDeadLineDays = dto.CancelDeadline,
                 OwnerId = _user.Id
             };
-
             return new AccommodationRepository().Save(accommodation);
         }
         private AccommodationType GetAccommodationType(string typeName)
@@ -117,36 +129,16 @@ namespace BookingApp.ViewModels.OwnerViewModels
                     repo.Save(new Image(trimmed, accommodationId));
             }
         }
-        public string[] CopyImagesToProject(string[] files)
+        public string[] CopyImages(string[] files)
         {
-           
             string projectDir = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\..\..\"));
             string relFolder = @"Resources\Images\";
             string destFolder = Path.Combine(projectDir, relFolder);
-
             if (!Directory.Exists(destFolder))
                 Directory.CreateDirectory(destFolder);
-
-            return files.Select(f =>
-            {
-                try
-                {
-                    string fileName = Path.GetFileName(f);
-                    string destPath = Path.Combine(destFolder, fileName);
-
-                   
-                    if (!File.Exists(destPath))
-                        File.Copy(f, destPath);
-
-                    return Path.Combine(relFolder, fileName).Replace("\\", "/");
-                }
-                catch
-                {
-                    return null; 
-                }
-            })
-            .Where(path => path != null) 
-            .ToArray();
+            return files.Select(f => CopySingleImage(f, destFolder, relFolder))
+                        .Where(path => path != null)
+                        .ToArray();
         }
     }
 }

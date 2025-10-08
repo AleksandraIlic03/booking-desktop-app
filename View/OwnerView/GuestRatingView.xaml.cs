@@ -8,6 +8,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Media;
+using BookingApp.Service.OwnerService.OwnerHelper;
 namespace BookingApp.View
 {
     public partial class GuestRatingView : UserControl
@@ -19,6 +20,7 @@ namespace BookingApp.View
         private readonly Dictionary<string, Action> _navigationMap;
         private NotificationBellService _notificationBellService;
         private readonly ReportsViewModel _reportsViewModel;
+        private readonly RatingService _ratingService = new RatingService();
         public GuestRatingView(User user, MobileHostWindow hostWindow)
         {
             InitializeComponent();
@@ -66,7 +68,7 @@ namespace BookingApp.View
         {
             RatingsContent.Visibility = showReviews ? Visibility.Collapsed : Visibility.Visible;
             ReviewsContent.Visibility = showReviews ? Visibility.Visible : Visibility.Collapsed;
-            var activeBackground = new SolidColorBrush(Color.FromRgb(232, 156, 174)); 
+            var activeBackground = new SolidColorBrush(Color.FromRgb(232, 156, 174));
             var activeForeground = Brushes.White;
             var inactiveBackground = Brushes.Transparent;
             var inactiveForeground = new SolidColorBrush(Color.FromRgb(232, 156, 174));
@@ -104,114 +106,43 @@ namespace BookingApp.View
         }
         private void TrySaveRating(ReservationDTO res)
         {
-            try
-            {
-                _viewModel.SaveRating(res); 
-                ShowSuccess("Gost je uspešno ocenjen.");
-                SwitchTab(true);
-            }
-            catch (Exception ex)
-            {
-                ShowError($"Greška pri ocenjivanju gosta: {ex.Message}");
-            }
+            try { _viewModel.SaveRating(res); ShowSuccess("Gost je uspešno ocenjen."); SwitchTab(true); }
+            catch (Exception ex) { ShowError($"Greška pri ocenjivanju gosta: {ex.Message}"); }
         }
         private void ShowSuccess(string msg) => MessageBox.Show(msg);
         private void ShowError(string msg) => MessageBox.Show(msg);
         private void CancelRatingButton_Click(object sender, RoutedEventArgs e)
         {
-            var button = (Button)sender;
-            var reservation = button.DataContext as ReservationDTO;
-            if (reservation == null) return;
-            reservation.Cleanliness = 0;
-            reservation.RuleRespect = 0;
-            reservation.Comment = string.Empty;
-            var expander = FindParent<Expander>(button);
+            if (sender is not Button button || button.DataContext is not ReservationDTO res) return;
+            _ratingService.CancelRating(res);
+            var expander = VisualTreeHelperService.FindParent<Expander>(button);
             if (expander != null) expander.IsExpanded = false;
-            var cleanlinessPanel = FindStarsPanel(expander, "CleanlinessStarsPanel");
+            var cleanlinessPanel = VisualTreeHelperService.FindChildPanel(expander, "CleanlinessStarsPanel");
             if (cleanlinessPanel != null)
-                UpdateCleanlinessStars(reservation, cleanlinessPanel);
-            var ruleRespectPanel = FindStarsPanel(expander, "RuleRespectStarsPanel");
+                _ratingService.UpdateCleanlinessStars(res, cleanlinessPanel);
+            var ruleRespectPanel = VisualTreeHelperService.FindChildPanel(expander, "RuleRespectStarsPanel");
             if (ruleRespectPanel != null)
-                UpdateRuleRespectStars(reservation, ruleRespectPanel);
-        }
-        private Panel FindStarsPanel(DependencyObject parent, string panelName)
-        {
-            if (parent == null) return null;
-            for (int i = 0; i < VisualTreeHelper.GetChildrenCount(parent); i++)
-            {
-                var child = VisualTreeHelper.GetChild(parent, i);
-                if (child is Panel p && p.Name == panelName)
-                    return p;
-                var result = FindStarsPanel(child, panelName);
-                if (result != null) return result;
-            }
-            return null;
-        }
-        private T FindParent<T>(DependencyObject child) where T : DependencyObject
-        {
-            DependencyObject parent = VisualTreeHelper.GetParent(child);
-            while (parent != null)
-            {
-                if (parent is T tParent)
-                    return tParent;
-                parent = VisualTreeHelper.GetParent(parent);
-            }
-            return null;
+                _ratingService.UpdateRuleRespectStars(res, ruleRespectPanel);
         }
         private void CleanlinessStar_Click(object sender, RoutedEventArgs e)
         {
-            if (sender is ToggleButton clickedStar && clickedStar.DataContext is ReservationDTO reservation)
+            if (sender is ToggleButton clickedStar && clickedStar.DataContext is ReservationDTO res)
             {
                 int clickedRating = int.Parse(clickedStar.Tag.ToString()!);
-                if (reservation.Cleanliness == clickedRating)
-                    reservation.Cleanliness = 0;
-                else
-                    reservation.Cleanliness = clickedRating;
-                UpdateCleanlinessStars(reservation, clickedStar.Parent as Panel);
-            }
-        }
-        private void UpdateCleanlinessStars(ReservationDTO reservation, Panel starsPanel)
-        {
-            int rating = reservation.Cleanliness;
-            foreach (ToggleButton star in starsPanel.Children)
-            {
-                int starNumber = int.Parse(star.Tag.ToString()!);
-                star.IsChecked = starNumber <= rating;
-                star.Content = starNumber <= rating ? "★" : "☆";
-                star.Foreground = starNumber <= rating ? Brushes.Gold : Brushes.Gray;
+                _ratingService.ToggleCleanliness(res, clickedRating);
+                _ratingService.UpdateCleanlinessStars(res, clickedStar.Parent as Panel);
             }
         }
         private void RuleRespectStar_Click(object sender, RoutedEventArgs e)
         {
-            if (sender is ToggleButton clickedStar && clickedStar.DataContext is ReservationDTO reservation)
+            if (sender is ToggleButton clickedStar && clickedStar.DataContext is ReservationDTO res)
             {
                 int clickedRating = int.Parse(clickedStar.Tag.ToString()!);
-                if (reservation.RuleRespect == clickedRating)
-                    reservation.RuleRespect = 0;
-                else
-                    reservation.RuleRespect = clickedRating;
-                UpdateRuleRespectStars(reservation, clickedStar.Parent as Panel);
+                _ratingService.ToggleRuleRespect(res, clickedRating);
+                _ratingService.UpdateRuleRespectStars(res, clickedStar.Parent as Panel);
             }
         }
-        private void UpdateRuleRespectStars(ReservationDTO reservation, Panel starsPanel)
-        {
-            int rating = reservation.RuleRespect;
-            foreach (ToggleButton star in starsPanel.Children)
-            {
-                int starNumber = int.Parse(star.Tag.ToString()!);
-                star.IsChecked = starNumber <= rating;
-                star.Content = starNumber <= rating ? "★" : "☆";
-                star.Foreground = starNumber <= rating ? Brushes.Gold : Brushes.Gray;
-            }
-        }
-        private void GenerateReportButton_Click(object sender, RoutedEventArgs e)
-        {
-            _reportsViewModel.GeneratePdfReportCommand.Execute(null);
-        }
-        private void NotificationButton_Click(object sender, RoutedEventArgs e)
-        {
-
-            (_hostWindow as MobileHostWindow)?.NavigateTo(new NotificationsView(_user, _hostWindow));
-        }
+        private void GenerateReportButton_Click(object sender, RoutedEventArgs e) => _reportsViewModel.GeneratePdfReportCommand.Execute(null);
+        private void NotificationButton_Click(object sender, RoutedEventArgs e) => (_hostWindow as MobileHostWindow)?.NavigateTo(new NotificationsView(_user, _hostWindow));
     }
 }

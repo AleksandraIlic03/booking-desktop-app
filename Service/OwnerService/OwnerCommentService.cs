@@ -7,6 +7,7 @@ using BookingApp.Service.GuestService;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+
 namespace BookingApp.Service.OwnerService
 {
     public class OwnerCommentService
@@ -20,8 +21,10 @@ namespace BookingApp.Service.OwnerService
         {
             var originalComment = _commentService.GetById(commentToReport.Id);
             if (originalComment == null) return (false, null, null);
-            var forum = _forumRepository.GetAll().FirstOrDefault(f => f.Location.Id == forumLocationId);
-            var forumLocation = _locationRepository.GetFullLocationById(forum.Location.Id);
+
+            var forumLocation = _locationRepository.GetFullLocationById(forumLocationId);
+            if (forumLocation == null)
+                return (false, "Lokacija ne postoji.", null);
 
             if (originalComment.ReportedByOwnerIds != null && originalComment.ReportedByOwnerIds.Contains(loggedInOwner.Id))
                 return (false, "Već ste prijavili ovaj komentar.", null);
@@ -38,31 +41,61 @@ namespace BookingApp.Service.OwnerService
 
             _commentService.ReportComment(originalComment, loggedInOwner.Id);
             commentToReport.ReportCount++;
-
             return (true, $"Komentar korisnika {commentToReport.CretorName} je prijavljen. Trenutno prijava: {commentToReport.ReportCount}.", commentToReport);
         }
 
         public (bool success, string message, CommentDTO newComment) PostOwnerComment(User loggedInOwner, string newCommentText, CommentDTO selectedGuestComment, int forumLocationId)
         {
+            System.Diagnostics.Debug.WriteLine($"\n=== POST OWNER COMMENT ===");
+            System.Diagnostics.Debug.WriteLine($"Owner ID: {loggedInOwner.Id}, Username: {loggedInOwner.Username}");
+            System.Diagnostics.Debug.WriteLine($"Forum Location ID: {forumLocationId}");
+
             if (string.IsNullOrWhiteSpace(newCommentText) || newCommentText == "Unesite komentar")
                 return (false, null, null);
 
-            var forum = _forumRepository.GetAll().FirstOrDefault(f => f.Location.Id == forumLocationId);
-            if (forum == null) return (false, "Ne postoji forum za ovu lokaciju.", null);
+            var (forum, forumLocation, errorMessage) = GetForumAndLocation(forumLocationId);
+            if (forum == null)
+            {
+                System.Diagnostics.Debug.WriteLine($"ERROR: {errorMessage}");
+                return (false, errorMessage, null);
+            }
 
-            var forumLocation = _locationRepository.GetFullLocationById(forum.Location.Id);
-            if (forumLocation == null) return (false, "Forum nema definisanu lokaciju.", null);
+            System.Diagnostics.Debug.WriteLine($"Forum found: ID={forum.Id}, Location={forumLocation.City}, {forumLocation.Country}");
 
+            bool hasAccommodation = _commentService.DoesOwnerHaveAccommodationAtLocation(loggedInOwner, forumLocation);
+            System.Diagnostics.Debug.WriteLine($"Has accommodation at location: {hasAccommodation}");
 
-            if (!_commentService.DoesOwnerHaveAccommodationAtLocation(loggedInOwner, forumLocation))
+            if (!hasAccommodation)
+            {
+                System.Diagnostics.Debug.WriteLine("BLOCKED: Owner does not have accommodation at this location!");
                 return (false, "Samo vlasnici sa smeštajem na ovoj lokaciji mogu ostaviti komentar.", null);
+            }
 
-            var ownerComment = _commentService.CreateOwnerComment(loggedInOwner, forum, newCommentText);
-            var dto = CommentDTO.FromModel(ownerComment);
-            dto.CretorName = loggedInOwner.Username;
+            System.Diagnostics.Debug.WriteLine("SUCCESS: Creating comment...");
+            return CreateOwnerCommentDTO(loggedInOwner, newCommentText, selectedGuestComment, forum);
+        }
 
-            if (selectedGuestComment != null)
-                dto.RepliedToGuestName = selectedGuestComment.CretorName;
+        private (Forum forum, Location location, string error) GetForumAndLocation(int forumLocationId)
+        {
+          
+            var location = _locationRepository.GetFullLocationById(forumLocationId);
+            if (location == null)
+                return (null, null, "Lokacija ne postoji.");
+           
+            var forum = _forumRepository.GetAll().FirstOrDefault(f => f.Location.Id == forumLocationId);
+            if (forum == null)
+                return (null, location, "Ne postoji forum za ovu lokaciju.");
+
+            return (forum, location, null);
+        }
+        private (bool success, string message, CommentDTO newComment) CreateOwnerCommentDTO(User owner, string text, CommentDTO replyTo, Forum forum)
+        {
+            var comment = _commentService.CreateOwnerComment(owner, forum, text);
+            var dto = CommentDTO.FromModel(comment);
+            dto.CretorName = owner.Username;
+
+            if (replyTo != null)
+                dto.RepliedToGuestName = replyTo.CretorName;
 
             return (true, null, dto);
         }

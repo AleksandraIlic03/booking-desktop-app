@@ -9,7 +9,7 @@ using System.Windows;
 
 namespace BookingApp.Service.OwnerService
 {
-    internal class SidebarService
+    public class SidebarService
     {
         private readonly FrameworkElement _sidebar;
         public SidebarService(FrameworkElement sidebar)

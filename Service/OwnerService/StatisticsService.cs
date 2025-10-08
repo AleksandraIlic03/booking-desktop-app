@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using BookingApp.Model.GuestModel;
 using BookingApp.Model.OwnerModel;
 using BookingApp.Repository;
 using BookingApp.Repository.GuestRepository;
@@ -34,24 +35,35 @@ namespace BookingApp.Service
         }
         public List<MonthStatistics> GetMonthlyStats(int accommodationId, int year)
         {
-            var reservations = _reservationRepo.GetAll().Where(r => r.AccommodationId == accommodationId && r.StartDate.Year == year) .ToList();
-            return reservations
-             .GroupBy(r => r.StartDate.Month)
-             .Select(g => new MonthStatistics
-             {
-                 Month = new DateTime(year, g.Key, 1).ToString("MMMM"),
-                 Reservations = g.Count(),
-                 Cancellations = g.Count(r => !r.CanChangeDates),
-                 Reschedulings = _rescheduleRepo.GetAll().Count(rr =>
-                     rr.AccommodationId == accommodationId &&
-                     rr.NewStartDate.Year == year &&
-                     rr.NewStartDate.Month == g.Key),
-                 OccupancyRate = CalculateMonthlyOccupancy(accommodationId, year, g.Key)
-             })
-             .OrderBy(m => DateTime.ParseExact(m.Month, "MMMM", null).Month)
-             .ToList();
+            var reservations = GetYearReservations(accommodationId, year);
+            var monthStats = reservations
+                .GroupBy(r => r.StartDate.Month)
+                .Select(g => CreateMonthStatistic(g.Key, g.ToList(), accommodationId, year))
+                .OrderBy(m => DateTime.ParseExact(m.Month, "MMMM", null).Month)
+                .ToList();
+
+            return monthStats;
         }
-      
+        private List<Reservation> GetYearReservations(int accommodationId, int year)
+        {
+            return _reservationRepo.GetAll()
+                .Where(r => r.AccommodationId == accommodationId && r.StartDate.Year == year)
+                .ToList();
+        }
+        private MonthStatistics CreateMonthStatistic(int month, List<Reservation> reservations, int accommodationId, int year)
+        {
+            return new MonthStatistics
+            {
+                Month = new DateTime(year, month, 1).ToString("MMMM"),
+                Reservations = reservations.Count,
+                Cancellations = reservations.Count(r => !r.CanChangeDates),
+                Reschedulings = _rescheduleRepo.GetAll()
+                    .Count(rr => rr.AccommodationId == accommodationId &&
+                                 rr.NewStartDate.Year == year &&
+                                 rr.NewStartDate.Month == month),
+                OccupancyRate = CalculateMonthlyOccupancy(accommodationId, year, month)
+            };
+        }
         public MonthStatistics GetMostOccupiedMonth(int accommodationId, int year)
         {
             var monthlyStats = GetMonthlyStats(accommodationId, year);
@@ -70,18 +82,24 @@ namespace BookingApp.Service
         }
         private double CalculateMonthlyOccupancy(int accommodationId, int year, int month)
         {
+            int occupiedDays = CountOccupiedDays(accommodationId, year, month);
+            int totalDays = DateTime.DaysInMonth(year, month);
+            return totalDays == 0 ? 0 : (double)occupiedDays / totalDays;
+        }
+
+        private int CountOccupiedDays(int accommodationId, int year, int month)
+        {
             var reservations = _reservationRepo.GetAll()
                 .Where(r => r.AccommodationId == accommodationId &&
                             r.StartDate.Year == year &&
                             r.StartDate.Month == month)
                 .ToList();
-            var occupiedDays = reservations
+
+            return reservations
                 .SelectMany(r => r.ReservedDates)
                 .Where(d => d.Year == year && d.Month == month)
                 .Distinct()
                 .Count();
-            var totalDays = DateTime.DaysInMonth(year, month);
-            return totalDays == 0 ? 0 : (double)occupiedDays / totalDays;
         }
     }
 }

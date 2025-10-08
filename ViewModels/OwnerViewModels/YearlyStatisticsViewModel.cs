@@ -51,16 +51,8 @@ namespace BookingApp.ViewModels.OwnerViewModels
         }
         private void UpdateMostOccupiedYear()
         {
-            IEnumerable<YearStatistics> filtered = YearlyStats;
+            var filtered = GetCurrentFilteredYears();
 
-            if (FilterOption == "Jedna" && YearFrom > 0)
-            {
-                filtered = YearlyStats.Where(y => y.Year == YearFrom);
-            }
-            else if (FilterOption == "Opseg" && YearFrom > 0 && YearTo >= YearFrom)
-            {
-                filtered = YearlyStats.Where(y => y.Year >= YearFrom && y.Year <= YearTo);
-            }
             if (filtered.Any())
             {
                 var topYear = filtered.OrderByDescending(y => y.OccupancyRate).First();
@@ -109,13 +101,19 @@ namespace BookingApp.ViewModels.OwnerViewModels
         }
         private IEnumerable<YearStatistics> GetCurrentFilteredYears()
         {
+            bool isSingleYear = FilterOption == "Jedna" && YearFrom > 0;
+            bool isRangeYear = FilterOption == "Opseg" && YearFrom > 0 && YearTo >= YearFrom;
+
             IEnumerable<YearStatistics> filtered = YearlyStats;
-            if (FilterOption == "Jedna" && YearFrom > 0)
-                filtered = filtered.Where(y => y.Year == YearFrom);
-            else if (FilterOption == "Opseg" && YearFrom > 0 && YearTo >= YearFrom)
-                filtered = filtered.Where(y => y.Year >= YearFrom && y.Year <= YearTo);
+
+            if (isSingleYear)
+                filtered = YearlyStats.Where(y => y.Year == YearFrom);
+            else if (isRangeYear)
+                filtered = YearlyStats.Where(y => y.Year >= YearFrom && y.Year <= YearTo);
+
             return filtered.OrderBy(y => y.Year);
         }
+
         private void UpdateFilteredYearlyStats(IEnumerable<YearStatistics> filtered = null)
         {
             if (filtered == null)

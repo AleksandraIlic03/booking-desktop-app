@@ -9,6 +9,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Diagnostics;
 namespace BookingApp.Service.GuestService
 {
     internal class CommentService
@@ -95,24 +96,12 @@ namespace BookingApp.Service.GuestService
             var accommodationRepo = new AccommodationRepository();
             var allAccommodations = accommodationRepo.GetAll();
 
-            var ownerAccs = allAccommodations.Where(a => a.OwnerId == owner.Id).ToList();
+          
 
-            System.Diagnostics.Debug.WriteLine($"===== DEBUG =====");
-            System.Diagnostics.Debug.WriteLine($"Vlasnik: {owner.Username} (ID: {owner.Id})");
-            System.Diagnostics.Debug.WriteLine($"Tražena lokacija: {location.City}, {location.Country} (ID: {location.Id})");
-            System.Diagnostics.Debug.WriteLine($"Broj smeštaja vlasnika: {ownerAccs.Count}");
+            var ownerAccommodations = allAccommodations.Where(a => a.OwnerId == owner.Id).ToList();
+          
 
-            foreach (var acc in ownerAccs)
-            {
-                if (acc.Location != null)
-                {
-                    System.Diagnostics.Debug.WriteLine($"  Smeštaj '{acc.Name}': {acc.Location.City}, {acc.Location.Country} (ID: {acc.Location.Id})");
-                }
-                else
-                {
-                    System.Diagnostics.Debug.WriteLine($"  Smeštaj '{acc.Name}': Location je NULL!");
-                }
-            }
+           
 
             bool result = allAccommodations.Any(a =>
                 a.OwnerId == owner.Id &&
@@ -120,9 +109,7 @@ namespace BookingApp.Service.GuestService
                 a.Location.Id == location.Id
             );
 
-            System.Diagnostics.Debug.WriteLine($"Rezultat: {result}");
-            System.Diagnostics.Debug.WriteLine($"=================");
-
+         
             return result;
         }
         public void ReportComment(Comment comment, int ownerId)

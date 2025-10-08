@@ -35,6 +35,8 @@ namespace  BookingApp.ViewModels.OwnerViewModels
         public event PropertyChangedEventHandler PropertyChanged;
         public static OwnerReviewViewModel FromOwnerReview(OwnerReview review)
         {
+            if (review == null)
+                return null;
             var reservationRepo = new ReservationRepository();
             var userRepo = new UserRepository();
             var accommodationRepo = new AccommodationRepository();

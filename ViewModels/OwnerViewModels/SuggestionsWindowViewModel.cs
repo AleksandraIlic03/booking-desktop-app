@@ -8,6 +8,8 @@ using System.ComponentModel;
 using System.Linq;
 using BookingApp.Repository.GuestRepository;
 using BookingApp.Repository.OwnerRepository;
+using BookingApp.Utill;
+using System.Windows.Input;
 namespace BookingApp.ViewModels
 {
     public class LocationSuggestion : INotifyPropertyChanged
@@ -55,68 +57,61 @@ namespace BookingApp.ViewModels
             _reservationRepository = new ReservationRepository();
             LoadSuggestions();
         }
+      
         private void LoadSuggestions()
         {
             var accommodations = _accommodationRepository.GetAll();
             var allReservations = _reservationRepository.GetAll();
             var fromDate = DateTime.Now.AddDays(-30);
-            var grouped = accommodations
-                .Where(a => a.Location != null)
-                .GroupBy(a => a.Location.City)
-                .Select(g =>
+            var grouped = accommodations .Where(a => a.Location != null) .GroupBy(a => a.Location.City) .Select(g =>
                 {
-                    var reservations = g.SelectMany(a => allReservations
-                        .Where(r => r.AccommodationId == a.Id && r.StartDate >= fromDate))
-                        .ToList();
-                    int numberOfReservations = reservations.Count;
-                    double occupancy = 0;
-                    if (reservations.Any())
-                    {
-                        var occList = reservations.Select(r =>
-                        {
-                            var acc = accommodations.First(a => a.Id == r.AccommodationId);
-                            return (double)r.NumberOfGuests / acc.MaxGuests;
-                        }).ToList();
-
-                        occupancy = occList.Average() * 100;
-                    }
+                    var cityReservations = GetReservationsForCity(g, allReservations, fromDate, accommodations);
+                    double occupancy = CalculateOccupancy(cityReservations, accommodations);
                     return new LocationSuggestion
                     {
                         LocationName = g.Key,
-                        NumberOfReservations = numberOfReservations,
+                        NumberOfReservations = cityReservations.Count,
                         OccupancyPercentage = occupancy
                     };
                 })
                 .ToList();
-            // sortiramo lokacije po dva kriterijuma: broj rezervacija pa zauzetost
-            var ranked = grouped
-                .OrderByDescending(x => x.NumberOfReservations)
-                .ThenByDescending(x => x.OccupancyPercentage)
+            PopulateOpenCloseSuggestions(grouped);
+        }
+        private List<Reservation> GetReservationsForCity(
+            IGrouping<string, Accommodation> cityGroup,
+            IEnumerable<Reservation> allReservations,
+            DateTime fromDate,
+            IEnumerable<Accommodation> accommodations)
+        {
+            return cityGroup
+                .SelectMany(a => allReservations
+                    .Where(r => r.AccommodationId == a.Id && r.StartDate >= fromDate))
                 .ToList();
-
-            // uzimamo top 3 za otvaranje (najpopularnije lokacije)
+        }
+        private double CalculateOccupancy(
+            IEnumerable<Reservation> reservations,
+            IEnumerable<Accommodation> accommodations)
+        {
+            if (!reservations.Any()) return 0;
+            var occupancyList = reservations.Select(r =>
+            {
+                var acc = accommodations.First(a => a.Id == r.AccommodationId);
+                return (double)r.NumberOfGuests / acc.MaxGuests;
+            });
+            return occupancyList.Average() * 100;
+        }
+        private void PopulateOpenCloseSuggestions(List<LocationSuggestion> grouped)
+        {
+            var ranked = grouped.OrderByDescending(x => x.NumberOfReservations) .ThenByDescending(x => x.OccupancyPercentage).ToList();
             OpenSuggestions = new ObservableCollection<LocationSuggestion>(
-                ranked.Take(3).Select(x => new LocationSuggestion
-                {
-                    LocationName = x.LocationName,
-                    NumberOfReservations = x.NumberOfReservations,
-                    OccupancyPercentage = x.OccupancyPercentage,
-                    SuggestOpen = true
-                })
+                ranked.Take(3).Select(x => { x.SuggestOpen = true; return x; })
             );
-            // uzimamo bottom 3 za zatvaranje (najnepopularnije lokacije)
             CloseSuggestions = new ObservableCollection<LocationSuggestion>(
                 grouped
                     .OrderBy(x => x.NumberOfReservations)
                     .ThenBy(x => x.OccupancyPercentage)
                     .Take(3)
-                    .Select(x => new LocationSuggestion
-                    {
-                        LocationName = x.LocationName,
-                        NumberOfReservations = x.NumberOfReservations,
-                        OccupancyPercentage = x.OccupancyPercentage,
-                        SuggestOpen = false
-                    })
+                    .Select(x => { x.SuggestOpen = false; return x; })
             );
         }
         public IEnumerable<LocationSuggestion> Top3OpenSuggestions
@@ -125,4 +120,5 @@ namespace BookingApp.ViewModels
         protected void OnPropertyChanged(string propertyName)
             => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
     }
+  
 }

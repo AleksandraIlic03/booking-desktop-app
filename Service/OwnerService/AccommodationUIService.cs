@@ -10,7 +10,7 @@ using System.Windows.Controls;
 
 namespace BookingApp.Service.OwnerService
 {
-    internal class AccommodationUIService
+    public class AccommodationUIService
     {
         public AccommodationSearchService Search { get; }
         public AccommodationImageService Images { get; }

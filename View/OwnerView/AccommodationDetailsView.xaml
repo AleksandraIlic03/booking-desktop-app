@@ -358,11 +358,7 @@
                                    TextWrapping="Wrap" Grid.Column="0" VerticalAlignment="Center"
                                    Foreground="#333"/>
 
-                            <StackPanel Orientation="Horizontal" Grid.Column="1" VerticalAlignment="Center" Margin="10,0,0,0">
-                                <fa:ImageAwesome Icon="Star" Width="25" Height="25" Foreground="#FFD700"/>
-                                <TextBlock Text="4.5" FontWeight="SemiBold" 
-                                       VerticalAlignment="Center" FontSize="25" Margin="5,0,0,0"/>
-                            </StackPanel>
+                         
                         </Grid>
                         <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
                             <fa:ImageAwesome Icon="MapMarker" Width="30" Height="20" Foreground="#555" Margin="0,0,10,0" VerticalAlignment="Center" ToolTip="Lokacija">
