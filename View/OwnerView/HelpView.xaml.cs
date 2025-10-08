@@ -7,6 +7,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using BookingApp.Service.OwnerService;
 using BookingApp.ViewModels.OwnerViewModels;
+using BookingApp.Service.OwnerService.OwnerHelper;
 namespace BookingApp.View
 {
     public partial class HelpView : UserControl
@@ -16,7 +17,7 @@ namespace BookingApp.View
         public List<string> Topics { get; set; }
         private NotificationBellService _notificationBellService;
         private readonly ReportsViewModel _reportsViewModel;
-      
+        private readonly HelpContentService _helpService = new HelpContentService();
         public HelpView(User user, MobileHostWindow hostWindow)
         {
             InitializeComponent();
@@ -49,26 +50,8 @@ namespace BookingApp.View
             };
             _notificationBellService.Refresh();
         }
-        private void RenderHelpContent(string topic)
-        {
-            HelpContentPanel.Children.Clear();
-            string icon = HelpContentProvider.GetTopicIcon(topic);
-            AddTextBlock($"{icon} {topic}", 20, true); 
-            string contentText = HelpContentProvider.GetHelpText(topic);
-            AddTextBlock(contentText, 14); 
-        }
-        private void AddTextBlock(string text, double fontSize, bool isBold = false)
-        {
-            HelpContentPanel.Children.Add(new TextBlock
-            {
-                Text = text,
-                FontSize = fontSize,
-                FontWeight = isBold ? FontWeights.Bold : FontWeights.Normal,
-                Foreground = isBold ? new SolidColorBrush((Color)ColorConverter.ConvertFromString("#659BB9")) : Brushes.Black,
-                Margin = new Thickness(0, 0, 0, 10),
-                TextWrapping = TextWrapping.Wrap
-            });
-        }
+        private void RenderHelpContent(string topic) => _helpService.RenderHelpContent(HelpContentPanel, topic);
+      
         private void ScrollHelpDocumentToTop() => HelpScrollViewer?.ScrollToTop();
         private void TopicsListBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
@@ -85,63 +68,17 @@ namespace BookingApp.View
             new SignInForm().Show();
             Window.GetWindow(this)?.Close();
         }
-        private void UserPanel_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
-        {
-            MessageBox.Show("Otvorene korisničke opcije.");
-        }
         private void ExitButton_Click(object sender, RoutedEventArgs e) => Application.Current.Shutdown();
+
         private void AccommodationButton_Click(object sender, RoutedEventArgs e) => _hostWindow.MainContent.Content = new AccommodationView(_user, _hostWindow);
         private void HomeButton_Click(object sender, RoutedEventArgs e) => _hostWindow.MainContent.Content = new OwnerView(_user, _hostWindow);
         private void ForumButton_Click(object sender, RoutedEventArgs e) =>_hostWindow.MainContent.Content = new ForumView(_user, _hostWindow);
-        private void Suggestion_Click(object sender, RoutedEventArgs e) => _hostWindow.MainContent.Content = new SuggestionsWindow(_user, _hostWindow);
-        private void MenuButton_Click(object sender, RoutedEventArgs e)
-        {
-            SidebarMenu.Visibility = Visibility.Visible;
-            var animation = new System.Windows.Media.Animation.DoubleAnimation
-            {
-                From = -280,
-                To = 0,
-                Duration = TimeSpan.FromMilliseconds(300),
-                AccelerationRatio = 0.3
-            };
-            (SidebarMenu.RenderTransform as TranslateTransform)?.BeginAnimation(TranslateTransform.XProperty, animation);
-        }
-        private void AddButton_Click(object sender, RoutedEventArgs e)
-        {
-            _hostWindow.NavigateTo(new RegisterAccommodationView(_user, _hostWindow, typeof(OwnerView)));
-        }
-        private void HelpButton_Click(object sender, RoutedEventArgs e)
-        {
-            _hostWindow.NavigateTo(new HelpView(_user, _hostWindow));
-        }
-        private void RequestsButton_Click(object sender, RoutedEventArgs e)
-        {
-            _hostWindow.NavigateTo(new RescheduleRequestsView(_user, _hostWindow));
-        }
-        private void RateGuestsButton_Click(object sender, RoutedEventArgs e)
-        {
-            _hostWindow.NavigateTo(new GuestRatingView(_user, _hostWindow));
-        }
-        private void CloseSidebar_Click(object sender, RoutedEventArgs e) => SidebarMenu.Visibility = Visibility.Collapsed;
-        private void SuggestionsButton_Click(object sender, RoutedEventArgs e) { }
-        private void GeneratePdfButton_Click(object sender, RoutedEventArgs e) { }
+
         private void NotificationButton_Click(object sender, RoutedEventArgs e)
         {
-
             (_hostWindow as MobileHostWindow)?.NavigateTo(new NotificationsView(_user, _hostWindow));
         }
-        private void UpdateNotificationBadge(int count)
-        {
-            if (count > 0)
-            {
-                NotificationBadge.Visibility = Visibility.Visible;
-                NotificationCountText.Text = count.ToString();
-            }
-            else
-            {
-                NotificationBadge.Visibility = Visibility.Collapsed;
-            }
-        }
+      
         private void NavigationButton_Click(object sender, RoutedEventArgs e)
         {
             _hostWindow.NavigateTo(new OwnerView(_user, _hostWindow));

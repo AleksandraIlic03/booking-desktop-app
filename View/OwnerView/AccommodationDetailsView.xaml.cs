@@ -91,19 +91,11 @@ namespace BookingApp.View
         private void DeleteAccommodation_Click(object sender, RoutedEventArgs e)
         {
             if (_accommodation == null) return;
-
-            var result = MessageBox.Show(
-                $"Da li ste sigurni da želite da obrišete smeštaj '{_accommodation.Name}'?",
-                "Potvrda brisanja",
-                MessageBoxButton.YesNo,
-                MessageBoxImage.Warning);
-
+            var result = MessageBox.Show( $"Da li ste sigurni da želite da obrišete smeštaj '{_accommodation.Name}'?", "Potvrda brisanja",  MessageBoxButton.YesNo, MessageBoxImage.Warning);
             if (result != MessageBoxResult.Yes) return;
-
             try
             {
                 accommodationRepository.DeleteById(_accommodation.Id);
-
                 if (_accommodation.Images != null)
                 {
                     foreach (var img in _accommodation.Images)
@@ -112,20 +104,12 @@ namespace BookingApp.View
                             System.IO.File.Delete(img.Path);
                     }
                 }
-
-                MessageBox.Show("Smeštaj je uspešno obrisan.",
-                    "Obrisano",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Information);
-
+                MessageBox.Show("Smeštaj je uspešno obrisan.",  "Obrisano",  MessageBoxButton.OK,  MessageBoxImage.Information);
                 _hostWindow.MainContent.Content = new AccommodationView(_user, _hostWindow);
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Greška prilikom brisanja: {ex.Message}",
-                    "Greška",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Error);
+                MessageBox.Show($"Greška prilikom brisanja: {ex.Message}",  "Greška", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         private void Statistika_Click(object sender, RoutedEventArgs e)

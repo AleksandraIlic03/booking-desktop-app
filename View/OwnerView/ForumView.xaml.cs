@@ -70,7 +70,7 @@ namespace BookingApp.View
             if ((sender as Button)?.DataContext is ForumPostItemViewModel selectedForum)
             {
                 (_hostWindow as MobileHostWindow)?.NavigateTo(
-                    new ForumPageView(_user, _hostWindow, selectedForum.ForumId)
+                    new ForumPageView(_user, _hostWindow, selectedForum.LocationId)
                 );
             }
         }

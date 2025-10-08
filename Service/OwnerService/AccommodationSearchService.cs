@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace BookingApp.Service.OwnerService
 {
-    internal class AccommodationSearchService
+    public class AccommodationSearchService
     {
         public IEnumerable<AccommodationDTO> FilterAccommodations(IEnumerable<AccommodationDTO> accommodations, string query)
         {

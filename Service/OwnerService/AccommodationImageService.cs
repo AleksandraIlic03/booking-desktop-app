@@ -9,7 +9,7 @@ using System.Windows.Threading;
 
 namespace BookingApp.Service.OwnerService
 {
-    internal class AccommodationImageService
+    public class AccommodationImageService
     {
         private readonly string _destDirectory = "../../../Resources/Images/";
         private readonly ImageRepository _imageRepository = new ImageRepository();

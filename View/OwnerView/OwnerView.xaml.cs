@@ -50,6 +50,8 @@ namespace BookingApp.View
             _guestRatingRepository = new GuestRatingRepository();
             UpdateNeocenjeniGostiCount();
             LoadRequestCounts();
+            LoadSuggestionsCount();
+            UpdateNoviForumiCount();
             _notificationService = new NotificationService();
             _notificationService.BindToUI(ToastNotification, ToastMessageText, ToastCloseButton);
             if (!_hasShownRatingReminder)
@@ -108,7 +110,6 @@ namespace BookingApp.View
             int count = new ReservationRepository()
                 .GetPendingReviewsByOwner(_user.Id)
                 .Count(r => (DateTime.Now - r.EndDate).TotalDays is >= 0 and <= 5);
-
             NeocenjeniGostiCountTextBlock.Text = count.ToString();
             UpdateNotificationBadge(count);
         }
@@ -119,6 +120,12 @@ namespace BookingApp.View
             if (!ungraded.Any()) return;
             _ = _notificationService.ShowToastAsync(_notificationService.BuildUnratedGuestsMessage(ungraded));
         }
+        private void LoadSuggestionsCount()
+        {
+            var suggestionsVM = new SuggestionsWindowViewModel();
+            int count = suggestionsVM.OpenSuggestions.Count + suggestionsVM.CloseSuggestions.Count;
+            SuggestionsCountTextBlock.Text = count.ToString();
+        }
         private void NeocenjeniGosti_Click(object sender, RoutedEventArgs e) => (_hostWindow as MobileHostWindow)?.NavigateTo(new GuestRatingView(_user, _hostWindow));
         private void ZahteviPomeranje_Click(object sender, RoutedEventArgs e) => _hostWindow.NavigateTo(new RescheduleRequestsView(_user, _hostWindow));
         private void OpenForum_Click(object sender, RoutedEventArgs e)
@@ -126,18 +133,17 @@ namespace BookingApp.View
             _forumToastService.MarkAllAsRead(_user.Id);
             _hostWindow.NavigateTo(new ForumView(_user, _hostWindow));
         }
+        private void UpdateNoviForumiCount()
+        {
+            var forumRepo = new ForumRepository();
+            int totalForums = forumRepo.GetAll().Count; 
+            NoviForumiCountTextBlock.Text = totalForums.ToString();
+        }
         private void NotificationButton_Click(object sender, RoutedEventArgs e) => (_hostWindow as MobileHostWindow)?.NavigateTo(new NotificationsView(_user, _hostWindow));
         private void UpdateNotificationBadge(int count)
         {
-            if (count > 0)
-            {
-                NotificationBadge.Visibility = Visibility.Visible;
-                NotificationCountText.Text = count.ToString();
-            }
-            else
-            {
-                NotificationBadge.Visibility = Visibility.Collapsed;
-            }
+            NotificationBadge.Visibility = count > 0 ? Visibility.Visible : Visibility.Collapsed;
+            NotificationCountText.Text = count.ToString();
         }
         private void OpenSuggestions_Click(object sender, RoutedEventArgs e) => _hostWindow.NavigateTo(new SuggestionsWindow(_user, _hostWindow));
     }

@@ -400,7 +400,7 @@
                                             <Border Background="#ECF0F1" 
                                                   Height="6" 
                                                   CornerRadius="3" 
-                                                  Margin="0,5,0,10">
+                                                  Margin="0,5,110,10" Width="100">
                                                 <Border Background="#3498DB" 
                                                   Height="6" 
                                                   CornerRadius="3"
@@ -637,7 +637,7 @@
                                             <Border Background="#ECF0F1" 
                                                   Height="6" 
                                                   CornerRadius="3" 
-                                                  Margin="0,5,0,10">
+                                                   Margin="0,5,110,10" Width="100">
                                                 <Border Background="#3498DB" 
                                                   Height="6" 
                                                   CornerRadius="3"
