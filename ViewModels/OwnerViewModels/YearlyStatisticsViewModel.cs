@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
+using BookingApp.DTO.OwnerDTO;
 using BookingApp.Model.OwnerModel;
 using BookingApp.Service;
 using LiveCharts;
@@ -15,11 +16,11 @@ namespace BookingApp.ViewModels.OwnerViewModels
         public event PropertyChangedEventHandler PropertyChanged;
         private readonly StatisticsService _statisticsService;
         private readonly int _accommodationId;
-        public ObservableCollection<YearStatistics> YearlyStats { get; set; }
+        public ObservableCollection<YearStatisticsDTO> YearlyStats { get; set; }
         public SeriesCollection SeriesCollection { get; set; }
         public string[] Labels { get; set; }
         private int startIndex = 0;
-        public ObservableCollection<YearStatistics> FilteredStats { get; set; }
+        public ObservableCollection<YearStatisticsDTO> FilteredStats { get; set; }
         private string _filterOption = "Sve";
         public string FilterOption
         {
@@ -67,8 +68,10 @@ namespace BookingApp.ViewModels.OwnerViewModels
         {
             _statisticsService = statisticsService;
             _accommodationId = accommodationId;
-            var yearlyStats = _statisticsService.GetYearlyStats(accommodationId);
-            YearlyStats = new ObservableCollection<YearStatistics>(yearlyStats);
+            var yearlyStats = _statisticsService.GetYearlyStats(accommodationId); 
+            YearlyStats = new ObservableCollection<YearStatisticsDTO>(
+                yearlyStats.Select(stat => new YearStatisticsDTO(stat))
+            );
             SeriesCollection = new SeriesCollection
             {
                 new ColumnSeries { Title="Rezervacije", Values = new ChartValues<int>() },
@@ -99,12 +102,12 @@ namespace BookingApp.ViewModels.OwnerViewModels
                 UpdateFilteredYearlyStats(filtered);
             }
         }
-        private IEnumerable<YearStatistics> GetCurrentFilteredYears()
+        private IEnumerable<YearStatisticsDTO> GetCurrentFilteredYears()
         {
             bool isSingleYear = FilterOption == "Jedna" && YearFrom > 0;
             bool isRangeYear = FilterOption == "Opseg" && YearFrom > 0 && YearTo >= YearFrom;
 
-            IEnumerable<YearStatistics> filtered = YearlyStats;
+            IEnumerable<YearStatisticsDTO> filtered = YearlyStats;
 
             if (isSingleYear)
                 filtered = YearlyStats.Where(y => y.Year == YearFrom);
@@ -114,7 +117,7 @@ namespace BookingApp.ViewModels.OwnerViewModels
             return filtered.OrderBy(y => y.Year);
         }
 
-        private void UpdateFilteredYearlyStats(IEnumerable<YearStatistics> filtered = null)
+        private void UpdateFilteredYearlyStats(IEnumerable<YearStatisticsDTO> filtered = null)
         {
             if (filtered == null)
                 filtered = GetCurrentFilteredYears();
@@ -123,7 +126,7 @@ namespace BookingApp.ViewModels.OwnerViewModels
             SeriesCollection[1].Values = new ChartValues<int>(displayList.Select(y => y.Cancellations));
             SeriesCollection[2].Values = new ChartValues<int>(displayList.Select(y => y.Reschedulings));
             Labels = displayList.Select(y => y.Year.ToString()).ToArray();
-            FilteredStats = new ObservableCollection<YearStatistics>(displayList);
+            FilteredStats = new ObservableCollection<YearStatisticsDTO>(displayList);
             OnPropertyChanged(nameof(SeriesCollection));
             OnPropertyChanged(nameof(Labels));
             OnPropertyChanged(nameof(FilteredStats));

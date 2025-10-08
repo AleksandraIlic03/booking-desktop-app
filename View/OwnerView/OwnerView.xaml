@@ -312,50 +312,13 @@ d:DesignHeight="750" d:DesignWidth="430">
         <ScrollViewer Grid.Row="1" Background="#FDF7F5" Margin="0,0,0,0" VerticalScrollBarVisibility="Hidden">
             <StackPanel>
 
-                <TextBlock x:Name="WelcomeTextBlock" HorizontalAlignment="Center" Text="Dobrodošli!" FontSize="24" FontWeight="Bold" Foreground="#333333" Margin="0,4,0,20"/>
+                <TextBlock x:Name="WelcomeTextBlock" HorizontalAlignment="Center" Text="Dobrodošli!" FontSize="24" FontWeight="Bold" Foreground="#333333" Margin="0,44,0,20"/>
 
 
-                <Grid Margin="0,10,0,20">
-                    <Grid.ColumnDefinitions>
-                        
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="*" />
-                    </Grid.ColumnDefinitions>
-
-                    <!-- Aktivni smeštaji -->
-                    <StackPanel Grid.Column="0" HorizontalAlignment="Center">
-                        <Grid Width="140" Height="130">
-                            <lvc:PieChart Series="{Binding ActiveAccommodationsSeries}" InnerRadius="50" LegendLocation="None" HoverPushOut="0"/>
-                            <TextBlock Text="{Binding ActiveAccommodations}" FontSize="25" FontWeight="Bold" Foreground="#333" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                        </Grid>
-                        <TextBlock Text="Aktivni smeštaji" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,6,0,0"/>
-                    </StackPanel>
-
-                    <!-- Zauzetost ovog meseca -->
-                    <StackPanel Grid.Column="1" HorizontalAlignment="Center" Margin="0,-21,0,0" >
-                        <Grid Width="140" Height="130" >
-                            <lvc:PieChart Series="{Binding OccupancySeries}" InnerRadius="50" LegendLocation="None" HoverPushOut="0" />
-                            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" >
-                                <TextBlock Text="{Binding MonthlyOccupancy, StringFormat={}{0:F0}%}" FontSize="20" FontWeight="Bold" Foreground="#333"  HorizontalAlignment="Center" TextAlignment="Center"/>
-                                <TextBlock Text="ovaj mesec" FontSize="10" Foreground="#666" HorizontalAlignment="Center"/>
-                            </StackPanel>
-                        </Grid>
-                        <TextBlock Text="Zauzetost ovog meseca" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,6,0,0" />
-                    </StackPanel>
-
-                    <!-- Zahtevi za pomeranje -->
-                    <StackPanel Grid.Column="2" HorizontalAlignment="Center">
-                        <Grid Width="140" Height="130">
-                            <lvc:PieChart Series="{Binding RequestsSeries}" InnerRadius="50" LegendLocation="None" HoverPushOut="0"/>
-                            <TextBlock Text="{Binding RequestsForReschedule}" FontSize="25" FontWeight="Bold" Foreground="#333" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                        </Grid>
-                        <TextBlock Text="Zahtevi za pomeranje" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,6,0,0"/>
-                    </StackPanel>
-                </Grid>
+         
 
                 <!-- Kartice sa obaveštenjima -->
-                <UniformGrid Columns="2" Rows="2" HorizontalAlignment="Center" Margin="0,-20,0,20">
+                <UniformGrid Columns="2" Rows="2" HorizontalAlignment="Center" Margin="0,40,0,20">
                     <Button Background="#E89CAE" Click="NeocenjeniGosti_Click" Style="{StaticResource CardButtonStyle}">
                         <StackPanel VerticalAlignment="Center" Margin="0,-20,0,20">
                             <TextBlock Text="Neocenjeni gosti" FontWeight="Bold" Foreground="White" FontSize="15" HorizontalAlignment="Center" Margin="0,40,0,5"/>
@@ -386,7 +349,7 @@ d:DesignHeight="750" d:DesignWidth="430">
                 </UniformGrid>
 
 
-                <StackPanel Margin="0,-10,0,40" HorizontalAlignment="Center" Width="320" >
+                <StackPanel Margin="0,0,0,40" HorizontalAlignment="Center" Width="320" >
 
 
 

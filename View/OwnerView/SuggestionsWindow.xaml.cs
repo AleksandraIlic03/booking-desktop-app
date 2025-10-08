@@ -86,7 +86,7 @@ namespace BookingApp.View
         private void OtvoriSmestaj_Click(object sender, RoutedEventArgs e)
         {
             var newView = new RegisterAccommodationView(_user, _hostWindow, typeof(AccommodationView));
-            if (sender is Button btn && btn.DataContext is LocationSuggestion suggestion)
+            if (sender is Button btn && btn.DataContext is BookingApp.DTO.OwnerDTO.LocationSuggestionDTO suggestion)
             {
                 newView.CityBox.Text = suggestion.LocationName;
             }

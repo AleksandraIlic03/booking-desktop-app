@@ -33,7 +33,6 @@ namespace BookingApp.View
         private Dictionary<string, Action> _navigationMap;
         private NotificationBellService _notificationServiceBell;
         private readonly ReportsViewModel _reportsViewModel;
-        private MainDashboardViewModel _vm;
         private ForumToastService _forumToastService;
         private CancelToastService _cancelToastService;
 
@@ -44,8 +43,6 @@ namespace BookingApp.View
             _hostWindow = hostWindow;
             _reportsViewModel = new ReportsViewModel(_user);
             ReportsButton.DataContext = _reportsViewModel;
-            _vm = new MainDashboardViewModel();
-            this.DataContext = _vm;
             DateTextBlock.Text = DateTime.Now.ToString("dd.MM.yyyy");
             Panel.SetZIndex(SidebarMenu, 100);
             WelcomeTextBlock.Text = $"Dobrodošli, {_user.Username}!";

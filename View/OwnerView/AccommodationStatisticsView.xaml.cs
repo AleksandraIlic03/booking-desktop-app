@@ -129,7 +129,7 @@ namespace BookingApp.View
         }
         private void DetaljiButton_Click(object sender, RoutedEventArgs e)
         {
-            if (sender is Button btn && btn.DataContext is YearStatistics yearStat)
+            if (sender is Button btn && btn.DataContext is YearStatisticsDTO yearStat)
             {
                 MonthlyStatsTabButton_Click(MonthlyStatsTabButton, null);
                 MVM.SelectedYear = yearStat.Year;
