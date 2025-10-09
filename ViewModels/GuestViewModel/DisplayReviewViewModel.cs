@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using System.Collections.ObjectModel;
 using BookingApp.DTO.GuestDTO;
@@ -10,7 +9,7 @@ using System.ComponentModel;
 using BookingApp.Model.GuestModel;
 using BookingApp.Utill;
 using System.Windows.Input;
-using System.Windows;
+using BookingApp.Model.OwnerModel;
 
 namespace BookingApp.ViewModels.GuestViewModel
 {
@@ -24,11 +23,10 @@ namespace BookingApp.ViewModels.GuestViewModel
         private readonly ReservationService _reservationService = new ReservationService();
         private readonly OwnerReviewService _ownerReviewService = new OwnerReviewService();
         private readonly AccommodationService _accommodationService = new AccommodationService();
-        private readonly GuestReportService _reportService = new GuestReportService();
+        private readonly PdfReportService _pdfReportService = new PdfReportService();
 
         private readonly User _user;
         public ICommand GenerateReportCommand { get; }
-
 
         public event PropertyChangedEventHandler PropertyChanged;
         protected void OnPropertyChanged(string propertyName)
@@ -45,37 +43,16 @@ namespace BookingApp.ViewModels.GuestViewModel
         {
             ClearReviews();
 
-            var accommodations = _accommodationService.GetAll().ToDictionary(a => a.Id);
-            var reservations = _reservationService.GetAll()
-                .Where(IsGuestReservation)
-                .ToList();
+            var completedReservations = _reservationService.GetCompletedGuestReservations(_user.Id);
 
-            foreach (var reservation in reservations)
-            {
-                if (!accommodations.TryGetValue(reservation.AccommodationId, out var accommodation)) continue;
-                _accommodationService.LoadImages(accommodation);
+            var (pending, completed) = _ownerReviewService.LoadReviewsForGuest(_user.Id, completedReservations);
 
-                var ownerReview = _ownerReviewService.GetAll()
-                    .FirstOrDefault(gr => IsReviewByGuest(gr, reservation));
-                if (ownerReview == null)
-                {
-                    if (_reviewService.IsPendingReview(reservation))
-                    {
-                        PendingReviews.Add(GuestReviewDTO.From(reservation, accommodation));
-                    }
-                }
-                else
-                {
-                    var completedReview = _reviewService.GetCompletedReview(reservation, accommodation, _user.Id);
-                    if (completedReview != null)
-                    {
-                        CompletedReviews.Add(completedReview);
-                    }
-                }
-            }
+            foreach (var review in pending)
+                PendingReviews.Add(review);
+
+            foreach (var review in completed)
+                CompletedReviews.Add(review);
         }
-        private bool IsGuestReservation(Reservation r) => r.GuestId == _user.Id && r.EndDate < DateTime.Now;
-        private bool IsReviewByGuest(OwnerReview review, Reservation r) => review.ReservationId == r.Id && review.GuestId == _user.Id;
         private void ClearReviews()
         {
             AllReviews.Clear();
@@ -91,47 +68,7 @@ namespace BookingApp.ViewModels.GuestViewModel
         public void ShowAll() => ShowReviews(PendingReviews.Concat(CompletedReviews));
         public void ShowPending() => ShowReviews(PendingReviews);
         public void ShowCompleted() => ShowReviews(CompletedReviews);
+        private void GeneratePdfReport() => _pdfReportService.GeneratePdfReportForUser(_user);
 
-        private void GeneratePdfReport()
-        {
-            var ownerReviws = _reviewService.GetByGuestId(_user.Id);
-            if (ownerReviws.Count != 0)
-            {
-                string projectPath = System.IO.Path.GetFullPath(System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\..\.."));
-                string reportsFolderPath = System.IO.Path.Combine(projectPath, "Reports");
-
-                if (!System.IO.Directory.Exists(reportsFolderPath))
-                    System.IO.Directory.CreateDirectory(reportsFolderPath);
-
-                var saveFileDialog = new Microsoft.Win32.SaveFileDialog
-                {
-                    Filter = "PDF file (*.pdf)|*.pdf",
-                    FileName = "Izvestaj_o_ocenama.pdf",
-                    InitialDirectory = reportsFolderPath
-                };
-                if (saveFileDialog.ShowDialog() == true)
-                {
-                    string filePath = saveFileDialog.FileName;
-                    var allReviews = _reviewService.GetByGuestId(_user.Id);
-                    _reportService.GeneratePdf(_user, allReviews, filePath);
-
-                    var result = MessageBox.Show("The report has been successfully saved.\nDo you want to open it now?",
-                                                    "PDF Saved",
-                                         MessageBoxButton.YesNo,
-                                         MessageBoxImage.Question);
-
-                    if (result == MessageBoxResult.Yes)
-                    {
-                        System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo()
-                        {
-                            FileName = filePath,
-                            UseShellExecute = true
-                        });
-                    }
-                }
-            }
-            else
-                MessageBox.Show("No ratings from the owner.");
-        }
     }
 }

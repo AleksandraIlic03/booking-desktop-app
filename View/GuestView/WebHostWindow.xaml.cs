@@ -18,7 +18,7 @@ namespace BookingApp.View
 {
     public partial class WebHostWindow : Window
     {
-        private User _guest;
+        private UserDTO _guest;
         private readonly Stack<UserControl> _backHistory = new Stack<UserControl>();
         private readonly Stack<UserControl> _forwardHistory = new Stack<UserControl>();
 
@@ -26,7 +26,7 @@ namespace BookingApp.View
         {
             InitializeComponent();
 
-            _guest = user;
+            _guest = UserDTO.FromDTO(user);
 
             var initialView = new GuestView(_guest, this);
             NavigateTo(initialView, false);

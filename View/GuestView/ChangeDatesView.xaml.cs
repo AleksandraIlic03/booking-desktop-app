@@ -10,12 +10,12 @@ namespace BookingApp.View
     {
         private ChangeDatesViewModel _viewModel;
         private WebHostWindow _hostWindow;
-        private User _user;
-        public ChangeDatesView(User user, WebHostWindow hostWindow, int reservationId)
+        private UserDTO _user;
+        public ChangeDatesView(UserDTO user, WebHostWindow hostWindow, int reservationId)
         {
             InitializeComponent();
 
-            _viewModel = new ChangeDatesViewModel(user, reservationId);
+            _viewModel = new ChangeDatesViewModel(user.ToUser(), reservationId);
             _hostWindow = hostWindow;
             _user = user;
 

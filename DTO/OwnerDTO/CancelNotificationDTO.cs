@@ -27,6 +27,7 @@ namespace BookingApp.DTO.OwnerDTO
             return new BookingApp.Model.OwnerModel.CancelNotification
             {
                 Id = this.Id,
+                ReservationId = this.ReservationId,
                 OwnerId = this.OwnerId,
                 Message = this.Message,
                 SentDate = this.SentDate,

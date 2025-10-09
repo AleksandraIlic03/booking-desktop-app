@@ -14,7 +14,7 @@ namespace BookingApp.Service.OwnerService
 {
     public class GuestRatingService
     {
-        private readonly IReservationRepository _reservationRepo;
+        private readonly IReservationRepository _reservationRepo = ReservationRepository.GetInstance();
         private readonly GuestRatingRepository _guestRatingRepo;
         private readonly AccommodationRepository _accommodationRepo;
         private readonly UserRepository _userRepo;
@@ -97,10 +97,6 @@ namespace BookingApp.Service.OwnerService
         {
             comment = comment?.Trim() ?? "";
             return comment == "Komentar" ? "" : comment;
-        }
-        public bool IsPendingReview(Reservation reservation, int guestId)
-        {
-            return reservation.EndDate.AddDays(5) >= DateTime.Now;
         }
         private GuestRating GetOrCreateRating(int raterId, ReservationDTO dto)
         {

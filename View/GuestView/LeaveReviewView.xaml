@@ -254,9 +254,7 @@ Click="UserMenuButton_Click">
                 <!-- Slike sa strane -->
                 <StackPanel Grid.Column="2" Margin="10,0,20,0" Grid.RowSpan="2">
                     <TextBlock Text="Added Images" FontSize="14" FontWeight="Bold" Margin="0,0,0,5"/>
-                    <ScrollViewer VerticalScrollBarVisibility="Auto" Height="250" AllowDrop="True" 
-                                  PreviewDragOver="ScrollViewer_PreviewDragOver"
-                                  Drop="ScrollViewer_Drop">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" Height="250" AllowDrop="True">
                         <ItemsControl ItemsSource="{Binding SelectedImages}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>

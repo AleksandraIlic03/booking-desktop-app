@@ -433,7 +433,7 @@
                             <Rectangle Width="60" Height="60" RadiusX="10" RadiusY="10"
                             Stroke="#CCC" StrokeThickness="1">
                             <Rectangle.Fill>
-                                    <ImageBrush ImageSource="{Binding LastViewedAccommodation.CurrentBitmapImage0}"
+                                    <ImageBrush ImageSource="{Binding LastViewedAccommodation.CurrentBitmapImage}"
                                     Stretch="UniformToFill"/>
                             </Rectangle.Fill>
                         </Rectangle>

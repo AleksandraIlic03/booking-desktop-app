@@ -17,8 +17,6 @@ namespace BookingApp.ViewModels
         public event PropertyChangedEventHandler PropertyChanged;
         private string _errorMessage;
         private string _successMessage;
-        private readonly InProgressRepository _inProgressRepository = new InProgressRepository();
-        UserRepository _userRepository = new UserRepository();
         public AccommodationReservationDTO CurrentReservation { get; set; } = new AccommodationReservationDTO();
         public ObservableCollection<DateTime> AvailableDates { get; set; } = new ObservableCollection<DateTime>();
         public ObservableCollection<string> AvailableDateRanges { get; set; } = new ObservableCollection<string>();

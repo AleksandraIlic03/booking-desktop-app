@@ -13,14 +13,14 @@ namespace BookingApp.View
     {
         private DisplayMyForumsViewModel _viewModel;
         private readonly WebHostWindow _hostWindow;
-        private User _user;
-        public DisplayMyForumView(User user, WebHostWindow hostWindow)
+        private UserDTO _user;
+        public DisplayMyForumView(UserDTO user, WebHostWindow hostWindow)
         {
             InitializeComponent();
 
             _user = user;
             _hostWindow = hostWindow;
-            _viewModel = new DisplayMyForumsViewModel(_user);
+            _viewModel = new DisplayMyForumsViewModel(_user.ToUser());
             UsernameTextBlock.Text = $"{_user.Username}";
 
             DataContext = _viewModel;

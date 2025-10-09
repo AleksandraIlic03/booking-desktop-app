@@ -1,13 +1,10 @@
 ﻿using BookingApp.DTO.OwnerDTO;
 using BookingApp.Model.OwnerModel;
-using System;
+using BookingApp.Service.GuestService.Helper;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
-using System.IO;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Media.Imaging;
 
 namespace BookingApp.DTO.GuestDTO
@@ -20,47 +17,17 @@ namespace BookingApp.DTO.GuestDTO
         public string Country { get; set; }
         public double Rating { get; set; }
 
-        private LocationDTO _location = new LocationDTO();
-        public LocationDTO Location
-        {
-            get => _location;
-            set
-            {
-                if (_location != value)
-                {
-                    _location = value;
-                    OnPropertyChanged(nameof(Location));
-                }
-            }
-        }
+        private LocationDTO _location = new();
+        public LocationDTO Location { get => _location; set => SetProperty(ref _location, value); }
+
         private bool _isFavorite;
-        public bool IsFavorite
-        {
-            get => _isFavorite;
-            set
-            {
-                if (_isFavorite != value)
-                {
-                    _isFavorite = value;
-                    OnPropertyChanged(nameof(IsFavorite));
-                }
-            }
-        }
-        private AccommodationTypeDTO _type = new AccommodationTypeDTO();
-        public AccommodationTypeDTO Type
-        {
-            get => _type;
-            set
-            {
-                if (_type != value)
-                {
-                    _type = value;
-                    OnPropertyChanged(nameof(Type));
-                }
-            }
-        }
-        public string[] ImagePaths { get; set; } = new string[0];
-        public List<ImageDTO> Images { get; set; } = new List<ImageDTO>();
+        public bool IsFavorite { get => _isFavorite; set => SetProperty(ref _isFavorite, value); }
+
+        private AccommodationTypeDTO _type = new();
+        public AccommodationTypeDTO Type { get => _type; set => SetProperty(ref _type, value); }
+
+        public string[] ImagePaths { get; set; } = [];
+        public List<ImageDTO> Images { get; set; } = [];
 
         private int _currentImageIndex;
         public int CurrentImageIndex
@@ -68,79 +35,46 @@ namespace BookingApp.DTO.GuestDTO
             get => _currentImageIndex;
             set
             {
-                if (_currentImageIndex != value)
+                if (SetProperty(ref _currentImageIndex, value))
                 {
-                    _currentImageIndex = value;
-                    OnPropertyChanged(nameof(CurrentImageIndex));
                     OnPropertyChanged(nameof(CurrentImage));
                     OnPropertyChanged(nameof(CurrentBitmapImage));
-                    UpdateVisibleImages(); 
+                    UpdateVisibleImages();
                 }
             }
         }
+
+        public ObservableCollection<string> VisibleImages { get; set; } = new();
+
         private int _maxGuests;
-        public int MaxGuests
-        {
-            get => _maxGuests;
-            set { _maxGuests = value; OnPropertyChanged(nameof(MaxGuests)); }
-        }
+        public int MaxGuests { get => _maxGuests; set => SetProperty(ref _maxGuests, value); }
+
         private int _minDays;
-        public int MinDays
-        {
-            get => _minDays;
-            set { _minDays = value; OnPropertyChanged(nameof(MinDays)); }
-        }
+        public int MinDays { get => _minDays; set => SetProperty(ref _minDays, value); }
+
         private int _cancelDeadline;
-        public int CancelDeadline
-        {
-            get => _cancelDeadline;
-            set { _cancelDeadline = value; OnPropertyChanged(nameof(CancelDeadline)); }
-        }
-        public ObservableCollection<string> VisibleImages { get; set; } = new ObservableCollection<string>();
-        public ImageDTO CurrentImage => Images != null && Images.Count > 0 && CurrentImageIndex < Images.Count ? Images[CurrentImageIndex] : null;
+        public int CancelDeadline { get => _cancelDeadline; set => SetProperty(ref _cancelDeadline, value); }
+
+        public ImageDTO CurrentImage =>
+            Images != null && Images.Count > 0 && CurrentImageIndex < Images.Count
+                ? Images[CurrentImageIndex]
+                : null;
+
+        public BitmapImage CurrentBitmapImage => ImageHelper.LoadBitmapImage(CurrentImage);
+
         public void UpdateVisibleImages()
         {
             VisibleImages.Clear();
-            foreach (var image in Images.Skip(CurrentImageIndex).Take(3))
-            {
-                VisibleImages.Add(image.Path);
-            }
-        }
-        public event PropertyChangedEventHandler PropertyChanged;
-        protected void OnPropertyChanged(string name) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
-        private BitmapImage LoadBitmapImage()
-        {
-            if (CurrentImage == null || string.IsNullOrWhiteSpace(CurrentImage.Path)) return null;
-            string path = Path.Combine(Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\..\..")), CurrentImage.Path.Replace("/", "\\"));
-            if (!File.Exists(path)) return null;
-            var bitmap = new BitmapImage();
-            bitmap.BeginInit();
-            bitmap.UriSource = new Uri(path, UriKind.Absolute);
-            bitmap.CacheOption = BitmapCacheOption.OnLoad;
-            bitmap.EndInit();
-            return bitmap;
-        }
-        public BitmapImage CurrentBitmapImage
-        {
-            get
-            {
-                return LoadBitmapImage();
-            }
+            foreach (var path in ImageHelper.GetVisibleImages(Images, CurrentImageIndex))
+                VisibleImages.Add(path);
         }
 
-        private BitmapImage _currentBitmapImage;
-        public BitmapImage CurrentBitmapImage0
+        protected bool SetProperty<T>(ref T field, T value, string name = null)
         {
-            get
-            {
-                if (_currentBitmapImage != null) return _currentBitmapImage;
-                _currentBitmapImage = LoadBitmapImage();
-                return _currentBitmapImage;
-            }
-            set
-            {
-                _currentBitmapImage = value; OnPropertyChanged(nameof(CurrentBitmapImage0));
-            }
+            if (EqualityComparer<T>.Default.Equals(field, value)) return false;
+            field = value;
+            OnPropertyChanged(name ?? string.Empty);
+            return true;
         }
 
         public static AccommodationDTOGuest FromModel(Accommodation acc)
@@ -151,17 +85,20 @@ namespace BookingApp.DTO.GuestDTO
                 Name = acc.Name,
                 Location = LocationDTO.FromModel(acc.Location),
                 Type = AccommodationTypeDTO.FromModel(acc.Type),
-                CurrentBitmapImage0 = acc.CurrentBitmapImage,
                 CurrentImageIndex = acc.CurrentImageIndex,
                 MaxGuests = acc.MaxGuests,
                 MinDays = acc.MinReservationDays,
                 IsFavorite = acc.IsFavorite,
                 Rating = acc.Rating,
                 Images = acc.Images?.Select(ImageDTO.FromModel).ToList() ?? new List<ImageDTO>()
-
             };
             dto.UpdateVisibleImages();
             return dto;
         }
+
+        public event PropertyChangedEventHandler PropertyChanged;
+        protected void OnPropertyChanged(string name) =>
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
     }
+
 }

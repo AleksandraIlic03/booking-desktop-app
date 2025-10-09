@@ -12,7 +12,7 @@ namespace BookingApp.View
 {
     public partial class GuestView : UserControl, INotifyPropertyChanged
     {
-        private readonly User _user;
+        private readonly UserDTO _user;
         private readonly WebHostWindow _hostWindow;
         private readonly GuestViewModel _viewModel;
 
@@ -26,14 +26,14 @@ namespace BookingApp.View
                 OnPropertyChanged(nameof(SearchParameters));
             }
         }
-        public GuestView(User user, WebHostWindow hostWindow)
+        public GuestView(UserDTO user, WebHostWindow hostWindow)
         {
             InitializeComponent();
             _user = user;
             _hostWindow = hostWindow;
             UsernameTextBlock.Text = $"{_user.Username}";
 
-            _viewModel = new GuestViewModel(user, hostWindow);
+            _viewModel = new GuestViewModel(user.ToUser(), hostWindow);
             DataContext = _viewModel;
             if (_viewModel != null)
             {

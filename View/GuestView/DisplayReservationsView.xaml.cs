@@ -12,13 +12,13 @@ namespace BookingApp.View
         private DisplayReservationsViewModel _viewModel;
         private WebHostWindow _hostWindow;
 
-        private User _user;
+        private UserDTO _user;
 
-        public DisplayReservationsView(User user, WebHostWindow hostWindow)
+        public DisplayReservationsView(UserDTO user, WebHostWindow hostWindow)
         {
             InitializeComponent();
 
-            _viewModel = new DisplayReservationsViewModel(user);
+            _viewModel = new DisplayReservationsViewModel(user.ToUser());
 
             _user = user;
             _hostWindow = hostWindow;

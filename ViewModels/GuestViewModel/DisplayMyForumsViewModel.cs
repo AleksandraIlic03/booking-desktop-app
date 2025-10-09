@@ -1,6 +1,5 @@
 ﻿using BookingApp.DTO.GuestDTO;
 using BookingApp.Model;
-using BookingApp.Repository.GuestRepository;
 using BookingApp.Utill;
 using System.Collections.ObjectModel;
 using System.Linq;
@@ -8,8 +7,8 @@ using System.Windows.Input;
 using System.ComponentModel;
 using BookingApp.Service.GuestService;
 using BookingApp.Model.OwnerModel;
-using BookingApp.Repository.OwnerRepository;
 using BookingApp.Utill.GuestUtill;
+using BookingApp.Repository;
 
 namespace BookingApp.ViewModels.GuestViewModel
 {
@@ -20,6 +19,7 @@ namespace BookingApp.ViewModels.GuestViewModel
 
         private User _user;
         private readonly ForumService _forumService = new ForumService();
+        private readonly UserRepository _userRepository = new UserRepository();
         public ObservableCollection<ForumDTO> OpenForums { get; set; } = new ObservableCollection<ForumDTO>();
 
         public Image ProfilePhoto;
@@ -27,7 +27,7 @@ namespace BookingApp.ViewModels.GuestViewModel
 
         public DisplayMyForumsViewModel(User user)
         {
-            _user = user;
+            _user = _userRepository.GetById(user.Id);
             CloseForumCommand = new RelayCommand<ForumDTO>(CloseForum);
             ReOpenForumCommand = new RelayCommand<ForumDTO>(ReOpenForum);
 

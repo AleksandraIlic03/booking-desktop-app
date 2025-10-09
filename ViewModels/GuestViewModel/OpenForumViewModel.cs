@@ -8,6 +8,7 @@ using BookingApp.Model.GuestModel;
 using BookingApp.Repository.OwnerRepository;
 using User = BookingApp.Model.User;
 using BookingApp.Utill.GuestUtill;
+using BookingApp.Repository;
 
 namespace BookingApp.ViewModels.GuestViewModel
 {
@@ -16,6 +17,7 @@ namespace BookingApp.ViewModels.GuestViewModel
         private readonly CommentService _commentService = new CommentService();
         private readonly ForumService _forumService = new ForumService();
         private readonly ImageRepository _imageRepository = new ImageRepository();
+        private readonly UserRepository _userRepository = new UserRepository();
         private User Creator;
         private Forum _forumModel;
         public string CreatorUsername => Creator.Username;
@@ -70,7 +72,7 @@ namespace BookingApp.ViewModels.GuestViewModel
         {
             _forumModel = _forumService.GetById(forumId);
             CurrentForum = ForumDTO.FromModel(_forumModel, 1);
-            Creator = user;
+            Creator = _userRepository.GetById(user.Id);
             Creator.ProfilePhoto = _imageRepository.GetById(Creator.ProfilePhoto.Id);
 
             AddCommentCommand = new RelayCommand(_ => AddComment());

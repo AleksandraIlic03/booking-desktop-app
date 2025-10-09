@@ -6,12 +6,13 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using BookingApp.Service.OwnerService;
+using BookingApp.Service.GuestService.Helper;
 
 namespace BookingApp.Service.GuestService
 {
     public class ReservationService
     {
-        private readonly IReservationRepository _reservationRepository = new ReservationRepository();
+        private readonly IReservationRepository _reservationRepository = ReservationRepository.GetInstance();
         private readonly AccommodationService _accommodationService = new AccommodationService();
         public List<Reservation> GetForAccommodation(int accommodationId)
         {
@@ -20,9 +21,11 @@ namespace BookingApp.Service.GuestService
                 .Where(r => r.AccommodationId == accommodationId)
                 .ToList();
         }
-        public List<Reservation> GetReservationsByGuestId(int guestId)
+        public List<Reservation> GetCompletedGuestReservations(int guestId)
         {
-            return _reservationRepository.GetAll().Where(r => r.GuestId == guestId).ToList();
+            return GetAll()
+                .Where(r => r.GuestId == guestId && r.EndDate < DateTime.Now)
+                .ToList();
         }
         public Reservation GetReservationById(int reservationId)
         {
@@ -30,9 +33,7 @@ namespace BookingApp.Service.GuestService
         }
         public Accommodation GetAccommodatioById(int id)
         {
-            var acc = _accommodationService.GetById(id);
-            _accommodationService.LoadImages(acc);
-            return acc;
+            return _accommodationService.GetAccommodationWithImages(id);
         }
         
         public List<Reservation> GetAll()
@@ -83,6 +84,7 @@ namespace BookingApp.Service.GuestService
         public bool MakeReservation(AccommodationReservationDTO dto)
         {
             _reservationRepository.Add(AccommodationReservationDTO.FromDTO(dto));
+            _reservationRepository.Refresh();
             return true;
         }
         public List<DateTime> FindAvailableStartDates(AccommodationReservationDTO dto)
@@ -105,23 +107,8 @@ namespace BookingApp.Service.GuestService
         }
         public (bool IsValid, string ErrorMessage) ValidateSearchParameters(SearchParametersDTO parameters)
         {
-            if (parameters.Guests <= 0)
-                return (false, "Please enter the number of guests.");
-
-            if (parameters.Days <= 0)
-                return (false, "Please enter the number of nights.");
-
-            if (parameters.StartDate != default && parameters.EndDate != default)
-            {
-                if (parameters.StartDate > parameters.EndDate)
-                    return (false, "Start date cannot be after end date.");
-
-                if ((parameters.EndDate - parameters.StartDate).Days < parameters.Days)
-                    return (false, "Number of nights cannot exceed the selected date range.");
-            }
-
-            return (true, string.Empty);
+            return ValidationHelper.ValidateSearchParameters(parameters);
         }
-        
+
     }
 }

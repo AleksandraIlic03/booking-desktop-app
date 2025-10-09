@@ -1,19 +1,17 @@
 ﻿using BookingApp.DTO.GuestDTO;
 using BookingApp.Model;
 using BookingApp.Model.OwnerModel;
+using BookingApp.Repository;
 using BookingApp.Repository.GuestRepository;
 using BookingApp.Service.GuestService.Helper;
 using BookingApp.Service.OwnerService;
 using BookingApp.Utill;
 using BookingApp.View;
 using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Input;
 
 namespace BookingApp.ViewModels.GuestViewModel
@@ -24,11 +22,11 @@ namespace BookingApp.ViewModels.GuestViewModel
         private readonly WebHostWindow _hostWindow;
         private readonly InProgressRepository _inProgressRepository = new InProgressRepository();
         private readonly AccommodationService _accommodationService = new AccommodationService();
+        private readonly UserRepository _userRepository = new UserRepository();
 
         public event PropertyChangedEventHandler PropertyChanged;
         protected void OnPropertyChanged([CallerMemberName] string name = null) =>
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
-
         public bool HasInProgressReservation { get; set; }
         public ICommand ScrollLeftCommand { get; }
         public ICommand ScrollRightCommand { get; }
@@ -56,15 +54,13 @@ namespace BookingApp.ViewModels.GuestViewModel
                 OnPropertyChanged();
             }
         }
-        public ICommand ContinueInProgressCommand { get; }
         public ICommand LastViewedCommand { get; }
         public ICommand FavoriteAccommodationCommand { get; }
         public ICommand ToggleFavoriteCommand { get; }
 
-
         public GuestViewModel(User user, WebHostWindow hostWindow)
         {
-            _user = user;
+            _user = _userRepository.GetById(user.Id);
             _hostWindow = hostWindow;
 
             SearchParameters = new SearchParametersDTO();
@@ -75,7 +71,6 @@ namespace BookingApp.ViewModels.GuestViewModel
             SearchParameters.StartDate = DateTime.Today;
             SearchParameters.EndDate = DateTime.Today.AddDays(30);
 
-            ContinueInProgressCommand = new RelayCommand<object>(_ => ContinueInProgress());
             LastViewedCommand = new RelayCommand<object>(_ => LastViewed());
             FavoriteAccommodationCommand = new RelayCommand<Accommodation>(FavoriteAccommodation);
             ToggleFavoriteCommand = new RelayCommand<Accommodation>(ToggleFavorite);
@@ -85,53 +80,27 @@ namespace BookingApp.ViewModels.GuestViewModel
         }
         private void ToggleFavorite(Accommodation accommodation)
         {
-            if (accommodation != null)
-            {
-                accommodation.IsFavorite = !accommodation.IsFavorite;
-                _accommodationService.Update(accommodation);
-                if (accommodation.IsFavorite)
-                {
-                    if (!FavoriteAccommodations.Contains(accommodation))
-                        FavoriteAccommodations.Add(accommodation);
-                }
-                else
-                    FavoriteAccommodations.Remove(accommodation);
-            }
+            if (accommodation == null) return;
+
+            accommodation.IsFavorite = !accommodation.IsFavorite;
+            _accommodationService.Update(accommodation);
+
+            if (accommodation.IsFavorite && !FavoriteAccommodations.Contains(accommodation))
+                FavoriteAccommodations.Add(accommodation);
+            else
+                FavoriteAccommodations.Remove(accommodation);
         }
         private void LoadFavoriteAccommodations()
         {
-            var accommodations = _accommodationService.GetAllRating();
-            foreach (var accommodation in accommodations)
-            {
-                _accommodationService.LoadImages(accommodation);
-            }
-            FavoriteAccommodations = new ObservableCollection<Accommodation>(
-                accommodations.Where(a => a.IsFavorite)
-            );
+            FavoriteAccommodations = new ObservableCollection<Accommodation>(_accommodationService.GetAllRating()
+                    .Select(acc => _accommodationService.LoadImages(acc))
+                    .Where(acc => acc.IsFavorite));
         }
         private void LoadLastViewedAccommodation()
         {
-            if (_user.LastViewedAccommodationId.HasValue)
-            {
-                var acc = _accommodationService.GetById(_user.LastViewedAccommodationId.Value);
-                _accommodationService.LoadImages(acc);
-                LastViewedAccommodation = AccommodationDTOGuest.FromModel(acc);
-            }
-            else
-            {
-                LastViewedAccommodation = null;
-            }
-        }
-        private void ContinueInProgress()
-        {
-            var inProgressReservation = _inProgressRepository.LoadLast(_user.Id);
-            var res = AccommodationReservationDTO.FromDTO(inProgressReservation);
-            var acc = _accommodationService.GetById(res.AccommodationId);
-            _accommodationService.LoadImages(acc);
-            if(inProgressReservation.Id == 0)
-                NavigationHelper.Navigate(_hostWindow, host => new BookAnytimAnywhere(acc, _user, host, true, SearchParameters));
-            else
-                NavigationHelper.Navigate(_hostWindow, host => new BookAccommodationView(acc, _user, host, true, SearchParameters));
+            LastViewedAccommodation = _user.LastViewedAccommodationId.HasValue? AccommodationDTOGuest.FromModel(
+                    _accommodationService.LoadImages(
+                    _accommodationService.GetById(_user.LastViewedAccommodationId.Value))) : null;
         }
         private void LastViewed()
         {
@@ -140,17 +109,16 @@ namespace BookingApp.ViewModels.GuestViewModel
                 var acc = _accommodationService.GetById(LastViewedAccommodation.Id);
                 _accommodationService.LoadImages(acc);
                 if (SearchParameters.AdvanceSearch)
-                    NavigationHelper.Navigate(_hostWindow, host => new BookAnytimAnywhere(acc, _user, host, true, SearchParameters));
+                    NavigationHelper.Navigate(_hostWindow, host => new BookAnytimAnywhere(acc, UserDTO.FromDTO(_user), host, true, SearchParameters));
                 else
-                    NavigationHelper.Navigate(_hostWindow, host => new BookAccommodationView(acc, _user, host, true, SearchParameters));
+                    NavigationHelper.Navigate(_hostWindow, host => new BookAccommodationView(acc, UserDTO.FromDTO(_user), host, true, SearchParameters));
             }
         }
-
         private void FavoriteAccommodation(Accommodation selectedAccommodation)
         {
             var acc = _accommodationService.GetById(selectedAccommodation.Id);
             _accommodationService.LoadImages(acc);
-            NavigationHelper.Navigate(_hostWindow, host => new BookAccommodationView(acc, _user, host, false, SearchParameters));
+            NavigationHelper.Navigate(_hostWindow, host => new BookAccommodationView(acc, UserDTO.FromDTO(_user), host, false, SearchParameters));
         }
         private void CheckForInProgressReservation()
         {
