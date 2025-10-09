@@ -6,13 +6,14 @@ using BookingApp.Service.GuestService.Helper;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using BookingApp.Service.OwnerService;
+using BookingApp.Model;
 
 namespace BookingApp.View
 {
     public partial class DisplaySearchAccommodation : UserControl, INotifyPropertyChanged
     {
-        private readonly Model.User _user;
-        private readonly WebHostWindow _hostWindow;
+        private UserDTO _user;
+        private WebHostWindow _hostWindow;
         private SearchParametersDTO _lastSearchParameters;
         public SearchParametersDTO LastSearchParameters
         {
@@ -23,7 +24,7 @@ namespace BookingApp.View
                 OnPropertyChanged(nameof(LastSearchParameters));
             }
         }
-        public DisplaySearchAccommodation(Model.User user, WebHostWindow hostWindow, SearchParametersDTO parameters)
+        public DisplaySearchAccommodation(UserDTO user, WebHostWindow hostWindow, SearchParametersDTO parameters)
         {
             InitializeComponent();
             _user = user;
@@ -31,9 +32,9 @@ namespace BookingApp.View
             UsernameTextBlock.Text = $"{_user.Username}";
             LastSearchParameters = parameters;
             if(LastSearchParameters.AdvanceSearch)
-                DataContext = new SearchAnytimeAnywhereViewModel(parameters, user);
+                DataContext = new SearchAnytimeAnywhereViewModel(parameters, user.ToUser());
             else
-                DataContext = new DisplaySearchAccommodationViewModel(parameters, user);
+                DataContext = new DisplaySearchAccommodationViewModel(parameters, user.ToUser());
             ToggleButton_Click();
         }
         private void SeeAvailability_Click(object sender, RoutedEventArgs e)
@@ -69,12 +70,12 @@ namespace BookingApp.View
                 viewModel.LastSearchParameters.AdvanceSearch = true;
                 SearchPanel1.Visibility = Visibility.Collapsed;
                 SearchPanel2.Visibility = Visibility.Visible;
-                DataContext = new SearchAnytimeAnywhereViewModel(LastSearchParameters, _user);
+                DataContext = new SearchAnytimeAnywhereViewModel(LastSearchParameters, _user.ToUser());
 
             }
             else if (this.DataContext is SearchAnytimeAnywhereViewModel viewModel2)
             {
-                DataContext = new DisplaySearchAccommodationViewModel(LastSearchParameters, _user);
+                DataContext = new DisplaySearchAccommodationViewModel(LastSearchParameters, _user.ToUser());
                 viewModel2.LastSearchParameters.AdvanceSearch = false;
                 SearchPanel1.Visibility = Visibility.Visible;
                 SearchPanel2.Visibility = Visibility.Collapsed;

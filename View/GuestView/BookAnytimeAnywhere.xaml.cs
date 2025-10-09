@@ -18,11 +18,11 @@ namespace BookingApp.View
     public partial class BookAnytimAnywhere : UserControl
     {
         private Accommodation _selectedAccommodation;
-        private readonly User _user;
+        private readonly UserDTO _user;
         private readonly WebHostWindow _hostWindow;
         private readonly SearchParametersDTO LastSearch;
 
-        public BookAnytimAnywhere(Accommodation accommodation, User user, WebHostWindow hostWindow, bool last, SearchParametersDTO parameters)
+        public BookAnytimAnywhere(Accommodation accommodation, UserDTO user, WebHostWindow hostWindow, bool last, SearchParametersDTO parameters)
         {
             InitializeComponent();
             _user = user;
@@ -30,7 +30,7 @@ namespace BookingApp.View
             LastSearch = parameters;
             UsernameTextBlock.Text = $"{_user.Username}";
 
-            this.DataContext = new BookAnytimeAnywhereViewModel(accommodation, user, last, LastSearch);
+            this.DataContext = new BookAnytimeAnywhereViewModel(accommodation, user.ToUser(), last, LastSearch);
             _selectedAccommodation = accommodation;
         }
         private void OpenForum_Click(object sender, RoutedEventArgs e)

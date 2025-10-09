@@ -11,12 +11,12 @@ namespace BookingApp.View
     {
         private DisplayRequestsViewModel _viewModel;
         private WebHostWindow _hostWindow;
-        private User _user;
-        public DisplayRequestsView(User user, WebHostWindow hostWindow)
+        private UserDTO _user;
+        public DisplayRequestsView(UserDTO user, WebHostWindow hostWindow)
         {
             InitializeComponent();
 
-            _viewModel = new DisplayRequestsViewModel(user);
+            _viewModel = new DisplayRequestsViewModel(user.ToUser());
             _hostWindow = hostWindow;
             _user = user;
             UsernameTextBlock.Text = $"{_user.Username}";

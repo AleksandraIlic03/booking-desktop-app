@@ -18,7 +18,6 @@ namespace BookingApp.Service.OwnerService
 
 
         private readonly NotificationService _notificationService;
-
        
         public CancelNotificationService(NotificationService notificationService)
         {

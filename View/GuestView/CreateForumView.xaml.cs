@@ -4,23 +4,22 @@ using System.Windows;
 using System.Windows.Controls;
 using BookingApp.Service.GuestService.Helper;
 using BookingApp.ViewModels.GuestViewModel;
-using BookingApp.DTO.GuestDTO;
 
 namespace BookingApp.View
 {
     public partial class CreateForumView : UserControl
     {
         private CreateForumViewModel _viewModel;
-        private User _user;
+        private UserDTO _user;
         private WebHostWindow _hostWindow;
 
-        public CreateForumView(User user, WebHostWindow hostWindow)
+        public CreateForumView(UserDTO user, WebHostWindow hostWindow)
         {
             InitializeComponent();
 
             _user = user;
             _hostWindow = hostWindow;
-            _viewModel = new  CreateForumViewModel(_user);
+            _viewModel = new  CreateForumViewModel(_user.ToUser());
             UsernameTextBlock.Text = $"{_user.Username}";
 
             DataContext = _viewModel;

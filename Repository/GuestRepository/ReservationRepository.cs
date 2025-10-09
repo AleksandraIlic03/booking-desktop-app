@@ -14,6 +14,9 @@ namespace BookingApp.Repository.GuestRepository
         private readonly Serializer<Reservation> _serializer;
         private List<Reservation> _reservations;
 
+        private static ReservationRepository _instance;
+        private static readonly object _lock = new object();
+
         public ReservationRepository()
         {
             _serializer = new Serializer<Reservation>();
@@ -21,7 +24,20 @@ namespace BookingApp.Repository.GuestRepository
                 ? _serializer.FromCSV(FilePath)
                 : new List<Reservation>();
         }
-
+        public static ReservationRepository GetInstance()
+        {
+            if (_instance == null)
+            {
+                lock (_lock)
+                {
+                    if (_instance == null)
+                    {
+                        _instance = new ReservationRepository();
+                    }
+                }
+            }
+            return _instance;
+        }
         public List<Reservation> GetAll()
         {
             return _reservations;
@@ -105,7 +121,13 @@ namespace BookingApp.Repository.GuestRepository
         {
             return _reservations.FirstOrDefault(r => r.Id == id);
         }
-        
+        public void Refresh()
+        {
+            _reservations = File.Exists(FilePath)
+                ? _serializer.FromCSV(FilePath)
+                : new List<Reservation>();
+        }
+
 
     }
 }

@@ -14,14 +14,14 @@ namespace BookingApp.View
         private OpenForumViewModel _viewModel;
 
         private WebHostWindow _hostWindow;
-        private User _user;
-        public OpenForumView(User user, int forumId, WebHostWindow hostWindow)
+        private UserDTO _user;
+        public OpenForumView(UserDTO user, int forumId, WebHostWindow hostWindow)
         {
             InitializeComponent();
 
             _user = user;
             _hostWindow = hostWindow;
-            _viewModel = new OpenForumViewModel(_user, forumId);
+            _viewModel = new OpenForumViewModel(_user.ToUser(), forumId);
             UsernameTextBlock.Text = $"{_user.Username}";
 
             DataContext = _viewModel;

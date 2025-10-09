@@ -31,6 +31,7 @@ namespace BookingApp.Model
             get => _role;
             set { if (_role != value) { _role = value; OnPropertyChanged(); } }
         }
+        public UserDTO() { }
         public UserDTO(User user)
         {
             Id = user.Id;
@@ -46,6 +47,16 @@ namespace BookingApp.Model
                 Username = this.Username,
                 Password = this.Password,
                 Role = this.Role
+            };
+        }
+        public static UserDTO FromDTO(User user)
+        {
+            return new UserDTO
+            {
+                Id = user.Id,
+                Username = user.Username,
+                Password = user.Password,
+                Role = user.Role
             };
         }
         public event PropertyChangedEventHandler? PropertyChanged;

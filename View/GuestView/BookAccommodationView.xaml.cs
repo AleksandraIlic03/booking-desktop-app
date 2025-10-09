@@ -18,11 +18,11 @@ namespace BookingApp.View
     public partial class BookAccommodationView : UserControl
     {
         private AccommodationDTOGuest _selectedAccommodation;
-        private readonly User _user;
+        private readonly UserDTO _user;
         private readonly WebHostWindow _hostWindow;
         private readonly SearchParametersDTO LastSearch;
 
-        public BookAccommodationView(Accommodation accommodation, User user, WebHostWindow hostWindow, bool last, SearchParametersDTO parameters)
+        public BookAccommodationView(Accommodation accommodation, UserDTO user, WebHostWindow hostWindow, bool last, SearchParametersDTO parameters)
         {
             InitializeComponent();
             _user = user;
@@ -30,7 +30,7 @@ namespace BookingApp.View
             LastSearch = parameters;
             UsernameTextBlock.Text = $"{_user.Username}";
 
-            this.DataContext = new BookAccommodationViewModel(accommodation, user, last);
+            this.DataContext = new BookAccommodationViewModel(accommodation, user.ToUser(), last);
             _selectedAccommodation = AccommodationDTOGuest.FromModel(accommodation);
         }
         private void OpenForum_Click(object sender, RoutedEventArgs e)

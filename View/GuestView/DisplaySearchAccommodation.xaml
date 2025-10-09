@@ -454,7 +454,7 @@ Command="{Binding SearchCommand}"
                                                 <Rectangle RadiusX="10" RadiusY="10"
                                         Stroke="#CCC" StrokeThickness="1">
                                                     <Rectangle.Fill>
-                                                        <ImageBrush ImageSource="{Binding CurrentBitmapImage0}" 
+                                                        <ImageBrush ImageSource="{Binding CurrentBitmapImage}" 
                                             Stretch="UniformToFill"/>
                                                     </Rectangle.Fill>
                                                 </Rectangle>

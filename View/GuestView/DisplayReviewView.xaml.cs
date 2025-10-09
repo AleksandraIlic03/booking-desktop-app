@@ -10,13 +10,13 @@ namespace BookingApp.View
     public partial class DisplayReviewView : UserControl
     {
         private DisplayReviewViewModel _viewModel;
-        private User _user;
+        private UserDTO _user;
         private WebHostWindow _hostWindow;
-        public DisplayReviewView(User user, WebHostWindow hostWindow)
+        public DisplayReviewView(UserDTO user, WebHostWindow hostWindow)
         {
             InitializeComponent();
 
-            _viewModel = new DisplayReviewViewModel(user);
+            _viewModel = new DisplayReviewViewModel(user.ToUser());
             _user = user;
             _hostWindow = hostWindow;
             UsernameTextBlock.Text = $"{_user.Username}";

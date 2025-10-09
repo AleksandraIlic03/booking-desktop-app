@@ -12,12 +12,20 @@ using System.Threading.Tasks;
 
 namespace BookingApp.Service.OwnerService
 {
-    class AccommodationService
+    public class AccommodationService
     {
         ImageRepository _imageRepository = new ImageRepository();
         AccommodationRepository _accommodationRepository = new AccommodationRepository();
-        OwnerReviewService _ownerReviewService = new OwnerReviewService();
-
+        OwnerReviewService _ownerReviewService;
+        private OwnerReviewService OwnerReviewService
+        {
+            get
+            {
+                if (_ownerReviewService == null)
+                    _ownerReviewService = new OwnerReviewService();
+                return _ownerReviewService;
+            }
+        }
         public Accommodation LoadImages(Accommodation accommodation)
         {
             if (accommodation == null) return null;
@@ -25,7 +33,11 @@ namespace BookingApp.Service.OwnerService
             accommodation.CurrentImageIndex = 0;
             return accommodation;
         }
-
+        public Accommodation GetAccommodationWithImages(int accommodationId)
+        {
+            var acc = GetById(accommodationId);
+            return LoadImages(acc);
+        }
         public List<Accommodation> GetAll()
         {
             return _accommodationRepository.GetAll();
@@ -43,7 +55,7 @@ namespace BookingApp.Service.OwnerService
 
         public void UpdateAccommodationRating(int accommodationId)
         {
-            var reviews = _ownerReviewService.GetReviewsByAccommodationId(accommodationId);
+            var reviews = OwnerReviewService.GetReviewsByAccommodationId(accommodationId);
 
 
             if (reviews == null || !reviews.Any())

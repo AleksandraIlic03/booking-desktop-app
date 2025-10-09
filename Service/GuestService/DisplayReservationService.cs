@@ -6,14 +6,12 @@ using BookingApp.Service.OwnerService;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace BookingApp.Service.GuestService
 {
     internal class DisplayReservationService
     {
-        private readonly IReservationRepository _reservationRepository = new ReservationRepository();
+        private readonly IReservationRepository _reservationRepository = ReservationRepository.GetInstance();
         private readonly AccommodationService _accommodationService = new AccommodationService();
         private readonly OwnerReviewRepository _reviewRepository = new OwnerReviewRepository();
         public Reservation GetById(int id)
@@ -35,10 +33,8 @@ namespace BookingApp.Service.GuestService
             var categorized = InitializeCategories();
             var restrictionService = new RestrictionService();
 
-            foreach (var reservation in reservations)
+            foreach (var reservation in reservations.Where(IsReservable))
             {
-                if (!reservation.IsCancel)
-                {
                     if (!accommodations.TryGetValue(reservation.AccommodationId, out var accommodation))
                         continue;
 
@@ -52,10 +48,14 @@ namespace BookingApp.Service.GuestService
                         dto.Status = status;
                         categorized[status].Add(dto);
                     }
-                }
+                
             }
 
             return categorized;
+        }
+        private bool IsReservable(Reservation reservation)
+        {
+            return !reservation.IsCancel;
         }
 
         private static Dictionary<string, List<AccommodationReservationDTO>> InitializeCategories()
@@ -72,36 +72,32 @@ namespace BookingApp.Service.GuestService
         {
             var dto = AccommodationReservationDTO.From(reservation, accommodation);
 
-            var restriction = restrictionService.GetRestrictionForAccommodation(reservation.AccommodationId);
-            var cancelDays = restrictionService.CanCancel(restriction, reservation.StartDate);
-            if(cancelDays > 0)
-            {
-                dto.CanCancel = true;
-                dto.CancelMessage = cancelDays > 1
+            int cancelDays = (int)restrictionService.CanCancel(restrictionService.GetRestrictionForAccommodation(reservation.AccommodationId), reservation.StartDate);
+
+            dto.CanCancel = cancelDays > 0;
+            dto.CancelMessage = cancelDays > 0
+                ? (cancelDays > 1
                     ? $"Can cancel for {cancelDays} more days"
-                    : cancelDays == 1
-                        ? "Can cancel for 1 more day"
-                        : "Last day to cancel";
-            }
-            else
-            {
-                dto.CanCancel = false;
-            }
+                    : "Last day to cancel")
+                : null;
+
             return dto;
         }
 
+        private bool IsPast(Reservation reservation)
+            => _reviewRepository.GetByReservationId(reservation.Id) == null &&
+            (DateTime.Now - reservation.EndDate).TotalDays <= 5;
+
         private string? GetReservationStatus(Reservation reservation)
         {
-            if (reservation.EndDate < DateTime.Now && _reviewRepository.GetByReservationId(reservation.Id) == null)
-                return (DateTime.Now - reservation.EndDate).TotalDays <= 5 ? "Past" : null;
-
-            if (reservation.StartDate > DateTime.Now)
-                return "Upcoming";
-
-            if (reservation.EndDate > DateTime.Now)
-                return "Ongoing";
-
+            if (IsUpcoming(reservation)) return "Upcoming";
+            if (IsOngoing(reservation)) return "Ongoing";
+            if (IsPast(reservation)) return "Past";
             return null;
         }
+
+        private bool IsUpcoming(Reservation reservation) => reservation.StartDate > DateTime.Now; 
+        private bool IsOngoing(Reservation reservation) => reservation.EndDate > DateTime.Now;
     }
+
 }
