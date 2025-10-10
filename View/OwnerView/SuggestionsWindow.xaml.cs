@@ -34,7 +34,7 @@ namespace BookingApp.View
             _hostWindow = hostWindow;
             _accommodationRepository = new AccommodationRepository();
             _reportsViewModel = new ReportsViewModel(_user);
-            this.DataContext = new SuggestionsWindowViewModel();
+            this.DataContext = new SuggestionsWindowViewModel(_user.Id);
             _sidebarService = new SidebarService(SidebarMenu);
             _service = new AccommodationUIService(_user, _hostWindow, SidebarMenu);
             _navigationMap = new System.Collections.Generic.Dictionary<string, Action>
