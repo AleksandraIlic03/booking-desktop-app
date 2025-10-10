@@ -3,7 +3,7 @@ using BookingApp.Repository.GuestRepository;
 using BookingApp.Repository.OwnerRepository;
 using System;
 using System.Linq;
-
+using BookingApp.ViewModels;
 namespace BookingApp.Service.OwnerService
 {
     public class NotificationBellService
@@ -11,13 +11,16 @@ namespace BookingApp.Service.OwnerService
         private readonly int _ownerId;
         private readonly ReservationRepository _reservationRepository;
         private readonly RescheduleRequestRepository _requestRepository;
-    
+        private readonly ForumRepository _forumRepository;
+        private readonly SuggestionsWindowViewModel _suggestionsViewModel;
 
         public NotificationBellService(int ownerId)
         {
             _ownerId = ownerId;
             _reservationRepository = new ReservationRepository();
             _requestRepository = new RescheduleRequestRepository();
+            _forumRepository = new ForumRepository();
+            _suggestionsViewModel = new SuggestionsWindowViewModel(ownerId);
         }
 
        
@@ -30,12 +33,12 @@ namespace BookingApp.Service.OwnerService
             .GetByOwnerId(_ownerId)
             .Count(r => r.Status == RequestStatus.Pending);
 
-     
-        public int SystemSuggestions => 2;
-        public int NewForums => 1;
+        public int AllForums => _forumRepository.GetAll().Count;
 
-       
-        public int TotalNotifications => UnratedGuests + PendingReschedules + SystemSuggestions + NewForums;
+        public int SystemSuggestions =>_suggestionsViewModel.OpenSuggestions.Count + _suggestionsViewModel.CloseSuggestions.Count;
+
+
+        public int TotalNotifications => UnratedGuests + PendingReschedules + SystemSuggestions + AllForums;
 
       
         public event Action<int> OnTotalCountChanged;

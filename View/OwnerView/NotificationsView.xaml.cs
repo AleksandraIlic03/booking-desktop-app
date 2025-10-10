@@ -5,6 +5,7 @@ using BookingApp.Repository;
 using BookingApp.Repository.GuestRepository;
 using BookingApp.Repository.OwnerRepository;
 using BookingApp.Service.OwnerService;
+using BookingApp.ViewModels;
 using BookingApp.ViewModels.OwnerViewModels;
 using System;
 using System.Collections.Generic;
@@ -40,6 +41,8 @@ namespace BookingApp.View
             _guestRatingRepository = new GuestRatingRepository();
             UpdateNeocenjeniGostiCount();
             LoadRequestCounts();
+            UpdateNoviForumiCount();
+            UpdatePredloziSistemaCount();
             _navigationServiceNotifications = new NavigationServiceNotifications(_hostWindow); 
             _navigationServiceNotifications.NavigateTo(this); 
             _navigationService = new NavigationService(_user, _hostWindow);
@@ -93,15 +96,28 @@ namespace BookingApp.View
         private void ZahteviPomeranje_Click(object sender, RoutedEventArgs e) => _hostWindow.NavigateTo(new RescheduleRequestsView(_user, _hostWindow));
         private void UpdateNotificationBadge(int count)
         {
-            if (count > 0)
-            {
-                NotificationBadge.Visibility = Visibility.Visible;
-                NotificationCountText.Text = count.ToString();
-            }
-            else
-            {
-                NotificationBadge.Visibility = Visibility.Collapsed;
-            }
+            NotificationBadge.Visibility = count > 0 ? Visibility.Visible : Visibility.Collapsed;
+            NotificationCountText.Text = count > 0 ? count.ToString() : string.Empty;
+        }
+        private void UpdateNoviForumiCount()
+        {
+            var forumRepo = new ForumRepository();
+            int totalForums = forumRepo.GetAll().Count;
+            NoviForumiCountTextBlock.Text = totalForums.ToString();
+        }
+        private void UpdatePredloziSistemaCount()
+        {
+            var suggestionsVM = new SuggestionsWindowViewModel(_user.Id);
+            int count = suggestionsVM.OpenSuggestions.Count + suggestionsVM.CloseSuggestions.Count;
+            PredloziSistemaCountTextBlock.Text = count.ToString();
+        }
+        private void PredloziSistema_Click(object sender, RoutedEventArgs e)
+        {
+            _navigationService.NavigateToSuggestionView();
+        }
+        private void NoviForumi_Click(object sender, RoutedEventArgs e)
+        {
+            _navigationService.NavigateToForumView();
         }
     }
 }

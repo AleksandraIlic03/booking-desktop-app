@@ -19,9 +19,10 @@ namespace BookingApp.ViewModels
 
         private readonly AccommodationRepository _accommodationRepository;
         private readonly ReservationRepository _reservationRepository;
-
-        public SuggestionsWindowViewModel()
+        private readonly int _ownerId;
+        public SuggestionsWindowViewModel(int ownerId)
         {
+            _ownerId = ownerId;
             _accommodationRepository = new AccommodationRepository();
             _reservationRepository = new ReservationRepository();
             LoadSuggestions();
@@ -29,7 +30,10 @@ namespace BookingApp.ViewModels
 
         private void LoadSuggestions()
         {
-            var accommodations = _accommodationRepository.GetAll();
+            var accommodations = _accommodationRepository
+            .GetAll()
+            .Where(a => a.OwnerId == _ownerId) 
+            .ToList();
             var allReservations = _reservationRepository.GetAll();
             var fromDate = DateTime.Now.AddDays(-30);
 

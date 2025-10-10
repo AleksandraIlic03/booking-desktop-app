@@ -511,7 +511,7 @@
 
                     <Button Background="Transparent" 
                         BorderThickness="0" 
-                        Padding="20">
+                        Padding="20"    Click="PredloziSistema_Click">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto"/>
@@ -622,7 +622,7 @@
 
                     <Button Background="Transparent" 
                         BorderThickness="0" 
-                        Padding="20">
+                        Padding="20"   Click="NoviForumi_Click">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto"/>
@@ -659,7 +659,7 @@
                                 Padding="12,8"
                                 Grid.Column="2"  Margin="80,3,0,0"
                                 VerticalAlignment="Center"
-                                RenderTransformOrigin="0.5,0.5">
+                                RenderTransformOrigin="0.5,0.5" >
                                 <Border.RenderTransform>
                                     <ScaleTransform ScaleX="1.0" ScaleY="1.0"/>
                                 </Border.RenderTransform>
